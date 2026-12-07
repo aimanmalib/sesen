@@ -1,0 +1,159 @@
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** Repository root, found from this file's location (works from src/ under tsx and from dist/ after build). */
+export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+export const DEFAULT_CONFIG_PATH = resolve(REPO_ROOT, "config", "sesen.json");
+
+export const FIBER_LEVELS = ["unmeasured", "L1", "L2", "L3"] as const;
+export type FiberLevel = (typeof FIBER_LEVELS)[number];
+
+export interface SesenConfig {
+  mod: FiberLevel;
+  aset: string;
+  rangkaian: "testnet";
+  benih_ckb: number;
+  dana_pekerja_ckb: number;
+  auto_terima: {
+    open_channel_auto_accept_min_ckb_funding_amount: number;
+    auto_accept_channel_ckb_funding_amount: number;
+  };
+  bayaran_tugasan_ckb: number;
+  yuran_platform_peratus: number;
+  lebihan_lalai: number;
+  pertimbangan_setiap_tugasan: number;
+  had_masa_tugasan_s: number;
+  masa_minimum_tugasan_s: number;
+  kuiz: { soalan: number; ambang_lulus: number };
+  benih_had_sehari: number;
+  benih_had_setiap_ip_sehari: number;
+  kredit_demo_ckb: number;
+  kredit_demo_had_sejam: number;
+  kelompok_butir_maks: number;
+  nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
+  ckb_rpc_url: string;
+  penjelajah_tx_url: string;
+  penjelajah_alamat_url: string;
+  gerbang_jemputan: boolean;
+  pelancaran_awam: boolean;
+  jeda: boolean;
+}
+
+export class ConfigError extends Error {
+  override name = "ConfigError";
+}
+
+type Obj = Record<string, unknown>;
+const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
+
+function num(o: Obj, key: string, where: string, min = 0): number {
+  const v = o[key];
+  if (typeof v !== "number" || !Number.isFinite(v) || v < min) {
+    throw new ConfigError(`${where}${key} must be a number >= ${min}`);
+  }
+  return v;
+}
+function bool(o: Obj, key: string): boolean {
+  if (typeof o[key] !== "boolean") throw new ConfigError(`${key} must be true or false`);
+  return o[key] as boolean;
+}
+function str(o: Obj, key: string, where = ""): string {
+  if (typeof o[key] !== "string") throw new ConfigError(`${where}${key} must be a string`);
+  return o[key] as string;
+}
+function obj(o: Obj, key: string): Obj {
+  const v = o[key];
+  if (!isObj(v)) throw new ConfigError(`${key} must be an object`);
+  return v;
+}
+function url(o: Obj, key: string): string {
+  const v = str(o, key);
+  if (!/^https:\/\//.test(v)) throw new ConfigError(`${key} must be an https URL`);
+  return v;
+}
+
+/** Validates a parsed config object. Throws ConfigError naming the first bad key. */
+export function parseConfig(raw: unknown): SesenConfig {
+  if (!isObj(raw)) throw new ConfigError("config must be a JSON object");
+  const mod = raw.mod;
+  if (!FIBER_LEVELS.includes(mod as FiberLevel)) {
+    throw new ConfigError(`mod must be one of ${FIBER_LEVELS.join(", ")}`);
+  }
+  if (raw.rangkaian !== "testnet") throw new ConfigError("rangkaian must be testnet (no mainnet in this build)");
+  const auto = obj(raw, "auto_terima");
+  const kuiz = obj(raw, "kuiz");
+  const nod = obj(raw, "nod");
+  const cfg: SesenConfig = {
+    mod: mod as FiberLevel,
+    aset: str(raw, "aset"),
+    rangkaian: "testnet",
+    benih_ckb: num(raw, "benih_ckb", ""),
+    dana_pekerja_ckb: num(raw, "dana_pekerja_ckb", ""),
+    auto_terima: {
+      open_channel_auto_accept_min_ckb_funding_amount: num(auto, "open_channel_auto_accept_min_ckb_funding_amount", "auto_terima."),
+      auto_accept_channel_ckb_funding_amount: num(auto, "auto_accept_channel_ckb_funding_amount", "auto_terima."),
+    },
+    bayaran_tugasan_ckb: num(raw, "bayaran_tugasan_ckb", "", Number.MIN_VALUE),
+    yuran_platform_peratus: num(raw, "yuran_platform_peratus", ""),
+    lebihan_lalai: num(raw, "lebihan_lalai", "", 1),
+    pertimbangan_setiap_tugasan: num(raw, "pertimbangan_setiap_tugasan", "", 1),
+    had_masa_tugasan_s: num(raw, "had_masa_tugasan_s", "", 1),
+    masa_minimum_tugasan_s: num(raw, "masa_minimum_tugasan_s", ""),
+    kuiz: { soalan: num(kuiz, "soalan", "kuiz.", 1), ambang_lulus: num(kuiz, "ambang_lulus", "kuiz.", 1) },
+    benih_had_sehari: num(raw, "benih_had_sehari", ""),
+    benih_had_setiap_ip_sehari: num(raw, "benih_had_setiap_ip_sehari", ""),
+    kredit_demo_ckb: num(raw, "kredit_demo_ckb", ""),
+    kredit_demo_had_sejam: num(raw, "kredit_demo_had_sejam", ""),
+    kelompok_butir_maks: num(raw, "kelompok_butir_maks", "", 1),
+    nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
+    ckb_rpc_url: url(raw, "ckb_rpc_url"),
+    penjelajah_tx_url: url(raw, "penjelajah_tx_url"),
+    penjelajah_alamat_url: url(raw, "penjelajah_alamat_url"),
+    gerbang_jemputan: bool(raw, "gerbang_jemputan"),
+    pelancaran_awam: bool(raw, "pelancaran_awam"),
+    jeda: bool(raw, "jeda"),
+  };
+  if (cfg.kuiz.ambang_lulus > cfg.kuiz.soalan) throw new ConfigError("kuiz.ambang_lulus cannot exceed kuiz.soalan");
+  if (cfg.yuran_platform_peratus > 100) throw new ConfigError("yuran_platform_peratus must be 100 or less");
+  if (cfg.masa_minimum_tugasan_s >= cfg.had_masa_tugasan_s) {
+    throw new ConfigError("masa_minimum_tugasan_s must be below had_masa_tugasan_s");
+  }
+  return cfg;
+}
+
+export function loadConfig(path = process.env.SESEN_CONFIG ?? DEFAULT_CONFIG_PATH): SesenConfig {
+  let text: string;
+  try {
+    text = readFileSync(path, "utf8");
+  } catch {
+    throw new ConfigError(`cannot read config file ${path}`);
+  }
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new ConfigError(`config file ${path} is not valid JSON`);
+  }
+  return parseConfig(raw);
+}
+
+/** The part of the config the browser may see. Everything here is public by design (amounts, switches, public node address). */
+export function publicConfig(c: SesenConfig) {
+  return {
+    mod: c.mod,
+    aset: c.aset,
+    rangkaian: c.rangkaian,
+    bayaran_tugasan_ckb: c.bayaran_tugasan_ckb,
+    pertimbangan_setiap_tugasan: c.pertimbangan_setiap_tugasan,
+    had_masa_tugasan_s: c.had_masa_tugasan_s,
+    kuiz: c.kuiz,
+    nod: c.nod,
+    penjelajah_tx_url: c.penjelajah_tx_url,
+    penjelajah_alamat_url: c.penjelajah_alamat_url,
+    gerbang_jemputan: c.gerbang_jemputan,
+    pelancaran_awam: c.pelancaran_awam,
+    jeda: c.jeda,
+  };
+}
+export type PublicConfig = ReturnType<typeof publicConfig>;

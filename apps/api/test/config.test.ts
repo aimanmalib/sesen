@@ -1,0 +1,33 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { ConfigError, DEFAULT_CONFIG_PATH, loadConfig, parseConfig } from "../src/config.js";
+
+const raw = () => JSON.parse(readFileSync(DEFAULT_CONFIG_PATH, "utf8")) as Record<string, unknown>;
+
+describe("config/sesen.json", () => {
+  it("loads and carries every key PRD 6.3 names", () => {
+    const c = loadConfig();
+    for (const key of ["mod", "benih_ckb", "dana_pekerja_ckb", "gerbang_jemputan", "pelancaran_awam", "jeda"]) {
+      expect(c).toHaveProperty(key);
+    }
+    expect(c.rangkaian).toBe("testnet");
+  });
+
+  it.each([
+    ["mainnet", { rangkaian: "mainnet" }, /testnet/],
+    ["unknown level", { mod: "L9" }, /mod must be one of/],
+    ["negative seed", { benih_ckb: -1 }, /benih_ckb/],
+    ["zero task pay", { bayaran_tugasan_ckb: 0 }, /bayaran_tugasan_ckb/],
+    ["switch as string", { jeda: "false" }, /jeda/],
+    ["http explorer", { penjelajah_tx_url: "http://x" }, /https/],
+    ["quiz threshold above questions", { kuiz: { soalan: 4, ambang_lulus: 5 } }, /ambang_lulus/],
+    ["minimum time above limit", { masa_minimum_tugasan_s: 400 }, /masa_minimum/],
+  ])("rejects %s", (_name, patch, message) => {
+    expect(() => parseConfig({ ...raw(), ...patch })).toThrow(ConfigError);
+    expect(() => parseConfig({ ...raw(), ...patch })).toThrow(message);
+  });
+
+  it("names a missing file instead of crashing", () => {
+    expect(() => loadConfig("/nonexistent/sesen.json")).toThrow(/cannot read config/);
+  });
+});

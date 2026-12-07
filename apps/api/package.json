@@ -1,0 +1,19 @@
+{
+  "name": "@sesen/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "better-sqlite3": "13.2.0",
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0"
+  }
+}

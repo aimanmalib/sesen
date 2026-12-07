@@ -1,0 +1,38 @@
+{
+  "$comment": "Every value the product may change without a code change (PRD 6.3). Code reads this file; it does not hold these values. Amounts are CKB on testnet.",
+  "mod": "unmeasured",
+  "aset": "CKB",
+  "rangkaian": "testnet",
+  "benih_ckb": 200,
+  "dana_pekerja_ckb": 110,
+  "auto_terima": {
+    "open_channel_auto_accept_min_ckb_funding_amount": 1,
+    "auto_accept_channel_ckb_funding_amount": 600
+  },
+  "bayaran_tugasan_ckb": 2,
+  "yuran_platform_peratus": 10,
+  "lebihan_lalai": 3,
+  "pertimbangan_setiap_tugasan": 5,
+  "had_masa_tugasan_s": 300,
+  "masa_minimum_tugasan_s": 15,
+  "kuiz": {
+    "soalan": 4,
+    "ambang_lulus": 3
+  },
+  "benih_had_sehari": 40,
+  "benih_had_setiap_ip_sehari": 2,
+  "kredit_demo_ckb": 500,
+  "kredit_demo_had_sejam": 5,
+  "kelompok_butir_maks": 500,
+  "nod": {
+    "pubkey": "",
+    "alamat_wss": "",
+    "alamat_ckb": ""
+  },
+  "ckb_rpc_url": "https://testnet.ckb.dev/",
+  "penjelajah_tx_url": "https://testnet.explorer.nervos.org/transaction/{tx}",
+  "penjelajah_alamat_url": "https://testnet.explorer.nervos.org/address/{alamat}",
+  "gerbang_jemputan": true,
+  "pelancaran_awam": false,
+  "jeda": false
+}
