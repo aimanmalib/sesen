@@ -1,0 +1,25 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const PORT = Number(process.env.E2E_PORT ?? 47821);
+
+export default defineConfig({
+  testDir: "e2e",
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: 0,
+  workers: process.env.CI ? 2 : 1,
+  reporter: process.env.CI ? [["list"]] : [["line"]],
+  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "off" },
+  projects: [
+    { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "webkit-iphone13", use: { ...devices["iPhone 13"] } },
+  ],
+  webServer: {
+    // The real API serving the real build, on a throwaway in-memory database.
+    command: "npm run build && node apps/api/dist/server.js",
+    url: `http://127.0.0.1:${PORT}/api/health`,
+    reuseExistingServer: false,
+    timeout: 180_000,
+    env: { PORT: String(PORT), HOST: "127.0.0.1", SESEN_DB: ":memory:", SESEN_LOG: "0" },
+  },
+});
