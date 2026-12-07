@@ -1,0 +1,26 @@
+# Internal notes and local state: never tracked
+dalaman/
+state/
+NEXT.md
+CLAUDE.md
+CLAUDE.local.md
+.autopilot/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Build and tooling output
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+.vite/
+*.log
+.DS_Store
