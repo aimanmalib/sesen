@@ -1,0 +1,13 @@
+Copyright (c) 2026 Muhammad Aiman. All rights reserved.
+
+This repository is not open source at this time.
+
+Permission for evaluation: the judges and organisers of "Show Me the Use Case: Fiber Network
+Product Hackathon" (Nervos Network, December 2026) may access, read, build and run this code,
+and run the hosted demo, for the sole purpose of evaluating this entry. No other right to copy,
+modify, distribute or use the code is granted.
+
+Third-party packages keep their own licences; see THIRD_PARTY.md.
+
+The owner may later release this repository under an open-source licence; if so, that licence
+will replace this file.
