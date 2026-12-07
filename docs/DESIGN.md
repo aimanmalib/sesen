@@ -1,0 +1,59 @@
+# Design
+
+The contract the interface follows. Parts that can be measured are enforced by tests (`tests/web.test.ts`,
+`e2e/floor.spec.ts`).
+
+## Who and where
+
+Workers are university students on phones, often in the evening; judges arrive on laptops with a few minutes.
+Dark is the default theme (product decision K-14), light is one tap away and remembered.
+
+## The first screen
+
+1. The promise, as one sentence the worker cares about (`hero.title`).
+2. Who it is for and what it costs them (`hero.lead`).
+3. The product itself: the worker's task card running one example task (locked, five judgments, paid). On a
+   laptop it sits in a drawn phone; on a phone the card stands alone above the button. It is labelled as an
+   example until real payments exist.
+4. One accent button that starts the worker app, one outlined button for "how it works".
+5. The mechanism in one sentence (`hero.how`) and the network note (CKB testnet).
+
+Behind the hero runs the world of the product: a field of one-sen cells. A cell is outlined when pay is locked
+and filled when it settles, then fades. It is drawn on a canvas with opacity only, and pauses when off screen,
+in a hidden tab, or with reduced motion.
+
+## Tokens
+
+All colour, font and size values live in `apps/web/src/styles/tokens.css`; no other file may hold a colour
+literal (tested).
+
+| Role | Dark | Light |
+|---|---|---|
+| Page | `#0b1010` | `#fffcf6` |
+| Ink | `#fafafa` | `#181818` |
+| Quiet ink | `#a7b0ae` | `#55524c` |
+| Accent (one per screen as a button) | `#ff2f00` | `#ff2f00` |
+| Accent soft | `#2d140e` | `#ffdfd4` |
+| Rule | `#282c2c` | `#e3e1db` |
+
+Text on the accent is the page's dark ink (higher contrast than white). Type: Figtree for everything, Geist
+Mono for amounts, hashes and counts only; both self-hosted (no third-party font host, required by the
+cross-origin isolation the browser node needs). Sizes are fluid between a 390 px phone and a 1440 px desktop:
+headline 53 to 96 px, section titles 26 to 35 px, sub-headings 22 px, body 16 to 17.6 px. Spacing is on an
+8 px unit, 65 px between sections, 1280 px content width.
+
+## Motion
+
+One authored moment per page: the headline's words rise in once, and the example task plays once and stays
+on "Paid". The field behind it moves slowly. Only `transform` and `opacity` animate; no animated blur or
+backdrop filter (it crashes WebKit), no glass header. Reduced motion shows end states.
+
+## Floor
+
+No horizontal overflow at 320 px in either language; every tappable thing at least 44 px; clean console;
+focus moves to the heading when a page changes; status text is `aria-live`.
+
+## Not here
+
+Purple or blue gradients, emoji as icons, grids of identical cards, eyebrow labels in capitals, decorative
+numbering, stock photos, fonts or scripts from a third-party host, fiat conversions of testnet amounts.
