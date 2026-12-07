@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "home": "Laman utama Sesen",
+    "how": "Cara ia berfungsi",
+    "main": "Utama",
+    "language": "Bahasa",
+    "themeToLight": "Guna tema cerah",
+    "themeToDark": "Guna tema gelap"
+  },
+  "hero": {
+    "title": "Dibayar setiap tugasan, sebaik ia diterima.",
+    "lead": "Sesen membayar pelajar universiti di Malaysia untuk tugasan bahasa Melayu seminit. Tak perlu beli kripto, tiada had minimum.",
+    "primary": "Cuba sebagai pekerja (tanpa dompet)",
+    "secondary": "Lihat cara ia berfungsi",
+    "how": "Sebelum anda mula satu tugasan, bayarannya dikunci untuk anda melalui Fiber Network. Bila semakan automatik lulus, kunci dibuka dan bayaran jadi milik anda. Jika gagal, tiada apa yang bergerak.",
+    "network": "CKB testnet. Syiling testnet tiada nilai."
+  },
+  "phone": {
+    "label": "Contoh tugasan dalam aplikasi pekerja",
+    "locked": "Dikunci untuk anda",
+    "answering": "Pertimbangan {done} daripada {total}",
+    "paid": "Dibayar",
+    "failed": "Tiada apa bergerak",
+    "hash": "Hash bayaran",
+    "task": "Ketik setiap perkataan Inggeris",
+    "sentence": "Esok kita meeting pukul tiga, jangan lupa bawa laptop.",
+    "example": "Contoh sahaja. Bayaran sebenar dibuka bersama pilot."
+  },
+  "steps": {
+    "title": "Bagaimana satu tugasan dibayar",
+    "items": {
+      "lock": {
+        "title": "Bayaran dikunci untuk anda",
+        "body": "Sesen membuka hold invoice ke nod Fiber dalam pelayar anda sebelum soalan pertama muncul. Anda boleh melihat kunci itu tiba."
+      },
+      "work": {
+        "title": "Anda buat lima pertimbangan",
+        "body": "Soalan pendek tentang teks Melayu: terjemahan mana lebih natural, perkataan mana bahasa Inggeris, apa yang diminta sesuatu mesej."
+      },
+      "settle": {
+        "title": "Semakan membuka kunci",
+        "body": "Semakan automatik selesai dalam kurang satu saat. Lulus, bayaran masuk ke saluran anda sendiri. Gagal, kunci dibatalkan dan sebabnya dipaparkan."
+      }
+    }
+  },
+  "real": {
+    "title": "Apa yang sebenar dalam binaan ini",
+    "lead": "Binaan ini sedang dibuat semasa acara. Jadual ini berubah setiap keluaran dan tidak pernah mendakwa lebih daripada apa yang kod lakukan.",
+    "colPart": "Bahagian",
+    "colState": "Keadaan hari ini",
+    "rows": {
+      "site": { "part": "Halaman ini dan antara muka dwibahasa", "state": "Berfungsi" },
+      "node": { "part": "Nod Fiber platform di CKB testnet", "state": "Belum dibina" },
+      "worker": { "part": "Onboarding pekerja dan nod dalam pelayar", "state": "Belum dibina" },
+      "pay": { "part": "Hold invoice setiap tugasan (kunci, lepas, batal)", "state": "Belum dibina" },
+      "requester": { "part": "Kelompok peminta dan eksport", "state": "Belum dibina" }
+    }
+  },
+  "work": {
+    "title": "Aplikasi pekerja sedang dibina.",
+    "body": "Onboarding dan tugasan berbayar pertama dibuka di sini. Sehingga itu, halaman ini belum ada apa untuk dicuba.",
+    "back": "Kembali ke permulaan"
+  },
+  "notFound": {
+    "title": "Halaman ini tiada.",
+    "body": "Pautan mungkin tersalah taip atau dari binaan lama.",
+    "back": "Kembali ke permulaan"
+  },
+  "footer": {
+    "event": "Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon, Disember 2026.",
+    "network": "CKB testnet sahaja. Tiada wang sebenar bergerak."
+  }
+}

@@ -1,0 +1,19 @@
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { usePath } from "./lib/route";
+import { useTheme } from "./lib/theme";
+import { Home } from "./pages/Home";
+import { Notice } from "./pages/Notice";
+
+export function App() {
+  const path = usePath();
+  const [theme, toggleTheme] = useTheme();
+  const page = path === "/" ? <Home /> : path === "/work" ? <Notice k="work" /> : <Notice k="notFound" />;
+  return (
+    <>
+      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <main id="main">{page}</main>
+      <Footer />
+    </>
+  );
+}

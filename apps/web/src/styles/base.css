@@ -1,0 +1,227 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--fs-body) / 1.55 var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+  margin-bottom: calc(var(--u) * 2);
+}
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: var(--ring) solid var(--accent);
+  outline-offset: 2px;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.quiet {
+  color: var(--ink-quiet);
+}
+.small {
+  font-size: var(--fs-small);
+}
+.prose {
+  max-width: var(--prose);
+}
+.wrap {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: calc(var(--u) * 2.5);
+}
+.section {
+  padding-block: var(--section);
+}
+
+/* Header: flat, no glass, no motion. */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  min-height: 64px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  min-height: var(--touch);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.mark-coin {
+  fill: var(--accent);
+}
+.mark-slot {
+  fill: var(--bg);
+}
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--u);
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding-inline: var(--u);
+  text-decoration: none;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.nav-link:hover {
+  text-decoration: underline;
+}
+.lang {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.lang-btn,
+.icon-btn {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 var(--fs-small) / 1 var(--font-display);
+  cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+}
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons: one accent button per screen, one outlined. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--touch) + 8px);
+  padding: 0 calc(var(--u) * 3);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.2;
+  transition: transform 120ms ease-out;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-secondary {
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: calc(var(--u) * 4);
+  font-size: var(--fs-small);
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u) calc(var(--u) * 2);
+}
+.footer-row p {
+  min-width: 0;
+}
+
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 3);
+  min-height: 50vh;
+}
+.notice h1 {
+  font-size: var(--fs-h2);
+}
+.notice h1:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Narrow phones: the section link is also the secondary hero button, so the header keeps brand, language and theme. */
+@media (max-width: 400px) {
+  .nav-link {
+    display: none;
+  }
+  .wrap {
+    padding-inline: calc(var(--u) * 2);
+  }
+}

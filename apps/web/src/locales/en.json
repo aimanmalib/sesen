@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "home": "Sesen home",
+    "how": "How it works",
+    "main": "Main",
+    "language": "Language",
+    "themeToLight": "Use light theme",
+    "themeToDark": "Use dark theme"
+  },
+  "hero": {
+    "title": "Get paid for every task, the second it’s accepted.",
+    "lead": "Sesen pays university students in Malaysia for one-minute Malay language tasks. No wallet to buy, no minimum payout.",
+    "primary": "Try as a worker (no wallet needed)",
+    "secondary": "See how it works",
+    "how": "Before you start a task, its pay is locked to you over Fiber Network. When the automatic check passes, the lock opens and the pay is yours. If it fails, nothing moves.",
+    "network": "CKB testnet. Testnet coins have no value."
+  },
+  "phone": {
+    "label": "Example task in the worker app",
+    "locked": "Locked for you",
+    "answering": "Judgment {done} of {total}",
+    "paid": "Paid",
+    "failed": "Nothing moved",
+    "hash": "Payment hash",
+    "task": "Tap every English word",
+    "sentence": "Esok kita meeting pukul tiga, jangan lupa bawa laptop.",
+    "example": "Example only. Live payments open with the pilot."
+  },
+  "steps": {
+    "title": "How a task gets paid",
+    "items": {
+      "lock": {
+        "title": "The pay is locked to you",
+        "body": "Sesen opens a hold invoice to your in-browser Fiber node before you see the first question. You can watch the lock arrive."
+      },
+      "work": {
+        "title": "You make five judgments",
+        "body": "Short questions about Malay text: which translation sounds natural, which words are English, what a message is asking for."
+      },
+      "settle": {
+        "title": "The check opens the lock",
+        "body": "An automatic check runs in under a second. Pass, and the pay settles in your own channel. Fail, and the lock is cancelled with the reason shown."
+      }
+    }
+  },
+  "real": {
+    "title": "What is real in this build",
+    "lead": "This build is being made during the event. This table changes with every release and never claims more than the code does.",
+    "colPart": "Part",
+    "colState": "State today",
+    "rows": {
+      "site": { "part": "This page and the bilingual interface", "state": "Working" },
+      "node": { "part": "Platform Fiber node on CKB testnet", "state": "Not built yet" },
+      "worker": { "part": "Worker onboarding and the in-browser node", "state": "Not built yet" },
+      "pay": { "part": "Hold invoice per task (lock, settle, cancel)", "state": "Not built yet" },
+      "requester": { "part": "Requester batches and export", "state": "Not built yet" }
+    }
+  },
+  "work": {
+    "title": "The worker app is being built.",
+    "body": "Onboarding and the first paid task open here. Until then, this page has nothing to try.",
+    "back": "Back to the start"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "body": "The link may be mistyped or from an older build.",
+    "back": "Back to the start"
+  },
+  "footer": {
+    "event": "Built for Show Me the Use Case: Fiber Network Product Hackathon, December 2026.",
+    "network": "CKB testnet only. No real money moves."
+  }
+}

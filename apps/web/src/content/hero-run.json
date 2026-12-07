@@ -1,0 +1,15 @@
+{
+  "$comment": "Timing of the example run the landing page plays once. Presentation only: no product value lives here.",
+  "lockedMs": 1500,
+  "judgmentMs": 700,
+  "englishWordIndexes": [2, 8],
+  "exampleHashInput": "sesen example task, not a real payment",
+  "field": {
+    "cellPx": 12,
+    "gapPx": 6,
+    "frameMs": 90,
+    "newLocksPerFrame": 2,
+    "lockedForMs": 1300,
+    "paidFadeMs": 2600
+  }
+}

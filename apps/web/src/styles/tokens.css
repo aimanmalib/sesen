@@ -1,0 +1,54 @@
+/*
+ * Design tokens. The only file with colour, font and size literals (tests/web enforce it).
+ * Values are the owner's measured taste profile; see docs/DESIGN.md.
+ * Dark is the product default (PRD K-14); light is the visitor's choice.
+ */
+:root {
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Fluid between a 390 px phone and a 1440 px desktop. */
+  --fs-h1: clamp(3.325rem, 2.08rem + 5.11vw, 6rem);
+  --fs-h2: clamp(1.625rem, 1.42rem + 0.86vw, 2.1875rem);
+  --fs-h3: 1.375rem;
+  --fs-body: clamp(1rem, 0.96rem + 0.15vw, 1.1rem);
+  --fs-small: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --fs-data: clamp(0.6875rem, 0.67rem + 0.1vw, 0.75rem);
+  --track-display: -0.035em;
+
+  --u: 8px;
+  --section: 65px;
+  --content: 1280px;
+  --prose: 68ch;
+  --touch: 44px;
+  --radius-control: 10px;
+  --radius-card: 18px;
+  --radius-frame: 44px;
+  --bezel: 10px;
+  --ring: 3px;
+
+  --accent: #ff2f00;
+  --on-accent: #0b1010;
+
+  --bg: #0b1010;
+  --ink: #fafafa;
+  --ink-quiet: #a7b0ae;
+  --accent-soft: #2d140e;
+  --rule: #282c2c;
+  --surface: #121818;
+  --frame: #1d2323;
+  --frame-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #fffcf6;
+  --ink: #181818;
+  --ink-quiet: #55524c;
+  --accent-soft: #ffdfd4;
+  --rule: #e3e1db;
+  --surface: #ffffff;
+  --frame: #181818;
+  --frame-shadow: 0 30px 60px -24px rgb(24 24 24 / 0.35);
+  color-scheme: light;
+}
