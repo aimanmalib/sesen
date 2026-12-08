@@ -1,0 +1,58 @@
+{
+  "spike": "P0 L1",
+  "started_at": "2026-12-08T00:52:32.756Z",
+  "fiber_js": "0.10.1",
+  "params": {
+    "seed_ckb": 165,
+    "fund_ckb": 100,
+    "pay_ckb": 2,
+    "auto_accept": {
+      "open_channel_auto_accept_min_ckb_funding_amount": 1,
+      "auto_accept_channel_ckb_funding_amount": 600
+    }
+  },
+  "steps": [
+    {
+      "step": "w_started",
+      "at": "2026-12-08T00:52:50.574Z",
+      "t_ms": 17818,
+      "w_pubkey": "02863d7bf70aacf9555cdee4229d9473ac67c264b00150cc03c2a8e48ccdeb13ab",
+      "w_address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdv987cuapdh0j0l4ksxujl5yzpehnz6xcflf985"
+    },
+    {
+      "step": "seed_sent",
+      "at": "2026-12-08T00:52:51.770Z",
+      "t_ms": 19014,
+      "tx": "0x4eab531b32fb56c6aac9f21596835957b22e2e6e7b1d0115569c4f50315bde5f"
+    },
+    {
+      "step": "seed_committed",
+      "at": "2026-12-08T00:53:05.592Z",
+      "t_ms": 32836,
+      "tx": "0x4eab531b32fb56c6aac9f21596835957b22e2e6e7b1d0115569c4f50315bde5f",
+      "balance_ckb": "165"
+    },
+    {
+      "step": "peer_connected",
+      "at": "2026-12-08T00:53:06.643Z",
+      "t_ms": 33887,
+      "p_pubkey": "02b5db00683dd78bbf19c00b70d68012fbaf21c67384bfb781a133e2795545647e"
+    },
+    {
+      "step": "open_channel_sent",
+      "at": "2026-12-08T00:53:06.696Z",
+      "t_ms": 33940,
+      "temporary_channel_id": "0xefa4ec6f9fb785bc015b9fd658da54932333c6ab2b2bd40c5d036020c1464acb"
+    }
+  ],
+  "browser": "chromium",
+  "cross_origin_isolated": true,
+  "w": {
+    "pubkey": "02863d7bf70aacf9555cdee4229d9473ac67c264b00150cc03c2a8e48ccdeb13ab",
+    "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdv987cuapdh0j0l4ksxujl5yzpehnz6xcflf985"
+  },
+  "finished_at": "2026-12-08T01:08:08.755Z",
+  "total_ms": 935999,
+  "ok": false,
+  "error": "timeout waiting for ChannelReady; last: {\"state_name\":\"NegotiatingFunding\",\"state_flags\":\"OUR_INIT_SENT|INIT_SENT\"}"
+}

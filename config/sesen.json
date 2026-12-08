@@ -1,10 +1,10 @@
 {
   "$comment": "Every value the product may change without a code change (PRD 6.3). Code reads this file; it does not hold these values. Amounts are CKB on testnet.",
-  "mod": "unmeasured",
+  "mod": "L1",
   "aset": "CKB",
   "rangkaian": "testnet",
-  "benih_ckb": 200,
-  "dana_pekerja_ckb": 110,
+  "benih_ckb": 163,
+  "dana_pekerja_ckb": 101,
   "auto_terima": {
     "open_channel_auto_accept_min_ckb_funding_amount": 1,
     "auto_accept_channel_ckb_funding_amount": 600

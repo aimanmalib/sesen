@@ -1,0 +1,147 @@
+{
+  "spike": "P0 L1",
+  "started_at": "2026-12-08T00:49:26.627Z",
+  "fiber_js": "0.10.1",
+  "params": {
+    "seed_ckb": 200,
+    "fund_ckb": 110,
+    "pay_ckb": 2,
+    "auto_accept": {
+      "open_channel_auto_accept_min_ckb_funding_amount": 1,
+      "auto_accept_channel_ckb_funding_amount": 600
+    }
+  },
+  "steps": [
+    {
+      "step": "w_started",
+      "at": "2026-12-08T00:49:35.173Z",
+      "t_ms": 8546,
+      "w_pubkey": "03e30970cada89877be7a71cb3a792cf557b853cee8a3a3dd9728d62adcec145c1",
+      "w_address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqd4kdhjcxjav2flmmq7pa7kkwh38fa5x3c9uh9ca"
+    },
+    {
+      "step": "seed_sent",
+      "at": "2026-12-08T00:49:35.968Z",
+      "t_ms": 9341,
+      "tx": "0xd09cfd2f33ab94bd75355a6a51dd342baa3d3cc7acba12d17a934d8c13d5c5e2"
+    },
+    {
+      "step": "seed_committed",
+      "at": "2026-12-08T00:49:58.977Z",
+      "t_ms": 32350,
+      "tx": "0xd09cfd2f33ab94bd75355a6a51dd342baa3d3cc7acba12d17a934d8c13d5c5e2",
+      "balance_ckb": "200"
+    },
+    {
+      "step": "peer_connected",
+      "at": "2026-12-08T00:50:00.024Z",
+      "t_ms": 33397,
+      "p_pubkey": "02b5db00683dd78bbf19c00b70d68012fbaf21c67384bfb781a133e2795545647e"
+    },
+    {
+      "step": "open_channel_sent",
+      "at": "2026-12-08T00:50:00.057Z",
+      "t_ms": 33430,
+      "temporary_channel_id": "0xe6a120faa31f2f158872d0af0b8f000919c8d7e35c605cc911ba328951a28b91"
+    },
+    {
+      "step": "channel_ready",
+      "at": "2026-12-08T00:52:00.308Z",
+      "t_ms": 153681,
+      "channel_id": "0x3f5e230a07005dc70da399e1adda4a33f1f44934c85293211c73f6ddc6e5356a",
+      "funding_tx": "0x102bc1d448f20d96c3253c984d542f23f7828a754a47d444c3c364abb7b47cf3",
+      "w_local_ckb": 10,
+      "p_remote_ckb": 500
+    },
+    {
+      "step": "w_change_after_funding",
+      "at": "2026-12-08T00:52:00.573Z",
+      "t_ms": 153946,
+      "ckb": "89.99999536"
+    },
+    {
+      "step": "pass_invoice_created",
+      "at": "2026-12-08T00:52:00.595Z",
+      "t_ms": 153968,
+      "payment_hash": "0x7bdb6dc09f2261c1f0eb3c54e8ccff873112083b3b7e722530c0efa7ef5b8d0f"
+    },
+    {
+      "step": "pass_payment_sent_by_p",
+      "at": "2026-12-08T00:52:01.763Z",
+      "t_ms": 155136,
+      "status": "Created"
+    },
+    {
+      "step": "pass_locked",
+      "at": "2026-12-08T00:52:02.448Z",
+      "t_ms": 155821,
+      "invoice_status": "Received"
+    },
+    {
+      "step": "pass_paid",
+      "at": "2026-12-08T00:52:04.398Z",
+      "t_ms": 157772,
+      "invoice_status": "Paid",
+      "p_payment_status": "Success",
+      "release_ms": 1627
+    },
+    {
+      "step": "fail_invoice_created",
+      "at": "2026-12-08T00:52:04.983Z",
+      "t_ms": 158356,
+      "payment_hash": "0x4a5e62f71f032d4323ae57ea08b2f436f0dcc26c7e5b67b747df9cce2c1d3e2c"
+    },
+    {
+      "step": "fail_payment_sent_by_p",
+      "at": "2026-12-08T00:52:05.508Z",
+      "t_ms": 158881,
+      "status": "Created"
+    },
+    {
+      "step": "fail_locked",
+      "at": "2026-12-08T00:52:06.102Z",
+      "t_ms": 159475,
+      "invoice_status": "Received"
+    },
+    {
+      "step": "fail_cancelled",
+      "at": "2026-12-08T00:52:06.511Z",
+      "t_ms": 159884,
+      "invoice_status": "Cancelled",
+      "p_payment_status": "Failed",
+      "release_ms": 96
+    },
+    {
+      "step": "channel_after",
+      "at": "2026-12-08T00:52:06.560Z",
+      "t_ms": 159933,
+      "w_local_ckb": 12
+    }
+  ],
+  "cross_origin_isolated": true,
+  "w": {
+    "pubkey": "03e30970cada89877be7a71cb3a792cf557b853cee8a3a3dd9728d62adcec145c1",
+    "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqd4kdhjcxjav2flmmq7pa7kkwh38fa5x3c9uh9ca"
+  },
+  "channel": {
+    "channel_id": "0x3f5e230a07005dc70da399e1adda4a33f1f44934c85293211c73f6ddc6e5356a",
+    "funding_tx": "0x102bc1d448f20d96c3253c984d542f23f7828a754a47d444c3c364abb7b47cf3"
+  },
+  "pass": {
+    "payment_hash": "0x7bdb6dc09f2261c1f0eb3c54e8ccff873112083b3b7e722530c0efa7ef5b8d0f",
+    "amount_ckb": 2,
+    "invoice": "Paid",
+    "payment": "Success",
+    "release_ms": 1627
+  },
+  "fail": {
+    "payment_hash": "0x4a5e62f71f032d4323ae57ea08b2f436f0dcc26c7e5b67b747df9cce2c1d3e2c",
+    "amount_ckb": 2,
+    "invoice": "Cancelled",
+    "payment": "Failed",
+    "release_ms": 96
+  },
+  "ok": true,
+  "finished_at": "2026-12-08T00:52:06.567Z",
+  "total_ms": 159940
+}

@@ -12,7 +12,10 @@ during the event: the first commit is `7911ac1` (2026-12-07, an empty repository
 
 > Status: early build. Live at https://sesen.sasateguh.com (CKB testnet). The landing page, the bilingual interface
 > (Malay and English), the server and the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
-> `wss://sesen-node.sasateguh.com`) are running. Worker onboarding and paid tasks are not built yet. The table
+> `wss://sesen-node.sasateguh.com`) are running. The first testnet measurement passed at level L1 in Chromium: a
+> browser node was seeded, opened its own channel to the platform node, and received one settled and one cancelled
+> hold invoice ([results](docs/TEST-RESULTS.md), [decision](docs/decisions/0002-fiber-level.md), script in `spike/p0/`).
+> In WebKit (iPhone) the channel did not open yet. Worker onboarding and paid tasks in the app are not built yet. The table
 > "What is real in this build" on the landing page is updated with every release.
 
 ## Run it yourself
