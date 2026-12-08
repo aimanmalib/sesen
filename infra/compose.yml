@@ -1,0 +1,68 @@
+# Sesen on the shared host (PRD 6.5). Started only by deploy/deploy.sh, which sets the variables below.
+# - sesen-app: Fastify API + PWA. Traefik routes sesen.sasateguh.com to it (deploy/sesen.traefik.yaml).
+# - sesen-fnn: platform Fiber node (testnet). Traefik terminates TLS for sesen-node.sasateguh.com and forwards the
+#   WebSocket to the P2P port. Its JSON-RPC listens only on the private network sesen_int, which has no outside route.
+name: sesen
+
+x-entri: &entri
+  entri: ${SESEN_ENTRI:?deploy.sh}
+  entri.tamat: ${SESEN_ENTRI_TAMAT:?deploy.sh}
+  sasateguh.projek: sesen
+
+services:
+  sesen-app:
+    image: sesen-app:${SESEN_APP_TAG:?deploy.sh}
+    container_name: sesen-app
+    restart: unless-stopped
+    cpus: 0.75
+    mem_limit: 384m
+    read_only: true
+    tmpfs: [/tmp:size=16m]
+    environment:
+      SESEN_FNN_RPC: http://sesen-fnn-rpc:8227
+      SESEN_LOG: "1"
+    volumes:
+      - sesen_data:/data
+    networks: [coolify, sesen_int]
+    labels:
+      <<: *entri
+      sasateguh.tag: ${SESEN_APP_TAG}
+
+  sesen-fnn:
+    image: sesen-fnn:${SESEN_FNN_TAG:?deploy.sh}
+    container_name: sesen-fnn
+    restart: unless-stopped
+    cpus: 0.75
+    mem_limit: 1g
+    read_only: true
+    tmpfs: [/tmp:size=16m]
+    environment:
+      FIBER_SECRET_KEY_PASSWORD: ${FIBER_SECRET_KEY_PASSWORD:?.env}
+      SESEN_WSS_HOST: ${SESEN_WSS_HOST:?deploy.sh}
+      SESEN_RPC_ALIAS: sesen-fnn-rpc
+      SESEN_AUTO_ACCEPT_MIN_SHANNON: ${SESEN_AUTO_ACCEPT_MIN_SHANNON:?deploy.sh}
+      SESEN_AUTO_ACCEPT_FUND_SHANNON: ${SESEN_AUTO_ACCEPT_FUND_SHANNON:?deploy.sh}
+      SESEN_CKB_RPC_URL: ${SESEN_CKB_RPC_URL:?deploy.sh}
+    volumes:
+      - sesen_fnn:/data
+      - ${SESEN_TREASURY_KEY:?deploy.sh}:/run/sesen/treasury.key:ro
+    networks:
+      coolify: {}
+      sesen_int:
+        aliases: [sesen-fnn-rpc]
+    labels:
+      <<: *entri
+      sasateguh.tag: ${SESEN_FNN_TAG}
+
+networks:
+  coolify:
+    external: true
+  sesen_int:
+    name: sesen_int
+    internal: true
+
+volumes:
+  sesen_data:
+    name: sesen_data
+  sesen_fnn:
+    name: sesen_fnn

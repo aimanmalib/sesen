@@ -1,0 +1,20 @@
+# Platform Fiber node (PRD 5.1, K-2): the official fnn v0.10.1 release binary, pinned by sha256.
+FROM debian:bookworm-slim AS fetch
+ARG FNN_VERSION=v0.10.1
+ARG FNN_SHA256=a60206ba5f7056ba939cb889c9468f9892f9279c4e735ff3cdd555a692586bd7
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL -o /fnn.tar.gz "https://github.com/nervosnetwork/fiber/releases/download/${FNN_VERSION}/fnn_${FNN_VERSION}-x86_64-linux-portable.tar.gz" \
+ && echo "${FNN_SHA256}  /fnn.tar.gz" | sha256sum -c - \
+ && mkdir /fnn && tar -xzf /fnn.tar.gz -C /fnn fnn fnn-cli config/testnet/config.yml
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libstdc++6 curl && rm -rf /var/lib/apt/lists/* \
+ && groupadd -g 1000 sesen && useradd -u 1000 -g 1000 -M -d /data sesen && mkdir -p /data /opt/fnn && chown 1000:1000 /data
+COPY --from=fetch /fnn/fnn /fnn/fnn-cli /usr/local/bin/
+COPY --from=fetch /fnn/config/testnet/config.yml /opt/fnn/testnet.yml
+COPY infra/fnn-entrypoint.sh /usr/local/bin/fnn-entrypoint.sh
+USER 1000:1000
+VOLUME ["/data"]
+EXPOSE 8228
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=4 CMD ["/usr/local/bin/fnn-entrypoint.sh", "health"]
+ENTRYPOINT ["/usr/local/bin/fnn-entrypoint.sh"]
