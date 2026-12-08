@@ -13,6 +13,7 @@ export interface PublicConfig {
   dana_pekerja_ckb: number;
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   onboarding: { semak_ms: number; sabar_s: number };
+  tugasan: { semak_ms: number; sabar_s: number };
   ckb_rpc_url: string;
   penjelajah_tx_url: string;
   gerbang_jemputan: boolean;

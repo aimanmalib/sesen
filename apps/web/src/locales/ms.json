@@ -139,7 +139,7 @@
   },
   "ready": {
     "title": "Dompet anda sudah sedia.",
-    "body": "Nod anda dan salurannya berada dalam pelayar ini. Tugasan berbayar dibuka di halaman ini dalam keluaran seterusnya."
+    "quizFirst": "Jawab empat soalan untuk membuka tugasan berbayar."
   },
   "notFound": {
     "title": "Halaman ini tiada.",
@@ -149,5 +149,61 @@
   "footer": {
     "event": "Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon, Disember 2026.",
     "network": "CKB testnet sahaja. Tiada wang sebenar bergerak."
+  },
+  "task": {
+    "title": "Tugasan berbayar",
+    "state": {
+      "idle": "Sedia untuk tugasan berbayar",
+      "locking": "Mengunci bayaran untuk anda…",
+      "answering": "DIKUNCI UNTUK ANDA: {amount}",
+      "checking": "Menyemak jawapan anda…",
+      "paid": "DIBAYAR: {amount}",
+      "failed": "TIDAK DIBAYAR",
+      "error": "Tugasan terhenti"
+    },
+    "hash": "Hash bayaran",
+    "progress": "{done} daripada {total} pertimbangan siap",
+    "intro": "Satu tugasan ialah {total} pertimbangan pendek dan dibayar {amount}. Bayaran dikunci ke dompet anda sebelum anda mula, dan anda ada {min} minit.",
+    "start": "Mulakan tugasan berbayar",
+    "count": "Pertimbangan {n} daripada {total}",
+    "left": "Tinggal {m}:{s}",
+    "ask": "Ketik setiap perkataan Inggeris.",
+    "askGloss": "Tap every English word.",
+    "noneHint": "Tiada perkataan Inggeris dalam ayat? Jangan ketik apa-apa dan teruskan.",
+    "next": "Ayat seterusnya",
+    "send": "Hantar jawapan",
+    "showFail": "Tunjukkan semakan yang gagal",
+    "leave": "Tinggalkan tugasan ini",
+    "paid": "DIBAYAR",
+    "paidMs": "{amount} sampai ke saluran anda {ms} ms selepas semakan lulus.",
+    "paidBody": "{amount} sampai ke saluran anda.",
+    "again": "Buat tugasan lain",
+    "nothing": "Tiada apa bergerak",
+    "failedBody": "Kunci dibatalkan: {amount} kembali kepada peminta dan baki anda tidak berubah.",
+    "reason": "Sebab:",
+    "reasons": {
+      "incomplete": "bukan semua ayat dijawab.",
+      "too_fast": "jawapan dihantar lebih cepat daripada masa minimum satu tugasan.",
+      "gold_wrong": "ayat semakan yang perkataan Inggerisnya diketahui dijawab salah.",
+      "left": "anda meninggalkan tugasan.",
+      "timeout": "masa untuk tugasan ini tamat.",
+      "cancelled": "kunci dibatalkan pada peranti anda.",
+      "unknown": "platform tidak memberi sebab."
+    },
+    "retry": "Cuba lagi",
+    "errors": {
+      "quiz_required": "Jawab empat soalan dahulu; tugasan berbayar dibuka selepas itu.",
+      "no_task_available": "Tiada tugasan menunggu sekarang. Cuba lagi sebentar nanti.",
+      "active_task_exists": "Ada tugasan lain masih terbuka dalam akaun ini. Muat semula halaman untuk menyelesaikannya.",
+      "paused": "Tugasan baharu dijeda buat masa ini.",
+      "fiber_unavailable": "Nod Fiber platform tidak dapat dihubungi. Cuba lagi seminit lagi.",
+      "invoice_mismatch": "Nod anda membuat invois yang platform tidak dapat terima. Cuba lagi.",
+      "insufficient_funds": "Peminta sudah kehabisan dana untuk kelompok ini.",
+      "payment_not_accepted": "Nod platform tidak dapat mengunci bayaran. Tiada apa diambil. Cuba lagi.",
+      "expired": "Masa untuk tugasan ini tamat.",
+      "lock_timeout": "Bayaran yang dikunci tidak sampai ke nod anda tepat pada masanya. Tiada apa bergerak. Cuba lagi.",
+      "release_timeout": "Pelepasan mengambil masa lebih lama daripada biasa. Biarkan halaman terbuka, atau muat semula untuk menyelesaikannya.",
+      "unknown": "Sesuatu tidak kena dan tugasan terhenti. Cuba lagi."
+    }
   }
 }

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { EligibilityQuiz } from "../components/EligibilityQuiz";
 import { SetupPanel } from "../components/SetupPanel";
+import { TaskPanel } from "../components/TaskPanel";
 import { api, ApiError, clearSession } from "../lib/api";
 import { usePublicConfig, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
 import { errorKey, hasSession, initialProgress, runOnboarding, type Progress, type Registration } from "../lib/onboard";
-import { Link } from "../lib/route";
 import { loadWorkerNode, nodeSupported } from "../node/load";
 
 const PSEUDONYM_MAX = 40;
@@ -128,14 +128,17 @@ export function Work() {
           {progress.steps.ready === "done" && (
             <section className="ready" aria-labelledby="ready-title">
               <h2 id="ready-title">{t("ready.title")}</h2>
-              <p>{t("ready.body")}</p>
-              <Link href="/" className="btn btn-secondary">
-                {t("work.back")}
-              </Link>
+              {quizPassed ? <TaskPanel config={config} /> : <p>{t("ready.quizFirst")}</p>}
             </section>
           )}
           {quizPassed !== null && (
-            <EligibilityQuiz alreadyPassed={quizPassed} canSend={progress.steps.node === "done"} total={config.kuiz.soalan} need={config.kuiz.ambang_lulus} />
+            <EligibilityQuiz
+              alreadyPassed={quizPassed}
+              canSend={progress.steps.node === "done"}
+              total={config.kuiz.soalan}
+              need={config.kuiz.ambang_lulus}
+              onPassed={() => setQuizPassed(true)}
+            />
           )}
         </div>
       )}

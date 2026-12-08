@@ -62,5 +62,33 @@ export function createWorkerNode(): WorkerNode {
     async openChannel(pubkey, fundingShannons) {
       await fiber.openChannel({ pubkey: bare(pubkey), funding_amount: hex(fundingShannons), public: false } as never);
     },
+    // Same calls the P0 spike measured (spike/p0/node.ts); settle_invoice has no wrapper in fiber-js 0.10.1.
+    async holdInvoice(paymentHash, amountShannons, expirySeconds, description) {
+      const r = (await fiber.invokeCommand("new_invoice", [
+        {
+          amount: hex(amountShannons),
+          currency: "Fibt",
+          payment_hash: paymentHash,
+          hash_algorithm: "sha256",
+          expiry: hex(BigInt(expirySeconds)),
+          description,
+        },
+      ])) as { invoice_address: string };
+      return r.invoice_address;
+    },
+    async invoiceStatus(paymentHash) {
+      try {
+        const r = (await fiber.getInvoice({ payment_hash: paymentHash } as never)) as unknown as { status: string };
+        return r.status;
+      } catch {
+        return null;
+      }
+    },
+    async settle(paymentHash, preimage) {
+      await fiber.invokeCommand("settle_invoice", [{ payment_hash: paymentHash, payment_preimage: preimage }]);
+    },
+    async cancel(paymentHash) {
+      await fiber.cancelInvoice({ payment_hash: paymentHash } as never);
+    },
   };
 }

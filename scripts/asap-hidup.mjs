@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Live smoke on the real domain and CKB testnet (PRD 6.4). Not part of the test gate: testnet is slow and changes.
 //   SESEN_INVITE=<code> node scripts/asap-hidup.mjs [--url https://sesen.sasateguh.com] [--browser chromium|webkit]
-// Stage covered now: a fresh browser goes through worker onboarding to "ready". Prints step times and the seed and
-// channel funding transaction hashes, then checks both are committed on chain. The invite code is never printed.
+// A fresh browser goes through worker onboarding to "ready" (seed and channel funding transactions checked on chain),
+// passes the eligibility quiz, then does one paid task that must end PAID and one "show me a failed check" that must
+// end with nothing moved. Prints step times, payment hashes and the settle time. The invite code is never printed.
+// The smoke worker answers gold sentences from config/tugasan and leaves ordinary ones blank (its name starts "smoke-").
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +12,10 @@ import { ccc } from "@ckb-ccc/core";
 import { chromium, devices, webkit } from "@playwright/test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const config = JSON.parse(readFileSync(resolve(root, "config", "sesen.json"), "utf8"));
+const readJson = (...p) => JSON.parse(readFileSync(resolve(root, ...p), "utf8"));
+const config = readJson("config", "sesen.json");
+const quiz = readJson("config", "kuiz-kelayakan.json");
+const gold = new Map(readJson("config", "tugasan", "t2-rojak.json").emas.map((g) => [g.teks.split(/\s+/).join(" "), g.inggeris]));
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : dflt;
@@ -57,6 +62,10 @@ try {
   const result = { seed_tx: seedTx, seed_status: await status(seedTx), funding_tx: fundingTx, funding_status: await status(fundingTx) };
   mark("chain_checked", result);
   if (result.seed_status !== "committed" || result.funding_status !== "committed") throw new Error("a transaction is not committed");
+  await passQuiz(page);
+  mark("quiz_passed");
+  mark("task_paid", await paidTask(page));
+  mark("task_failed", await failedTask(page));
   if (errors.length) throw new Error(`page errors: ${errors.join(" | ")}`);
   rc = 0;
 } catch (e) {
@@ -66,3 +75,53 @@ try {
   await browser.close();
 }
 process.exit(rc);
+
+async function passQuiz(p) {
+  if (await p.getByRole("button", { name: /start a paid task/i }).count()) return;
+  for (const q of quiz.soalan) await p.locator(".quiz-opt", { has: p.locator(`input[name="${q.id}"]`) }).nth(q.jawapan).click();
+  await p.getByRole("button", { name: /check my answers/i }).click();
+  await p.getByRole("button", { name: /start a paid task/i }).waitFor({ timeout: 60_000 });
+}
+
+async function lockTask(p, button) {
+  await p.getByRole("button", { name: button }).click();
+  const locked = p.locator(".job-state", { hasText: /LOCKED FOR YOU/ });
+  const stopped = p.locator(".job[data-phase=error]");
+  await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
+  if (await stopped.count()) throw new Error(`task did not lock: ${await stopped.innerText()}`);
+  return { lockedAt: Date.now(), hash: await p.locator(".job-hash").getAttribute("title") };
+}
+
+async function outcome(p) {
+  const stamp = p.locator(".job-stamp");
+  const stopped = p.locator(".job[data-phase=error]");
+  await Promise.race([stamp.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
+  if (await stopped.count()) throw new Error(`task stopped: ${await stopped.innerText()}`);
+  return { stamp: await stamp.innerText(), text: await p.locator(".job-body").innerText() };
+}
+
+async function paidTask(p) {
+  const { lockedAt, hash } = await lockTask(p, /start a paid task/i);
+  const total = await p.locator(".job-cell").count();
+  for (let i = 0; i < total; i++) {
+    const words = await p.locator(".job-word").allInnerTexts();
+    const english = gold.get(words.join(" ")) ?? [];
+    for (const [k, w] of words.entries()) if (english.includes(w)) await p.locator(".job-word").nth(k).click();
+    if (i < total - 1) await p.getByRole("button", { name: /next sentence/i }).click();
+  }
+  // The check refuses answers sent faster than the task minimum (config).
+  const wait = config.masa_minimum_tugasan_s * 1000 + 2000 - (Date.now() - lockedAt);
+  if (wait > 0) await p.waitForTimeout(wait);
+  await p.getByRole("button", { name: /send answers/i }).click();
+  const o = await outcome(p);
+  if (o.stamp !== "PAID") throw new Error(`expected PAID, got ${o.stamp}: ${o.text}`);
+  return { payment_hash: hash, settle_ms: Number(o.text.match(/(\d+) ms/)?.[1] ?? NaN) };
+}
+
+async function failedTask(p) {
+  const { hash } = await lockTask(p, /do another task/i);
+  await p.getByRole("button", { name: /show me a failed check/i }).click();
+  const o = await outcome(p);
+  if (o.stamp !== "Nothing moved") throw new Error(`expected Nothing moved, got ${o.stamp}: ${o.text}`);
+  return { payment_hash: hash, reason: o.text.match(/Why:\s*(.+)/)?.[1] ?? null };
+}

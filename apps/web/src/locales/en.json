@@ -139,7 +139,7 @@
   },
   "ready": {
     "title": "Your wallet is ready.",
-    "body": "Your node and its channel live in this browser. Paid tasks open on this page in the next release."
+    "quizFirst": "Pass the four questions to open paid tasks."
   },
   "notFound": {
     "title": "This page does not exist.",
@@ -149,5 +149,61 @@
   "footer": {
     "event": "Built for Show Me the Use Case: Fiber Network Product Hackathon, December 2026.",
     "network": "CKB testnet only. No real money moves."
+  },
+  "task": {
+    "title": "Paid task",
+    "state": {
+      "idle": "Ready for a paid task",
+      "locking": "Locking the pay for you…",
+      "answering": "LOCKED FOR YOU: {amount}",
+      "checking": "Checking your answers…",
+      "paid": "PAID: {amount}",
+      "failed": "NOT PAID",
+      "error": "The task stopped"
+    },
+    "hash": "Payment hash",
+    "progress": "{done} of {total} judgments done",
+    "intro": "One task is {total} short judgments and pays {amount}. The pay is locked to your wallet before you start, and you have {min} minutes.",
+    "start": "Start a paid task",
+    "count": "Judgment {n} of {total}",
+    "left": "{m}:{s} left",
+    "ask": "Ketik setiap perkataan Inggeris.",
+    "askGloss": "Tap every English word.",
+    "noneHint": "No English word in the sentence? Tap nothing and go on.",
+    "next": "Next sentence",
+    "send": "Send answers",
+    "showFail": "Show me a failed check",
+    "leave": "Leave this task",
+    "paid": "PAID",
+    "paidMs": "{amount} reached your channel {ms} ms after the check passed.",
+    "paidBody": "{amount} reached your channel.",
+    "again": "Do another task",
+    "nothing": "Nothing moved",
+    "failedBody": "The lock was cancelled: {amount} went back to the requester and your balance did not change.",
+    "reason": "Why:",
+    "reasons": {
+      "incomplete": "not every sentence was answered.",
+      "too_fast": "answers came faster than the minimum time for a task.",
+      "gold_wrong": "a check sentence with known English words was answered wrongly.",
+      "left": "you left the task.",
+      "timeout": "the time for the task ran out.",
+      "cancelled": "the lock was cancelled on your device.",
+      "unknown": "the platform did not give a reason."
+    },
+    "retry": "Try again",
+    "errors": {
+      "quiz_required": "Pass the four questions first; paid tasks open after that.",
+      "no_task_available": "No task is waiting right now. Try again in a little while.",
+      "active_task_exists": "Another task is still open in this account. Reload the page to finish it.",
+      "paused": "New tasks are paused for the moment.",
+      "fiber_unavailable": "The platform's Fiber node cannot be reached. Try again in a minute.",
+      "invoice_mismatch": "Your node made an invoice the platform could not accept. Try again.",
+      "insufficient_funds": "The requester has no money left for this batch.",
+      "payment_not_accepted": "The platform's node could not lock the pay. Nothing was taken. Try again.",
+      "expired": "The time for this task ran out.",
+      "lock_timeout": "The locked pay did not reach your node in time. Nothing moved. Try again.",
+      "release_timeout": "The release is taking longer than usual. Keep the page open, or reload it to finish.",
+      "unknown": "Something went wrong and the task stopped. Try again."
+    }
   }
 }

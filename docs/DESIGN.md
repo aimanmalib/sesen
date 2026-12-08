@@ -32,6 +32,17 @@ The seed and channel steps link their transaction hashes (mono, shortened) to th
 are Malay first with the English gloss quiet underneath; each option is a full-width row of at least 44 px.
 Errors say what happened and offer one retry; finished steps are kept.
 
+## Paid task (`/work`, after setup)
+
+The task card replaces the ready message's back link once the quiz is passed. One flat card: the state line in
+heavy type (the PRD's own words, "LOCKED FOR YOU: n CKB", then "PAID" or "NOT PAID"), the payment hash in mono,
+and a row of five sen cells, one per judgment, filled as each is done. The card's border turns accent while pay is
+locked. A sentence is a wrapping row of word buttons (44 px minimum both ways); a tapped word takes the soft accent.
+The ask is Malay with the English gloss quiet beside it. One accent button (next / send), one outlined button
+("show me a failed check"), and "leave this task" as a quiet underlined text button. The result is a stamp, the
+card's one authored moment (scale and opacity, once): accent-filled "PAID" with the settle time in ms, or an
+outlined "Nothing moved" with the reason.
+
 ## Tokens
 
 All colour, font and size values live in `apps/web/src/styles/tokens.css`; no other file may hold a colour

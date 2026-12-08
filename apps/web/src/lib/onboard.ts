@@ -56,7 +56,7 @@ export const initialProgress = (): Progress => ({
   error: null,
 });
 
-const pause = (ms: number, signal: AbortSignal) =>
+export const pause = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
     const t = setTimeout(resolve, ms);
     signal.addEventListener("abort", () => {
@@ -65,7 +65,13 @@ const pause = (ms: number, signal: AbortSignal) =>
     });
   });
 
-async function until<T>(probe: () => Promise<T | null>, c: OnboardConfig, signal: AbortSignal, timeoutCode: string): Promise<T> {
+/** Polls `probe` every `pollMs` until it returns a value; throws `timeoutCode` after `patienceMs`. */
+export async function until<T>(
+  probe: () => Promise<T | null>,
+  c: { pollMs: number; patienceMs: number },
+  signal: AbortSignal,
+  timeoutCode: string,
+): Promise<T> {
   const end = Date.now() + c.patienceMs;
   for (;;) {
     const v = await probe();

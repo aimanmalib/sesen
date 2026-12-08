@@ -10,6 +10,8 @@ export const FAKE_FUNDING_TX = "0x" + "fd".repeat(32);
 export function createWorkerNode(): WorkerNode {
   let peer = false;
   let polls = -1;
+  // Hold invoices: Open until the first status read (the stubbed platform "pays" it), then Received.
+  const invoices = new Map<string, string>();
   return {
     async start() {
       await new Promise((r) => setTimeout(r, 150));
@@ -31,6 +33,23 @@ export function createWorkerNode(): WorkerNode {
     },
     async openChannel() {
       polls = 0;
+    },
+    async holdInvoice(paymentHash) {
+      invoices.set(paymentHash, "Open");
+      return `fibt-test-${paymentHash.slice(2, 10)}`;
+    },
+    async invoiceStatus(paymentHash) {
+      const s = invoices.get(paymentHash) ?? null;
+      if (s === "Open") invoices.set(paymentHash, "Received");
+      return s;
+    },
+    async settle(paymentHash) {
+      if (invoices.get(paymentHash) !== "Received") throw new Error("invoice is not received");
+      invoices.set(paymentHash, "Paid");
+    },
+    async cancel(paymentHash) {
+      if (invoices.get(paymentHash) === "Paid") throw new Error("invoice is paid");
+      invoices.set(paymentHash, "Cancelled");
     },
   };
 }

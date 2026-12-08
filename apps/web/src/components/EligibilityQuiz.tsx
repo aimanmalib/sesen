@@ -22,12 +22,15 @@ export function EligibilityQuiz({
   canSend,
   total,
   need,
+  onPassed,
 }: {
   alreadyPassed: boolean;
   /** False until the worker is registered (the node has started); answers can be chosen before that. */
   canSend: boolean;
   total: number;
   need: number;
+  /** Called once the API reports a pass, so paid tasks can open. */
+  onPassed?: () => void;
 }) {
   const { t } = useT();
   const [questions, setQuestions] = useState<Question[] | null>(null);
@@ -60,7 +63,9 @@ export function EligibilityQuiz({
     e.preventDefault();
     setBusy(true);
     try {
-      setResult(await api<Result>("POST", "/api/workers/me/quiz", { answers }));
+      const r = await api<Result>("POST", "/api/workers/me/quiz", { answers });
+      setResult(r);
+      if (r.passed) onPassed?.();
     } catch {
       setFailed(true);
     } finally {
