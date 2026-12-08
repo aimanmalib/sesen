@@ -1,0 +1,21 @@
+# Never in an image: local state, keys, internal notes, raw data, env files, build output from the host
+.git
+state/
+dalaman/
+data/
+.env
+.env.*
+!.env.example
+NEXT.md
+CLAUDE.md
+CLAUDE.local.md
+node_modules/
+**/node_modules/
+**/dist/
+playwright-report/
+test-results/
+coverage/
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/FAILED_TAG
+deploy/KUNCI
