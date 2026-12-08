@@ -1,0 +1,133 @@
+import type Database from "better-sqlite3";
+
+/**
+ * Schema migrations, applied in order and tracked in SQLite's `user_version`.
+ * A migration is never edited after it ships; changes go in a new entry.
+ * Rule for later entries: never rebuild a table that has children (DROP TABLE + CASCADE loses rows).
+ * Amounts are integers in shannons (1 CKB = 100,000,000 shannons). Times are integers in Unix milliseconds.
+ */
+export const MIGRATIONS: readonly string[] = [
+  `
+  create table workers (
+    id integer primary key,
+    pseudonym text not null,
+    node_pubkey text not null unique,
+    ckb_address text,
+    status text not null default 'active' check (status in ('active', 'blocked')),
+    guest integer not null default 0,
+    invite_code text,
+    token_hash text not null unique,
+    created_at integer not null
+  );
+  create table invite_codes (
+    code text primary key,
+    label text not null default '',
+    uses_left integer not null check (uses_left >= 0),
+    created_at integer not null
+  );
+  create table seeds (
+    id integer primary key,
+    worker_id integer not null references workers(id),
+    tx_hash text,
+    amount integer not null check (amount > 0),
+    status text not null check (status in ('pending', 'sent', 'confirmed', 'failed')),
+    ip text,
+    created_at integer not null
+  );
+  create table channels (
+    id integer primary key,
+    worker_id integer not null references workers(id),
+    channel_id text unique,
+    funding_tx_hash text,
+    status text not null,
+    created_at integer not null
+  );
+  create table requesters (
+    id integer primary key,
+    name text not null,
+    token_hash text not null unique,
+    created_at integer not null
+  );
+  create table batches (
+    id integer primary key,
+    requester_id integer not null references requesters(id),
+    template text not null,
+    pay integer not null check (pay > 0),
+    redundancy integer not null check (redundancy >= 1),
+    status text not null check (status in ('draft', 'running', 'paused', 'ended')),
+    created_at integer not null
+  );
+  create table items (
+    id integer primary key,
+    batch_id integer not null references batches(id),
+    content text not null,
+    gold_answer text
+  );
+  create index items_batch on items(batch_id);
+  create table tasks (
+    id integer primary key,
+    batch_id integer not null references batches(id),
+    worker_id integer not null references workers(id),
+    status text not null check (status in ('requested', 'locked', 'submitted', 'passed', 'failed', 'abandoned', 'expired')),
+    payment_hash text not null unique,
+    preimage text not null,
+    amount integer not null check (amount > 0),
+    fee integer not null check (fee >= 0),
+    invoice text,
+    requested_at integer not null,
+    expires_at integer not null,
+    locked_at integer,
+    decided_at integer,
+    paid_at integer,
+    refunded_at integer,
+    reason text
+  );
+  create unique index tasks_one_active_per_worker on tasks(worker_id) where status in ('requested', 'locked', 'submitted');
+  create table task_items (
+    task_id integer not null references tasks(id),
+    item_id integer not null references items(id),
+    position integer not null,
+    primary key (task_id, item_id)
+  );
+  create table answers (
+    task_id integer not null references tasks(id),
+    item_id integer not null references items(id),
+    value text not null,
+    ms integer not null check (ms >= 0),
+    primary key (task_id, item_id)
+  );
+  create table ledger_tx (
+    id integer primary key,
+    kind text not null,
+    ref text not null,
+    created_at integer not null
+  );
+  create table ledger_entries (
+    tx_id integer not null references ledger_tx(id),
+    account text not null,
+    amount integer not null check (amount <> 0)
+  );
+  create index ledger_entries_account on ledger_entries(account);
+  create table events (
+    id integer primary key,
+    at integer not null,
+    kind text not null,
+    ref text not null,
+    data text not null default '{}'
+  );
+  `,
+];
+
+export function migrate(db: Database.Database): number {
+  const current = db.pragma("user_version", { simple: true }) as number;
+  if (current > MIGRATIONS.length) {
+    throw new Error(`database schema ${current} is newer than this build (${MIGRATIONS.length}); refusing to start`);
+  }
+  for (let v = current; v < MIGRATIONS.length; v++) {
+    db.transaction(() => {
+      db.exec(MIGRATIONS[v] as string);
+      db.pragma(`user_version = ${v + 1}`);
+    })();
+  }
+  return MIGRATIONS.length;
+}

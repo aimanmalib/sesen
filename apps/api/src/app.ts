@@ -4,7 +4,16 @@ import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance } from "fastify";
 import { publicConfig, REPO_ROOT, type SesenConfig } from "./config.js";
 import { dbHealthy, type Db } from "./db.js";
+import { assertAdapterAllowed, type FiberAdapter } from "./fiber.js";
 import { registerHeaders } from "./headers.js";
+import { registerRoutes } from "./routes.js";
+
+const ROUTES = new WeakMap<FastifyInstance, { method: string; url: string }[]>();
+
+/** Every route the app registered (method + URL pattern), for tests that must cover the whole API surface. */
+export function routesOf(app: FastifyInstance): readonly { method: string; url: string }[] {
+  return ROUTES.get(app) ?? [];
+}
 
 export const DEFAULT_WEB_DIST = resolve(REPO_ROOT, "apps", "web", "dist");
 
@@ -14,10 +23,20 @@ export interface AppOptions {
   /** Built web app to serve. Missing folder = API only (tests). */
   webDist?: string;
   logger?: boolean;
+  /** Platform Fiber node. Missing = task endpoints answer 503; a test stand-in is refused in production. */
+  fiber?: FiberAdapter | undefined;
+  now?: () => number;
 }
 
-export async function buildApp({ config, db, webDist = DEFAULT_WEB_DIST, logger = false }: AppOptions): Promise<FastifyInstance> {
+export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
+  const { config, db, webDist = DEFAULT_WEB_DIST, logger = false, fiber, now } = opts;
+  assertAdapterAllowed(fiber);
   const app = Fastify({ logger, trustProxy: true });
+  const routes: { method: string; url: string }[] = [];
+  ROUTES.set(app, routes);
+  app.addHook("onRoute", (r) => {
+    for (const method of [r.method].flat()) routes.push({ method, url: r.url });
+  });
   registerHeaders(app, config);
 
   app.get("/api/health", async (_req, reply) => {
@@ -25,6 +44,7 @@ export async function buildApp({ config, db, webDist = DEFAULT_WEB_DIST, logger 
     return reply.code(ok ? 200 : 503).send({ ok, mod: config.mod, rangkaian: config.rangkaian });
   });
   app.get("/api/config", async () => publicConfig(config));
+  registerRoutes(app, { config, db, fiber, ...(now ? { now } : {}) });
 
   const hasWeb = existsSync(resolve(webDist, "index.html"));
   if (hasWeb) {
