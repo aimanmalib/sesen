@@ -120,6 +120,19 @@ export const MIGRATIONS: readonly string[] = [
   `
   alter table workers add column quiz_passed_at integer;
   `,
+  // 3: three task kinds (PRD 7) and the per-kind practice quiz. Only T2 batches existed before, hence the default.
+  // A worker who was already paid for a T2 task has shown the skill, so that counts as T2 practice passed.
+  `
+  alter table batches add column kind text not null default 'T2' check (kind in ('T1', 'T2', 'T3'));
+  create table worker_skills (
+    worker_id integer not null references workers(id),
+    kind text not null check (kind in ('T1', 'T2', 'T3')),
+    passed_at integer not null,
+    primary key (worker_id, kind)
+  );
+  insert into worker_skills (worker_id, kind, passed_at)
+    select t.worker_id, 'T2', min(t.decided_at) from tasks t where t.status = 'passed' group by t.worker_id;
+  `,
 ];
 
 export function migrate(db: Database.Database): number {

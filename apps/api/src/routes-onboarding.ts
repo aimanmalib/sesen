@@ -1,8 +1,9 @@
-import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyInstance, FastifyReply } from "fastify";
 import type { Db } from "./db.js";
 import { Onboarding } from "./onboarding.js";
+import { skillsOf } from "./practice.js";
 import { publicQuiz, type Quiz } from "./quiz.js";
-import { workerByToken, type WorkerRow } from "./workers.js";
+import { workerAuth } from "./workers.js";
 
 const hex = (n: number) => ({ type: "string", pattern: `^0x[0-9a-fA-F]{${n}}$` }) as const;
 
@@ -16,12 +17,7 @@ export interface OnboardingRouteDeps {
 
 /** Onboarding endpoints (PRD 5.2): quiz, seed, channel check, and the worker's own status for resuming after reload. */
 export function registerOnboardingRoutes(app: FastifyInstance, { db, quiz, onboarding, hasFiber }: OnboardingRouteDeps): void {
-  const auth = (req: FastifyRequest, reply: FastifyReply): WorkerRow | null => {
-    const m = /^Bearer (\S+)$/.exec(req.headers.authorization ?? "");
-    const w = m?.[1] ? workerByToken(db, m[1]) : null;
-    if (!w) void reply.code(401).send({ error: "unauthorized" });
-    return w;
-  };
+  const auth = workerAuth(db);
   const unavailable = (reply: FastifyReply, what: string) =>
     reply.code(503).send({ error: `${what}_unavailable`, message: `the platform ${what} is not connected` });
 
@@ -37,6 +33,8 @@ export function registerOnboardingRoutes(app: FastifyInstance, { db, quiz, onboa
       pseudonym: w.pseudonym,
       nodePubkey: w.node_pubkey,
       quizPassed: w.quiz_passed_at !== null,
+      /** Task kinds whose practice quiz this worker passed. */
+      skills: skillsOf(db, w.id),
       seed: await onboarding.seedStatus(w),
       channel: channel ?? null,
     };

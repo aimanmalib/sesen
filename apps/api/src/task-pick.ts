@@ -5,6 +5,7 @@ import { feeFor } from "./amount.js";
 export interface PickedBatch {
   batchId: number;
   requesterId: number;
+  kind: string;
   pay: number;
   fee: number;
   /** Item ids in the order the worker sees them; exactly one is a gold item. */
@@ -15,6 +16,7 @@ export interface PickedBatch {
  * Chooses the items for one task: one hidden gold item plus (size - 1) ordinary items from the first running batch
  * whose requester can cover pay + fee on top of what its other unreserved tasks already promise. Ordinary items the worker has seen are skipped, and an item is not handed out
  * again once `redundancy` tasks that are active or passed include it. `randomInt(n)` places the gold item.
+ * `kinds` limits the batches to those task kinds (PRD 7); null = any kind.
  */
 export function pickTask(
   db: Db,
@@ -22,10 +24,11 @@ export function pickTask(
   size: number,
   feePercent: number,
   randomInt: (n: number) => number,
+  kinds: readonly string[] | null = null,
 ): PickedBatch | null {
   const batches = db
-    .prepare("select id, requester_id, pay, redundancy from batches where status = 'running' order by id")
-    .all() as { id: number; requester_id: number; pay: number; redundancy: number }[];
+    .prepare("select id, requester_id, kind, pay, redundancy from batches where status = 'running' and (? is null or kind in (select value from json_each(?))) order by id")
+    .all(kinds && 1, kinds && JSON.stringify(kinds)) as { id: number; requester_id: number; kind: string; pay: number; redundancy: number }[];
 
   const ordinary = db.prepare(`
     select i.id from items i
@@ -56,7 +59,7 @@ export function pickTask(
     if (rows.length < size - 1 || !g) continue;
     const itemIds = rows.map((r) => r.id);
     itemIds.splice(randomInt(size), 0, g.id);
-    return { batchId: b.id, requesterId: b.requester_id, pay: b.pay, fee, itemIds };
+    return { batchId: b.id, requesterId: b.requester_id, kind: b.kind, pay: b.pay, fee, itemIds };
   }
   return null;
 }

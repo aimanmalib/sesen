@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import { logEvent } from "./events.js";
@@ -79,4 +80,14 @@ export function workerByToken(db: Db, token: string): WorkerRow | null {
     .prepare("select id, pseudonym, node_pubkey, ckb_address, quiz_passed_at, status from workers where token_hash = ?")
     .get(hashToken(token)) as WorkerRow | undefined;
   return row && row.status === "active" ? row : null;
+}
+
+/** Route guard: the worker named by the request's bearer token, or null after answering 401. */
+export function workerAuth(db: Db): (req: FastifyRequest, reply: FastifyReply) => WorkerRow | null {
+  return (req, reply) => {
+    const m = /^Bearer (\S+)$/.exec(req.headers.authorization ?? "");
+    const w = m?.[1] ? workerByToken(db, m[1]) : null;
+    if (!w) void reply.code(401).send({ error: "unauthorized" });
+    return w;
+  };
 }

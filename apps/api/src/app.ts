@@ -10,6 +10,8 @@ import { Onboarding } from "./onboarding.js";
 import { loadQuiz, type Quiz } from "./quiz.js";
 import { registerOnboardingRoutes } from "./routes-onboarding.js";
 import { registerRoutes } from "./routes.js";
+import { registerWorkerRoutes } from "./routes-wallet.js";
+import { loadTemplates, type Template } from "./templates.js";
 import type { CkbSeeder } from "./seeder.js";
 
 const ROUTES = new WeakMap<FastifyInstance, { method: string; url: string }[]>();
@@ -33,6 +35,8 @@ export interface AppOptions {
   seeder?: CkbSeeder | undefined;
   /** Eligibility quiz; read from config/kuiz-kelayakan.json when not given. */
   quiz?: Quiz;
+  /** Task templates (practice quizzes); read from config/tugasan when not given. */
+  templates?: ReadonlyMap<string, Template>;
   now?: () => number;
 }
 
@@ -41,6 +45,7 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   assertAdapterAllowed(fiber);
   assertAdapterAllowed(seeder, process.env.NODE_ENV, "ccc");
   const quiz = opts.quiz ?? loadQuiz(undefined, config.kuiz.soalan);
+  const templates = opts.templates ?? loadTemplates();
   const app = Fastify({ logger, trustProxy: true });
   const routes: { method: string; url: string }[] = [];
   ROUTES.set(app, routes);
@@ -55,6 +60,7 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   });
   app.get("/api/config", async () => publicConfig(config));
   registerRoutes(app, { config, db, fiber, ...(now ? { now } : {}) });
+  registerWorkerRoutes(app, { config, db, templates, ...(now ? { now } : {}) });
   const onboarding = new Onboarding({ db, config, quiz, seeder, fiber, ...(now ? { now } : {}) });
   registerOnboardingRoutes(app, { db, quiz, onboarding, hasFiber: !!fiber });
 

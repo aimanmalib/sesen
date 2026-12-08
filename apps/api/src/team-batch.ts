@@ -35,8 +35,8 @@ export function loadTeamBatch(db: Db, config: SesenConfig, t: Template, at: numb
       Number(db.prepare("insert into requesters (name, token_hash, created_at) values (?, ?, ?)").run(t.peminta, hashToken(randomBytes(32).toString("hex")), at).lastInsertRowid);
     const batchId = Number(
       db
-        .prepare("insert into batches (requester_id, template, pay, redundancy, status, created_at) values (?, ?, ?, ?, 'running', ?)")
-        .run(requesterId, t.id, ckbToShannons(config.bayaran_tugasan_ckb), config.lebihan_lalai, at).lastInsertRowid,
+        .prepare("insert into batches (requester_id, template, kind, pay, redundancy, status, created_at) values (?, ?, ?, ?, ?, 'running', ?)")
+        .run(requesterId, t.id, t.jenis, ckbToShannons(config.bayaran_tugasan_ckb), config.lebihan_lalai, at).lastInsertRowid,
     );
     const ins = db.prepare("insert into items (batch_id, content, gold_answer) values (?, ?, ?)");
     const rows = templateItems(t);

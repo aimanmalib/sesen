@@ -5,6 +5,7 @@ import type { Db } from "./db.js";
 import { logEvent } from "./events.js";
 import type { FiberAdapter, PaymentStatus } from "./fiber.js";
 import { account, balance, post, transfer } from "./ledger.js";
+import { skillsOf } from "./practice.js";
 import { pickTask } from "./task-pick.js";
 import { assertTransition, type TaskState } from "./task-state.js";
 
@@ -21,13 +22,16 @@ export type TaskErrorCode =
   | "invoice_mismatch"
   | "insufficient_funds"
   | "payment_not_accepted"
-  | "bad_answers";
+  | "bad_answers"
+  | "practice_required";
 
 export class TaskError extends Error {
   override name = "TaskError";
   constructor(
     readonly code: TaskErrorCode,
     message: string,
+    /** For practice_required: the task kind whose practice quiz comes first. */
+    readonly kind?: string,
   ) {
     super(message);
   }
@@ -54,8 +58,10 @@ interface TaskRow {
 /** What a worker may see of a task. The preimage appears only once the task has passed. */
 export interface TaskView {
   id: number;
-  /** Template id of the task's batch (config/tugasan), which tells the browser how to show the items. */
+  /** Template id of the task's batch (config/tugasan). */
   template: string;
+  /** Task kind (PRD 7), which tells the browser how to show the items. */
+  kind: string;
   status: TaskState;
   /** True while pay + fee sit locked for this task (the hold invoice is not yet settled or cancelled). */
   held: boolean;
@@ -104,8 +110,11 @@ export class TaskService {
     this.randomInt = deps.randomInt ?? ((n) => randomInt(n));
   }
 
-  /** Step 1 (PRD 5.3): pick a task, make a fresh preimage and hand the browser its hash. */
-  request(workerId: number): TaskView {
+  /**
+   * Step 1 (PRD 5.3): pick a task, make a fresh preimage and hand the browser its hash. `kind` asks for one task
+   * kind; tasks come only from kinds whose practice quiz the worker passed, else practice_required names the kind.
+   */
+  request(workerId: number, kind?: string): TaskView {
     if (this.config.jeda) throw new TaskError("paused", "new tasks are paused");
     this.expireDue();
     const at = this.now();
@@ -114,8 +123,16 @@ export class TaskService {
         .prepare("select id from tasks where worker_id = ? and status in ('requested', 'locked', 'submitted')")
         .get(workerId);
       if (active) throw new TaskError("active_task_exists", "finish or leave your current task first");
-      const pick = pickTask(this.db, workerId, this.config.pertimbangan_setiap_tugasan, this.config.yuran_platform_peratus, this.randomInt);
-      if (!pick) throw new TaskError("no_task_available", "no task is available right now");
+      const pickFrom = (kinds: readonly string[] | null) =>
+        pickTask(this.db, workerId, this.config.pertimbangan_setiap_tugasan, this.config.yuran_platform_peratus, this.randomInt, kinds);
+      const skills = skillsOf(this.db, workerId);
+      const wanted = kind ? [kind] : null;
+      const pick = pickFrom(wanted ? wanted.filter((k) => skills.includes(k)) : skills);
+      if (!pick) {
+        const untried = pickFrom(wanted);
+        if (untried) throw new TaskError("practice_required", `pass the ${untried.kind} practice quiz first`, untried.kind);
+        throw new TaskError("no_task_available", "no task is available right now");
+      }
       const preimage = this.random32();
       if (preimage.length !== 32) throw new Error("preimage must be 32 bytes");
       const hash = "0x" + createHash("sha256").update(preimage).digest("hex");
@@ -342,10 +359,11 @@ export class TaskService {
         .prepare("select i.id, i.content from task_items ti join items i on i.id = ti.item_id where ti.task_id = ? order by ti.position")
         .all(t.id) as { id: number; content: string }[]
     ).map((i) => ({ id: i.id, content: JSON.parse(i.content) as unknown }));
-    const batch = this.db.prepare("select template from batches where id = ?").get(t.batch_id) as { template: string };
+    const batch = this.db.prepare("select template, kind from batches where id = ?").get(t.batch_id) as { template: string; kind: string };
     const v: TaskView = {
       id: t.id,
       template: batch.template,
+      kind: batch.kind,
       status: t.status,
       held: balance(this.db, account.lock(t.id)) !== 0,
       paymentHash: t.payment_hash,

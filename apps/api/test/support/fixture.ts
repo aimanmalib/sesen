@@ -1,3 +1,4 @@
+import { loadTemplates, practiceItems, practiceTemplate } from "../../src/templates.js";
 import type { FastifyInstance } from "fastify";
 import { buildApp } from "../../src/app.js";
 import { ckbToShannons } from "../../src/amount.js";
@@ -69,11 +70,11 @@ export class Clock {
 }
 
 /** One requester with `fundCkb` of demo credit and one running batch: `ordinary` plain items plus `gold` gold items. */
-export function seedBatch(db: Db, opts: { fundCkb?: number; ordinary?: number; gold?: number; redundancy?: number } = {}): {
+export function seedBatch(db: Db, opts: { fundCkb?: number; ordinary?: number; gold?: number; redundancy?: number; kind?: string } = {}): {
   requesterId: number;
   batchId: number;
 } {
-  const { fundCkb = 100, ordinary = 12, gold = 2, redundancy = 3 } = opts;
+  const { fundCkb = 100, ordinary = 12, gold = 2, redundancy = 3, kind = "T2" } = opts;
   const at = 1;
   const requesterId = Number(
     db.prepare("insert into requesters (name, token_hash, created_at) values ('Test team', ?, ?)").run(hashToken("req-" + Math.random()), at).lastInsertRowid,
@@ -81,8 +82,8 @@ export function seedBatch(db: Db, opts: { fundCkb?: number; ordinary?: number; g
   if (fundCkb > 0) transfer(db, "fund.demo", `requester:${requesterId}`, account.funding("demo"), account.requester(requesterId), ckbToShannons(fundCkb), at);
   const batchId = Number(
     db
-      .prepare("insert into batches (requester_id, template, pay, redundancy, status, created_at) values (?, 'T2', ?, ?, 'running', ?)")
-      .run(requesterId, PAY, redundancy, at).lastInsertRowid,
+      .prepare("insert into batches (requester_id, template, kind, pay, redundancy, status, created_at) values (?, ?, ?, ?, ?, 'running', ?)")
+      .run(requesterId, kind, kind, PAY, redundancy, at).lastInsertRowid,
   );
   const ins = db.prepare("insert into items (batch_id, content, gold_answer) values (?, ?, ?)");
   for (let i = 0; i < ordinary; i++) ins.run(batchId, JSON.stringify({ text: `sentence ${i}` }), null);
@@ -126,8 +127,18 @@ export async function newWorker(
     const answers = Object.fromEntries(TEST_QUIZ.soalan.map((q) => [q.id, q.jawapan]));
     const q = await app.inject({ method: "POST", url: "/api/workers/me/quiz", headers: { authorization: `Bearer ${body.token}` }, payload: { answers } });
     if (q.statusCode !== 200) throw new Error(`quiz failed: ${q.statusCode} ${q.body}`);
+    // Task tests start from a worker who has also passed the T2 practice quiz (practice.test.ts covers the gate).
+    const p = await app.inject({ method: "POST", url: "/api/practice/T2", headers: { authorization: `Bearer ${body.token}` }, payload: { answers: practiceAnswers("T2") } });
+    if (!(p.json() as { passed?: boolean }).passed) throw new Error(`practice failed: ${p.statusCode} ${p.body}`);
   }
   return { pubkey, auth: { authorization: `Bearer ${body.token}` }, workerId: body.workerId };
+}
+
+/** Right answers to the shipped practice quiz of a kind, worked out from the template (never written in tests). */
+export function practiceAnswers(kind: string): unknown[] {
+  const t = practiceTemplate(loadTemplates(), kind);
+  if (!t) throw new Error(`no ${kind} template`);
+  return practiceItems(t).map((r) => JSON.parse(r.goldAnswer as string) as unknown);
 }
 
 export interface TaskJson {

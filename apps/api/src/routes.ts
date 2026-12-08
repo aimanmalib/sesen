@@ -1,10 +1,12 @@
-import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyInstance, FastifyReply } from "fastify";
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import type { FiberAdapter } from "./fiber.js";
 import { ONBOARDING_STATUS, OnboardingError } from "./onboarding.js";
+import { PracticeError } from "./practice.js";
+import { KINDS } from "./templates.js";
 import { TaskError, TaskService, type AnswerInput, type TaskErrorCode } from "./tasks.js";
-import { registerWorker, WorkerError, workerByToken, type WorkerRow } from "./workers.js";
+import { registerWorker, WorkerError, workerAuth } from "./workers.js";
 
 const TASK_STATUS: Record<TaskErrorCode, number> = {
   paused: 503,
@@ -17,6 +19,7 @@ const TASK_STATUS: Record<TaskErrorCode, number> = {
   insufficient_funds: 409,
   payment_not_accepted: 502,
   bad_answers: 422,
+  practice_required: 403,
 };
 
 const idParams = {
@@ -37,7 +40,8 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
   const tasks = fiber ? new TaskService({ db, config, fiber, now }) : null;
 
   app.setErrorHandler((err, _req, reply) => {
-    if (err instanceof TaskError) return reply.code(TASK_STATUS[err.code]).send({ error: err.code, message: err.message });
+    if (err instanceof TaskError) return reply.code(TASK_STATUS[err.code]).send({ error: err.code, message: err.message, ...(err.kind ? { kind: err.kind } : {}) });
+    if (err instanceof PracticeError) return reply.code(err.code === "unknown_kind" ? 404 : 422).send({ error: err.code });
     if (err instanceof OnboardingError) return reply.code(ONBOARDING_STATUS[err.code]).send({ error: err.code, message: err.message });
     if (err instanceof WorkerError) return reply.code(err.code === "pubkey_taken" ? 409 : 422).send({ error: err.code, message: err.message });
     const status = (err as { statusCode?: number }).statusCode;
@@ -46,12 +50,7 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
     return reply.code(500).send({ error: "internal" });
   });
 
-  const auth = (req: FastifyRequest, reply: FastifyReply): WorkerRow | null => {
-    const m = /^Bearer (\S+)$/.exec(req.headers.authorization ?? "");
-    const w = m?.[1] ? workerByToken(db, m[1]) : null;
-    if (!w) void reply.code(401).send({ error: "unauthorized" });
-    return w;
-  };
+  const auth = workerAuth(db);
   const service = (reply: FastifyReply): TaskService | null => {
     if (!tasks) void reply.code(503).send({ error: "fiber_unavailable", message: "the platform Fiber node is not connected" });
     return tasks;
@@ -78,7 +77,10 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
     if (!w || !s) return reply;
     // Paid work starts only after the eligibility quiz (PRD 3.1 step 2).
     if (w.quiz_passed_at === null) return reply.code(403).send({ error: "quiz_required", message: "pass the eligibility quiz first" });
-    return reply.code(201).send(s.request(w.id));
+    // Optional body {kind}; older clients send none and get any kind they have practised.
+    const kind = (req.body as { kind?: unknown } | null | undefined)?.kind;
+    if (kind !== undefined && !(KINDS as readonly unknown[]).includes(kind)) return reply.code(400).send({ error: "bad_request", message: "unknown task kind" });
+    return reply.code(201).send(s.request(w.id, kind as string | undefined));
   });
 
   app.get("/api/tasks/current", async (req, reply) => {
