@@ -15,13 +15,12 @@ used as dependencies, under their own licences; versions are pinned in `package-
 | fastify | 5.12.8 | MIT | HTTP server |
 | @fastify/static | 11.0.0 | MIT | Serving the built web app |
 | better-sqlite3 | 13.2.0 | MIT | Local database |
+| @nervosnetwork/fiber-js | 0.10.1 | MIT | The worker's Fiber node, running in the browser (WebAssembly) |
+| yaml | 2.9.1 | ISC | Editing the browser node's configuration |
+| @ckb-ccc/core | 1.24.0 | MIT | CKB testnet transfers from the treasury (seed) and addresses |
+| `fnn` release binary | 0.10.1 | MIT | The platform Fiber node (container `sesen-fnn`, sha256 pinned) |
 
 ## Build and test only
 
 vite 8.4.1 (MIT), @vitejs/plugin-react 6.3.1 (MIT), vite-plugin-pwa 2.0.0 (MIT), typescript 6.0.3 (Apache-2.0),
 eslint 10.16.0 (MIT), typescript-eslint 8.75.0 (MIT), vitest 5.1.2 (MIT), @playwright/test 1.65.2 (Apache-2.0).
-
-## Planned (added in later commits, listed here when they arrive)
-
-- `@nervosnetwork/fiber-js` 0.10.1 and the official `fnn` 0.10.1 binary (Fiber Network, MIT).
-- A CKB transaction library for the on-chain seed transfer.
