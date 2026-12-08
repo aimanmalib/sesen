@@ -162,7 +162,8 @@ export class TaskService {
       if (known === null || known?.status === "Failed") this.release(t, requesterId, "send_error");
       throw err;
     }
-    if (sent.status !== "Inflight" && sent.status !== "Success") {
+    // fnn reports "Created" while it starts routing (measured on testnet, spike/p0/results), then Inflight/Success.
+    if (sent.status === "Failed") {
       this.release(t, requesterId, sent.status);
       throw new TaskError("payment_not_accepted", `platform node reported ${sent.status}`);
     }

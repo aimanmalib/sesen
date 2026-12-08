@@ -14,7 +14,10 @@ export class MockFiber implements FiberAdapter {
   readonly kind = "mock";
   readonly invoices = new Map<string, Inv>();
   readonly payments = new Map<string, PaymentStatus>();
-  /** Set to make the next sendPayment report this status instead of Inflight. */
+  /**
+   * Set to make the next sendPayment report this status. The default is "Created": fnn v0.10.1 answers send_payment
+   * with Created while it starts routing (measured, spike/p0/results), not Inflight.
+   */
   nextSendStatus: PaymentStatus | null = null;
   /** Milliseconds sendPayment waits before answering, like a real node routing a payment. */
   sendDelayMs = 0;
@@ -54,9 +57,9 @@ export class MockFiber implements FiberAdapter {
     const { paymentHash } = await this.parseInvoice(invoice);
     if (this.sendDelayMs > 0) await new Promise((r) => setTimeout(r, this.sendDelayMs));
     const inv = this.invoices.get(paymentHash) as Inv;
-    const status = this.nextSendStatus ?? "Inflight";
+    const status = this.nextSendStatus ?? "Created";
     this.nextSendStatus = null;
-    if (status === "Inflight") inv.state = "Received";
+    if (status === "Created" || status === "Inflight") inv.state = "Received";
     this.payments.set(paymentHash, status);
     return { status };
   }
