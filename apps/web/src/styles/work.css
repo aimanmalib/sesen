@@ -69,11 +69,8 @@
 @media (min-width: 960px) {
   .work-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
     column-gap: calc(var(--u) * 8);
-  }
-  .setup {
-    position: sticky;
-    top: calc(var(--u) * 3);
   }
   .quiz {
     grid-column: 2;
