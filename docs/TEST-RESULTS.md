@@ -88,3 +88,36 @@ How: `npx vitest run apps/api` on the build host.
 | Requester funded for one task, second worker asks | `no_task_available` |
 | Node refuses the payment, or `sendPayment` throws before the node records it | reservation returned; task takes a new invoice |
 | Same three concurrency tests on the 0005 code | 3 tests red |
+
+## Worker onboarding, level L1 (2026-12-08)
+
+Build `c162b3263d05` deployed to https://sesen.sasateguh.com. Live runs: `SESEN_INVITE=<code> node scripts/asap-hidup.mjs
+[--browser webkit]` from the host, a fresh browser profile each run; times are seconds from pressing "Start setup".
+Both transactions were then read back from the CKB testnet RPC (`get_transaction`).
+
+| Run (UTC) | Browser | Node started | Seed committed | Channel ready | Platform confirmed | Seed tx | Channel funding tx |
+|---|---|---|---|---|---|---|---|
+| 2026-12-08 03:51 | Chromium 1440 | 9.8 s | 32.3 s | 93.2 s | 93.3 s | [`0x37c631ac…dd91575`](https://testnet.explorer.nervos.org/transaction/0x37c631aca233f0509466c4c1b6b03ea158c4ce0add7551b7d434a440ddd91575) | [`0x28950856…6586551a`](https://testnet.explorer.nervos.org/transaction/0x289508562d65a8c097c3675d1d187947291a5e6a0f2f00e4b552cef56586551a) |
+| 2026-12-08 03:53 | WebKit, iPhone 13 profile | 17.0 s | 59.0 s | 150.3 s | 150.3 s | [`0x23e98a0a…a2fd7d74`](https://testnet.explorer.nervos.org/transaction/0x23e98a0ada60a1a79dd1d2c9fd5f42b3f9a23bcf47a707a803579c38a2fd7d74) | [`0xb19d25dd…bf3b11da`](https://testnet.explorer.nervos.org/transaction/0xb19d25dd8c7db8c38d118c540ad55a213581f6fc51a77d8b9e3d9e12bf3b11da) |
+
+n = 2 live runs (one per browser). Server records after both: 2 seeds `confirmed`, 2 channels `ready` with funding tx.
+
+Seed wallet (ADR 0007): funded from the treasury with 60 cells of 300 CKB in
+[`0x41099447…0d8c592c`](https://testnet.explorer.nervos.org/transaction/0x41099447109ac177990543e34a8b1e089ad271f10dd36a2d9a1f2e660d8c592c);
+after the two runs: 17,673.99999028 CKB in 59 cells (`node scripts/seed-wallet.mjs show`).
+
+| Check (Vitest, stand-in seed wallet and node) | Result |
+|---|---|
+| API test files / tests | 8 files, 67 tests passed (`apps/api`) |
+| One seed per worker, also with two requests at once | one send |
+| Lock other than the standard single-key lock | 422 `lock_not_allowed`, nothing sent |
+| Per-network and daily limits from config, rolling 24 h | third request 429; other network and next day pass |
+| Failed send | 502, marked failed, retry allowed, not counted |
+| Production + stand-in seed wallet | `buildApp` throws `AdapterNotAllowedError` |
+| fnn adapter against a stub RPC with v0.10.1 response shapes | parse, send, unknown hash = null, channel + funding tx |
+| Sabotage: per-network limit check removed | 1 test red |
+| Sabotage: "already seeded" checks removed | 2 tests red |
+
+Browser (Playwright, stand-in node, stubbed onboarding endpoints): `e2e/onboarding.spec.ts` 5 tests × Chromium 1440 +
+WebKit iPhone 13 = 10 passed: form to ready with both transaction links, quiz below and at the pass mark, wrong
+invite back to the form, resume after reload, 320 px in Malay without overflow.
