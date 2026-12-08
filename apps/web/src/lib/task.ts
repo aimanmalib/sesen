@@ -7,14 +7,22 @@ import { until } from "./onboard";
  * invoice for it and the platform pays (locks) it. After the answers, a pass brings the preimage and the node
  * settles; anything else cancels the invoice and nothing moves. Every state shown comes from the node or the API.
  */
+/** Task kinds (PRD 7): T1 more natural translation, T2 tap the English words, T3 message intent. */
+export const KINDS = ["T2", "T1", "T3"] as const;
+export type Kind = (typeof KINDS)[number];
+
+export type ItemContent = { tokens: string[] } | { en: string; a: string; b: string } | { teks: string; niat: string[] };
 export interface TaskItem {
   id: number;
-  content: { tokens: string[] };
+  content: ItemContent;
 }
+/** T2: tapped word positions; T1: "a" | "b" | "same"; T3: an intent id. null = not answered yet. */
+export type ItemAnswer = number[] | string | null;
 
 export interface TaskView {
   id: number;
   template: string;
+  kind: Kind;
   status: "requested" | "locked" | "submitted" | "passed" | "failed" | "abandoned" | "expired";
   held: boolean;
   paymentHash: string;
@@ -32,9 +40,13 @@ export interface TaskView {
 
 export interface Answer {
   itemId: number;
-  value: number[];
+  value: ItemAnswer;
   ms: number;
 }
+
+/** Whether an item may be left as it is: a T2 sentence may hold no English word; T1 and T3 need a choice. */
+export const answered = (kind: Kind, v: ItemAnswer): boolean => (kind === "T2" ? Array.isArray(v) : typeof v === "string");
+export const emptyAnswer = (kind: Kind): ItemAnswer => (kind === "T2" ? [] : null);
 
 export interface TaskConfig {
   pollMs: number;
@@ -46,6 +58,7 @@ export interface TaskConfig {
 /** Errors the task card can explain; anything else shows the generic message. */
 export const TASK_ERRORS = [
   "quiz_required",
+  "practice_required",
   "no_task_available",
   "active_task_exists",
   "paused",
@@ -64,8 +77,8 @@ export const codeOf = (e: unknown): string => (e instanceof ApiError ? e.code : 
 const DONE_INVOICE = new Set(["Cancelled", "Expired"]);
 
 /** Requests a task, makes its hold invoice and waits until this node sees the platform's payment arrive (locked). */
-export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSignal): Promise<TaskView> {
-  const t = await api<TaskView>("POST", "/api/tasks");
+export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSignal, kind?: Kind): Promise<TaskView> {
+  const t = await api<TaskView>("POST", "/api/tasks", kind ? { kind } : undefined);
   try {
     const invoice = await node.holdInvoice(t.paymentHash, BigInt(t.amount), c.expirySeconds, `Sesen task ${t.id}`);
     const locked = await api<TaskView>("POST", `/api/tasks/${t.id}/invoice`, { invoice });

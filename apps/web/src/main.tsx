@@ -7,6 +7,7 @@ import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/work.css";
 import "./styles/task.css";
+import "./styles/wallet.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

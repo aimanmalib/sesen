@@ -30,8 +30,8 @@ export async function expectFloor(page: Page) {
       const style = getComputedStyle(el);
       if (!box.width || !box.height || style.visibility === "hidden") return;
       if (el.matches("a") && style.display.startsWith("inline") && el.closest("p, li, dd, td")) return;
-      // A radio or checkbox inside its label is tapped through the label; the label is the target that must be big.
-      const label = el.matches("input[type=radio], input[type=checkbox]") ? el.closest("label") : null;
+      // A radio, checkbox or file input inside its label is tapped through the label; the label is the target that must be big.
+      const label = el.matches("input[type=radio], input[type=checkbox], input[type=file]") ? el.closest("label") : null;
       if (label) {
         const lb = label.getBoundingClientRect();
         if (lb.height >= min - 0.5 && lb.width >= min - 0.5) return;

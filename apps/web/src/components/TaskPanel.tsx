@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatCkb, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
-import { beginTask, codeOf, leaveOnHide, leaveTask, payMs, resumeTask, submitTask, taskErrorKey, type TaskConfig, type TaskView } from "../lib/task";
+import { ApiError } from "../lib/api";
+import { answered, beginTask, codeOf, emptyAnswer, KINDS, leaveOnHide, leaveTask, payMs, resumeTask, submitTask, taskErrorKey, type ItemAnswer, type Kind, type TaskConfig, type TaskView } from "../lib/task";
 import { loadWorkerNode } from "../node/load";
+import { PracticePanel } from "./PracticePanel";
 import { TaskItemView } from "./TaskItemView";
 
-type Phase = "idle" | "locking" | "answering" | "checking" | "paid" | "failed" | "error";
+type Phase = "idle" | "practice" | "locking" | "answering" | "checking" | "paid" | "failed" | "error";
 
 /** Reasons the platform gives for an unpaid task (check rules, leaving, timeout). */
 const REASONS = ["incomplete", "too_fast", "gold_wrong", "left", "timeout", "cancelled"];
@@ -20,13 +22,14 @@ function taskConfig(c: PublicConfig): TaskConfig {
  * the settle time in ms, or not paid with the reason and nothing moved. "Show me a failed check" sends the answers
  * as they stand, so the real automatic check refuses them.
  */
-export function TaskPanel({ config }: { config: PublicConfig }) {
+export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettled?: (t: TaskView) => void }) {
   const { t, lang } = useT();
   const [phase, setPhase] = useState<Phase>("idle");
   const [task, setTask] = useState<TaskView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [at, setAt] = useState(0);
-  const [picks, setPicks] = useState<Set<number>[]>([]);
+  const [values, setValues] = useState<ItemAnswer[]>([]);
+  const [kind, setKind] = useState<Kind>("T2");
   const [left, setLeft] = useState(config.had_masa_tugasan_s);
   const startedAt = useRef(0);
   const itemShown = useRef(0);
@@ -38,6 +41,7 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
   const show = (v: TaskView) => {
     setTask(v);
     setPhase(v.status === "passed" && v.paidAt !== null ? "paid" : "failed");
+    onSettled?.(v);
   };
   const fail = (e: unknown) => {
     if (abort.current.signal.aborted) return;
@@ -83,28 +87,34 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-arm per task
   }, [phase, task]);
 
-  const start = async () => {
+  const start = async (want: Kind = kind) => {
     setError(null);
     setPhase("locking");
     try {
-      const v = await beginTask(await loadWorkerNode(), cfg, abort.current.signal);
+      const v = await beginTask(await loadWorkerNode(), cfg, abort.current.signal, want);
       setTask(v);
-      setPicks(v.items.map(() => new Set()));
+      setValues(v.items.map(() => emptyAnswer(v.kind)));
       setAt(0);
       times.current = v.items.map(() => 0);
       startedAt.current = itemShown.current = Date.now();
       setLeft(config.had_masa_tugasan_s);
       setPhase("answering");
     } catch (e) {
+      // First task of a kind: its unpaid practice comes first (PRD 7).
+      if (e instanceof ApiError && e.code === "practice_required" && typeof e.data.kind === "string") {
+        setKind(e.data.kind as Kind);
+        setPhase("practice");
+        return;
+      }
       fail(e);
     }
   };
 
   const send = useCallback(
-    async (answered: number) => {
+    async (upTo: number) => {
       if (!task) return;
       times.current[at] = (times.current[at] ?? 0) + Date.now() - itemShown.current;
-      const answers = task.items.slice(0, answered).map((it, i) => ({ itemId: it.id, value: [...(picks[i] ?? [])].sort((a, b) => a - b), ms: times.current[i] ?? 0 }));
+      const answers = task.items.slice(0, upTo).map((it, i) => ({ itemId: it.id, value: values[i] ?? emptyAnswer(task.kind), ms: times.current[i] ?? 0 }));
       setPhase("checking");
       try {
         show(await submitTask(await loadWorkerNode(), cfg, task, answers, abort.current.signal));
@@ -113,7 +123,7 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps -- cfg is derived from config
-    [task, at, picks, config],
+    [task, at, values, config],
   );
 
   const next = () => {
@@ -121,8 +131,20 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
     itemShown.current = Date.now();
     setAt(at + 1);
   };
-  const toggle = (i: number) =>
-    setPicks((p) => p.map((s, k) => (k === at ? new Set(s.has(i) ? [...s].filter((x) => x !== i) : [...s, i]) : s)));
+  const change = (v: ItemAnswer) => setValues((all) => all.map((x, k) => (k === at ? v : x)));
+  const value = values[at] ?? null;
+  const canGo = task ? answered(task.kind, value) : false;
+
+  /** Which kind the next task is; shown wherever a new task can start. */
+  const chooser = (
+    <div className="job-kinds" role="radiogroup" aria-label={t("task.kindLabel")}>
+      {KINDS.map((k) => (
+        <button key={k} type="button" role="radio" className="job-kind" aria-checked={kind === k} onClick={() => setKind(k)}>
+          {t(`task.kinds.${k}`)}
+        </button>
+      ))}
+    </div>
+  );
 
   const total = task?.items.length ?? config.pertimbangan_setiap_tugasan;
   const filled = phase === "paid" ? total : phase === "answering" ? at : 0;
@@ -138,7 +160,7 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
         <p className="job-state" role="status">
           {t(`task.state.${phase}`, { amount })}
         </p>
-        {task && phase !== "idle" && phase !== "locking" && (
+        {task && phase !== "idle" && phase !== "locking" && phase !== "practice" && (
           <p className="job-hash mono small" title={task.paymentHash}>
             <span className="quiet">{t("task.hash")} </span>
             {short(task.paymentHash)}
@@ -146,35 +168,42 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
         )}
       </div>
 
-      <ol className="job-cells" aria-label={t("task.progress", { done: filled, total })}>
-        {Array.from({ length: total }, (_, i) => (
-          <li key={i} className="job-cell" data-on={i < filled} />
-        ))}
-      </ol>
+      {phase !== "practice" && (
+        <ol className="job-cells" aria-label={t("task.progress", { done: filled, total })}>
+          {Array.from({ length: total }, (_, i) => (
+            <li key={i} className="job-cell" data-on={i < filled} />
+          ))}
+        </ol>
+      )}
 
       {phase === "idle" && (
         <div className="job-body">
           <p>{t("task.intro", { amount, total, min: config.had_masa_tugasan_s / 60 })}</p>
+          {chooser}
           <button type="button" className="btn btn-primary" onClick={() => void start()}>
             {t("task.start")}
           </button>
         </div>
       )}
 
-      {phase === "answering" && item && (
+      {phase === "practice" && (
+        <PracticePanel kind={kind} need={config.kuiz.ambang_lulus} onPassed={() => void start(kind)} onClose={() => setPhase("idle")} />
+      )}
+
+      {phase === "answering" && item && task && (
         <div className="job-body">
           <div className="job-meta small">
             <span>{t("task.count", { n: at + 1, total })}</span>
             <span className="mono quiet">{t("task.left", { m: Math.floor(left / 60), s: String(left % 60).padStart(2, "0") })}</span>
           </div>
-          <TaskItemView item={item} picked={picks[at] ?? new Set()} onToggle={toggle} />
+          <TaskItemView kind={task.kind} content={item.content} value={value} onChange={change} />
           <div className="job-actions">
             {at < total - 1 ? (
-              <button type="button" className="btn btn-primary" onClick={next}>
+              <button type="button" className="btn btn-primary" disabled={!canGo} onClick={next}>
                 {t("task.next")}
               </button>
             ) : (
-              <button type="button" className="btn btn-primary" onClick={() => void send(total)}>
+              <button type="button" className="btn btn-primary" disabled={!canGo} onClick={() => void send(total)}>
                 {t("task.send")}
               </button>
             )}
@@ -194,6 +223,7 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
             {t("task.paid")}
           </p>
           <p>{ms === null ? t("task.paidBody", { amount }) : t("task.paidMs", { amount, ms })}</p>
+          {chooser}
           {/* The stamp is this state's accent; the next step stays outlined. */}
           <button type="button" className="btn btn-secondary" onClick={() => void start()}>
             {t("task.again")}
@@ -211,6 +241,7 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
             <span className="quiet">{t("task.reason")} </span>
             {t(`task.reasons.${REASONS.includes(task.reason ?? "") ? task.reason : "unknown"}`)}
           </p>
+          {chooser}
           <button type="button" className="btn btn-primary" onClick={() => void start()}>
             {t("task.again")}
           </button>

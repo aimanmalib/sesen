@@ -15,7 +15,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (...p) => JSON.parse(readFileSync(resolve(root, ...p), "utf8"));
 const config = readJson("config", "sesen.json");
 const quiz = readJson("config", "kuiz-kelayakan.json");
-const gold = new Map(readJson("config", "tugasan", "t2-rojak.json").emas.map((g) => [g.teks.split(/\s+/).join(" "), g.inggeris]));
+const t2 = readJson("config", "tugasan", "t2-rojak.json");
+// Gold and practice sentences with their English words; a new worker meets the four T2 practice items first.
+const gold = new Map([...t2.emas, ...t2.kuiz].map((g) => [g.teks.split(/\s+/).join(" "), g.inggeris]));
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : dflt;
@@ -97,11 +99,34 @@ async function passQuiz(p) {
   await begin.first().waitFor({ timeout: 60_000 });
 }
 
+/** Taps the English words of the sentence on screen, as the template marks them. */
+async function tapEnglish(p) {
+  const words = await p.locator(".job-word").allInnerTexts();
+  const english = gold.get(words.join(" ")) ?? [];
+  for (const [k, w] of words.entries()) if (english.includes(w)) await p.locator(".job-word").nth(k).click();
+}
+
+/** The T2 practice (four unpaid items) shows before a new worker's first paid task. */
+async function passPractice(p) {
+  const total = t2.kuiz.length;
+  for (let i = 0; i < total; i++) {
+    await tapEnglish(p);
+    await p.getByRole("button", { name: i < total - 1 ? /next item/i : /check my answers/i }).click();
+  }
+  mark("practice_passed");
+  await p.locator(".practice").getByRole("button", { name: /start a paid task/i }).click();
+}
+
 async function lockTask(p, button) {
   await p.getByRole("button", { name: button }).click();
   const locked = p.locator(".job-state", { hasText: /LOCKED FOR YOU/ });
   const stopped = p.locator(".job[data-phase=error]");
-  await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
+  const practice = p.locator(".job[data-phase=practice] .job-word");
+  await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 }), practice.first().waitFor({ timeout: 5 * 60_000 })]);
+  if (await practice.count()) {
+    await passPractice(p);
+    await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
+  }
   if (await stopped.count()) throw new Error(`task did not lock: ${await stopped.innerText()}`);
   const at = Date.now();
   await shot(p, button.source.includes("start") ? "locked" : "locked-2");
@@ -120,9 +145,7 @@ async function paidTask(p) {
   const { lockedAt, hash } = await lockTask(p, /start a paid task|do another task/i);
   const total = await p.locator(".job-cell").count();
   for (let i = 0; i < total; i++) {
-    const words = await p.locator(".job-word").allInnerTexts();
-    const english = gold.get(words.join(" ")) ?? [];
-    for (const [k, w] of words.entries()) if (english.includes(w)) await p.locator(".job-word").nth(k).click();
+    await tapEnglish(p);
     if (i < total - 1) await p.getByRole("button", { name: /next sentence/i }).click();
   }
   // The check refuses answers sent faster than the task minimum (config).

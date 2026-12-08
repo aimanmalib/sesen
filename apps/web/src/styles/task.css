@@ -159,3 +159,111 @@
     animation: none;
   }
 }
+
+/* Kind chooser: three pills; the chosen kind is filled with the soft accent. */
+.job-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u);
+}
+.job-kind {
+  min-height: var(--touch);
+  padding: 0 calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.job-kind[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* T1: the English source line, then the two Malay readings as stacked choices. */
+.job-source {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--track-display);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.job-choices {
+  display: grid;
+  gap: var(--u);
+  width: 100%;
+}
+.job-choice {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  min-height: calc(var(--touch) + 8px);
+  width: 100%;
+  padding: var(--u) calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.job-choice:hover,
+.job-kind:hover {
+  border-color: var(--ink-quiet);
+}
+.job-choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.job-choice-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 3.5);
+  height: calc(var(--u) * 3.5);
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  font-size: var(--fs-small);
+}
+.job-choice-same {
+  justify-content: center;
+  color: var(--ink-quiet);
+}
+.job-choice-same[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+/* T3: the customer's message as it would arrive in a chat, then the intents. */
+.job-message {
+  max-width: 34ch;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 4px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+.job-intents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u);
+}
+
+/* Practice: unpaid, so it wears no accent border; wrong items show as hollow cells with a cross-line. */
+.job-practice-title {
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+}
+.job-practice-score {
+  font-weight: 600;
+}
+.practice .job-cell[data-wrong="true"] {
+  border-color: var(--ink-quiet);
+  background: linear-gradient(to top right, transparent 46%, var(--ink-quiet) 46% 54%, transparent 54%);
+}

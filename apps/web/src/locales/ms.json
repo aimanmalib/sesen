@@ -203,7 +203,83 @@
       "expired": "Masa untuk tugasan ini tamat.",
       "lock_timeout": "Bayaran yang dikunci tidak sampai ke nod anda tepat pada masanya. Tiada apa bergerak. Cuba lagi.",
       "release_timeout": "Pelepasan mengambil masa lebih lama daripada biasa. Biarkan halaman terbuka, atau muat semula untuk menyelesaikannya.",
-      "unknown": "Sesuatu tidak kena dan tugasan terhenti. Cuba lagi."
+      "unknown": "Sesuatu tidak kena dan tugasan terhenti. Cuba lagi.",
+      "practice_required": "Jenis tugasan ini bermula dengan empat butir latihan."
+    },
+    "kindLabel": "Jenis tugasan",
+    "kinds": {
+      "T2": "Perkataan Inggeris",
+      "T1": "Terjemahan lebih baik",
+      "T3": "Niat pelanggan"
+    },
+    "t1": {
+      "ask": "Terjemahan Melayu mana lebih natural?",
+      "askGloss": "Which Malay translation reads more naturally?",
+      "same": "Kedua-duanya sama baik"
+    },
+    "t3": {
+      "ask": "Apa yang pelanggan ini mahu?",
+      "askGloss": "What does this customer want?",
+      "intents": {
+        "harga": "Tanya harga",
+        "aduan": "Aduan",
+        "tempahan": "Tempahan atau pesanan",
+        "sokongan": "Bantuan dengan servis",
+        "lain": "Lain-lain"
+      }
+    }
+  },
+  "practice": {
+    "title": "Latihan dahulu: {kind}",
+    "lead": "{total} butir tanpa bayaran menunjukkan cara jenis ini berfungsi. Betulkan {need} dan tugasan berbayar jenis ini dibuka.",
+    "error": "Butir latihan tidak dapat dimuat. Semak sambungan anda dan cuba lagi.",
+    "count": "Latihan {n} daripada {total}",
+    "next": "Butir seterusnya",
+    "send": "Semak jawapan saya",
+    "close": "Kembali ke tugasan",
+    "passed": "{score} daripada {total} betul. Tugasan berbayar jenis ini sudah dibuka.",
+    "failed": "{score} daripada {total} betul; anda perlu {need}. Lihat semula dan cuba lagi.",
+    "marks": "Keputusan latihan",
+    "right": "Butir {n} betul",
+    "wrong": "Butir {n} salah",
+    "start": "Mulakan tugasan berbayar",
+    "again": "Cuba latihan sekali lagi"
+  },
+  "wallet": {
+    "title": "Dompet anda",
+    "noChannel": "Belum ada saluran terbuka: lengkapkan persediaan untuk mendapatkannya.",
+    "closing": "Saluran anda sedang ditutup; baki pergi ke rantaian ke alamat yang anda beri.",
+    "balanceNote": "Dalam saluran anda dengan Sesen, seperti yang dilaporkan nod anda sendiri.",
+    "pending": "Tambah {amount} dikunci dalam tugasan.",
+    "remind": "Anda sudah dibayar. Muat turun fail pemulihan sekarang: tanpanya, mengosongkan pelayar ini menghilangkan kunci kepada wang ini.",
+    "backup": "Muat turun fail pemulihan",
+    "withdraw": "Keluarkan",
+    "backupNote": "Fail pemulihan menyimpan dua kunci anda dan sesi ini. Simpan secara peribadi. Ia memulihkan akaun dan alamat CKB anda pada peranti lain; wang yang masih dalam saluran terbuka memerlukan pelayar ini, jadi keluarkan dahulu sebelum bertukar.",
+    "address": "Alamat CKB testnet anda",
+    "addressHint": "Pengeluaran menutup saluran anda: {amount} pergi ke alamat ini di CKB testnet, ditolak yuran rangkaian yang kecil. Tugasan baharu selepas itu perlukan saluran baharu.",
+    "addressErrors": {
+      "not_bech32m": "Itu bukan alamat CKB. Salin semula dari dompet anda; ia bermula dengan ckt1.",
+      "wrong_network": "Alamat itu untuk rangkaian lain. Guna alamat CKB testnet (ckt1…).",
+      "not_full_format": "Guna format alamat penuh (bermula dengan ckt1q). Alamat pendek lama tidak diterima.",
+      "bad_length": "Alamat itu terpotong. Salin keseluruhan alamat."
+    },
+    "withdrawGo": "Tutup saluran dan keluarkan",
+    "notices": {
+      "backupDone": "Fail pemulihan disimpan dalam muat turun anda.",
+      "noKeys": "Pelayar ini belum ada kunci dompet. Lengkapkan persediaan dahulu.",
+      "failed": "Itu tidak berjaya. Semak sambungan anda dan cuba lagi.",
+      "withdrawStarted": "Pengeluaran bermula. Nod anda meminta saluran ditutup; baki sampai di rantaian sebaik transaksi penutupan masuk ke dalam blok."
+    },
+    "history": "Bayaran ({count})",
+    "empty": "Belum ada bayaran. Setiap tugasan berbayar dipapar di sini dengan hash bayarannya."
+  },
+  "restore": {
+    "open": "Pulihkan dari fail pemulihan",
+    "errors": {
+      "not_json": "Fail itu tidak dapat dibaca. Pilih fail pemulihan .json yang Sesen beri.",
+      "not_recovery": "Itu bukan fail pemulihan Sesen.",
+      "wrong_network": "Fail pemulihan itu untuk rangkaian lain.",
+      "bad_key": "Kunci dalam fail itu rosak. Guna salinan lain."
     }
   }
 }

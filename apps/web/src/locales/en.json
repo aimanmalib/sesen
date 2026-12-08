@@ -203,7 +203,83 @@
       "expired": "The time for this task ran out.",
       "lock_timeout": "The locked pay did not reach your node in time. Nothing moved. Try again.",
       "release_timeout": "The release is taking longer than usual. Keep the page open, or reload it to finish.",
-      "unknown": "Something went wrong and the task stopped. Try again."
+      "unknown": "Something went wrong and the task stopped. Try again.",
+      "practice_required": "This kind of task starts with four practice items."
+    },
+    "kindLabel": "Kind of task",
+    "kinds": {
+      "T2": "English words",
+      "T1": "Better translation",
+      "T3": "Customer intent"
+    },
+    "t1": {
+      "ask": "Terjemahan Melayu mana lebih natural?",
+      "askGloss": "Which Malay translation reads more naturally?",
+      "same": "Both read equally well"
+    },
+    "t3": {
+      "ask": "Apa yang pelanggan ini mahu?",
+      "askGloss": "What does this customer want?",
+      "intents": {
+        "harga": "Asking a price",
+        "aduan": "Complaint",
+        "tempahan": "Booking or order",
+        "sokongan": "Help with a service",
+        "lain": "Something else"
+      }
+    }
+  },
+  "practice": {
+    "title": "Practice first: {kind}",
+    "lead": "{total} unpaid items show how this kind works. Get {need} right and paid tasks of this kind open.",
+    "error": "The practice items could not load. Check your connection and try again.",
+    "count": "Practice {n} of {total}",
+    "next": "Next item",
+    "send": "Check my answers",
+    "close": "Back to tasks",
+    "passed": "{score} of {total} right. Paid tasks of this kind are open.",
+    "failed": "{score} of {total} right; you need {need}. Look again and retry.",
+    "marks": "Practice results",
+    "right": "Item {n} right",
+    "wrong": "Item {n} wrong",
+    "start": "Start a paid task",
+    "again": "Try the practice again"
+  },
+  "wallet": {
+    "title": "Your wallet",
+    "noChannel": "No open channel yet: finish setup to get one.",
+    "closing": "Your channel is closing; the balance goes on-chain to the address you gave.",
+    "balanceNote": "In your channel with Sesen, as your own node reports it.",
+    "pending": "Plus {amount} locked in a task.",
+    "remind": "You have been paid. Download your recovery file now: without it, clearing this browser loses the keys to this money.",
+    "backup": "Download recovery file",
+    "withdraw": "Withdraw",
+    "backupNote": "The recovery file holds your two keys and this session. Keep it private. It brings back your account and your CKB address on another device; money still inside an open channel needs this browser, so withdraw before you switch.",
+    "address": "Your CKB testnet address",
+    "addressHint": "Withdraw closes your channel: {amount} goes to this address on CKB testnet, less a small network fee. New tasks then need a new channel.",
+    "addressErrors": {
+      "not_bech32m": "That is not a CKB address. Copy it again from your wallet; it starts with ckt1.",
+      "wrong_network": "That address is for another network. Use a CKB testnet address (ckt1…).",
+      "not_full_format": "Use the full address format (starts with ckt1q). Older short addresses are not accepted.",
+      "bad_length": "That address is cut short. Copy the whole address."
+    },
+    "withdrawGo": "Close channel and withdraw",
+    "notices": {
+      "backupDone": "Recovery file saved to your downloads.",
+      "noKeys": "This browser has no wallet keys yet. Finish setup first.",
+      "failed": "That did not go through. Check your connection and try again.",
+      "withdrawStarted": "Withdrawal started. Your node asked to close the channel; the balance arrives on-chain once the closing transaction is in a block."
+    },
+    "history": "Payments ({count})",
+    "empty": "No payments yet. Every paid task appears here with its payment hash."
+  },
+  "restore": {
+    "open": "Restore from a recovery file",
+    "errors": {
+      "not_json": "That file could not be read. Choose the .json recovery file Sesen gave you.",
+      "not_recovery": "That is not a Sesen recovery file.",
+      "wrong_network": "That recovery file is for another network.",
+      "bad_key": "The keys in that file are damaged. Use another copy."
     }
   }
 }

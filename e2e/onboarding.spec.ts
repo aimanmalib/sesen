@@ -35,6 +35,7 @@ async function stubApi(page: Page, opts: { invite?: "ok" | "bad" } = {}) {
     return json(route, 200, { status: seedPolls >= 2 ? "confirmed" : "sent", txHash: SEED_TX, amountCkb: 1, address: "ckt1q" });
   });
   await page.route("**/api/workers/me/channel", (route) => json(route, 200, { ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }));
+  await page.route("**/api/workers/me/payments", (route) => json(route, 200, { payments: [], count: 0, totalShannons: 0 }));
   await page.route("**/api/workers/me/quiz", async (route) => {
     const { answers } = route.request().postDataJSON() as { answers: Record<string, number> };
     const correct = Object.values(answers).filter((v) => v === 0).length;

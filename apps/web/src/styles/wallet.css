@@ -1,0 +1,89 @@
+/* The worker's wallet (/work, under the task card). Tokens only; see docs/DESIGN.md "Wallet". */
+.wallet {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  justify-items: start;
+  width: 100%;
+  min-width: 0;
+  padding-top: calc(var(--u) * 3);
+  border-top: 1px solid var(--rule);
+}
+.wallet-head {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  min-width: 0;
+}
+.wallet-balance {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.wallet-remind,
+.wallet-notice {
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+}
+.wallet-notice {
+  border-color: var(--rule);
+  background: var(--surface);
+}
+.wallet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 1.5);
+}
+.wallet-withdraw {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  justify-items: start;
+  width: 100%;
+  min-width: 0;
+}
+.wallet-sub {
+  margin-top: var(--u);
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.wallet-list {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wallet-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 0.5) calc(var(--u) * 2);
+  padding-block: calc(var(--u) * 1.5);
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.wallet-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-hash {
+  margin-inline-start: auto;
+  overflow-wrap: anywhere;
+}
+.restore {
+  display: grid;
+  gap: var(--u);
+  justify-items: start;
+}
+.restore-pick {
+  display: inline-flex;
+  align-items: center;
+}
+.restore-pick:has(:focus-visible) {
+  outline: var(--ring) solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}

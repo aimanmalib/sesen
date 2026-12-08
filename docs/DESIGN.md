@@ -43,6 +43,24 @@ The ask is Malay with the English gloss quiet beside it. One accent button (next
 card's one authored moment (scale and opacity, once): accent-filled "PAID" with the settle time in ms, or an
 outlined "Nothing moved" with the reason.
 
+## Task kinds and practice (`/work`)
+
+Above the start button sits a row of three pills for the kind of the next task (English words, better translation,
+customer intent); the chosen pill takes the soft accent. T1 shows the English line large, then the two Malay
+readings as full-width stacked choices, each led by a small outlined letter in mono, and a quieter "both read
+equally well" choice under them. T3 shows the customer's message as a chat bubble (one tight corner), then the
+five intents as pills. A choice is needed before next/send. Practice is the same card without the accent border
+or the lock line: a heavy title, four items, then the score and a row of cells, hollow with a cross-line for a
+wrong item.
+
+## Wallet (`/work`, under the task card)
+
+Separated from the card by a rule, not another card. The balance in heavy display type with tabular figures, the
+node's own figure; one quiet line under it. After the first payment and before a backup, a soft-accent note asks
+for the recovery file and the download button becomes the one accent button; otherwise both actions are outlined.
+Withdraw opens an inline form (address field, the amount in the hint, one accent button). History is a plain list
+of rows: amount, kind, time, short hash in mono at the end.
+
 ## Tokens
 
 All colour, font and size values live in `apps/web/src/styles/tokens.css`; no other file may hold a colour

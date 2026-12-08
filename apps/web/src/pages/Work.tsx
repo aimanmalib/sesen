@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { EligibilityQuiz } from "../components/EligibilityQuiz";
 import { SetupPanel } from "../components/SetupPanel";
+import { RestoreLink } from "../components/RestoreLink";
 import { TaskPanel } from "../components/TaskPanel";
+import { WalletPanel } from "../components/WalletPanel";
 import { api, ApiError, clearSession } from "../lib/api";
 import { usePublicConfig, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
@@ -32,6 +34,7 @@ export function Work() {
   const [progress, setProgress] = useState<Progress>(initialProgress);
   const [formError, setFormError] = useState<string | null>(null);
   const [quizPassed, setQuizPassed] = useState<boolean | null>(hasSession() ? null : false);
+  const [settled, setSettled] = useState(0);
   const who = useRef<Registration | null>(null);
   const abort = useRef<AbortController | null>(null);
 
@@ -119,6 +122,7 @@ export function Work() {
             {t("work.start")}
           </button>
           <p className="quiet small">{t("work.keys")}</p>
+          {config && <RestoreLink network={config.rangkaian} />}
         </form>
       )}
 
@@ -128,7 +132,8 @@ export function Work() {
           {progress.steps.ready === "done" && (
             <section className="ready" aria-labelledby="ready-title">
               <h2 id="ready-title">{t("ready.title")}</h2>
-              {quizPassed ? <TaskPanel config={config} /> : <p>{t("ready.quizFirst")}</p>}
+              {quizPassed ? <TaskPanel config={config} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
+              <WalletPanel config={config} refresh={settled} />
             </section>
           )}
           {quizPassed !== null && (
