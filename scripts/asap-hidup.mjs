@@ -31,19 +31,27 @@ const mark = (step, extra = {}) => {
   console.log(JSON.stringify(row));
 };
 
-const browser = await (engine === "webkit" ? webkit : chromium).launch();
-const context = await browser.newContext(engine === "webkit" ? devices["iPhone 13"] : { viewport: { width: 1440, height: 900 } });
-const page = await context.newPage();
+// --profile <dir> keeps the browser profile (node keys, session) so a later run resumes the same worker without a
+// new seed; omit it for the fresh-browser run the PRD asks for. Keep the folder git-ignored (state/).
+const profile = arg("--profile", "");
+const kind = engine === "webkit" ? webkit : chromium;
+const opts = engine === "webkit" ? devices["iPhone 13"] : { viewport: { width: 1440, height: 900 } };
+const context = profile ? await kind.launchPersistentContext(profile, opts) : await (await kind.launch()).newContext(opts);
+const browser = { close: () => context.close() };
+const page = context.pages()[0] ?? (await context.newPage());
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 let rc = 1;
 try {
   await page.goto(`${url}/work`);
-  await page.getByRole("button", { name: /start setup/i }).waitFor();
-  await page.getByLabel(/short name/i).fill(`smoke-${t0.toString(36)}`);
-  if (await page.getByLabel(/invite code/i).count()) await page.getByLabel(/invite code/i).fill(invite);
-  await page.getByRole("button", { name: /start setup/i }).click();
-  mark("started", { cross_origin_isolated: await page.evaluate(() => globalThis.crossOriginIsolated) });
+  const form = page.getByRole("button", { name: /start setup/i });
+  await Promise.race([form.waitFor(), page.locator(".setup-step").first().waitFor()]);
+  if (await form.count()) {
+    await page.getByLabel(/short name/i).fill(`smoke-${t0.toString(36)}`);
+    if (await page.getByLabel(/invite code/i).count()) await page.getByLabel(/invite code/i).fill(invite);
+    await form.click();
+  }
+  mark(profile ? "started_or_resumed" : "started", { cross_origin_isolated: await page.evaluate(() => globalThis.crossOriginIsolated) });
   for (const id of ["node", "seed", "channel", "ready"]) {
     const done = page.locator(`.setup-step[data-step="${id}"][data-state="done"]`);
     const failed = page.locator(".setup-error");
@@ -77,10 +85,13 @@ try {
 process.exit(rc);
 
 async function passQuiz(p) {
-  if (await p.getByRole("button", { name: /start a paid task/i }).count()) return;
+  const begin = p.getByRole("button", { name: /start a paid task|do another task/i });
+  // A resumed worker passed before; give the page a moment to show the task card instead of the quiz.
+  await Promise.race([begin.first().waitFor({ timeout: 15_000 }), p.locator(".quiz-opt").first().waitFor({ timeout: 15_000 })]).catch(() => undefined);
+  if (await begin.count()) return;
   for (const q of quiz.soalan) await p.locator(".quiz-opt", { has: p.locator(`input[name="${q.id}"]`) }).nth(q.jawapan).click();
   await p.getByRole("button", { name: /check my answers/i }).click();
-  await p.getByRole("button", { name: /start a paid task/i }).waitFor({ timeout: 60_000 });
+  await begin.first().waitFor({ timeout: 60_000 });
 }
 
 async function lockTask(p, button) {
@@ -101,7 +112,7 @@ async function outcome(p) {
 }
 
 async function paidTask(p) {
-  const { lockedAt, hash } = await lockTask(p, /start a paid task/i);
+  const { lockedAt, hash } = await lockTask(p, /start a paid task|do another task/i);
   const total = await p.locator(".job-cell").count();
   for (let i = 0; i < total; i++) {
     const words = await p.locator(".job-word").allInnerTexts();
