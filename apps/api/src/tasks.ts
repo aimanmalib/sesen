@@ -3,7 +3,7 @@ import { checkTask } from "./check.js";
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import { logEvent } from "./events.js";
-import type { FiberAdapter } from "./fiber.js";
+import type { FiberAdapter, PaymentStatus } from "./fiber.js";
 import { account, balance, post, transfer } from "./ledger.js";
 import { pickTask } from "./task-pick.js";
 import { assertTransition, type TaskState } from "./task-state.js";
@@ -148,21 +148,28 @@ export class TaskService {
       throw new TaskError("invoice_mismatch", "invoice does not match this task (amount, hash, payee or currency)");
     }
     const requesterId = this.requesterOf(t.batch_id);
-    if (balance(this.db, account.requester(requesterId)) < t.amount + t.fee) {
-      throw new TaskError("insufficient_funds", "the requester's balance cannot cover this task");
+    this.reserve(t, requesterId, invoice);
+    let sent: { status: PaymentStatus };
+    try {
+      sent = await this.fiber.sendPayment(invoice);
+    } catch (err) {
+      // The node may or may not have taken the payment; release only when it says it has none (or it failed).
+      const known = await this.fiber.getPayment(t.payment_hash).catch(() => undefined);
+      if (known === null || known?.status === "Failed") this.release(t, requesterId, "send_error");
+      throw err;
     }
-    const sent = await this.fiber.sendPayment(invoice);
     if (sent.status !== "Inflight" && sent.status !== "Success") {
+      this.release(t, requesterId, sent.status);
       throw new TaskError("payment_not_accepted", `platform node reported ${sent.status}`);
     }
     const at = this.now();
     this.db.transaction(() => {
-      // Funds are now held in flight on the channel; the ledger records that whatever the task state became meanwhile.
-      transfer(this.db, "task.lock", `task:${taskId}`, account.requester(requesterId), account.lock(taskId), t.amount + t.fee, at);
+      // Funds were reserved before the payment; the task may have expired or been left meanwhile, and reconcile
+      // returns the reservation once the node reports the payment Failed.
       const cur = this.row(taskId, workerId);
       if (cur.status === "requested") {
         assertTransition("requested", "locked");
-        this.db.prepare("update tasks set status = 'locked', locked_at = ?, invoice = ? where id = ?").run(at, invoice, taskId);
+        this.db.prepare("update tasks set status = 'locked', locked_at = ? where id = ?").run(at, taskId);
       }
       logEvent(this.db, "task.locked", `task:${taskId}`, at, { status: sent.status });
     })();
@@ -258,6 +265,37 @@ export class TaskService {
 
   get(workerId: number, taskId: number): TaskView {
     return this.view(this.row(taskId, workerId));
+  }
+
+  /**
+   * Claims the task for one payment and moves pay + fee from the requester into the task's lock, atomically and
+   * before any call to the node. A second invoice for the same task, or a task the requester can no longer cover,
+   * is refused here, so concurrent requests can never lock the same task twice or spend the same balance twice.
+   */
+  private reserve(t: TaskRow, requesterId: number, invoice: string): void {
+    const at = this.now();
+    this.db.transaction(() => {
+      const claimed = this.db
+        .prepare("update tasks set invoice = ? where id = ? and status = 'requested' and invoice is null")
+        .run(invoice, t.id).changes;
+      if (claimed !== 1) throw new TaskError("wrong_state", "this task already has an invoice being paid");
+      if (balance(this.db, account.lock(t.id)) !== 0) throw new TaskError("wrong_state", "this task already holds locked funds");
+      if (balance(this.db, account.requester(requesterId)) < t.amount + t.fee) {
+        throw new TaskError("insufficient_funds", "the requester's balance cannot cover this task");
+      }
+      transfer(this.db, "task.lock", `task:${t.id}`, account.requester(requesterId), account.lock(t.id), t.amount + t.fee, at);
+    })();
+  }
+
+  /** Undoes reserve() when the node refused the payment: funds go back and the task may take a new invoice. */
+  private release(t: TaskRow, requesterId: number, why: string): void {
+    const at = this.now();
+    this.db.transaction(() => {
+      const held = balance(this.db, account.lock(t.id));
+      if (held !== 0) transfer(this.db, "task.unreserve", `task:${t.id}`, account.lock(t.id), account.requester(requesterId), held, at);
+      this.db.prepare("update tasks set invoice = null where id = ? and status = 'requested'").run(t.id);
+      logEvent(this.db, "task.unreserved", `task:${t.id}`, at, { why });
+    })();
   }
 
   private move(t: TaskRow, to: TaskState, at: number, reason: string | null = null): void {

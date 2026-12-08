@@ -13,7 +13,7 @@ export interface PickedBatch {
 
 /**
  * Chooses the items for one task: one hidden gold item plus (size - 1) ordinary items from the first running batch
- * whose requester can cover pay + fee. Ordinary items the worker has seen are skipped, and an item is not handed out
+ * whose requester can cover pay + fee on top of what its other unreserved tasks already promise. Ordinary items the worker has seen are skipped, and an item is not handed out
  * again once `redundancy` tasks that are active or passed include it. `randomInt(n)` places the gold item.
  */
 export function pickTask(
@@ -42,9 +42,15 @@ export function pickTask(
              (select count(*) from task_items ti where ti.item_id = i.id), i.id
     limit 1`);
 
+  // Tasks handed out but not yet reserved still promise pay + fee; count them against the balance.
+  const promised = db.prepare(`
+    select coalesce(sum(t.amount + t.fee), 0) as p from tasks t join batches b on b.id = t.batch_id
+    where b.requester_id = ? and t.status = 'requested' and t.invoice is null`);
+
   for (const b of batches) {
     const fee = feeFor(b.pay, feePercent);
-    if (balance(db, account.requester(b.requester_id)) < b.pay + fee) continue;
+    const open = (promised.get(b.requester_id) as { p: number }).p;
+    if (balance(db, account.requester(b.requester_id)) - open < b.pay + fee) continue;
     const rows = ordinary.all(b.id, workerId, b.redundancy, size - 1) as { id: number }[];
     const g = gold.get(b.id, workerId) as { id: number } | undefined;
     if (rows.length < size - 1 || !g) continue;

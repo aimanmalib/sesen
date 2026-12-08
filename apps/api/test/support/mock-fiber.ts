@@ -16,6 +16,8 @@ export class MockFiber implements FiberAdapter {
   readonly payments = new Map<string, PaymentStatus>();
   /** Set to make the next sendPayment report this status instead of Inflight. */
   nextSendStatus: PaymentStatus | null = null;
+  /** Milliseconds sendPayment waits before answering, like a real node routing a payment. */
+  sendDelayMs = 0;
 
   newInvoice(p: { amount: number; paymentHash: string; payeePubkey: string; currency?: string }): string {
     const inv: Inv = { amount: p.amount, paymentHash: p.paymentHash, payeePubkey: p.payeePubkey, currency: p.currency ?? "Fibt", state: "Open" };
@@ -50,6 +52,7 @@ export class MockFiber implements FiberAdapter {
 
   async sendPayment(invoice: string): Promise<{ status: PaymentStatus }> {
     const { paymentHash } = await this.parseInvoice(invoice);
+    if (this.sendDelayMs > 0) await new Promise((r) => setTimeout(r, this.sendDelayMs));
     const inv = this.invoices.get(paymentHash) as Inv;
     const status = this.nextSendStatus ?? "Inflight";
     this.nextSendStatus = null;

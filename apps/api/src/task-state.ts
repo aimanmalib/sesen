@@ -5,6 +5,10 @@
  *   requested | locked ──worker leaves or cancels──▶ abandoned
  *   requested | locked ──deadline passes──▶ expired
  *
+ * Before the platform node is asked to pay, the task is claimed (its invoice column set while still `requested`) and
+ * pay + fee move into the task's lock in the same DB transaction; a refused payment undoes both. A task therefore
+ * takes at most one paid invoice and a requester's balance is never spent twice, however requests interleave.
+ *
  * `passed`, `failed`, `abandoned` and `expired` are final. Money follows the chain, not the state: the ledger moves
  * locked funds only when the platform node reports the payment as Success (paid) or Failed (refunded).
  */
