@@ -10,9 +10,10 @@ check fails, the lock is cancelled and nothing moves.
 Built for **Show Me the Use Case: Fiber Network Product Hackathon** (Nervos Network, December 2026). Built
 during the event: the first commit is `7911ac1` (2026-12-07, an empty repository).
 
-> Status: early build. The landing page, the bilingual interface (Malay and English) and the server that will
-> host the worker app are in place. The Fiber node, worker onboarding and paid tasks are not built yet. The
-> table "What is real in this build" on the landing page is updated with every release.
+> Status: early build. Live at https://sesen.sasateguh.com (CKB testnet). The landing page, the bilingual interface
+> (Malay and English), the server and the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
+> `wss://sesen-node.sasateguh.com`) are running. Worker onboarding and paid tasks are not built yet. The table
+> "What is real in this build" on the landing page is updated with every release.
 
 ## Run it yourself
 
@@ -25,6 +26,12 @@ npm start            # http://localhost:8787
 ```
 
 Development: `npm run dev -w apps/web` (port 5173, proxies `/api` to a server started with `npm start`).
+
+## Hosting
+
+`deploy/deploy.sh` builds both images from the committed tree, checks the new app image before the swap, and rolls
+back on a failed public check (`--rollback`, `--status`). Containers, network layout, keys and rollback:
+[`docs/decisions/0003-hosting.md`](docs/decisions/0003-hosting.md). Measurements: [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md).
 
 ## Tests
 
