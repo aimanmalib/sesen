@@ -5,20 +5,26 @@ export interface PublicConfig {
   mod: string;
   aset: string;
   rangkaian: string;
+  // Switches
+  gerbang_jemputan: boolean;
+  pelancaran_awam: boolean;
+  jeda: boolean;
+  // Tasks
   bayaran_tugasan_ckb: number;
   pertimbangan_setiap_tugasan: number;
   had_masa_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
+  tugasan: { semak_ms: number; sabar_s: number };
+  // Wallet and the platform node
   benih_ckb: number;
   dana_pekerja_ckb: number;
-  nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
+  /** Withdraw (channel close) fee rate, shannons per 1000 bytes. */
+  pengeluaran_kadar_yuran: number;
   onboarding: { semak_ms: number; sabar_s: number };
-  tugasan: { semak_ms: number; sabar_s: number };
+  nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   ckb_rpc_url: string;
   penjelajah_tx_url: string;
-  gerbang_jemputan: boolean;
-  pelancaran_awam: boolean;
-  jeda: boolean;
+  penjelajah_alamat_url: string;
 }
 
 let cached: Promise<PublicConfig | null> | null = null;

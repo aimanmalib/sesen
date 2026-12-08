@@ -13,6 +13,8 @@ interface RawChannel {
   channel_outpoint?: string | null;
   pubkey: string;
   state: { state_name: string };
+  local_balance?: string;
+  received_tlc_balance?: string;
 }
 
 /** The real node: fiber-js 0.10.1 (WASM) with the same settings the P0 spike measured on testnet (ADR 0002, 0004). */
@@ -36,6 +38,12 @@ export function createWorkerNode(): WorkerNode {
     const l = info.default_funding_lock_script;
     return { pubkey: bare(info.pubkey), fundingLock: { codeHash: l.code_hash, hashType: l.hash_type, args: l.args } };
   };
+  /** The live channel with a peer: the ready one first, else any not yet closed. */
+  const channel = async (pubkey: string): Promise<RawChannel | undefined> => {
+    const r = (await fiber.listChannels({ pubkey: bare(pubkey) } as never)) as unknown as { channels: RawChannel[] };
+    const list = r.channels.filter((c) => bare(c.pubkey) === bare(pubkey) && c.state.state_name !== "Closed");
+    return list.find((x) => x.state.state_name === "ChannelReady") ?? list[0];
+  };
   return {
     /** Starts once per page; a retry after a failed start tries again. */
     start(ckbRpcUrl) {
@@ -53,9 +61,7 @@ export function createWorkerNode(): WorkerNode {
       return r.peers.some((p) => bare(p.pubkey) === bare(pubkey));
     },
     async channelWith(pubkey): Promise<NodeChannel | null> {
-      const r = (await fiber.listChannels({ pubkey: bare(pubkey) } as never)) as unknown as { channels: RawChannel[] };
-      const list = r.channels.filter((c) => bare(c.pubkey) === bare(pubkey) && c.state.state_name !== "Closed");
-      const c = list.find((x) => x.state.state_name === "ChannelReady") ?? list[0];
+      const c = await channel(pubkey);
       if (!c) return null;
       return { channelId: c.channel_id, state: c.state.state_name, fundingTxHash: c.channel_outpoint ? c.channel_outpoint.slice(0, 66) : null };
     },
@@ -89,6 +95,21 @@ export function createWorkerNode(): WorkerNode {
     },
     async cancel(paymentHash) {
       await fiber.cancelInvoice({ payment_hash: paymentHash } as never);
+    },
+    async balance(pubkey) {
+      const c = await channel(pubkey);
+      if (!c) return null;
+      return {
+        channelId: c.channel_id,
+        state: c.state.state_name,
+        localShannons: BigInt(c.local_balance ?? "0x0"),
+        pendingShannons: BigInt(c.received_tlc_balance ?? "0x0"),
+      };
+    },
+    async withdraw(pubkey, closeScript, feeRate) {
+      const c = await channel(pubkey);
+      if (!c) throw new Error("no_channel");
+      await fiber.shutdownChannel({ channel_id: c.channel_id, close_script: closeScript, fee_rate: hex(BigInt(feeRate)) } as never);
     },
   };
 }

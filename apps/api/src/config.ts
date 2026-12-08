@@ -33,6 +33,8 @@ export interface SesenConfig {
   kredit_demo_ckb: number;
   kredit_demo_had_sejam: number;
   kelompok_butir_maks: number;
+  /** Fee rate the worker's node offers when it closes its channel to withdraw (shannons per 1000 bytes). */
+  pengeluaran_kadar_yuran: number;
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   /** Onboarding in the browser: how often it polls and how long it waits for the seed and the channel. */
   onboarding: { semak_ms: number; sabar_s: number };
@@ -114,6 +116,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     kredit_demo_ckb: num(raw, "kredit_demo_ckb", ""),
     kredit_demo_had_sejam: num(raw, "kredit_demo_had_sejam", ""),
     kelompok_butir_maks: num(raw, "kelompok_butir_maks", "", 1),
+    pengeluaran_kadar_yuran: num(raw, "pengeluaran_kadar_yuran", "", 1000),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
     onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
     tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10) },
@@ -163,6 +166,7 @@ export function publicConfig(c: SesenConfig) {
     kuiz: c.kuiz,
     benih_ckb: c.benih_ckb,
     dana_pekerja_ckb: c.dana_pekerja_ckb,
+    pengeluaran_kadar_yuran: c.pengeluaran_kadar_yuran,
     nod: c.nod,
     onboarding: c.onboarding,
     tugasan: c.tugasan,

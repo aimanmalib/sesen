@@ -9,7 +9,7 @@ const C = { pollMs: 1, patienceMs: 200, expirySeconds: 300 };
 
 function view(over: Partial<TaskView>): TaskView {
   return {
-    id: 7, template: "t2", status: "locked", held: true, paymentHash: HASH, amount: 2e8, expiresAt: 0,
+    id: 7, template: "t2", kind: "T2", status: "locked", held: true, paymentHash: HASH, amount: 2e8, expiresAt: 0,
     lockedAt: 1, decidedAt: null, paidAt: null, refundedAt: null, reason: null, items: [], ...over,
   };
 }
@@ -22,6 +22,7 @@ function node(status: string | null) {
     invoiceStatus: async () => s,
     settle: async (_h, pre) => void (calls.push(`settle ${pre.slice(0, 6)}`), (s = "Paid")),
     cancel: async () => void (calls.push("cancel"), (s = "Cancelled")),
+    balance: vi.fn(), withdraw: vi.fn(),
   };
   return { n, calls };
 }

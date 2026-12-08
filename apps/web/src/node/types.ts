@@ -13,6 +13,22 @@ export interface NodeChannel {
   fundingTxHash: string | null;
 }
 
+/** The worker's side of the channel with the platform, as the node reports it (PRD 3.1 step 4). */
+export interface ChannelBalance {
+  channelId: string;
+  state: string;
+  /** What the worker can withdraw now, in shannons. */
+  localShannons: bigint;
+  /** Shannons held in a task lock that is not settled yet. */
+  pendingShannons: bigint;
+}
+
+export interface CloseScript {
+  code_hash: string;
+  hash_type: string;
+  args: string;
+}
+
 export interface WorkerNode {
   /** Starts the node with the keys kept on this device (made on the first visit). */
   start(ckbRpcUrl: string): Promise<{ pubkey: string; fundingLock: FundingLock }>;
@@ -31,4 +47,8 @@ export interface WorkerNode {
   settle(paymentHash: string, preimage: string): Promise<void>;
   /** Releases a received payment back to the platform; nothing moves. */
   cancel(paymentHash: string): Promise<void>;
+  /** Balance of the open (or closing) channel with this peer; null when there is none. */
+  balance(pubkey: string): Promise<ChannelBalance | null>;
+  /** Closes the channel cooperatively; the worker's balance goes on-chain to `closeScript`. */
+  withdraw(pubkey: string, closeScript: CloseScript, feeRateShannonsPerKb: number): Promise<void>;
 }

@@ -6,6 +6,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
+    /** The error body, for errors that carry detail (practice_required names its kind). */
+    readonly data: Record<string, unknown> = {},
   ) {
     super(code);
   }
@@ -42,6 +44,6 @@ export async function api<T>(method: "GET" | "POST", path: string, body?: unknow
   if (token) headers.authorization = `Bearer ${token}`;
   const res = await fetch(path, { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
   const data = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) throw new ApiError(res.status, data.error ?? "unknown");
+  if (!res.ok) throw new ApiError(res.status, data.error ?? "unknown", data as Record<string, unknown>);
   return data;
 }

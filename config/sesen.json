@@ -24,6 +24,7 @@
   "kredit_demo_ckb": 500,
   "kredit_demo_had_sejam": 5,
   "kelompok_butir_maks": 500,
+  "pengeluaran_kadar_yuran": 1000,
   "nod": {
     "pubkey": "02b5db00683dd78bbf19c00b70d68012fbaf21c67384bfb781a133e2795545647e",
     "alamat_wss": "/dns4/sesen-node.sasateguh.com/tcp/443/wss/p2p/QmSYqaHsR7LZPEP5KyBL4KDtmUFX2BPLmHUcH3AwrbzK21",

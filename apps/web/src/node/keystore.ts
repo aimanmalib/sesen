@@ -1,6 +1,6 @@
 /**
  * Keys of the worker's node, kept in this browser's IndexedDB and nowhere else (PRD 5.1). Made once with fiber-js
- * randomSecretKey; a later recovery file (B4) exports them. Nothing here is sent to the server.
+ * randomSecretKey; the recovery file (lib/recovery.ts) exports and restores them. Nothing here is sent to the server.
  */
 const DB = "sesen-wallet";
 const STORE = "keys";
@@ -37,9 +37,20 @@ function run<T>(mode: IDBTransactionMode, op: (s: IDBObjectStore) => IDBRequest)
 
 /** The device's node keys, made with `make` on the first call and returned unchanged after that. */
 export async function loadOrCreateKeys(make: () => NodeKeys): Promise<NodeKeys> {
-  const found = await run<NodeKeys | undefined>("readonly", (s) => s.get(ID));
-  if (found?.fiberKey && found.ckbKey) return found;
+  const found = await readKeys();
+  if (found) return found;
   const keys = make();
   await run("readwrite", (s) => s.put(keys, ID));
   return keys;
+}
+
+/** The keys on this device, or null before the first start. */
+export async function readKeys(): Promise<NodeKeys | null> {
+  const found = await run<NodeKeys | undefined>("readonly", (s) => s.get(ID));
+  return found?.fiberKey && found.ckbKey ? found : null;
+}
+
+/** Puts restored keys in place; the node must not have started on this page yet. */
+export async function saveKeys(keys: NodeKeys): Promise<void> {
+  await run("readwrite", (s) => s.put(keys, ID));
 }
