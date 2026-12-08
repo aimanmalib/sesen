@@ -63,7 +63,9 @@ describe("http surface", () => {
     expect(health.json()).toMatchObject({ ok: true, rangkaian: "testnet" });
     const cfg = (await app.inject({ url: "/api/config" })).json() as Record<string, unknown>;
     expect(Object.keys(cfg)).not.toContain("benih_had_setiap_ip_sehari");
-    expect(Object.keys(cfg)).not.toContain("ckb_rpc_url");
+    expect(Object.keys(cfg)).not.toContain("benih_had_sehari");
+    // The worker's browser node reads the public testnet CKB RPC from here (ADR 0007).
+    expect(cfg).toHaveProperty("ckb_rpc_url");
     expect(cfg).toHaveProperty("bayaran_tugasan_ckb");
     await app.close();
   });

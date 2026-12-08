@@ -1,0 +1,49 @@
+{
+  "$comment": "Worker eligibility quiz shown during onboarding (PRD 3.1 step 2). Questions are in Malay with an English gloss. `jawapan` is the index of the right option; the API never sends it to the browser. Pass mark = config/sesen.json kuiz.ambang_lulus.",
+  "soalan": [
+    {
+      "id": "kunci",
+      "ms": "Bilakah bayaran sesuatu tugasan dikunci untuk anda?",
+      "en": "When is the payment for a task locked for you?",
+      "pilihan": [
+        { "ms": "Sebelum anda mula menjawab", "en": "Before you start answering" },
+        { "ms": "Selepas anda menghantar jawapan", "en": "After you send your answers" },
+        { "ms": "Pada hujung bulan", "en": "At the end of the month" }
+      ],
+      "jawapan": 0
+    },
+    {
+      "id": "emas",
+      "ms": "Satu tugasan ada butir semakan tersembunyi. Apa berlaku jika anda menjawabnya salah?",
+      "en": "A task has a hidden check item. What happens if you answer it wrong?",
+      "pilihan": [
+        { "ms": "Anda tetap dibayar penuh", "en": "You are still paid in full" },
+        { "ms": "Kunci dibatalkan dan tiada wang berpindah", "en": "The lock is cancelled and no money moves" },
+        { "ms": "Anda dibayar separuh", "en": "You are paid half" }
+      ],
+      "jawapan": 1
+    },
+    {
+      "id": "peribadi",
+      "ms": "Yang mana TIDAK boleh anda taip ke dalam tugasan?",
+      "en": "Which of these must you NOT type into a task?",
+      "pilihan": [
+        { "ms": "Label yang anda pilih untuk ayat", "en": "The label you choose for a sentence" },
+        { "ms": "Nombor kad pengenalan anda", "en": "Your identity card number" },
+        { "ms": "Pembetulan ejaan pada ayat", "en": "A spelling fix to a sentence" }
+      ],
+      "jawapan": 1
+    },
+    {
+      "id": "dompet",
+      "ms": "Di manakah kunci dompet Sesen anda disimpan?",
+      "en": "Where is the key to your Sesen wallet kept?",
+      "pilihan": [
+        { "ms": "Dalam pelayar anda, pada peranti ini", "en": "In your browser, on this device" },
+        { "ms": "Pada pelayan Sesen", "en": "On the Sesen server" },
+        { "ms": "Di bank", "en": "At a bank" }
+      ],
+      "jawapan": 0
+    }
+  ]
+}

@@ -15,6 +15,18 @@ export interface ParsedInvoice {
   currency: string;
 }
 
+export interface ChannelInfo {
+  channelId: string;
+  /** fnn state name, "ChannelReady" once both sides can pay. */
+  state: string;
+  /** 0x-prefixed CKB transaction hash that funded the channel; null before funding. */
+  fundingTxHash: string | null;
+  /** Shannons on the platform node's side. */
+  localBalance: number;
+  /** Shannons on the worker's side. */
+  remoteBalance: number;
+}
+
 export interface FiberAdapter {
   /** "fnn" for the real node; anything else is a test stand-in. */
   readonly kind: string;
@@ -23,15 +35,17 @@ export interface FiberAdapter {
   sendPayment(invoice: string): Promise<{ status: PaymentStatus }>;
   /** Status of the platform node's outgoing payment for this hash; null when the node has no such payment. */
   getPayment(paymentHash: string): Promise<{ status: PaymentStatus } | null>;
+  /** The platform node's channel with this peer (a ready one first); null when there is none. */
+  channelWith(peerPubkey: string): Promise<ChannelInfo | null>;
 }
 
 export class AdapterNotAllowedError extends Error {
   override name = "AdapterNotAllowedError";
 }
 
-/** Throws when a production process is handed a stand-in Fiber adapter (PRD 6.4). */
-export function assertAdapterAllowed(adapter: FiberAdapter | undefined, nodeEnv = process.env.NODE_ENV): void {
-  if (adapter && adapter.kind !== "fnn" && nodeEnv === "production") {
-    throw new AdapterNotAllowedError(`refusing to start: Fiber adapter "${adapter.kind}" is for tests only, not production`);
+/** Throws when a production process is handed a stand-in adapter (PRD 6.4): Fiber must be "fnn", the seed wallet "ccc". */
+export function assertAdapterAllowed(adapter: { kind: string } | undefined, nodeEnv = process.env.NODE_ENV, real = "fnn"): void {
+  if (adapter && adapter.kind !== real && nodeEnv === "production") {
+    throw new AdapterNotAllowedError(`refusing to start: adapter "${adapter.kind}" is for tests only, not production`);
   }
 }

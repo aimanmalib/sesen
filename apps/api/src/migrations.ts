@@ -116,6 +116,10 @@ export const MIGRATIONS: readonly string[] = [
     data text not null default '{}'
   );
   `,
+  // 2: eligibility quiz result kept on the worker (PRD 3.1 step 2). Added columns only; no table is rebuilt.
+  `
+  alter table workers add column quiz_passed_at integer;
+  `,
 ];
 
 export function migrate(db: Database.Database): number {

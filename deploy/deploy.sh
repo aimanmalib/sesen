@@ -42,13 +42,14 @@ ensure_env() {
   fi
   chmod 600 .env
   [ -s state/treasury.key ] || fail "state/treasury.key missing: run node scripts/treasury.mjs init"
+  [ -s state/seeder.key ] || fail "state/seeder.key missing: run node scripts/seed-wallet.mjs init, then fund it"
   set -a
   # shellcheck disable=SC1091
   . ./.env
   set +a
   [ "$(cfg c.rangkaian)" = testnet ] || fail "config rangkaian is not testnet"
   export SESEN_ENTRI="$SITE_ENTRI" SESEN_ENTRI_TAMAT="$SITE_ENTRI_TAMAT" SESEN_WSS_HOST="$SITE_NODE_HOST"
-  export SESEN_TREASURY_KEY="$PWD/state/treasury.key"
+  export SESEN_TREASURY_KEY="$PWD/state/treasury.key" SESEN_SEEDER_KEY="$PWD/state/seeder.key"
   SESEN_AUTO_ACCEPT_MIN_SHANNON=$(cfg 'BigInt(c.auto_terima.open_channel_auto_accept_min_ckb_funding_amount)*100000000n')
   SESEN_AUTO_ACCEPT_FUND_SHANNON=$(cfg 'BigInt(c.auto_terima.auto_accept_channel_ckb_funding_amount)*100000000n')
   SESEN_CKB_RPC_URL=$(cfg c.ckb_rpc_url)

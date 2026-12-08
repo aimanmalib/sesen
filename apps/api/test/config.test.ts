@@ -32,3 +32,12 @@ describe("config/sesen.json", () => {
     expect(() => loadConfig("/nonexistent/sesen.json")).toThrow(/cannot read config/);
   });
 });
+
+describe("eligibility quiz file", () => {
+  it("loads, has as many questions as config says and every answer is an option", async () => {
+    const { loadQuiz } = await import("../src/quiz.js");
+    const { loadConfig } = await import("../src/config.js");
+    const quiz = loadQuiz(undefined, loadConfig().kuiz.soalan);
+    for (const q of quiz.soalan) expect(q.pilihan[q.jawapan]).toBeDefined();
+  });
+});

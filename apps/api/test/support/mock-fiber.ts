@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { FiberAdapter, ParsedInvoice, PaymentStatus } from "../../src/fiber.js";
+import type { ChannelInfo, FiberAdapter, ParsedInvoice, PaymentStatus } from "../../src/fiber.js";
 
 /**
  * Test stand-in for both ends of a hold invoice: the worker's browser node (newInvoice / settle / cancel) and the
@@ -64,5 +64,12 @@ export class MockFiber implements FiberAdapter {
   async getPayment(paymentHash: string): Promise<{ status: PaymentStatus } | null> {
     const s = this.payments.get(paymentHash);
     return s ? { status: s } : null;
+  }
+
+  /** Channels the platform node has, keyed by the peer's pubkey (no 0x). */
+  readonly channels = new Map<string, ChannelInfo>();
+
+  async channelWith(peerPubkey: string): Promise<ChannelInfo | null> {
+    return this.channels.get(peerPubkey.toLowerCase().replace(/^0x/, "")) ?? null;
   }
 }

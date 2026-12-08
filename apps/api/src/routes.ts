@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import type { FiberAdapter } from "./fiber.js";
+import { ONBOARDING_STATUS, OnboardingError } from "./onboarding.js";
 import { TaskError, TaskService, type AnswerInput, type TaskErrorCode } from "./tasks.js";
 import { registerWorker, WorkerError, workerByToken, type WorkerRow } from "./workers.js";
 
@@ -37,6 +38,7 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
 
   app.setErrorHandler((err, _req, reply) => {
     if (err instanceof TaskError) return reply.code(TASK_STATUS[err.code]).send({ error: err.code, message: err.message });
+    if (err instanceof OnboardingError) return reply.code(ONBOARDING_STATUS[err.code]).send({ error: err.code, message: err.message });
     if (err instanceof WorkerError) return reply.code(err.code === "pubkey_taken" ? 409 : 422).send({ error: err.code, message: err.message });
     const status = (err as { statusCode?: number }).statusCode;
     if (status && status < 500) return reply.code(status).send({ error: "bad_request", message: (err as Error).message });

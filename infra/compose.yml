@@ -20,9 +20,12 @@ services:
     tmpfs: [/tmp:size=16m]
     environment:
       SESEN_FNN_RPC: http://sesen-fnn-rpc:8227
+      SESEN_SEEDER_KEY_FILE: /run/sesen/seeder.key
       SESEN_LOG: "1"
     volumes:
       - sesen_data:/data
+      # Seed wallet key (ADR 0007), read-only; never in the image. The treasury key stays with sesen-fnn only.
+      - ${SESEN_SEEDER_KEY:?deploy.sh}:/run/sesen/seeder.key:ro
     networks: [proxy, sesen_int]
     labels:
       <<: *entri

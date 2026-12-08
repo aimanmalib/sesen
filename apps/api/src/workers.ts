@@ -68,13 +68,15 @@ export interface WorkerRow {
   id: number;
   pseudonym: string;
   node_pubkey: string;
+  ckb_address: string | null;
+  quiz_passed_at: number | null;
   status: string;
 }
 
 /** Finds an active worker by session token; null when unknown or blocked. */
 export function workerByToken(db: Db, token: string): WorkerRow | null {
   const row = db
-    .prepare("select id, pseudonym, node_pubkey, status from workers where token_hash = ?")
+    .prepare("select id, pseudonym, node_pubkey, ckb_address, quiz_passed_at, status from workers where token_hash = ?")
     .get(hashToken(token)) as WorkerRow | undefined;
   return row && row.status === "active" ? row : null;
 }

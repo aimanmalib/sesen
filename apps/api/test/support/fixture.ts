@@ -4,6 +4,7 @@ import { ckbToShannons } from "../../src/amount.js";
 import { parseConfig, type SesenConfig } from "../../src/config.js";
 import { openDb, type Db } from "../../src/db.js";
 import { account, transfer } from "../../src/ledger.js";
+import type { Quiz } from "../../src/quiz.js";
 import { hashToken } from "../../src/workers.js";
 import { MockFiber } from "./mock-fiber.js";
 
@@ -31,6 +32,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   kredit_demo_had_sejam: 5,
   kelompok_butir_maks: 500,
   nod: { pubkey: "02" + "11".repeat(32), alamat_wss: "/dns4/node.example/tcp/443/wss/p2p/QmTest", alamat_ckb: "ckt1qtest" },
+  onboarding: { semak_ms: 1000, sabar_s: 600 },
   ckb_rpc_url: "https://rpc.example/",
   penjelajah_tx_url: "https://explorer.example/tx/{tx}",
   penjelajah_alamat_url: "https://explorer.example/address/{alamat}",
@@ -38,6 +40,20 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   pelancaran_awam: false,
   jeda: false,
 });
+
+/** A frozen four-question quiz, so edits to config/kuiz-kelayakan.json never turn these tests red. */
+export const TEST_QUIZ: Quiz = {
+  soalan: ["a", "b", "c", "d"].map((id, i) => ({
+    id,
+    ms: `soalan ${id}`,
+    en: `question ${id}`,
+    pilihan: [
+      { ms: "satu", en: "one" },
+      { ms: "dua", en: "two" },
+    ],
+    jawapan: i % 2,
+  })),
+};
 
 export const PAY = ckbToShannons(2);
 export const FEE = ckbToShannons(0.2);
@@ -86,7 +102,7 @@ export async function harness(over: Partial<SesenConfig> = {}, seed: Parameters<
   const fiber = new MockFiber();
   const clock = new Clock();
   const config = { ...TEST_CONFIG, ...over };
-  const app = await buildApp({ config, db, fiber, now: clock.now, webDist: "/nonexistent" });
+  const app = await buildApp({ config, db, fiber, quiz: TEST_QUIZ, now: clock.now, webDist: "/nonexistent" });
   return { app, db, fiber, clock, config, ...seedBatch(db, seed) };
 }
 

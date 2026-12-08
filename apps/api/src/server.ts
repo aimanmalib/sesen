@@ -1,10 +1,16 @@
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { openDb } from "./db.js";
+import { FnnAdapter } from "./fnn.js";
+import { CccSeeder } from "./seeder.js";
 
 const config = loadConfig();
 const db = openDb();
-const app = await buildApp({ config, db, logger: process.env.SESEN_LOG !== "0" });
+// The platform node's RPC (private docker network) and the seed wallet key file are set by the deployment.
+// Either one missing leaves the endpoints that need it answering 503; nothing else is affected.
+const fiber = process.env.SESEN_FNN_RPC ? new FnnAdapter(process.env.SESEN_FNN_RPC) : undefined;
+const seeder = process.env.SESEN_SEEDER_KEY_FILE ? new CccSeeder(config.ckb_rpc_url, process.env.SESEN_SEEDER_KEY_FILE) : undefined;
+const app = await buildApp({ config, db, fiber, seeder, logger: process.env.SESEN_LOG !== "0" });
 const port = Number(process.env.PORT ?? 8787);
 const host = process.env.HOST ?? "0.0.0.0";
 

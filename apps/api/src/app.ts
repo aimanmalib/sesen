@@ -6,7 +6,11 @@ import { publicConfig, REPO_ROOT, type SesenConfig } from "./config.js";
 import { dbHealthy, type Db } from "./db.js";
 import { assertAdapterAllowed, type FiberAdapter } from "./fiber.js";
 import { registerHeaders } from "./headers.js";
+import { Onboarding } from "./onboarding.js";
+import { loadQuiz, type Quiz } from "./quiz.js";
+import { registerOnboardingRoutes } from "./routes-onboarding.js";
 import { registerRoutes } from "./routes.js";
+import type { CkbSeeder } from "./seeder.js";
 
 const ROUTES = new WeakMap<FastifyInstance, { method: string; url: string }[]>();
 
@@ -25,12 +29,18 @@ export interface AppOptions {
   logger?: boolean;
   /** Platform Fiber node. Missing = task endpoints answer 503; a test stand-in is refused in production. */
   fiber?: FiberAdapter | undefined;
+  /** Seed wallet (PRD 5.2). Missing = the seed endpoint answers 503; a test stand-in is refused in production. */
+  seeder?: CkbSeeder | undefined;
+  /** Eligibility quiz; read from config/kuiz-kelayakan.json when not given. */
+  quiz?: Quiz;
   now?: () => number;
 }
 
 export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
-  const { config, db, webDist = DEFAULT_WEB_DIST, logger = false, fiber, now } = opts;
+  const { config, db, webDist = DEFAULT_WEB_DIST, logger = false, fiber, seeder, now } = opts;
   assertAdapterAllowed(fiber);
+  assertAdapterAllowed(seeder, process.env.NODE_ENV, "ccc");
+  const quiz = opts.quiz ?? loadQuiz(undefined, config.kuiz.soalan);
   const app = Fastify({ logger, trustProxy: true });
   const routes: { method: string; url: string }[] = [];
   ROUTES.set(app, routes);
@@ -45,6 +55,8 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   });
   app.get("/api/config", async () => publicConfig(config));
   registerRoutes(app, { config, db, fiber, ...(now ? { now } : {}) });
+  const onboarding = new Onboarding({ db, config, quiz, seeder, fiber, ...(now ? { now } : {}) });
+  registerOnboardingRoutes(app, { db, quiz, onboarding, hasFiber: !!fiber });
 
   const hasWeb = existsSync(resolve(webDist, "index.html"));
   if (hasWeb) {
