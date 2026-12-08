@@ -1,0 +1,66 @@
+import { Fiber, randomSecretKey } from "@nervosnetwork/fiber-js";
+import { parseDocument } from "yaml";
+import { loadOrCreateKeys } from "./keystore";
+import type { FundingLock, NodeChannel, WorkerNode } from "./types";
+
+/** Fixed per browser so a reload opens the same node store (PRD 5.1). */
+const DB_PREFIX = "/sesen-w";
+const hex = (n: bigint) => `0x${n.toString(16)}`;
+const bare = (k: string) => k.toLowerCase().replace(/^0x/, "");
+
+interface RawChannel {
+  channel_id: string;
+  channel_outpoint?: string | null;
+  pubkey: string;
+  state: { state_name: string };
+}
+
+/** The real node: fiber-js 0.10.1 (WASM) with the same settings the P0 spike measured on testnet (ADR 0002, 0004). */
+export function createWorkerNode(): WorkerNode {
+  const fiber = new Fiber();
+  let started: Promise<{ pubkey: string; fundingLock: FundingLock }> | null = null;
+  const boot = async (ckbRpcUrl: string) => {
+    const keys = await loadOrCreateKeys(() => ({ fiberKey: randomSecretKey(), ckbKey: randomSecretKey() }));
+    const config = parseDocument(fiber.getDefaultConfig("testnet", ckbRpcUrl), { schema: "failsafe" });
+    // A browser node cannot listen or dial TCP bootnodes; it dials the platform node over WSS instead.
+    config.setIn(["fiber", "listening_addr"], "/ip4/127.0.0.1/tcp/8228");
+    config.setIn(["fiber", "bootnode_addrs"], []);
+    config.setIn(["fiber", "announce_listening_addr"], "false");
+    // One direct channel to the platform needs no network graph; syncing it stalled WebKit (ADR 0004).
+    config.setIn(["fiber", "sync_network_graph"], "false");
+    await fiber.start(config.toString({ lineWidth: 0 }), keys.fiberKey, keys.ckbKey, undefined, "error", DB_PREFIX);
+    const info = (await fiber.nodeInfo()) as unknown as {
+      pubkey: string;
+      default_funding_lock_script: { code_hash: string; hash_type: string; args: string };
+    };
+    const l = info.default_funding_lock_script;
+    return { pubkey: bare(info.pubkey), fundingLock: { codeHash: l.code_hash, hashType: l.hash_type, args: l.args } };
+  };
+  return {
+    /** Starts once per page; a retry after a failed start tries again. */
+    start(ckbRpcUrl) {
+      started ??= boot(ckbRpcUrl).catch((e: unknown) => {
+        started = null;
+        throw e;
+      });
+      return started;
+    },
+    async connect(address) {
+      await fiber.connectPeer({ address });
+    },
+    async hasPeer(pubkey) {
+      const r = (await fiber.listPeers()) as unknown as { peers: { pubkey: string }[] };
+      return r.peers.some((p) => bare(p.pubkey) === bare(pubkey));
+    },
+    async channelWith(pubkey): Promise<NodeChannel | null> {
+      const r = (await fiber.listChannels({ pubkey: bare(pubkey) } as never)) as unknown as { channels: RawChannel[] };
+      const list = r.channels.filter((c) => bare(c.pubkey) === bare(pubkey) && c.state.state_name !== "Closed");
+      const c = list.find((x) => x.state.state_name === "ChannelReady") ?? list[0];
+      if (!c) return null;
+      return { channelId: c.channel_id, state: c.state.state_name, fundingTxHash: c.channel_outpoint ? c.channel_outpoint.slice(0, 66) : null };
+    },
+    async openChannel(pubkey, fundingShannons) {
+      await fiber.openChannel({ pubkey: bare(pubkey), funding_amount: hex(fundingShannons), public: false } as never);
+    },
+  };
+}

@@ -22,6 +22,16 @@ Behind the hero runs the world of the product: a field of one-sen cells. A cell 
 and filled when it settles, then fades. It is drawn on a canvas with opacity only, and pauses when off screen,
 in a hidden tab, or with reduced motion.
 
+## Worker setup (`/work`)
+
+An operate screen: one accent button (start setup), everything else quiet. A short name, and an invite code while
+the gate is on. Then two columns on a laptop, one on a phone: the setup panel and the eligibility quiz. The panel
+lists the four real steps as a column of sen cells, the hero's motif: outlined while waiting, the outline breathing
+(opacity only) while working, filled with the accent when done, joined by a rule that turns accent as steps finish.
+The seed and channel steps link their transaction hashes (mono, shortened) to the testnet explorer. Quiz questions
+are Malay first with the English gloss quiet underneath; each option is a full-width row of at least 44 px.
+Errors say what happened and offer one retry; finished steps are kept.
+
 ## Tokens
 
 All colour, font and size values live in `apps/web/src/styles/tokens.css`; no other file may hold a colour

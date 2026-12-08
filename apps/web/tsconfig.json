@@ -3,10 +3,25 @@
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "jsx": "react-jsx",
-    "types": ["vite/client", "vite-plugin-pwa/client"],
-    "noEmit": true
+    "types": [
+      "vite/client",
+      "vite-plugin-pwa/client"
+    ],
+    "noEmit": true,
+    "paths": {
+      "@sesen/worker-node": [
+        "./src/node/fiber-node.ts"
+      ]
+    }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": [
+    "src",
+    "vite.config.ts"
+  ]
 }

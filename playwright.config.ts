@@ -16,10 +16,11 @@ export default defineConfig({
   ],
   webServer: {
     // The real API serving the real build, on a throwaway in-memory database.
+    // SESEN_FAKE_NODE=1 builds the web app with the stand-in Fiber node from e2e/fakes (never in production builds).
     command: "npm run build && node apps/api/dist/server.js",
     url: `http://127.0.0.1:${PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { PORT: String(PORT), HOST: "127.0.0.1", SESEN_DB: ":memory:", SESEN_LOG: "0" },
+    env: { PORT: String(PORT), HOST: "127.0.0.1", SESEN_DB: ":memory:", SESEN_LOG: "0", SESEN_FAKE_NODE: "1" },
   },
 });

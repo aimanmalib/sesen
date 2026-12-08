@@ -49,17 +49,97 @@
     "colPart": "Part",
     "colState": "State today",
     "rows": {
-      "site": { "part": "This page and the bilingual interface", "state": "Working" },
-      "node": { "part": "Platform Fiber node on CKB testnet", "state": "Running, not yet used by the app" },
-      "worker": { "part": "Worker onboarding and the in-browser node", "state": "Not built yet" },
-      "pay": { "part": "Hold invoice per task (lock, settle, cancel)", "state": "Not built yet" },
-      "requester": { "part": "Requester batches and export", "state": "Not built yet" }
+      "site": {
+        "part": "This page and the bilingual interface",
+        "state": "Working"
+      },
+      "node": {
+        "part": "Platform Fiber node on CKB testnet",
+        "state": "Running; accepts the channel each worker opens"
+      },
+      "worker": {
+        "part": "Worker onboarding and the in-browser node",
+        "state": "Working on testnet: node in the browser, starting balance, channel"
+      },
+      "pay": {
+        "part": "Hold invoice per task (lock, settle, cancel)",
+        "state": "Not built yet"
+      },
+      "requester": {
+        "part": "Requester batches and export",
+        "state": "Not built yet"
+      }
     }
   },
   "work": {
-    "title": "The worker app is being built.",
-    "body": "Onboarding and the first paid task open here. Until then, this page has nothing to try.",
+    "title": "Set up your worker wallet",
+    "lead": "Sesen runs a small Fiber node in this browser. Its keys are made here and stay on this device. Sesen sends it a starting balance on CKB testnet, the node opens a payment channel to Sesen, and from then on each task can pay you the moment its check passes.",
+    "pseudonym": "Pick a short name",
+    "pseudonymHint": "Not your real name. It labels your own work history; Sesen does not ask for a name, phone number or ID.",
+    "invite": "Invite code",
+    "inviteHint": "Sesen is open by invitation while it is being tested.",
+    "start": "Start setup",
+    "keys": "Setup takes a few minutes on testnet. Keep this page open until the last step shows Done.",
     "back": "Back to the start"
+  },
+  "setup": {
+    "title": "Your wallet, on this device",
+    "steps": {
+      "node": {
+        "title": "Node starts in this browser",
+        "body": "Keys made and kept on this device."
+      },
+      "seed": {
+        "title": "Starting balance arrives",
+        "body": "{seed} on CKB testnet, sent by Sesen to your node."
+      },
+      "channel": {
+        "title": "Payment channel opens",
+        "body": "Your node puts {channel} into a channel with Sesen."
+      },
+      "ready": {
+        "title": "Sesen confirms the channel",
+        "body": "Checked from Sesen's own node. Then you are ready for paid tasks."
+      }
+    },
+    "state": {
+      "waiting": "Waiting",
+      "working": "In progress",
+      "done": "Done"
+    },
+    "tx": "Transaction on the CKB testnet explorer:",
+    "keepOpen": "Testnet blocks come every few seconds, and the channel waits for a few of them. Keep this page open.",
+    "errors": {
+      "no_session": "Enter a short name to start.",
+      "node_unsupported": "This browser cannot run the Fiber node. Use a recent Chrome, Edge, Firefox or Safari.",
+      "invite_required": "Enter your invite code.",
+      "invite_invalid": "That invite code is not valid or has been used up. Check it and try again.",
+      "pubkey_taken": "This browser's node is already registered. Reload the page to continue.",
+      "paused": "Sesen has paused new setups for now. Try again later.",
+      "seed_limit_day": "Today's starting balances have all been sent. Try again tomorrow.",
+      "seed_limit_ip": "Too many setups from this network today. Try again tomorrow or from another network.",
+      "seed_failed": "The starting balance could not be sent. Try again.",
+      "seed_wallet_unavailable": "Sesen cannot send starting balances right now. Try again in a few minutes.",
+      "fiber_unavailable": "Sesen's node is not reachable right now. Try again in a few minutes.",
+      "seed_timeout": "The starting balance has not confirmed yet. Testnet may be slow; try again to keep waiting.",
+      "peer_timeout": "Your node could not reach Sesen's node. Check your connection and try again.",
+      "channel_timeout": "The channel has not opened yet. Testnet may be slow; try again to keep waiting.",
+      "confirm_timeout": "Sesen's node has not seen the channel yet. Try again to keep waiting.",
+      "unknown": "Something went wrong in setup. Try again; finished steps are kept."
+    },
+    "retry": "Try again"
+  },
+  "quiz": {
+    "title": "Four quick questions",
+    "lead": "While your wallet sets up: questions are in Malay, with English below. Get {need} of {total} right.",
+    "check": "Check my answers",
+    "passed": "Passed, {correct} of {total} right.",
+    "failed": "{correct} of {total} right; you need {need}. Change your answers and check again.",
+    "unavailable": "The questions could not load. Reload the page to try again."
+  },
+  "ready": {
+    "title": "Your wallet is ready.",
+    "body": "Your node and its channel live in this browser. Paid tasks open on this page in the next release."
   },
   "notFound": {
     "title": "This page does not exist.",

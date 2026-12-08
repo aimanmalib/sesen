@@ -49,17 +49,97 @@
     "colPart": "Bahagian",
     "colState": "Keadaan hari ini",
     "rows": {
-      "site": { "part": "Halaman ini dan antara muka dwibahasa", "state": "Berfungsi" },
-      "node": { "part": "Nod Fiber platform di CKB testnet", "state": "Berjalan, belum dipakai aplikasi" },
-      "worker": { "part": "Onboarding pekerja dan nod dalam pelayar", "state": "Belum dibina" },
-      "pay": { "part": "Hold invoice setiap tugasan (kunci, lepas, batal)", "state": "Belum dibina" },
-      "requester": { "part": "Kelompok peminta dan eksport", "state": "Belum dibina" }
+      "site": {
+        "part": "Halaman ini dan antara muka dwibahasa",
+        "state": "Berfungsi"
+      },
+      "node": {
+        "part": "Nod Fiber platform di CKB testnet",
+        "state": "Berjalan; menerima saluran yang dibuka setiap pekerja"
+      },
+      "worker": {
+        "part": "Onboarding pekerja dan nod dalam pelayar",
+        "state": "Berfungsi di testnet: nod dalam pelayar, baki permulaan, saluran"
+      },
+      "pay": {
+        "part": "Hold invoice setiap tugasan (kunci, lepas, batal)",
+        "state": "Belum dibina"
+      },
+      "requester": {
+        "part": "Kelompok peminta dan eksport",
+        "state": "Belum dibina"
+      }
     }
   },
   "work": {
-    "title": "Aplikasi pekerja sedang dibina.",
-    "body": "Onboarding dan tugasan berbayar pertama dibuka di sini. Sehingga itu, halaman ini belum ada apa untuk dicuba.",
+    "title": "Sediakan dompet pekerja anda",
+    "lead": "Sesen menjalankan satu nod Fiber kecil dalam pelayar ini. Kuncinya dijana di sini dan kekal pada peranti ini. Sesen menghantar baki permulaan di CKB testnet, nod itu membuka saluran bayaran ke Sesen, dan selepas itu setiap tugasan boleh membayar anda sebaik semakannya lulus.",
+    "pseudonym": "Pilih nama pendek",
+    "pseudonymHint": "Bukan nama sebenar anda. Ia melabel sejarah kerja anda sendiri; Sesen tidak meminta nama, nombor telefon atau IC.",
+    "invite": "Kod jemputan",
+    "inviteHint": "Sesen dibuka melalui jemputan semasa ia diuji.",
+    "start": "Mula sediakan",
+    "keys": "Penyediaan mengambil beberapa minit di testnet. Biarkan halaman ini terbuka sehingga langkah terakhir menunjukkan Selesai.",
     "back": "Kembali ke permulaan"
+  },
+  "setup": {
+    "title": "Dompet anda, pada peranti ini",
+    "steps": {
+      "node": {
+        "title": "Nod bermula dalam pelayar ini",
+        "body": "Kunci dijana dan disimpan pada peranti ini."
+      },
+      "seed": {
+        "title": "Baki permulaan tiba",
+        "body": "{seed} di CKB testnet, dihantar Sesen ke nod anda."
+      },
+      "channel": {
+        "title": "Saluran bayaran dibuka",
+        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen."
+      },
+      "ready": {
+        "title": "Sesen mengesahkan saluran",
+        "body": "Disemak dari nod Sesen sendiri. Selepas itu anda sedia untuk tugasan berbayar."
+      }
+    },
+    "state": {
+      "waiting": "Menunggu",
+      "working": "Sedang berjalan",
+      "done": "Selesai"
+    },
+    "tx": "Transaksi di penjelajah CKB testnet:",
+    "keepOpen": "Blok testnet tiba setiap beberapa saat, dan saluran menunggu beberapa blok. Biarkan halaman ini terbuka.",
+    "errors": {
+      "no_session": "Masukkan nama pendek untuk bermula.",
+      "node_unsupported": "Pelayar ini tidak dapat menjalankan nod Fiber. Guna Chrome, Edge, Firefox atau Safari terkini.",
+      "invite_required": "Masukkan kod jemputan anda.",
+      "invite_invalid": "Kod jemputan itu tidak sah atau sudah habis digunakan. Semak dan cuba lagi.",
+      "pubkey_taken": "Nod pelayar ini sudah didaftarkan. Muat semula halaman untuk meneruskan.",
+      "paused": "Sesen menjeda penyediaan baharu buat masa ini. Cuba lagi nanti.",
+      "seed_limit_day": "Semua baki permulaan hari ini sudah dihantar. Cuba lagi esok.",
+      "seed_limit_ip": "Terlalu banyak penyediaan dari rangkaian ini hari ini. Cuba lagi esok atau dari rangkaian lain.",
+      "seed_failed": "Baki permulaan tidak dapat dihantar. Cuba lagi.",
+      "seed_wallet_unavailable": "Sesen tidak dapat menghantar baki permulaan sekarang. Cuba lagi dalam beberapa minit.",
+      "fiber_unavailable": "Nod Sesen tidak dapat dicapai sekarang. Cuba lagi dalam beberapa minit.",
+      "seed_timeout": "Baki permulaan belum disahkan. Testnet mungkin perlahan; cuba lagi untuk terus menunggu.",
+      "peer_timeout": "Nod anda tidak dapat mencapai nod Sesen. Semak sambungan dan cuba lagi.",
+      "channel_timeout": "Saluran belum dibuka. Testnet mungkin perlahan; cuba lagi untuk terus menunggu.",
+      "confirm_timeout": "Nod Sesen belum nampak saluran itu. Cuba lagi untuk terus menunggu.",
+      "unknown": "Ada yang tidak kena semasa penyediaan. Cuba lagi; langkah yang siap disimpan."
+    },
+    "retry": "Cuba lagi"
+  },
+  "quiz": {
+    "title": "Empat soalan ringkas",
+    "lead": "Sementara dompet anda disediakan: soalan dalam bahasa Melayu, dengan bahasa Inggeris di bawah. Jawab {need} daripada {total} dengan betul.",
+    "check": "Semak jawapan saya",
+    "passed": "Lulus, {correct} daripada {total} betul.",
+    "failed": "{correct} daripada {total} betul; anda perlu {need}. Tukar jawapan dan semak semula.",
+    "unavailable": "Soalan tidak dapat dimuatkan. Muat semula halaman untuk mencuba lagi."
+  },
+  "ready": {
+    "title": "Dompet anda sudah sedia.",
+    "body": "Nod anda dan salurannya berada dalam pelayar ini. Tugasan berbayar dibuka di halaman ini dalam keluaran seterusnya."
   },
   "notFound": {
     "title": "Halaman ini tiada.",

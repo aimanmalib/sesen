@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
@@ -8,7 +9,14 @@ const isolation = {
   "Cross-Origin-Embedder-Policy": "require-corp",
 };
 
+// The worker's Fiber node. Browser tests build with SESEN_FAKE_NODE=1, which swaps in the stand-in under e2e/;
+// the production build never contains it (PRD 6.4).
+const workerNode = fileURLToPath(
+  new URL(process.env.SESEN_FAKE_NODE === "1" ? "../../e2e/fakes/worker-node.ts" : "./src/node/fiber-node.ts", import.meta.url),
+);
+
 export default defineConfig({
+  resolve: { alias: { "@sesen/worker-node": workerNode } },
   plugins: [
     react(),
     VitePWA({
@@ -28,6 +36,8 @@ export default defineConfig({
       workbox: {
         navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ["**/*.{js,css,html,svg,woff2}"],
+        // The Fiber node chunk (WASM inlined, several MB) is fetched on the worker page, not precached.
+        globIgnores: ["**/fiber-node-*.js"],
       },
     }),
   ],
@@ -38,5 +48,6 @@ export default defineConfig({
     proxy: { "/api": "http://127.0.0.1:8787" },
   },
   preview: { headers: isolation },
-  build: { target: "es2022", sourcemap: false },
+  // The Fiber node chunk carries its WASM inline (about 17 MB, 7.5 MB gzipped); it loads only on /work.
+  build: { target: "es2022", sourcemap: false, chunkSizeWarningLimit: 20_000 },
 });

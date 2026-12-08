@@ -1,0 +1,170 @@
+import type { WorkerNode } from "../node/types";
+import { api, ApiError, saveSession, session } from "./api";
+
+/**
+ * Worker onboarding at level L1 (PRD 5.2): start the node on this device, register, receive the seed, open the
+ * channel to the platform node, and have the platform confirm it. Every step reports what really happened,
+ * with transaction hashes, so the progress panel shows the chain and not an animation.
+ */
+export type StepId = "node" | "seed" | "channel" | "ready";
+export const STEP_IDS: readonly StepId[] = ["node", "seed", "channel", "ready"];
+/** Errors the setup panel can explain; anything else shows the generic message. */
+export const ERROR_CODES = [
+  "no_session",
+  "node_unsupported",
+  "invite_required",
+  "invite_invalid",
+  "pubkey_taken",
+  "paused",
+  "seed_limit_day",
+  "seed_limit_ip",
+  "seed_failed",
+  "seed_wallet_unavailable",
+  "fiber_unavailable",
+  "seed_timeout",
+  "peer_timeout",
+  "channel_timeout",
+  "confirm_timeout",
+  "unknown",
+] as const;
+export const errorKey = (code: string): string => ((ERROR_CODES as readonly string[]).includes(code) ? code : "unknown");
+
+export type StepState = "waiting" | "working" | "done";
+
+export interface Progress {
+  steps: Record<StepId, StepState>;
+  seedTx: string | null;
+  fundingTx: string | null;
+  /** An error code for the failing step, shown with a retry button. */
+  error: string | null;
+}
+
+export interface OnboardConfig {
+  ckbRpcUrl: string;
+  nodePubkey: string;
+  nodeAddress: string;
+  channelShannons: bigint;
+  pollMs: number;
+  /** How long to wait for the seed and for the channel before giving up with a retry (ms). */
+  patienceMs: number;
+}
+
+export const initialProgress = (): Progress => ({
+  steps: { node: "waiting", seed: "waiting", channel: "waiting", ready: "waiting" },
+  seedTx: null,
+  fundingTx: null,
+  error: null,
+});
+
+const pause = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    const t = setTimeout(resolve, ms);
+    signal.addEventListener("abort", () => {
+      clearTimeout(t);
+      reject(new DOMException("aborted", "AbortError"));
+    });
+  });
+
+async function until<T>(probe: () => Promise<T | null>, c: OnboardConfig, signal: AbortSignal, timeoutCode: string): Promise<T> {
+  const end = Date.now() + c.patienceMs;
+  for (;;) {
+    const v = await probe();
+    if (v !== null) return v;
+    if (Date.now() > end) throw new Error(timeoutCode);
+    await pause(c.pollMs, signal);
+  }
+}
+
+export interface Registration {
+  pseudonym: string;
+  inviteCode: string;
+}
+
+export function hasSession(): boolean {
+  return session() !== null;
+}
+
+export async function runOnboarding(
+  node: WorkerNode,
+  c: OnboardConfig,
+  who: Registration | null,
+  onUpdate: (p: Progress) => void,
+  signal: AbortSignal,
+): Promise<void> {
+  const p = initialProgress();
+  const set = (patch: Partial<Progress>, steps: Partial<Record<StepId, StepState>> = {}) => {
+    Object.assign(p, patch);
+    Object.assign(p.steps, steps);
+    onUpdate({ ...p, steps: { ...p.steps } });
+  };
+  let current: StepId = "node";
+  try {
+    set({}, { node: "working" });
+    const { pubkey, fundingLock } = await node.start(c.ckbRpcUrl);
+    if (!session()) {
+      if (!who) throw new Error("no_session");
+      const r = await api<{ token: string }>("POST", "/api/workers", {
+        pseudonym: who.pseudonym,
+        nodePubkey: pubkey,
+        ...(who.inviteCode ? { inviteCode: who.inviteCode } : {}),
+      });
+      saveSession(r.token);
+    }
+    set({}, { node: "done", seed: "working" });
+
+    current = "seed";
+    const seed = await api<{ txHash: string | null; status: string }>("POST", "/api/workers/me/seed", { fundingLock });
+    set({ seedTx: seed.txHash });
+    const confirmed = await until(
+      async () => {
+        const s = await api<{ txHash: string | null; status: string }>("GET", "/api/workers/me/seed");
+        if (s.status === "failed") throw new Error("seed_failed");
+        if (s.txHash && s.txHash !== p.seedTx) set({ seedTx: s.txHash });
+        return s.status === "confirmed" ? s : null;
+      },
+      c,
+      signal,
+      "seed_timeout",
+    );
+    set({ seedTx: confirmed.txHash }, { seed: "done", channel: "working" });
+
+    current = "channel";
+    if (!(await node.hasPeer(c.nodePubkey))) {
+      await node.connect(c.nodeAddress);
+      await until(async () => ((await node.hasPeer(c.nodePubkey)) ? true : null), c, signal, "peer_timeout");
+    }
+    if (!(await node.channelWith(c.nodePubkey))) await node.openChannel(c.nodePubkey, c.channelShannons);
+    const ch = await until(
+      async () => {
+        const x = await node.channelWith(c.nodePubkey);
+        if (x?.fundingTxHash && x.fundingTxHash !== p.fundingTx) set({ fundingTx: x.fundingTxHash });
+        return x?.state === "ChannelReady" ? x : null;
+      },
+      c,
+      signal,
+      "channel_timeout",
+    );
+    set({ fundingTx: ch.fundingTxHash }, { channel: "done", ready: "working" });
+
+    current = "ready";
+    const confirmedChannel = await until(
+      async () => {
+        try {
+          const r = await api<{ ready: boolean; fundingTxHash: string | null }>("POST", "/api/workers/me/channel");
+          return r.ready ? r : null;
+        } catch (e) {
+          if (e instanceof ApiError && e.code === "no_channel") return null;
+          throw e;
+        }
+      },
+      c,
+      signal,
+      "confirm_timeout",
+    );
+    set({ fundingTx: confirmedChannel.fundingTxHash ?? p.fundingTx }, { ready: "done" });
+  } catch (e) {
+    if ((e as Error).name === "AbortError") return;
+    const code = e instanceof ApiError ? e.code : (e as Error).message || "unknown";
+    set({ error: code }, { [current]: "waiting" });
+  }
+}

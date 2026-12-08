@@ -1,0 +1,121 @@
+import { expect, test, type Page, type Route } from "@playwright/test";
+import { expectFloor, watch } from "./helpers";
+
+// Worker onboarding on the stand-in Fiber node (built with SESEN_FAKE_NODE=1) and stubbed onboarding endpoints.
+// The real API still serves the page and /api/config; values below are frozen fixtures, not owner data.
+const SEED_TX = "0x" + "5e".repeat(32);
+const QUIZ = {
+  soalan: ["a", "b", "c", "d"].map((id) => ({
+    id,
+    ms: `Soalan ujian ${id}`,
+    en: `Test question ${id}`,
+    pilihan: [
+      { ms: "Betul", en: "Right" },
+      { ms: "Salah", en: "Wrong" },
+    ],
+  })),
+};
+
+async function stubApi(page: Page, opts: { invite?: "ok" | "bad" } = {}) {
+  let seedPolls = 0;
+  const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+  await page.route("**/api/config", async (route) => {
+    const res = await route.fetch();
+    const c = await res.json();
+    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { semak_ms: 100, sabar_s: 30 } });
+  });
+  await page.route("**/api/quiz", (route) => json(route, 200, QUIZ));
+  await page.route("**/api/workers", (route) =>
+    opts.invite === "bad" ? json(route, 422, { error: "invite_invalid" }) : json(route, 201, { token: "t-test", workerId: 1 }),
+  );
+  await page.route("**/api/workers/me", (route) => json(route, 200, { pseudonym: "x", quizPassed: false, seed: null, channel: null }));
+  await page.route("**/api/workers/me/seed", (route) => {
+    if (route.request().method() === "POST") return json(route, 201, { status: "sent", txHash: SEED_TX, amountCkb: 1, address: "ckt1q" });
+    seedPolls += 1;
+    return json(route, 200, { status: seedPolls >= 2 ? "confirmed" : "sent", txHash: SEED_TX, amountCkb: 1, address: "ckt1q" });
+  });
+  await page.route("**/api/workers/me/channel", (route) => json(route, 200, { ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }));
+  await page.route("**/api/workers/me/quiz", async (route) => {
+    const { answers } = route.request().postDataJSON() as { answers: Record<string, number> };
+    const correct = Object.values(answers).filter((v) => v === 0).length;
+    await json(route, 200, { correct, required: 3, passed: correct >= 3 });
+  });
+}
+
+const steps = (page: Page) => page.locator(".setup-step");
+
+test("a new worker goes from the start form to a ready wallet with both transaction links", async ({ page }) => {
+  const w = watch(page);
+  await stubApi(page);
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+
+  await expect(steps(page).locator("[data-state=done]")).toHaveCount(0);
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  for (const id of ["node", "seed", "channel"]) await expect(page.locator(`.setup-step[data-step="${id}"]`)).toHaveAttribute("data-state", "done");
+  await expect(page.locator('.setup-step[data-step="seed"] .tx-link')).toHaveAttribute("href", new RegExp(SEED_TX));
+  await expect(page.locator('.setup-step[data-step="channel"] .tx-link')).toHaveAttribute("href", /0xfdfd/);
+  await expect(page.getByRole("heading", { name: /wallet is ready/i })).toBeVisible();
+  await expectFloor(page);
+  w.expectClean();
+});
+
+test("the quiz shows Malay with an English gloss, refuses below the pass mark and passes at it", async ({ page }) => {
+  await stubApi(page);
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  await expect(page.getByText("Soalan ujian a")).toBeVisible();
+  await expect(page.getByText("Test question a")).toBeVisible();
+  const check = page.getByRole("button", { name: /check my answers/i });
+  await expect(check).toBeDisabled();
+  // Workers tap the option row (the label), as on a phone.
+  const option = (id: string, n: number) => page.locator(".quiz-opt", { has: page.locator(`input[name=${id}]`) }).nth(n);
+  for (const id of ["a", "b", "c", "d"]) await option(id, 1).click();
+  await check.click();
+  await expect(page.getByText(/0 of 4 right/)).toBeVisible();
+  for (const id of ["a", "b", "c"]) await option(id, 0).click();
+  await expect(page.locator("input[name=a]").nth(0)).toBeChecked();
+  await check.click();
+  await expect(page.getByText(/Passed, 3 of 4/)).toBeVisible();
+  await expectFloor(page);
+});
+
+test("a wrong invite code returns to the form with the reason", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await stubApi(page, { invite: "bad" });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("WRONG");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  await expect(page.getByRole("alert")).toContainText(/not valid/);
+  await expect(page.getByRole("button", { name: /start setup/i })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("a returning worker resumes setup after a reload without the form", async ({ page }) => {
+  await stubApi(page);
+  await page.goto("/work");
+  await page.evaluate(() => localStorage.setItem("sesen.session", "t-test"));
+  await page.reload();
+  await expect(page.getByRole("button", { name: /start setup/i })).toHaveCount(0);
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+});
+
+test("setup and quiz fit a 320 px screen in Malay", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await stubApi(page);
+  await page.goto("/work");
+  await page.evaluate(() => {
+    localStorage.setItem("sesen.lang", "ms");
+    localStorage.setItem("sesen.session", "t-test");
+  });
+  await page.reload();
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expectFloor(page);
+});

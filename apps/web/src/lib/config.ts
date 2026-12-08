@@ -9,6 +9,11 @@ export interface PublicConfig {
   pertimbangan_setiap_tugasan: number;
   had_masa_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
+  benih_ckb: number;
+  dana_pekerja_ckb: number;
+  nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
+  onboarding: { semak_ms: number; sabar_s: number };
+  ckb_rpc_url: string;
   penjelajah_tx_url: string;
   gerbang_jemputan: boolean;
   pelancaran_awam: boolean;

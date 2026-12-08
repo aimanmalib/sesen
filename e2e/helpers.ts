@@ -30,6 +30,12 @@ export async function expectFloor(page: Page) {
       const style = getComputedStyle(el);
       if (!box.width || !box.height || style.visibility === "hidden") return;
       if (el.matches("a") && style.display.startsWith("inline") && el.closest("p, li, dd, td")) return;
+      // A radio or checkbox inside its label is tapped through the label; the label is the target that must be big.
+      const label = el.matches("input[type=radio], input[type=checkbox]") ? el.closest("label") : null;
+      if (label) {
+        const lb = label.getBoundingClientRect();
+        if (lb.height >= min - 0.5 && lb.width >= min - 0.5) return;
+      }
       if (box.height < min - 0.5 || box.width < min - 0.5) {
         small.push(`${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 30)}" ${Math.round(box.width)}x${Math.round(box.height)}`);
       }

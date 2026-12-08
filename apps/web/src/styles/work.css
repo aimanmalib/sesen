@@ -1,0 +1,239 @@
+/* Worker onboarding (/work). Tokens only; see docs/DESIGN.md "Worker setup". */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.work {
+  display: grid;
+  gap: calc(var(--u) * 5);
+}
+.work-head {
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+.work-head h1 {
+  font-size: var(--fs-h2);
+  max-width: 22ch;
+}
+.work-head h1:focus {
+  outline: none;
+}
+
+/* Start form: one column, the accent button is the only accent on the screen. */
+.start-form {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  justify-items: start;
+  max-width: 34rem;
+}
+.field {
+  display: grid;
+  gap: var(--u);
+  width: 100%;
+}
+.field-label {
+  font-weight: 600;
+}
+.field input {
+  width: 100%;
+  min-height: calc(var(--touch) + 8px);
+  padding: 0 calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  caret-color: var(--accent);
+}
+.field input:focus-visible {
+  border-color: var(--ink);
+}
+.form-error,
+.quiz-note {
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+}
+
+.work-grid {
+  display: grid;
+  gap: calc(var(--u) * 5);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: calc(var(--u) * 8);
+  }
+  .setup {
+    position: sticky;
+    top: calc(var(--u) * 3);
+  }
+  .quiz {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Setup: the four real steps as a column of sen cells joined by a rule. */
+.setup {
+  padding: calc(var(--u) * 3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  min-width: 0;
+}
+.setup h2 {
+  font-size: var(--fs-h3);
+  margin-bottom: calc(var(--u) * 3);
+}
+.setup-steps {
+  list-style: none;
+  margin: 0 0 calc(var(--u) * 2);
+  padding: 0;
+}
+.setup-step {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 3) minmax(0, 1fr);
+  column-gap: calc(var(--u) * 2);
+  padding-bottom: calc(var(--u) * 3);
+  position: relative;
+}
+.setup-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 1.5 - 0.5px);
+  top: calc(var(--u) * 3.5);
+  bottom: calc(var(--u) * 0.5);
+  border-left: 1px solid var(--rule);
+}
+.setup-step[data-state="done"]:not(:last-child)::after {
+  border-left-color: var(--accent);
+}
+.sen-cell {
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  margin-top: 2px;
+  border: 2px solid var(--ink-quiet);
+  border-radius: 4px;
+}
+.setup-step[data-state="working"] .sen-cell {
+  border-color: var(--accent);
+  animation: cell-breathe 1.4s ease-in-out infinite;
+}
+.setup-step[data-state="done"] .sen-cell {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+@keyframes cell-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+.setup-text {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  min-width: 0;
+}
+.setup-text h3 {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.setup-step[data-state="waiting"] h3 {
+  color: var(--ink-quiet);
+}
+.setup-state {
+  font-weight: 600;
+}
+.setup-step[data-state="done"] .setup-state {
+  color: var(--ink);
+}
+.tx-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--touch);
+  overflow-wrap: anywhere;
+}
+.setup-error {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  justify-items: start;
+}
+
+/* Quiz: Malay first, the English gloss quiet underneath. Each option is a full-width tap row. */
+.quiz {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  min-width: 0;
+}
+.quiz-form {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  justify-items: start;
+}
+.quiz-q {
+  display: grid;
+  gap: var(--u);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.quiz-q legend {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  padding: 0 0 var(--u);
+}
+.q-ms {
+  font-weight: 600;
+}
+.quiz-opt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  min-height: calc(var(--touch) + 8px);
+  padding: var(--u) calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.quiz-opt:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.quiz-opt > span {
+  display: grid;
+}
+.quiz-opt input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--ink-quiet);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.quiz-opt input:checked {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 4px var(--bg);
+  background: var(--accent);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ready {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  justify-items: start;
+}

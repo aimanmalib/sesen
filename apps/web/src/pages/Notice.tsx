@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import { useT } from "../lib/i18n";
 import { Link } from "../lib/route";
 
-/** A one-message page (worker app placeholder, not found). Focus lands on the heading when it opens. */
-export function Notice({ k }: { k: "work" | "notFound" }) {
+/** A one-message page (not found). Focus lands on the heading when it opens. */
+export function Notice({ k }: { k: "notFound" }) {
   const { t } = useT();
   const h = useRef<HTMLHeadingElement>(null);
   useEffect(() => h.current?.focus(), [k]);
