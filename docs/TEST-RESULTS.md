@@ -68,3 +68,18 @@ the network graph (`sync_network_graph: false`). Why the RPC change: the platfor
 
 Level used: **L1**, in Chromium (n = 3 passing runs) and WebKit, iPhone 13 profile (n = 2 passing runs, both after
 the two changes).
+
+## API core without network (2026-12-08)
+
+Versions: Node 22.23.1, Vitest 5.1.2, better-sqlite3 13.2.0; stand-in Fiber adapter (`apps/api/test/support/mock-fiber.ts`).
+How: `npx vitest run apps/api` on the build host.
+
+| Check | Result |
+|---|---|
+| API test files / tests | 5 files, 42 tests passed |
+| Ledger after pass, fail, expiry and abandon flows | every transaction sums to 0, ledger total 0, lock account 0 after reconcile |
+| No preimage before pass | every registered route × 4 payloads, in states requested, locked, failed, abandoned, expired: no preimage, no gold answer; audit log clean; positive control sees it once passed |
+| Second task while one is active | refused (HTTP 409) and by the database unique index |
+| Production + stand-in adapter | `buildApp` throws `AdapterNotAllowedError` |
+| Sabotage: gold rule removed from `check.ts` | 2 tests red (rule test, end-to-end fail flow) |
+| Sabotage: preimage shown in any state but requested | 5 tests red (one per state) |
