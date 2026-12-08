@@ -10,6 +10,12 @@ const SENTENCES = ["Saya dah submit report semalam", "Jom makan", "Kelas cancel 
 
 type Outcome = "pass" | "fail";
 
+/** Evidence screenshots for reviewers when the host's browser runner sets a folder; tests never depend on them. */
+const evidence = async (page: Page, name: string) => {
+  const dir = process.env.AUTOPILOT_BUKTI_DIR;
+  if (dir) await page.screenshot({ path: `${dir}/task-${test.info().project.name}-${name}.png`, fullPage: false });
+};
+
 async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: boolean }) {
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   const seen: { submitted?: { answers: { itemId: number; value: number[] }[] }; abandoned?: boolean } = {};
@@ -82,6 +88,8 @@ test("a paid task: locked for you with the hash, five judgments, then PAID with 
   await page.getByRole("button", { name: /send answers/i }).click();
   await expect(page.locator(".job-stamp")).toHaveText("PAID");
   await expect(page.getByText(/812 ms after the check passed/)).toBeVisible();
+  await page.locator(".job").scrollIntoViewIfNeeded();
+  await evidence(page, "paid");
   expect(seen.submitted?.answers[0]).toMatchObject({ itemId: 100, value: [2] });
   expect(seen.submitted?.answers.map((a) => a.itemId)).toEqual([100, 101, 102, 103, 104]);
   await expectFloor(page);
@@ -112,4 +120,6 @@ test("the task card fits a 320 px screen in Malay", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: /DIKUNCI UNTUK ANDA/ })).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expectFloor(page);
+  await page.locator(".job").scrollIntoViewIfNeeded();
+  await evidence(page, "locked-320-ms");
 });

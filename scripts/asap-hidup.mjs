@@ -34,6 +34,9 @@ const mark = (step, extra = {}) => {
 // --profile <dir> keeps the browser profile (node keys, session) so a later run resumes the same worker without a
 // new seed; omit it for the fresh-browser run the PRD asks for. Keep the folder git-ignored (state/).
 const profile = arg("--profile", "");
+// --shots <dir> saves a screenshot of the task card when locked, paid and not paid (evidence; not committed).
+const shots = arg("--shots", "");
+const shot = async (p, name) => shots && (await p.locator(".job").screenshot({ path: resolve(shots, `${engine}-${name}.png`) }));
 const kind = engine === "webkit" ? webkit : chromium;
 const opts = engine === "webkit" ? devices["iPhone 13"] : { viewport: { width: 1440, height: 900 } };
 const context = profile ? await kind.launchPersistentContext(profile, opts) : await (await kind.launch()).newContext(opts);
@@ -100,7 +103,9 @@ async function lockTask(p, button) {
   const stopped = p.locator(".job[data-phase=error]");
   await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
   if (await stopped.count()) throw new Error(`task did not lock: ${await stopped.innerText()}`);
-  return { lockedAt: Date.now(), hash: await p.locator(".job-hash").getAttribute("title") };
+  const at = Date.now();
+  await shot(p, button.source.includes("start") ? "locked" : "locked-2");
+  return { lockedAt: at, hash: await p.locator(".job-hash").getAttribute("title") };
 }
 
 async function outcome(p) {
@@ -125,6 +130,7 @@ async function paidTask(p) {
   if (wait > 0) await p.waitForTimeout(wait);
   await p.getByRole("button", { name: /send answers/i }).click();
   const o = await outcome(p);
+  await shot(p, "paid");
   if (o.stamp !== "PAID") throw new Error(`expected PAID, got ${o.stamp}: ${o.text}`);
   return { payment_hash: hash, settle_ms: Number(o.text.match(/(\d+) ms/)?.[1] ?? NaN) };
 }
@@ -133,6 +139,7 @@ async function failedTask(p) {
   const { hash } = await lockTask(p, /do another task/i);
   await p.getByRole("button", { name: /show me a failed check/i }).click();
   const o = await outcome(p);
+  await shot(p, "not-paid");
   if (o.stamp !== "Nothing moved") throw new Error(`expected Nothing moved, got ${o.stamp}: ${o.text}`);
   return { payment_hash: hash, reason: o.text.match(/Why:\s*(.+)/)?.[1] ?? null };
 }

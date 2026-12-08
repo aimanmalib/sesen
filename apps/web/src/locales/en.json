@@ -157,8 +157,8 @@
       "locking": "Locking the pay for you…",
       "answering": "LOCKED FOR YOU: {amount}",
       "checking": "Checking your answers…",
-      "paid": "PAID: {amount}",
-      "failed": "NOT PAID",
+      "paid": "Settled on your node: {amount}",
+      "failed": "Lock cancelled",
       "error": "The task stopped"
     },
     "hash": "Payment hash",

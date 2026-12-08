@@ -194,7 +194,8 @@ export function TaskPanel({ config }: { config: PublicConfig }) {
             {t("task.paid")}
           </p>
           <p>{ms === null ? t("task.paidBody", { amount }) : t("task.paidMs", { amount, ms })}</p>
-          <button type="button" className="btn btn-primary" onClick={() => void start()}>
+          {/* The stamp is this state's accent; the next step stays outlined. */}
+          <button type="button" className="btn btn-secondary" onClick={() => void start()}>
             {t("task.again")}
           </button>
         </div>

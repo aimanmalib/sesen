@@ -157,8 +157,8 @@
       "locking": "Mengunci bayaran untuk anda…",
       "answering": "DIKUNCI UNTUK ANDA: {amount}",
       "checking": "Menyemak jawapan anda…",
-      "paid": "DIBAYAR: {amount}",
-      "failed": "TIDAK DIBAYAR",
+      "paid": "Diselesaikan pada nod anda: {amount}",
+      "failed": "Kunci dibatalkan",
       "error": "Tugasan terhenti"
     },
     "hash": "Hash bayaran",
