@@ -10,9 +10,9 @@ const SENTENCES = ["Saya dah submit report semalam", "Jom makan", "Kelas cancel 
 
 type Outcome = "pass" | "fail";
 
-/** Evidence screenshots for reviewers when the host's browser runner sets a folder; tests never depend on them. */
+/** Evidence screenshots when SESEN_EVIDENCE_DIR names a folder; tests never depend on them. */
 const evidence = async (page: Page, name: string) => {
-  const dir = process.env.AUTOPILOT_BUKTI_DIR;
+  const dir = process.env.SESEN_EVIDENCE_DIR;
   if (dir) await page.screenshot({ path: `${dir}/task-${test.info().project.name}-${name}.png`, fullPage: false });
 };
 
