@@ -22,6 +22,7 @@ describe("config/sesen.json", () => {
     ["http explorer", { penjelajah_tx_url: "http://x" }, /https/],
     ["quiz threshold above questions", { kuiz: { soalan: 4, ambang_lulus: 5 } }, /ambang_lulus/],
     ["minimum time above limit", { masa_minimum_tugasan_s: 400 }, /masa_minimum/],
+    ["seed leaves change below one cell", { benih_ckb: 160, dana_pekerja_ckb: 101 }, /change cell/],
   ])("rejects %s", (_name, patch, message) => {
     expect(() => parseConfig({ ...raw(), ...patch })).toThrow(ConfigError);
     expect(() => parseConfig({ ...raw(), ...patch })).toThrow(message);

@@ -8,6 +8,8 @@ export const DEFAULT_CONFIG_PATH = resolve(REPO_ROOT, "config", "sesen.json");
 
 export const FIBER_LEVELS = ["unmeasured", "L1", "L2", "L3"] as const;
 export type FiberLevel = (typeof FIBER_LEVELS)[number];
+/** Smallest CKB cell with the default lock (61 CKB): the seed must leave change of at least this after channel funding. */
+export const MIN_CELL_CKB = 61;
 
 export interface SesenConfig {
   mod: FiberLevel;
@@ -118,6 +120,9 @@ export function parseConfig(raw: unknown): SesenConfig {
   if (cfg.yuran_platform_peratus > 100) throw new ConfigError("yuran_platform_peratus must be 100 or less");
   if (cfg.masa_minimum_tugasan_s >= cfg.had_masa_tugasan_s) {
     throw new ConfigError("masa_minimum_tugasan_s must be below had_masa_tugasan_s");
+  }
+  if (cfg.benih_ckb - cfg.dana_pekerja_ckb < MIN_CELL_CKB) {
+    throw new ConfigError(`benih_ckb must exceed dana_pekerja_ckb by at least ${MIN_CELL_CKB} (change cell), see docs/decisions/0002`);
   }
   return cfg;
 }
