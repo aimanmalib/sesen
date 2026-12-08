@@ -23,7 +23,7 @@ services:
       SESEN_LOG: "1"
     volumes:
       - sesen_data:/data
-    networks: [coolify, sesen_int]
+    networks: [proxy, sesen_int]
     labels:
       <<: *entri
       sasateguh.tag: ${SESEN_APP_TAG}
@@ -47,7 +47,7 @@ services:
       - sesen_fnn:/data
       - ${SESEN_TREASURY_KEY:?deploy.sh}:/run/sesen/treasury.key:ro
     networks:
-      coolify: {}
+      proxy: {}
       sesen_int:
         aliases: [sesen-fnn-rpc]
     labels:
@@ -55,7 +55,8 @@ services:
       sasateguh.tag: ${SESEN_FNN_TAG}
 
 networks:
-  coolify:
+  proxy:
+    name: ${SESEN_PROXY_NET:?deploy.sh}
     external: true
   sesen_int:
     name: sesen_int

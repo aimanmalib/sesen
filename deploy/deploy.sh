@@ -11,9 +11,17 @@ cd "$(dirname "$0")/.."
 
 # shellcheck disable=SC1091
 . deploy/site.env
+# Host-specific values (git-ignored): SESEN_PROXY_NET (Docker network shared with Traefik), SESEN_PROXY_CONTAINER
+# (Traefik container with a file provider at /traefik/dynamic), optional SESEN_BUILD (image build command, default
+# `docker build`) and SESEN_PRE_UP_CHECK (command that must pass before containers start).
+# shellcheck disable=SC1091
+[ -f dalaman/hos.env ] && . dalaman/hos.env
+: "${SESEN_PROXY_NET:?set in dalaman/hos.env}" "${SESEN_PROXY_CONTAINER:?set in dalaman/hos.env}"
+export SESEN_PROXY_NET
+read -r -a BUILD <<<"${SESEN_BUILD:-docker build}"
 COMPOSE=(docker compose -f infra/compose.yml)
 HOLDER=sesen-app-pegang-undur
-ROUTE_DST=coolify-proxy:/traefik/dynamic/sesen.yaml
+ROUTE_DST="$SESEN_PROXY_CONTAINER:/traefik/dynamic/sesen.yaml"
 MIN_FREE_GB="${MIN_FREE_GB:-20}"
 PUBLIC_TRIES="${PUBLIC_TRIES:-6}"   # a fresh route needs >= 3 x 10 s before it counts as failed
 HEALTH_WAIT_S="${HEALTH_WAIT_S:-150}"
@@ -114,8 +122,8 @@ verify_public() {
 
 up() {  # $1 = app tag
   export SESEN_APP_TAG="$1"
-  if [ -x "$HOME/ops/rangkaian/semak-alias.py" ] || [ -f "$HOME/ops/rangkaian/semak-alias.py" ]; then
-    python3 "$HOME/ops/rangkaian/semak-alias.py" >/dev/null || fail "network alias check failed (semak-alias)"
+  if [ -n "${SESEN_PRE_UP_CHECK:-}" ]; then
+    bash -c "$SESEN_PRE_UP_CHECK" >/dev/null || fail "pre-start check failed: $SESEN_PRE_UP_CHECK"
   fi
   "${COMPOSE[@]}" up -d --remove-orphans >/dev/null
   wait_healthy sesen-fnn && wait_healthy sesen-app
@@ -144,11 +152,11 @@ deploy() {
 
   if ! docker image inspect "sesen-fnn:$SESEN_FNN_TAG" >/dev/null 2>&1; then
     step "building sesen-fnn:$SESEN_FNN_TAG"
-    git archive --format=tar HEAD infra | "$HOME/bin/bina-imej.sh" -f infra/Dockerfile.fnn -t "sesen-fnn:$SESEN_FNN_TAG" - ||
+    git archive --format=tar HEAD infra | "${BUILD[@]}" -f infra/Dockerfile.fnn -t "sesen-fnn:$SESEN_FNN_TAG" - ||
       fail "fnn image build"
   fi
   step "building sesen-app:$tag from git archive HEAD (free ${free} GB)"
-  git archive --format=tar HEAD | "$HOME/bin/bina-imej.sh" -f infra/Dockerfile -t "sesen-app:$tag" - || fail "app image build"
+  git archive --format=tar HEAD | "${BUILD[@]}" -f infra/Dockerfile -t "sesen-app:$tag" - || fail "app image build"
 
   step "probing sesen-app:$tag without a network"
   probe_app "$tag" || fail "new app image did not become healthy; live containers untouched"
