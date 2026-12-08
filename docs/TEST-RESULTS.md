@@ -71,15 +71,20 @@ the two changes).
 
 ## API core without network (2026-12-08)
 
-Versions: Node 22.23.1, Vitest 5.1.2, better-sqlite3 13.2.0; stand-in Fiber adapter (`apps/api/test/support/mock-fiber.ts`).
+Versions: Node 22.23.5, Vitest 5.1.2, better-sqlite3 13.2.0; stand-in Fiber adapter (`apps/api/test/support/mock-fiber.ts`).
 How: `npx vitest run apps/api` on the build host.
 
 | Check | Result |
 |---|---|
-| API test files / tests | 5 files, 42 tests passed |
+| API test files / tests | 6 files, 47 tests passed |
 | Ledger after pass, fail, expiry and abandon flows | every transaction sums to 0, ledger total 0, lock account 0 after reconcile |
 | No preimage before pass | every registered route × 4 payloads, in states requested, locked, failed, abandoned, expired: no preimage, no gold answer; audit log clean; positive control sees it once passed |
 | Second task while one is active | refused (HTTP 409) and by the database unique index |
 | Production + stand-in adapter | `buildApp` throws `AdapterNotAllowedError` |
-| Sabotage: gold rule removed from `check.ts` | 2 tests red (rule test, end-to-end fail flow) |
-| Sabotage: preimage shown in any state but requested | 5 tests red (one per state) |
+| Sabotage: gold rule removed from `check.ts` | 3 tests red (rule test, preimage on failed task, end-to-end fail flow) |
+| Sabotage: preimage shown in any state but requested | 6 tests red (5 preimage tests, one per state, + end-to-end fail flow) |
+| Two invoices for one task at once, node waits 50 ms (ADR 0006) | one 200, one 409; lock holds pay + fee once |
+| Two workers, requester funded for one task, node waits 50 ms | one 200, one 409 `insufficient_funds`; requester balance 0, never negative; one payment sent |
+| Requester funded for one task, second worker asks | `no_task_available` |
+| Node refuses the payment, or `sendPayment` throws before the node records it | reservation returned; task takes a new invoice |
+| Same three concurrency tests on the 0005 code | 3 tests red |
