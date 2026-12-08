@@ -5,6 +5,7 @@
 //   -> hold invoice that fails (cancel_invoice -> Cancelled, P get_payment Failed).
 // Output: spike/p0/results/<time>.json with a time stamp per step, tx hashes and payment hashes. No key is printed or written.
 //   node spike/p0/run.mjs [--seed-ckb N] [--fund-ckb N] [--pay-ckb N] [--browser chromium|webkit] [--headed]
+//                         [--channel-timeout-min N]
 import { createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -26,6 +27,7 @@ const arg = (name, fallback) => {
 const seedCkb = Number(arg("--seed-ckb", config.benih_ckb));
 const fundCkb = Number(arg("--fund-ckb", config.dana_pekerja_ckb));
 const payCkb = Number(arg("--pay-ckb", config.bayaran_tugasan_ckb));
+const channelTimeoutMs = Number(arg("--channel-timeout-min", 15)) * 60_000;
 const port = Number(process.env.P0_PORT ?? 47830);
 const SHANNON = 100_000_000n;
 const shannon = (ckb) => BigInt(Math.round(ckb * 1e8));
@@ -86,6 +88,13 @@ async function main() {
     const page = await (await browser.newContext(engine === "webkit" ? devices["iPhone 13"] : {})).newPage();
     page.on("console", (m) => appendFileSync(logFile, `[page ${m.type()}] ${m.text().slice(0, 500)}\n`));
     page.on("pageerror", (e) => appendFileSync(logFile, `[pageerror] ${e.message}\n`));
+    page.on("requestfailed", (r) => appendFileSync(logFile, `[requestfailed] ${r.method()} ${r.url()} ${r.failure()?.errorText}\n`));
+    page.on("websocket", (ws) => {
+      appendFileSync(logFile, `[websocket open] ${ws.url()}\n`);
+      ws.on("socketerror", (e) => appendFileSync(logFile, `[websocket error] ${e}\n`));
+      ws.on("close", () => appendFileSync(logFile, `[websocket close] ${ws.url()}\n`));
+    });
+    appendFileSync(logFile, `\n=== ${new Date().toISOString()} ${engine} ===\n`);
     await page.goto(`http://127.0.0.1:${port}/`);
     await page.waitForFunction(() => typeof globalThis.p0 === "object", null, { timeout: 60_000 });
     result.cross_origin_isolated = await page.evaluate(() => globalThis.crossOriginIsolated);
@@ -123,11 +132,15 @@ async function main() {
     // 4. W opens the channel; P auto-accepts.
     const open = await call("openChannel", config.nod.pubkey, shannon(fundCkb).toString());
     step("open_channel_sent", { temporary_channel_id: open.temporary_channel_id });
+    let lastState = "";
     const channel = await until("ChannelReady", async () => {
       const list = await call("channels");
       const c = list.channels.find((x) => x.pubkey === config.nod.pubkey);
+      const now = JSON.stringify(c?.state ?? null);
+      if (now !== lastState) step("w_channel_state", { state: c?.state ?? null });
+      lastState = now;
       return { ok: c?.state?.state_name === "ChannelReady", value: c, seen: c?.state ?? null };
-    }, 15 * 60_000, 3000);
+    }, channelTimeoutMs, 3000);
     const fundingTx = channel.channel_outpoint.slice(0, 66);
     step("channel_ready", {
       channel_id: channel.channel_id,

@@ -29,7 +29,7 @@
     "alamat_wss": "/dns4/sesen-node.sasateguh.com/tcp/443/wss/p2p/QmSYqaHsR7LZPEP5KyBL4KDtmUFX2BPLmHUcH3AwrbzK21",
     "alamat_ckb": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0g5j7t4n3m9quvmg0ppv9eehljtsrlwts2q2fsu"
   },
-  "ckb_rpc_url": "https://testnet.ckb.dev/",
+  "ckb_rpc_url": "https://testnet.ckbapp.dev/",
   "penjelajah_tx_url": "https://testnet.explorer.nervos.org/transaction/{tx}",
   "penjelajah_alamat_url": "https://testnet.explorer.nervos.org/address/{alamat}",
   "gerbang_jemputan": true,
