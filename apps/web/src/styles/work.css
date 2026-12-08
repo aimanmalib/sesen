@@ -31,15 +31,15 @@
   justify-items: start;
   max-width: 34rem;
 }
-.field {
+.work-field {
   display: grid;
   gap: var(--u);
   width: 100%;
 }
-.field-label {
+.work-field-label {
   font-weight: 600;
 }
-.field input {
+.work-field input {
   width: 100%;
   min-height: calc(var(--touch) + 8px);
   padding: 0 calc(var(--u) * 2);
@@ -50,7 +50,7 @@
   font: inherit;
   caret-color: var(--accent);
 }
-.field input:focus-visible {
+.work-field input:focus-visible {
   border-color: var(--ink);
 }
 .form-error,

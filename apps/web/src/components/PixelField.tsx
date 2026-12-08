@@ -116,5 +116,5 @@ export function PixelField() {
     };
   }, []);
 
-  return <canvas ref={ref} className="field" aria-hidden="true" />;
+  return <canvas ref={ref} className="pixel-field" aria-hidden="true" />;
 }

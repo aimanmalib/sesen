@@ -119,3 +119,32 @@ test("setup and quiz fit a 320 px screen in Malay", async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, 600));
   await expectFloor(page);
 });
+
+test("the start form shows its labels and inputs inside the form column, on top of the page", async ({ page }) => {
+  await stubApi(page);
+  await page.goto("/work");
+  const form = page.locator(".start-form");
+  const formBox = await form.boundingBox();
+  expect(formBox).not.toBeNull();
+  const viewport = page.viewportSize()!;
+  for (const name of [/short name/i, /invite code/i]) {
+    const input = page.getByLabel(name);
+    await expect(input).toBeVisible();
+    await expect(form.locator("label").filter({ hasText: name }).first()).toBeVisible();
+    const box = (await input.boundingBox())!;
+    // The input lives in the form column, not stretched across the viewport behind the content.
+    expect(box.x).toBeGreaterThanOrEqual(formBox!.x - 1);
+    expect(box.x + box.width).toBeLessThanOrEqual(formBox!.x + formBox!.width + 1);
+    expect(box.width).toBeLessThan(Math.min(700, viewport.width));
+    expect(box.height).toBeLessThan(120);
+    // Nothing covers the input: the element at its centre is the input itself.
+    const onTop = await input.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el;
+    });
+    expect(onTop).toBe(true);
+  }
+  const label = (await form.locator("label span").first().boundingBox())!;
+  const button = (await page.getByRole("button", { name: /start setup/i }).boundingBox())!;
+  expect(label.y + label.height).toBeLessThanOrEqual(button.y);
+});

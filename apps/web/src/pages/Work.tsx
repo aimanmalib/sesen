@@ -98,14 +98,14 @@ export function Work() {
 
       {!running && (
         <form className="start-form" onSubmit={submit}>
-          <label className="field">
-            <span className="field-label">{t("work.pseudonym")}</span>
+          <label className="work-field">
+            <span className="work-field-label">{t("work.pseudonym")}</span>
             <input name="pseudonym" required maxLength={PSEUDONYM_MAX} autoComplete="nickname" spellCheck={false} />
             <span className="quiet small">{t("work.pseudonymHint")}</span>
           </label>
           {config?.gerbang_jemputan && (
-            <label className="field">
-              <span className="field-label">{t("work.invite")}</span>
+            <label className="work-field">
+              <span className="work-field-label">{t("work.invite")}</span>
               <input name="invite" required autoComplete="off" autoCapitalize="none" spellCheck={false} />
               <span className="quiet small">{t("work.inviteHint")}</span>
             </label>
