@@ -100,7 +100,9 @@ Both transactions were then read back from the CKB testnet RPC (`get_transaction
 | 2026-12-08 03:51 | Chromium 1440 | 9.8 s | 32.3 s | 93.2 s | 93.3 s | [`0x37c631ac…dd91575`](https://testnet.explorer.nervos.org/transaction/0x37c631aca233f0509466c4c1b6b03ea158c4ce0add7551b7d434a440ddd91575) | [`0x28950856…6586551a`](https://testnet.explorer.nervos.org/transaction/0x289508562d65a8c097c3675d1d187947291a5e6a0f2f00e4b552cef56586551a) |
 | 2026-12-08 03:53 | WebKit, iPhone 13 profile | 17.0 s | 59.0 s | 150.3 s | 150.3 s | [`0x23e98a0a…a2fd7d74`](https://testnet.explorer.nervos.org/transaction/0x23e98a0ada60a1a79dd1d2c9fd5f42b3f9a23bcf47a707a803579c38a2fd7d74) | [`0xb19d25dd…bf3b11da`](https://testnet.explorer.nervos.org/transaction/0xb19d25dd8c7db8c38d118c540ad55a213581f6fc51a77d8b9e3d9e12bf3b11da) |
 
-n = 2 live runs (one per browser). Server records after both: 2 seeds `confirmed`, 2 channels `ready` with funding tx.
+n = 2 live runs (one per browser). A third Chromium run from the same host at 2026-12-08 04:01 UTC, after redeploying
+`5787fa236d88`, was refused at the seed step with "Too many setups from this network today": the per-network limit
+(`benih_had_setiap_ip_sehari` = 2) working live, nothing sent. Server records after both: 2 seeds `confirmed`, 2 channels `ready` with funding tx.
 
 Seed wallet (ADR 0007): funded from the treasury with 60 cells of 300 CKB in
 [`0x41099447…0d8c592c`](https://testnet.explorer.nervos.org/transaction/0x41099447109ac177990543e34a8b1e089ad271f10dd36a2d9a1f2e660d8c592c);

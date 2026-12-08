@@ -43,7 +43,10 @@ try {
     const done = page.locator(`.setup-step[data-step="${id}"][data-state="done"]`);
     const failed = page.locator(".setup-error");
     await Promise.race([done.waitFor({ timeout: 15 * 60_000 }), failed.waitFor({ timeout: 15 * 60_000 })]);
-    if (await failed.count()) throw new Error(`setup error at ${id}: ${await failed.innerText()}`);
+    if (!(await done.count())) {
+      const at = await page.locator('.setup-step[data-state="working"]').getAttribute("data-step").catch(() => id);
+      throw new Error(`setup error at ${at ?? id}: ${await failed.innerText()}`);
+    }
     mark(`${id}_done`);
   }
   const hashOf = async (id) => (await page.locator(`.setup-step[data-step="${id}"] .tx-link`).getAttribute("href")).match(/0x[0-9a-f]{64}/)[0];
