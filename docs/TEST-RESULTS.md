@@ -17,6 +17,7 @@ sha256 `a60206ba5f7056ba939cb889c9468f9892f9279c4e735ff3cdd555a692586bd7`), Node
 | Platform node identity | `node_info` over the internal RPC (`docker exec`) | version `0.10.1`; testnet chain hash `0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606`; announced address `/dns4/sesen-node.sasateguh.com/tcp/443/wss/p2p/QmSYqaHsR7LZPEP5KyBL4KDtmUFX2BPLmHUcH3AwrbzK21`; 2 peers (testnet bootnodes) |
 | Channel auto-accept from config | same `node_info` | minimum funding `0x5f5e100` (1 CKB), accept amount `0xdf8475800` (600 CKB), as in `config/sesen.json` |
 | RPC not reachable from the shared proxy network | HTTP request to `sesen-fnn:8227` from a throwaway container on that network | no answer (curl code `000`); from `sesen-app` over `sesen_int`: `200` |
+| Rollback path | `deploy.sh --rollback` on the live host, then a normal deploy | previous image up and public checks passed on the first try (200 / 101) both ways |
 | Treasury = node funding lock | lock args of the treasury address vs `default_funding_lock_script.args` | equal (`0xe8a4bcbace3b2838cda1e10b0b9cdff25c07f72e`) |
 
 ## Treasury (CKB testnet)
