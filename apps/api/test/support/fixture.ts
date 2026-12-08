@@ -33,6 +33,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   kelompok_butir_maks: 500,
   nod: { pubkey: "02" + "11".repeat(32), alamat_wss: "/dns4/node.example/tcp/443/wss/p2p/QmTest", alamat_ckb: "ckt1qtest" },
   onboarding: { semak_ms: 1000, sabar_s: 600 },
+  tugasan: { semak_ms: 200, sabar_s: 60 },
   ckb_rpc_url: "https://rpc.example/",
   penjelajah_tx_url: "https://explorer.example/tx/{tx}",
   penjelajah_alamat_url: "https://explorer.example/address/{alamat}",
@@ -107,13 +108,25 @@ export async function harness(over: Partial<SesenConfig> = {}, seed: Parameters<
 }
 
 let keyCounter = 0;
-/** Registers a worker with a fresh node key and returns its pubkey and bearer header. */
-export async function newWorker(app: FastifyInstance, inviteCode?: string): Promise<{ pubkey: string; auth: { authorization: string }; workerId: number }> {
+/**
+ * Registers a worker with a fresh node key and returns its pubkey and bearer header. The worker passes the
+ * eligibility quiz unless `quiz` is false (paid tasks need it).
+ */
+export async function newWorker(
+  app: FastifyInstance,
+  inviteCode?: string,
+  quiz = true,
+): Promise<{ pubkey: string; auth: { authorization: string }; workerId: number }> {
   keyCounter += 1;
   const pubkey = "03" + keyCounter.toString(16).padStart(64, "0");
   const res = await app.inject({ method: "POST", url: "/api/workers", payload: { pseudonym: `tester${keyCounter}`, nodePubkey: pubkey, ...(inviteCode ? { inviteCode } : {}) } });
   if (res.statusCode !== 201) throw new Error(`register failed: ${res.statusCode} ${res.body}`);
   const body = res.json() as { token: string; workerId: number };
+  if (quiz) {
+    const answers = Object.fromEntries(TEST_QUIZ.soalan.map((q) => [q.id, q.jawapan]));
+    const q = await app.inject({ method: "POST", url: "/api/workers/me/quiz", headers: { authorization: `Bearer ${body.token}` }, payload: { answers } });
+    if (q.statusCode !== 200) throw new Error(`quiz failed: ${q.statusCode} ${q.body}`);
+  }
   return { pubkey, auth: { authorization: `Bearer ${body.token}` }, workerId: body.workerId };
 }
 

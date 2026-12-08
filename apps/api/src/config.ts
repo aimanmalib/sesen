@@ -36,6 +36,8 @@ export interface SesenConfig {
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   /** Onboarding in the browser: how often it polls and how long it waits for the seed and the channel. */
   onboarding: { semak_ms: number; sabar_s: number };
+  /** One task in the browser: how often it polls its invoice and the platform, and how long it waits for a lock or a release. */
+  tugasan: { semak_ms: number; sabar_s: number };
   ckb_rpc_url: string;
   penjelajah_tx_url: string;
   penjelajah_alamat_url: string;
@@ -89,6 +91,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const kuiz = obj(raw, "kuiz");
   const nod = obj(raw, "nod");
   const onb = obj(raw, "onboarding");
+  const tug = obj(raw, "tugasan");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
     aset: str(raw, "aset"),
@@ -113,6 +116,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     kelompok_butir_maks: num(raw, "kelompok_butir_maks", "", 1),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
     onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
+    tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10) },
     ckb_rpc_url: url(raw, "ckb_rpc_url"),
     penjelajah_tx_url: url(raw, "penjelajah_tx_url"),
     penjelajah_alamat_url: url(raw, "penjelajah_alamat_url"),
@@ -161,6 +165,7 @@ export function publicConfig(c: SesenConfig) {
     dana_pekerja_ckb: c.dana_pekerja_ckb,
     nod: c.nod,
     onboarding: c.onboarding,
+    tugasan: c.tugasan,
     ckb_rpc_url: c.ckb_rpc_url,
     penjelajah_tx_url: c.penjelajah_tx_url,
     penjelajah_alamat_url: c.penjelajah_alamat_url,

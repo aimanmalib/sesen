@@ -54,7 +54,11 @@ interface TaskRow {
 /** What a worker may see of a task. The preimage appears only once the task has passed. */
 export interface TaskView {
   id: number;
+  /** Template id of the task's batch (config/tugasan), which tells the browser how to show the items. */
+  template: string;
   status: TaskState;
+  /** True while pay + fee sit locked for this task (the hold invoice is not yet settled or cancelled). */
+  held: boolean;
   paymentHash: string;
   amount: number;
   expiresAt: number;
@@ -268,6 +272,19 @@ export class TaskService {
   }
 
   /**
+   * The worker's unfinished task, if any: one still open, or one decided whose locked funds the browser has not
+   * yet released (settle on a pass, cancel otherwise). A page that reloads uses it to finish what it started.
+   */
+  current(workerId: number): TaskView | null {
+    this.expireDue();
+    const rows = this.db
+      .prepare("select * from tasks where worker_id = ? order by id desc limit 5")
+      .all(workerId) as TaskRow[];
+    const t = rows.find((r) => ["requested", "locked", "submitted"].includes(r.status) || balance(this.db, account.lock(r.id)) !== 0);
+    return t ? this.view(t) : null;
+  }
+
+  /**
    * Claims the task for one payment and moves pay + fee from the requester into the task's lock, atomically and
    * before any call to the node. A second invoice for the same task, or a task the requester can no longer cover,
    * is refused here, so concurrent requests can never lock the same task twice or spend the same balance twice.
@@ -324,9 +341,12 @@ export class TaskService {
         .prepare("select i.id, i.content from task_items ti join items i on i.id = ti.item_id where ti.task_id = ? order by ti.position")
         .all(t.id) as { id: number; content: string }[]
     ).map((i) => ({ id: i.id, content: JSON.parse(i.content) as unknown }));
+    const batch = this.db.prepare("select template from batches where id = ?").get(t.batch_id) as { template: string };
     const v: TaskView = {
       id: t.id,
+      template: batch.template,
       status: t.status,
+      held: balance(this.db, account.lock(t.id)) !== 0,
       paymentHash: t.payment_hash,
       amount: t.amount,
       expiresAt: t.expires_at,

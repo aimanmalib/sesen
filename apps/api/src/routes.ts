@@ -76,7 +76,16 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
     const w = auth(req, reply);
     const s = w && service(reply);
     if (!w || !s) return reply;
+    // Paid work starts only after the eligibility quiz (PRD 3.1 step 2).
+    if (w.quiz_passed_at === null) return reply.code(403).send({ error: "quiz_required", message: "pass the eligibility quiz first" });
     return reply.code(201).send(s.request(w.id));
+  });
+
+  app.get("/api/tasks/current", async (req, reply) => {
+    const w = auth(req, reply);
+    const s = w && service(reply);
+    if (!w || !s) return reply;
+    return { task: s.current(w.id) };
   });
 
   app.get<{ Params: { id: number } }>("/api/tasks/:id", { schema: { params: idParams } }, async (req, reply) => {

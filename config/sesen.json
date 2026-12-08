@@ -20,7 +20,7 @@
     "ambang_lulus": 3
   },
   "benih_had_sehari": 40,
-  "benih_had_setiap_ip_sehari": 2,
+  "benih_had_setiap_ip_sehari": 4,
   "kredit_demo_ckb": 500,
   "kredit_demo_had_sejam": 5,
   "kelompok_butir_maks": 500,
@@ -32,6 +32,10 @@
   "onboarding": {
     "semak_ms": 3000,
     "sabar_s": 900
+  },
+  "tugasan": {
+    "semak_ms": 400,
+    "sabar_s": 120
   },
   "ckb_rpc_url": "https://testnet.ckbapp.dev/",
   "penjelajah_tx_url": "https://testnet.explorer.nervos.org/transaction/{tx}",
