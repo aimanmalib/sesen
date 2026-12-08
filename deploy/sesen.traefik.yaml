@@ -1,0 +1,46 @@
+# Two names, one router each (PRD K-13; both DNS-only so the certificate is issued over HTTP-01).
+# sesen.sasateguh.com      → sesen-app:8787 (API + PWA; the app sets COOP/COEP itself)
+# sesen-node.sasateguh.com → sesen-fnn:8228 (fnn accepts WebSocket on its P2P port; Traefik passes the upgrade)
+# Copied into coolify-proxy by deploy/deploy.sh only after both names resolve.
+http:
+  routers:
+    sesen:
+      entryPoints: [https]
+      service: sesen-app-svc
+      rule: Host(`sesen.sasateguh.com`)
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+    sesen-http:
+      entryPoints: [http]
+      service: sesen-app-svc
+      rule: Host(`sesen.sasateguh.com`)
+      middlewares: [sesen-https]
+      priority: 100
+    sesen-node:
+      entryPoints: [https]
+      service: sesen-fnn-svc
+      rule: Host(`sesen-node.sasateguh.com`)
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+    sesen-node-http:
+      entryPoints: [http]
+      service: sesen-fnn-svc
+      rule: Host(`sesen-node.sasateguh.com`)
+      middlewares: [sesen-https]
+      priority: 100
+  middlewares:
+    sesen-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    sesen-app-svc:
+      loadBalancer:
+        servers:
+          - url: http://sesen-app:8787
+    sesen-fnn-svc:
+      loadBalancer:
+        servers:
+          - url: http://sesen-fnn:8228
