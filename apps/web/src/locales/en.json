@@ -63,7 +63,7 @@
       },
       "pay": {
         "part": "Hold invoice per task (lock, settle, cancel)",
-        "state": "Not built yet"
+        "state": "Working on testnet: one task's pay is locked to the worker, then settled on a pass or cancelled on a failure"
       },
       "requester": {
         "part": "Requester batches and export",

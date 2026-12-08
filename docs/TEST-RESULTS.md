@@ -131,3 +131,37 @@ top at its centre): red on the old code (input x = 0 in both browsers, 2 failed)
 the onboarding file is now 6 tests × 2 browsers = 12 passed. Live after deploy `sesen@f6fbbf985670`: both inputs
 544 px wide inside a 544 px form at 1440 (Chromium) and 358 px inside 358 px on iPhone 13 (WebKit), on top, no
 horizontal overflow.
+
+## First paid task, level L1 (2026-12-08)
+
+Live smoke `SESEN_INVITE=<code> node scripts/asap-hidup.mjs --profile <dir>` from the host against
+https://sesen.sasateguh.com and CKB testnet. Batch: `t2-rojak` loaded with `batch-cli.js load`, team balance
+300 CKB (`batch-cli.js fund`). Pay 2 CKB per task, fee 10 %, minimum task time 15 s (config). The smoke answers gold
+sentences from the template and waits past the minimum time; the failed check is "Show me a failed check" pressed
+on the first sentence. Settle time = platform `paidAt - decidedAt` (decision to `get_payment` Success).
+
+| Run start (UTC) | Build | Browser | Onboarding | Paid task: payment hash | Settle | Failed check: payment hash | Reason shown |
+|---|---|---|---|---|---|---|---|
+| 2026-12-08 06:02 | `99658321351e` | Chromium 1440, fresh profile | ready at 77.4 s; seed [`0xa2d31fff…092714b5`](https://testnet.explorer.nervos.org/transaction/0xa2d31fff3595b6f6e91a2d719e9e347473d7a0e110d8e07a48d89760092714b5), channel [`0x3a9708ab…83e09b42`](https://testnet.explorer.nervos.org/transaction/0x3a9708abed32407b771907f542ca5e8f644aad70a75d0b309a8be1bc83e09b42), both committed | `0xa3f1ff51ba24682a5f8b2c3bc199b623962079b9a21e6f5c468330dcdd14ffbd` | 520 ms | `0x8e34780a28e846ac988a602e05c3c6d8d472b08e0f74f65db60b8d3b830fb20f` | not every sentence was answered |
+| 2026-12-08 06:05 | `99658321351e` | Chromium 1440, same profile (resumed) | resumed, no new seed | `0x490168d51fa924ccaee3c73ca0f5eed6edf973f2baeb7f4a858e81499bb7aa31` | 494 ms | `0x772cbb3f58864609db7898113b8d802e648f2c123eb52f664a6bbd230aac466e` | not every sentence was answered |
+| 2026-12-08 06:17 | `828740df5eb0` | Chromium 1440, same profile (resumed) | resumed, no new seed | `0xb247253ec86ad2e03f21abbfc9cae34fe957994ebe72ce3edf94a920fb694109` | 503 ms | `0x4dc7b8c50c157a3cca831e1ce54cd9189bd07beab706fcea6181cb482ea802ce` | not every sentence was answered |
+
+n = 3 runs, all PASS (rc 0). Read back from the platform node (`get_payment`): first run's paid hash `Success`,
+failed hash `Failed`. Platform ledger after the first run: every lock account 0, ledger total 0, worker 2 CKB,
+fee 0.2 CKB; team balance after the three runs 293.4 CKB (3 × 2.2 CKB).
+
+The first attempt at 05:56 UTC (build `af1c850b0b17`) did not lock: fnn answered `send_payment` with `Created` and
+the API accepted only `Inflight`/`Success`, released the reservation and showed "could not lock the pay" (nothing
+moved). Fixed in `c98ea56`; the test node now answers
+`Created` by default (11 tests red on the old code).
+
+WebKit (iPhone 13) on testnet: not yet run for the task stage. The per-network seed limit (4 a day) was used up by
+the host's smoke runs on 2026-12-08; next fresh WebKit run after 2026-12-09 03:51 UTC. WebKit runs the task card
+in the browser tests (stand-in node): `e2e/task.spec.ts` 8/8 on Chromium 1440 + WebKit iPhone 13.
+
+| Check | Result |
+|---|---|
+| API (Vitest, stand-in node) | 9 files, 73 tests passed |
+| Browser task logic (Vitest) | settle only with the preimage; failure cancels; reload finishes a pass; leave abandons + refunds |
+| Paid tasks before the quiz | 403 `quiz_required` |
+| Template loader | gold word missing, short quiz, repeated sentence refused; gold = every position of the word |

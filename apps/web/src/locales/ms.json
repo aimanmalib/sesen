@@ -63,7 +63,7 @@
       },
       "pay": {
         "part": "Hold invoice setiap tugasan (kunci, lepas, batal)",
-        "state": "Belum dibina"
+        "state": "Berfungsi di testnet: bayaran satu tugasan dikunci kepada pekerja, kemudian dilepaskan bila lulus atau dibatalkan bila gagal"
       },
       "requester": {
         "part": "Kelompok peminta dan eksport",

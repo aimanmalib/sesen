@@ -10,13 +10,14 @@ check fails, the lock is cancelled and nothing moves.
 Built for **Show Me the Use Case: Fiber Network Product Hackathon** (Nervos Network, December 2026). Built
 during the event: the first commit is `7911ac1` (2026-12-07, an empty repository).
 
-> Status: early build. Live at https://sesen.sasateguh.com (CKB testnet). The landing page, the bilingual interface
-> (Malay and English), the server and the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
-> `wss://sesen-node.sasateguh.com`) are running. The first testnet measurement passed at level L1 in Chromium: a
-> browser node was seeded, opened its own channel to the platform node, and received one settled and one cancelled
-> hold invoice ([results](docs/TEST-RESULTS.md), [decision](docs/decisions/0002-fiber-level.md), script in `spike/p0/`).
-> In WebKit (iPhone) the channel did not open yet. Worker onboarding and paid tasks in the app are not built yet. The table
-> "What is real in this build" on the landing page is updated with every release.
+> Status: early build. Live at https://sesen.sasateguh.com (CKB testnet). Running: the landing page and bilingual
+> interface (Malay and English), the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
+> `wss://sesen-node.sasateguh.com`), worker onboarding at level L1 (a Fiber node in the browser, a starting balance,
+> its own channel to the platform node) and one paid task: the pay is locked to the worker with a hold invoice, then
+> settled when the automatic check passes or cancelled when it fails. Measured runs with transaction and payment
+> hashes: [test results](docs/TEST-RESULTS.md). Not built yet: the worker wallet screen, task types T1 and T3, the
+> requester workspace, the public payments page. The table "What is real in this build" on the landing page is
+> updated with every release.
 
 ## Run it yourself
 
