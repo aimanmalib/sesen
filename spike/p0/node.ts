@@ -12,6 +12,9 @@ async function start(ckbRpcUrl: string, dbPrefix: string) {
   config.setIn(["fiber", "listening_addr"], "/ip4/127.0.0.1/tcp/8228");
   config.setIn(["fiber", "bootnode_addrs"], []);
   config.setIn(["fiber", "announce_listening_addr"], "false");
+  // The worker's node only ever talks to the platform node over one direct channel, so it needs no network graph.
+  // Syncing the testnet graph into IndexedDB stalled the node in WebKit before the channel's funding finished.
+  config.setIn(["fiber", "sync_network_graph"], "false");
   await fiber.start(config.toString({ lineWidth: 0 }), randomSecretKey(), randomSecretKey(), undefined, "info", dbPrefix);
   return fiber.nodeInfo();
 }

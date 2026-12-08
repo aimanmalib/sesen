@@ -1,0 +1,201 @@
+{
+  "spike": "P0 L1",
+  "started_at": "2026-12-08T02:23:46.683Z",
+  "fiber_js": "0.10.1",
+  "params": {
+    "seed_ckb": 163,
+    "fund_ckb": 101,
+    "pay_ckb": 2,
+    "auto_accept": {
+      "open_channel_auto_accept_min_ckb_funding_amount": 1,
+      "auto_accept_channel_ckb_funding_amount": 600
+    }
+  },
+  "steps": [
+    {
+      "step": "w_started",
+      "at": "2026-12-08T02:23:52.753Z",
+      "t_ms": 6070,
+      "w_pubkey": "02aa48451c2b58474ef076c26128543aa43e301f4940c07af0e636b08a6309313f",
+      "w_address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqt2wtt5p5gxtwe9mc69kv86e53sz0g739sxt2kpd"
+    },
+    {
+      "step": "seed_sent",
+      "at": "2026-12-08T02:23:53.357Z",
+      "t_ms": 6674,
+      "tx": "0x577fc2e1bf7995fd9311947c7a7460a6d8345996fe4a4aa3c1520c72a8c11853"
+    },
+    {
+      "step": "seed_committed",
+      "at": "2026-12-08T02:24:21.957Z",
+      "t_ms": 35274,
+      "tx": "0x577fc2e1bf7995fd9311947c7a7460a6d8345996fe4a4aa3c1520c72a8c11853",
+      "balance_ckb": "163"
+    },
+    {
+      "step": "peer_connected",
+      "at": "2026-12-08T02:24:23.148Z",
+      "t_ms": 36465,
+      "p_pubkey": "02b5db00683dd78bbf19c00b70d68012fbaf21c67384bfb781a133e2795545647e"
+    },
+    {
+      "step": "open_channel_sent",
+      "at": "2026-12-08T02:24:23.371Z",
+      "t_ms": 36688,
+      "temporary_channel_id": "0x08b472ee1433782c81d68ff7ee48533eed0ed5e2da343db52cf81bcd847a3aeb"
+    },
+    {
+      "step": "w_channel_state",
+      "at": "2026-12-08T02:24:23.759Z",
+      "t_ms": 37076,
+      "state": {
+        "state_name": "NegotiatingFunding",
+        "state_flags": "OUR_INIT_SENT|THEIR_INIT_SENT|INIT_SENT"
+      }
+    },
+    {
+      "step": "w_channel_state",
+      "at": "2026-12-08T02:24:30.057Z",
+      "t_ms": 43374,
+      "state": {
+        "state_name": "CollaboratingFundingTx",
+        "state_flags": "AWAITING_REMOTE_TX_COLLABORATION_MSG"
+      }
+    },
+    {
+      "step": "w_channel_state",
+      "at": "2026-12-08T02:24:33.348Z",
+      "t_ms": 46665,
+      "state": {
+        "state_name": "AwaitingTxSignatures",
+        "state_flags": "OUR_TX_SIGNATURES_SENT|TX_SIGNATURES_SENT"
+      }
+    },
+    {
+      "step": "w_channel_state",
+      "at": "2026-12-08T02:24:36.388Z",
+      "t_ms": 49705,
+      "state": {
+        "state_name": "AwaitingChannelReady",
+        "state_flags": ""
+      }
+    },
+    {
+      "step": "w_channel_state",
+      "at": "2026-12-08T02:25:13.572Z",
+      "t_ms": 86889,
+      "state": {
+        "state_name": "AwaitingChannelReady",
+        "state_flags": "OUR_CHANNEL_READY|CHANNEL_READY"
+      }
+    },
+    {
+      "step": "w_channel_state",
+      "at": "2026-12-08T02:25:16.671Z",
+      "t_ms": 89988,
+      "state": {
+        "state_name": "ChannelReady"
+      }
+    },
+    {
+      "step": "channel_ready",
+      "at": "2026-12-08T02:25:16.671Z",
+      "t_ms": 89988,
+      "channel_id": "0xc8220eab8546cb67770ac1b75765e132330abf8cd9ed6f62d3162e41a47dee13",
+      "funding_tx": "0x6f777906ed482ee8fefe4d507a44bc4ad12d1032065f7c84fec06ac2b3f2e537",
+      "w_local_ckb": 1,
+      "p_remote_ckb": 500
+    },
+    {
+      "step": "w_change_after_funding",
+      "at": "2026-12-08T02:25:16.960Z",
+      "t_ms": 90277,
+      "ckb": "61.99999536"
+    },
+    {
+      "step": "pass_invoice_created",
+      "at": "2026-12-08T02:25:17.063Z",
+      "t_ms": 90380,
+      "payment_hash": "0xc301656700668154ed412d5a59434961bdb926777baa04ce80d8d4061a9483d6"
+    },
+    {
+      "step": "pass_payment_sent_by_p",
+      "at": "2026-12-08T02:25:17.868Z",
+      "t_ms": 91185,
+      "status": "Created"
+    },
+    {
+      "step": "pass_locked",
+      "at": "2026-12-08T02:25:18.881Z",
+      "t_ms": 92198,
+      "invoice_status": "Received"
+    },
+    {
+      "step": "pass_paid",
+      "at": "2026-12-08T02:25:20.078Z",
+      "t_ms": 93395,
+      "invoice_status": "Paid",
+      "p_payment_status": "Success",
+      "release_ms": 809
+    },
+    {
+      "step": "fail_invoice_created",
+      "at": "2026-12-08T02:25:20.249Z",
+      "t_ms": 93566,
+      "payment_hash": "0x2c6d3f7e4b49aa58f5de03cf62b867ade6da9e5e361359e19fd05895bba8d85c"
+    },
+    {
+      "step": "fail_payment_sent_by_p",
+      "at": "2026-12-08T02:25:21.068Z",
+      "t_ms": 94385,
+      "status": "Created"
+    },
+    {
+      "step": "fail_locked",
+      "at": "2026-12-08T02:25:22.049Z",
+      "t_ms": 95366,
+      "invoice_status": "Received"
+    },
+    {
+      "step": "fail_cancelled",
+      "at": "2026-12-08T02:25:22.895Z",
+      "t_ms": 96212,
+      "invoice_status": "Cancelled",
+      "p_payment_status": "Failed",
+      "release_ms": 233
+    },
+    {
+      "step": "channel_after",
+      "at": "2026-12-08T02:25:22.986Z",
+      "t_ms": 96303,
+      "w_local_ckb": 3
+    }
+  ],
+  "browser": "webkit",
+  "cross_origin_isolated": true,
+  "w": {
+    "pubkey": "02aa48451c2b58474ef076c26128543aa43e301f4940c07af0e636b08a6309313f",
+    "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqt2wtt5p5gxtwe9mc69kv86e53sz0g739sxt2kpd"
+  },
+  "channel": {
+    "channel_id": "0xc8220eab8546cb67770ac1b75765e132330abf8cd9ed6f62d3162e41a47dee13",
+    "funding_tx": "0x6f777906ed482ee8fefe4d507a44bc4ad12d1032065f7c84fec06ac2b3f2e537"
+  },
+  "pass": {
+    "payment_hash": "0xc301656700668154ed412d5a59434961bdb926777baa04ce80d8d4061a9483d6",
+    "amount_ckb": 2,
+    "invoice": "Paid",
+    "payment": "Success",
+    "release_ms": 809
+  },
+  "fail": {
+    "payment_hash": "0x2c6d3f7e4b49aa58f5de03cf62b867ade6da9e5e361359e19fd05895bba8d85c",
+    "amount_ckb": 2,
+    "invoice": "Cancelled",
+    "payment": "Failed",
+    "release_ms": 233
+  },
+  "ok": true,
+  "finished_at": "2026-12-08T02:25:23.048Z",
+  "total_ms": 96365
+}

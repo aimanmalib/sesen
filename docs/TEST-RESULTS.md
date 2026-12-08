@@ -28,6 +28,7 @@ Address: `ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0g5j7t4n3m9q
 | Date (UTC) | Event | Transaction | Balance after |
 |---|---|---|---|
 | 2026-12-08 00:24 | Official testnet faucet claim, 300,000 CKB (the faucet's monthly limit per address) | [`0x23ca889d13b6aea042087cfe4ce42316385c456473933501818b93a95aa8d3d4`](https://testnet.explorer.nervos.org/transaction/0x23ca889d13b6aea042087cfe4ce42316385c456473933501818b93a95aa8d3d4) | 300,000 CKB (`node scripts/treasury.mjs show`) |
+| 2026-12-08 02:30 | After 10 P0 seeds (163–200 CKB each) and the platform node's side of 5 open channels; the treasury key is also the platform node's key | — | 295,256.9999413 CKB (`node scripts/treasury.mjs show`) |
 
 The pilot target of at least 50,000 CKB in the treasury is met.
 
@@ -48,9 +49,22 @@ Decision: [`docs/decisions/0002-fiber-level.md`](decisions/0002-fiber-level.md).
 | 2026-12-08 00:52:32 | Chromium | 165 / 100 | [`0x4eab531b…315bde5f`](https://testnet.explorer.nervos.org/transaction/0x4eab531b32fb56c6aac9f21596835957b22e2e6e7b1d0115569c4f50315bde5f) | none | no channel: the platform node refused to auto-accept ("CKB funding amount 0 is less than required auto-accept minimum 100000000"); 15-minute timeout | — | — |
 | 2026-12-08 01:34:47 | Chromium | 163 / 101 | [`0x5d1a1e4a…cad0a350`](https://testnet.explorer.nervos.org/transaction/0x5d1a1e4afbcd0917c5663d622a7f80f698030536f6aa49edc1b1160ccad0a350) | [`0x6347c0dc…1134c2fe`](https://testnet.explorer.nervos.org/transaction/0x6347c0dc3ca403124e26d16996f2b1673bd6a2d974155373a894a7101134c2fe) | 129 s | `0x4a4c6817fd4f3a3b79016ec33fe7862e45725e9c8d6489187d4389985634b686` Paid / Success, 1.9 s | `0x7436d6d6f2bc169afad209d794e9f024761065d446ccecf0e74d6b536b106b6b` Cancelled / Failed, 0.6 s |
 | 2026-12-08 ~01:08 and ~01:21 | WebKit (iPhone 13 profile) | 200 / 110 | sent and committed both times | none | no channel in either attempt: stopped at funding negotiation; first attempt, the platform node's CKB RPC calls failed 5 times (`error decoding response body`); second, no error and no progress for 12 minutes; both runs stopped by hand, so no result file | — | — |
+| 2026-12-08 01:56:06 | WebKit (iPhone 13 profile) | 163 / 101 | sent and committed | none | no channel: the platform node's funding failed 5 times with `error decoding response body`; run stopped by its time limit, so no result file | — | — |
+| 2026-12-08 02:13:40 | WebKit (iPhone 13 profile) | 163 / 101 | sent and committed | none | after the CKB RPC change below: both sides reached funding-transaction collaboration, the platform node sent its last message, the page's node logged nothing more after a 15 s gossip-store warning; run stopped by its time limit | — | — |
+| 2026-12-08 02:23:46 | WebKit (iPhone 13 profile) | 163 / 101 | [`0x577fc2e1…a8c11853`](https://testnet.explorer.nervos.org/transaction/0x577fc2e1bf7995fd9311947c7a7460a6d8345996fe4a4aa3c1520c72a8c11853) | [`0x6f777906…b3f2e537`](https://testnet.explorer.nervos.org/transaction/0x6f777906ed482ee8fefe4d507a44bc4ad12d1032065f7c84fec06ac2b3f2e537) | 83 s | `0xc301656700668154ed412d5a59434961bdb926777baa04ce80d8d4061a9483d6` Paid / Success, 0.8 s | `0x2c6d3f7e4b49aa58f5de03cf62b867ade6da9e5e361359e19fd05895bba8d85c` Cancelled / Failed, 0.2 s |
+| 2026-12-08 02:25:33 | Chromium | 163 / 101 | [`0xfddb13af…cbb15285`](https://testnet.explorer.nervos.org/transaction/0xfddb13affb6ed314a5877c6132e704956580344ce421a53734f4ff9ccbb15285) | [`0x17cc5c36…0eeadc1e`](https://testnet.explorer.nervos.org/transaction/0x17cc5c36361782f36343366fdc7a8066b043e2b036e55b49dfc1729d0eeadc1e) | 97 s | `0xb48c5e9e7f1cd2995f8068383dd09f7ab91d4689599872eb9e6cb3b1d807d939` Paid / Success, 0.6 s | `0xa3c06a5477eb4b6990c7fa6cad297e0bd3633f4b324d348c9f23c4e52a7b931b` Cancelled / Failed, 0.2 s |
+| 2026-12-08 02:27:43 | WebKit (iPhone 13 profile) | 163 / 101 | [`0x269aa600…d5a21a13`](https://testnet.explorer.nervos.org/transaction/0x269aa600e376681f78de698234fb1ff0132608024de6084252bcfbb9d5a21a13) | [`0xb7007c0f…0413ccf2`](https://testnet.explorer.nervos.org/transaction/0xb7007c0f098f297449b17222ecf663250bf821dce19e98b664c5650e0413ccf2) | 99 s | `0xc4c17fc998eacfe66b0ab30642067ed7670df8c0c23a690408646bb65c815a12` Paid / Success, 1.0 s | `0x2481e3f7613fa4e7ab031224975f712024ece26fc2a6b68222c8165374b8f3bd` Cancelled / Failed, 0.5 s |
 
 Breakdown of the 163 / 101 run: seed committed 43 s after sending; peer connected 3 s later; channel ready 83 s
 after the open request; worker change after funding 61.99999536 CKB; lock times 1.0 s (pass) and 19.8 s (fail).
 Opener reserve: funding 110 left 10 CKB spendable, 101 left 1 CKB, 100 left 0 (refused).
 
-Level used: **L1**, in Chromium. WebKit: not working yet (n = 2), cause unknown.
+Runs from 02:23 on use two changes ([`docs/decisions/0004-webkit-funding.md`](decisions/0004-webkit-funding.md)):
+the CKB RPC is `https://testnet.ckbapp.dev/` instead of `https://testnet.ckb.dev/`, and the page's node does not sync
+the network graph (`sync_network_graph: false`). Why the RPC change: the platform node reads the genesis block
+(2,327,196 bytes) on every channel funding. Measured from this host with `curl` on 2026-12-08 between 02:05 and
+02:10 UTC: `testnet.ckb.dev` 7.2 s, 47.5 s, 13.0 s, one cut off at 60 s and two at 30 s; `testnet.ckbapp.dev`
+0.8 s, 1.5 s and 3.6 s. In these three runs: seed committed 28–32 s after sending; lock 0.7–1.0 s.
+
+Level used: **L1**, in Chromium (n = 3 passing runs) and WebKit, iPhone 13 profile (n = 2 passing runs, both after
+the two changes).
