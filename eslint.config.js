@@ -21,7 +21,11 @@ export default tseslint.config(
     },
   },
   {
-    files: ["apps/api/**/*.ts", "scripts/**/*.{js,mjs,ts}", "e2e/**/*.ts", "*.config.{js,ts}", "tests/**/*.ts"],
+    files: ["spike/**/*.ts"],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    files: ["apps/api/**/*.ts", "scripts/**/*.{js,mjs,ts}", "spike/**/*.mjs", "e2e/**/*.ts", "*.config.{js,ts}", "tests/**/*.ts"],
     languageOptions: { globals: globals.node },
   },
 );
