@@ -73,7 +73,7 @@ wait_healthy() {  # $1 = container
 probe_app() {  # $1 = tag; run without a network, check it answers before anything is replaced
   local p=sesen-app-probe ok=0
   docker rm -fv "$p" >/dev/null 2>&1 || true
-  docker run -d --name "$p" --network none --read-only --tmpfs /data:size=16m --tmpfs /tmp:size=8m \
+  docker run -d --name "$p" --network none --read-only --tmpfs /data:size=16m,uid=1000,gid=1000 --tmpfs /tmp:size=8m \
     --cpus 0.75 --memory 384m "sesen-app:$1" >/dev/null
   HEALTH_WAIT_S=60 wait_healthy "$p" || ok=1
   docker rm -fv "$p" >/dev/null 2>&1 || true
