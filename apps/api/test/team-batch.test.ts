@@ -6,19 +6,23 @@ import { buildApp } from "../src/app.js";
 import { openDb } from "../src/db.js";
 import { account, balance } from "../src/ledger.js";
 import { fundTeam, loadTeamBatch } from "../src/team-batch.js";
-import { englishPositions, loadTemplate, loadTemplates, QUIZ_ITEMS, templateItems, type Template } from "../src/templates.js";
+import { englishPositions, KINDS, loadTemplate, loadTemplates, QUIZ_ITEMS, templateItems, type Template } from "../src/templates.js";
 import { MockFiber } from "./support/mock-fiber.js";
 import { Clock, newWorker, TEST_CONFIG, TEST_QUIZ, type TaskJson } from "./support/fixture.js";
 
 // Shape of the shipped templates, never their sentences: the team edits content without touching these tests.
 describe("task templates in config/tugasan", () => {
   const templates = loadTemplates();
+  it("cover all three task kinds (PRD 7)", () => {
+    expect(new Set([...templates.values()].map((t) => t.jenis))).toEqual(new Set(KINDS));
+  });
   it("load, and each has its quiz, at least one gold item and items enough for a task", () => {
     expect(templates.size).toBeGreaterThan(0);
     for (const t of templates.values()) {
       expect(t.kuiz).toHaveLength(QUIZ_ITEMS);
       expect(t.emas.length).toBeGreaterThan(0);
       expect(t.butir.length).toBeGreaterThanOrEqual(TEST_CONFIG.pertimbangan_setiap_tugasan - 1);
+      if (t.jenis !== "T2") continue;
       for (const g of t.emas) {
         const tokens = g.teks.split(" ");
         expect(englishPositions(g).map((i) => tokens[i]).sort()).toEqual([...new Set(g.inggeris)].sort());

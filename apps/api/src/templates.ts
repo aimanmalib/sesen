@@ -3,32 +3,72 @@ import { resolve } from "node:path";
 import { REPO_ROOT } from "./config.js";
 
 /**
- * Task templates (PRD 7) live in config/tugasan/*.json. Only T2 exists so far: a code-switched sentence where the
- * worker taps every English word. A sentence is split on spaces; an answer is the list of tapped word positions.
+ * Task templates (PRD 7) live in config/tugasan/*.json, one file per batch of the team's first data set:
+ *   T1 an English sentence and two Malay translations; the worker picks the more natural one (a, b or same).
+ *   T2 a Malay sentence mixed with English; the worker taps every English word (answer = word positions).
+ *   T3 a short customer message; the worker picks one of the template's intents.
+ * `kuiz` holds the four practice items shown before a worker's first task of that type; `emas` the hidden gold items.
  */
 export const TEMPLATE_DIR = resolve(REPO_ROOT, "config", "tugasan");
 export const QUIZ_ITEMS = 4;
+export const KINDS = ["T1", "T2", "T3"] as const;
+export type Kind = (typeof KINDS)[number];
+export const T1_CHOICES = ["a", "b", "same"] as const;
 
 export interface MarkedSentence {
   teks: string;
   /** The English words in the sentence, as written in it. */
   inggeris: string[];
 }
+export interface TranslationPair {
+  en: string;
+  a: string;
+  b: string;
+}
+export interface TranslationGold extends TranslationPair {
+  /** Gold and practice items have one clearly broken option, so the answer is never "same". */
+  jawapan: "a" | "b";
+}
+export interface IntentMessage {
+  teks: string;
+  niat: string;
+}
 
-export interface Template {
+interface Base {
   id: string;
-  jenis: "T2";
   kelompok: string;
   peminta: string;
   sumber: string;
+}
+export interface T1Template extends Base {
+  jenis: "T1";
+  kuiz: TranslationGold[];
+  emas: TranslationGold[];
+  butir: TranslationPair[];
+}
+export interface T2Template extends Base {
+  jenis: "T2";
   kuiz: MarkedSentence[];
   emas: MarkedSentence[];
   butir: string[];
 }
+export interface T3Template extends Base {
+  jenis: "T3";
+  /** Intent ids in the order shown; their labels live in the two language files. */
+  niat: string[];
+  kuiz: IntentMessage[];
+  emas: IntentMessage[];
+  butir: string[];
+}
+export type Template = T1Template | T2Template | T3Template;
 
-/** What one item looks like to the worker. */
-export interface ItemContent {
-  tokens: string[];
+/** What one item looks like to the worker, per kind. */
+export type ItemContent = { en: string; a: string; b: string } | { tokens: string[] } | { teks: string; niat: string[] };
+
+export interface TemplateRow {
+  content: ItemContent;
+  /** JSON of the right answer; null for ordinary items. */
+  goldAnswer: string | null;
 }
 
 export const tokenize = (teks: string): string[] => teks.trim().split(/\s+/);
@@ -41,11 +81,18 @@ export function englishPositions(s: MarkedSentence): number[] {
   return tokens.flatMap((t, i) => (want.has(t) ? [i] : []));
 }
 
-const isMarked = (v: unknown): v is MarkedSentence =>
-  typeof (v as MarkedSentence)?.teks === "string" &&
-  (v as MarkedSentence).teks.trim() !== "" &&
-  Array.isArray((v as MarkedSentence).inggeris) &&
-  (v as MarkedSentence).inggeris.every((w) => typeof w === "string" && w !== "");
+const text = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
+const isMarked = (v: unknown): v is MarkedSentence => {
+  const m = v as MarkedSentence;
+  return text(m?.teks) && Array.isArray(m.inggeris) && m.inggeris.every(text);
+};
+const isPair = (v: unknown): v is TranslationPair => {
+  const p = v as TranslationPair;
+  return text(p?.en) && text(p.a) && text(p.b) && p.a.trim() !== p.b.trim();
+};
+const isPairGold = (v: unknown): v is TranslationGold => isPair(v) && ((v as TranslationGold).jawapan === "a" || (v as TranslationGold).jawapan === "b");
+const list = (v: unknown, ok: (x: unknown) => boolean, min: number, exact?: number) =>
+  Array.isArray(v) && v.length >= min && (exact === undefined || v.length === exact) && v.every(ok);
 
 /** Reads and checks one template file; throws with the first problem found. */
 export function loadTemplate(path: string): Template {
@@ -53,14 +100,30 @@ export function loadTemplate(path: string): Template {
   const fail = (why: string): never => {
     throw new Error(`${path}: ${why}`);
   };
-  for (const k of ["id", "kelompok", "peminta", "sumber"] as const) if (typeof t[k] !== "string" || !t[k]) fail(`${k} is required`);
-  if (t.jenis !== "T2") fail(`jenis ${String(t.jenis)} is not supported yet`);
-  if (!Array.isArray(t.kuiz) || t.kuiz.length !== QUIZ_ITEMS || !t.kuiz.every(isMarked)) fail(`kuiz must hold ${QUIZ_ITEMS} marked sentences`);
-  if (!Array.isArray(t.emas) || t.emas.length === 0 || !t.emas.every(isMarked)) fail("emas must hold at least one marked sentence");
-  if (!Array.isArray(t.butir) || t.butir.length === 0 || !t.butir.every((b) => typeof b === "string" && b.trim() !== "")) fail("butir must be non-empty sentences");
-  const all = [...t.butir, ...t.emas.map((e) => e.teks), ...t.kuiz.map((k) => k.teks)];
-  if (new Set(all).size !== all.length) fail("a sentence appears twice");
-  for (const s of [...t.emas, ...t.kuiz]) englishPositions(s);
+  for (const k of ["id", "kelompok", "peminta", "sumber"] as const) if (!text(t[k])) fail(`${k} is required`);
+  let sentences: string[] = [];
+  if (t.jenis === "T1") {
+    if (!list(t.kuiz, isPairGold, 0, QUIZ_ITEMS)) fail(`kuiz must hold ${QUIZ_ITEMS} pairs with jawapan a or b`);
+    if (!list(t.emas, isPairGold, 1)) fail("emas must hold at least one pair with jawapan a or b");
+    if (!list(t.butir, isPair, 1)) fail("butir must be pairs with en, a and b (a different from b)");
+    sentences = [...t.butir, ...t.emas, ...t.kuiz].map((p) => p.en);
+  } else if (t.jenis === "T2") {
+    if (!list(t.kuiz, isMarked, 0, QUIZ_ITEMS)) fail(`kuiz must hold ${QUIZ_ITEMS} marked sentences`);
+    if (!list(t.emas, isMarked, 1)) fail("emas must hold at least one marked sentence");
+    if (!list(t.butir, text, 1)) fail("butir must be non-empty sentences");
+    for (const s of [...t.emas, ...t.kuiz]) englishPositions(s);
+    sentences = [...t.butir, ...t.emas.map((e) => e.teks), ...t.kuiz.map((k) => k.teks)];
+  } else if (t.jenis === "T3") {
+    if (!list(t.niat, text, 2) || new Set(t.niat).size !== t.niat.length) fail("niat must list at least two different intent ids");
+    const isMsg = (v: unknown) => text((v as IntentMessage)?.teks) && t.niat.includes((v as IntentMessage).niat);
+    if (!list(t.kuiz, isMsg, 0, QUIZ_ITEMS)) fail(`kuiz must hold ${QUIZ_ITEMS} messages with an intent from niat`);
+    if (!list(t.emas, isMsg, 1)) fail("emas must hold at least one message with an intent from niat");
+    if (!list(t.butir, text, 1)) fail("butir must be non-empty messages");
+    sentences = [...t.butir, ...t.emas.map((e) => e.teks), ...t.kuiz.map((k) => k.teks)];
+  } else {
+    fail(`jenis ${String((t as { jenis?: unknown }).jenis)} is not one of ${KINDS.join(", ")}`);
+  }
+  if (new Set(sentences).size !== sentences.length) fail("a sentence appears twice");
   return t;
 }
 
@@ -74,10 +137,33 @@ export function loadTemplates(dir = TEMPLATE_DIR): Map<string, Template> {
   return out;
 }
 
-/** Batch rows for a template: ordinary items first, then gold items with their answer (JSON list of positions). */
-export function templateItems(t: Template): { content: ItemContent; goldAnswer: string | null }[] {
-  return [
-    ...t.butir.map((teks) => ({ content: { tokens: tokenize(teks) }, goldAnswer: null })),
-    ...t.emas.map((e) => ({ content: { tokens: tokenize(e.teks) }, goldAnswer: JSON.stringify(englishPositions(e)) })),
-  ];
+const pair = ({ en, a, b }: TranslationPair): ItemContent => ({ en, a, b });
+
+function rows(t: Template, set: "batch" | "practice"): TemplateRow[] {
+  const answer = (v: unknown) => JSON.stringify(v);
+  switch (t.jenis) {
+    case "T1":
+      return set === "practice"
+        ? t.kuiz.map((k) => ({ content: pair(k), goldAnswer: answer(k.jawapan) }))
+        : [...t.butir.map((b) => ({ content: pair(b), goldAnswer: null })), ...t.emas.map((e) => ({ content: pair(e), goldAnswer: answer(e.jawapan) }))];
+    case "T2": {
+      const marked = (s: MarkedSentence) => ({ content: { tokens: tokenize(s.teks) }, goldAnswer: answer(englishPositions(s)) });
+      return set === "practice" ? t.kuiz.map(marked) : [...t.butir.map((teks) => ({ content: { tokens: tokenize(teks) }, goldAnswer: null })), ...t.emas.map(marked)];
+    }
+    case "T3": {
+      const msg = (m: IntentMessage) => ({ content: { teks: m.teks, niat: t.niat }, goldAnswer: answer(m.niat) });
+      return set === "practice" ? t.kuiz.map(msg) : [...t.butir.map((teks) => ({ content: { teks, niat: t.niat }, goldAnswer: null })), ...t.emas.map(msg)];
+    }
+  }
+}
+
+/** Batch rows for a template: ordinary items first, then gold items with their answer as JSON. */
+export const templateItems = (t: Template): TemplateRow[] => rows(t, "batch");
+
+/** The four practice items of a template, each with its answer as JSON. */
+export const practiceItems = (t: Template): TemplateRow[] => rows(t, "practice");
+
+/** The template that holds the practice items for a kind (the first by id, as templates load sorted by file). */
+export function practiceTemplate(templates: ReadonlyMap<string, Template>, kind: string): Template | undefined {
+  return [...templates.values()].find((t) => t.jenis === kind);
 }
