@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../apps/web/src/locales/en.json";
 import ms from "../apps/web/src/locales/ms.json";
+import realStatus from "../apps/web/src/content/real-status.json";
 import { detectLang, translate } from "../apps/web/src/lib/i18n";
 
 type Tree = { [k: string]: string | Tree };
@@ -70,5 +71,21 @@ describe("design tokens", () => {
   it("no animated blur or backdrop filter anywhere (crashes WebKit)", () => {
     const css = files(SRC).filter((f) => f.endsWith(".css")).map((f) => readFileSync(f, "utf8")).join("\n");
     expect(css).not.toMatch(/backdrop-filter|filter:\s*blur/);
+  });
+});
+
+describe("what-is-real table data", () => {
+  it("every row is a boolean and has part and state text in both languages", () => {
+    const rows = Object.entries(realStatus.rows);
+    expect(rows.length).toBeGreaterThan(0);
+    const e = keys(en as Tree);
+    const m = keys(ms as Tree);
+    for (const [row, on] of rows) {
+      expect(typeof on).toBe("boolean");
+      for (const f of ["part", "state"]) {
+        expect(e.get(`real.rows.${row}.${f}`), `${row}.${f} en`).toBeTruthy();
+        expect(m.get(`real.rows.${row}.${f}`), `${row}.${f} ms`).toBeTruthy();
+      }
+    }
   });
 });

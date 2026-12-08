@@ -50,7 +50,7 @@
     "colState": "Keadaan hari ini",
     "rows": {
       "site": { "part": "Halaman ini dan antara muka dwibahasa", "state": "Berfungsi" },
-      "node": { "part": "Nod Fiber platform di CKB testnet", "state": "Belum dibina" },
+      "node": { "part": "Nod Fiber platform di CKB testnet", "state": "Berjalan, belum dipakai aplikasi" },
       "worker": { "part": "Onboarding pekerja dan nod dalam pelayar", "state": "Belum dibina" },
       "pay": { "part": "Hold invoice setiap tugasan (kunci, lepas, batal)", "state": "Belum dibina" },
       "requester": { "part": "Kelompok peminta dan eksport", "state": "Belum dibina" }

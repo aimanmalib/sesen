@@ -3,9 +3,10 @@ import { PhoneDemo } from "../components/PhoneDemo";
 import { PixelField } from "../components/PixelField";
 import { useT } from "../lib/i18n";
 import { Link } from "../lib/route";
+import realStatus from "../content/real-status.json";
 
 const STEPS = ["lock", "work", "settle"] as const;
-const REAL_ROWS = ["site", "node", "worker", "pay", "requester"] as const;
+const REAL_ROWS = Object.entries(realStatus.rows);
 
 /** Splits the headline into words for the one entrance the page plays; screen readers get the sentence whole. */
 function Kinetic({ text }: { text: string }) {
@@ -75,10 +76,10 @@ export function Home() {
             </tr>
           </thead>
           <tbody>
-            {REAL_ROWS.map((r) => (
+            {REAL_ROWS.map(([r, on]) => (
               <tr key={r} data-row={r}>
                 <td>{t(`real.rows.${r}.part`)}</td>
-                <td className={r === "site" ? "state-on" : "state-off"}>{t(`real.rows.${r}.state`)}</td>
+                <td className={on ? "state-on" : "state-off"}>{t(`real.rows.${r}.state`)}</td>
               </tr>
             ))}
           </tbody>

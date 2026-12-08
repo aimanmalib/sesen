@@ -50,7 +50,7 @@
     "colState": "State today",
     "rows": {
       "site": { "part": "This page and the bilingual interface", "state": "Working" },
-      "node": { "part": "Platform Fiber node on CKB testnet", "state": "Not built yet" },
+      "node": { "part": "Platform Fiber node on CKB testnet", "state": "Running, not yet used by the app" },
       "worker": { "part": "Worker onboarding and the in-browser node", "state": "Not built yet" },
       "pay": { "part": "Hold invoice per task (lock, settle, cancel)", "state": "Not built yet" },
       "requester": { "part": "Requester batches and export", "state": "Not built yet" }

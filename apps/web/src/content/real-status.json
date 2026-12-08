@@ -1,0 +1,4 @@
+{
+  "$comment": "Rows of the 'What is real in this build' table, in order. true = working in the deployed build. Text for each row lives in the locale files under real.rows.<key>.",
+  "rows": { "site": true, "node": true, "worker": false, "pay": false, "requester": false }
+}
