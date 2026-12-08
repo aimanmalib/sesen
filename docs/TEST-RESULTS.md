@@ -123,3 +123,11 @@ after the two runs: 17,673.99999028 CKB in 59 cells (`node scripts/seed-wallet.m
 Browser (Playwright, stand-in node, stubbed onboarding endpoints): `e2e/onboarding.spec.ts` 5 tests × Chromium 1440 +
 WebKit iPhone 13 = 10 passed: form to ready with both transaction links, quiz below and at the pass mark, wrong
 invite back to the form, resume after reload, 320 px in Malay without overflow.
+
+Start form layout fix (2026-12-08, `f6fbbf9`): the hero canvas and the form labels shared the class `.field`, so on
+`/work` the inputs were absolutely positioned across the whole viewport behind the page. New test "the start form
+shows its labels and inputs inside the form column" (input inside the form box, under 700 px wide, the element on
+top at its centre): red on the old code (input x = 0 in both browsers, 2 failed), green after the rename (2 passed);
+the onboarding file is now 6 tests × 2 browsers = 12 passed. Live after deploy `sesen@f6fbbf985670`: both inputs
+544 px wide inside a 544 px form at 1440 (Chromium) and 358 px inside 358 px on iPhone 13 (WebKit), on top, no
+horizontal overflow.
