@@ -41,6 +41,11 @@ ensure_env() {
     echo "  created .env (0600)"
   fi
   chmod 600 .env
+  # Admin screen login (ADR 0011): added once to an existing .env, never printed.
+  if ! grep -q '^SESEN_ADMIN_PASSWORD=' .env; then
+    printf 'SESEN_ADMIN_USER=admin\nSESEN_ADMIN_PASSWORD=%s\n' "$(od -An -tx1 -N18 /dev/urandom | tr -d ' \n')" >> .env
+    echo "  added the admin login to .env"
+  fi
   [ -s state/treasury.key ] || fail "state/treasury.key missing: run node scripts/treasury.mjs init"
   [ -s state/seeder.key ] || fail "state/seeder.key missing: run node scripts/seed-wallet.mjs init, then fund it"
   set -a

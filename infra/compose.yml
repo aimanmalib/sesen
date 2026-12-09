@@ -22,6 +22,8 @@ services:
       SESEN_FNN_RPC: http://sesen-fnn-rpc:8227
       SESEN_SEEDER_KEY_FILE: /run/sesen/seeder.key
       SESEN_LOG: "1"
+      SESEN_ADMIN_USER: ${SESEN_ADMIN_USER:?.env}
+      SESEN_ADMIN_PASSWORD: ${SESEN_ADMIN_PASSWORD:?.env}
     volumes:
       - sesen_data:/data
       # Seed wallet key (ADR 0007), read-only; never in the image. The treasury key stays with sesen-fnn only.
