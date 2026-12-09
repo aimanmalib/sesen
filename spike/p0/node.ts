@@ -61,11 +61,20 @@ async function cancel(paymentHash: string) {
   return fiber.cancelInvoice({ payment_hash: paymentHash });
 }
 
+// Paying an ordinary invoice (the requester-funding check): W sends over its channel to the node that issued it.
+async function pay(invoiceAddress: string) {
+  return fiber.sendPayment({ invoice: invoiceAddress } as never);
+}
+
+async function payment(paymentHash: string) {
+  return fiber.getPayment({ payment_hash: paymentHash } as never);
+}
+
 declare global {
   interface Window {
     p0: Record<string, (...args: never[]) => Promise<unknown>>;
   }
 }
 
-window.p0 = { start, connect, peers, openChannel, channels, holdInvoice, invoice, settle, cancel } as Window["p0"];
+window.p0 = { start, connect, peers, openChannel, channels, holdInvoice, invoice, settle, cancel, pay, payment } as Window["p0"];
 document.getElementById("log")!.textContent += `\nready crossOriginIsolated=${String(globalThis.crossOriginIsolated)}`;
