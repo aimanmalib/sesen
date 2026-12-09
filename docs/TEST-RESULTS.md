@@ -253,15 +253,19 @@ side in two columns (x = 654 and x = 100, same top).
 ## Judge guide on phones (2026-12-09)
 
 Local build with the stand-in Fiber node (`SESEN_FAKE_NODE=1`), first visit to `/`, guide open, Playwright 1.65.2,
-n = 1 per row. Decision: ADR 0013. Bottom edge of the hero's phone frame, in page pixels from the top:
+WebKit with the `iPhone 13` device profile: viewport 390 × 664 (the screen less the status and Safari bars), n = 1 per
+row. Decision: ADR 0013. Page pixels from the top; the first screen ends at 664 px.
 
-| Code | Browser, viewport | Language | Guide height | Frame bottom | Limit |
-|---|---|---|---|---|---|
-| `9095bac` (full list) | WebKit iPhone 13, 390 × 844 | EN | 306 px | 1108 px | 844 px |
-| this change | WebKit iPhone 13, 390 × 844 | EN | 53 px | 830 px | 844 px |
-| this change | WebKit iPhone 13, 390 × 844 | BM | 53 px | 807 px | 844 px |
+| Code | Language | Guide | Headline bottom | Frame top | Amount row bottom | Hash row bottom | Frame bottom |
+|---|---|---|---|---|---|---|---|
+| `9095bac` (full list) | EN | 65–371 px | 620 px | 761 px | 816 px | 864 px | 1108 px |
+| `9095bac` (full list) | BM | 65–377 px | 573 px | 743 px | 798 px | 846 px | 1090 px |
+| this change | EN | 65–118 px | 351 px | 484 px | 539 px | 586 px | 830 px |
+| this change | BM | 65–118 px | 298 px | 460 px | 515 px | 563 px | 807 px |
 
-At 320 × 844 in both languages and both themes the row fits with no horizontal overflow (`scrollWidth` −
-`clientWidth` = 0). The headline wraps to more lines at 320 px, so the frame ends lower there (952 px EN, 970 px BM);
-the fold limit applies to the iPhone 13 width. `e2e/live.spec.ts`: 14 of 14 passed (Chromium 1440 and WebKit
-iPhone 13), including the new fold test, which failed on `9095bac` (1107.8 px).
+On `9095bac` no part of the phone frame was on the first screen. With this change the frame's top (state, amount,
+lock bar, payment hash) is on it in both languages; the frame is 346 px tall, so its lower part (sentence, answer
+count, stamp) is below the fold and the whole frame does not fit under the four-line headline at the token size.
+At 320 px wide in both languages and both themes the row fits with no horizontal overflow (`scrollWidth` −
+`clientWidth` = 0). `e2e/live.spec.ts`: 14 of 14 passed (Chromium 1440 and WebKit iPhone 13); the fold test holds the
+headline, amount row and hash row at or above the device viewport height in both languages, and failed on `9095bac`.

@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Route } from "@playwright/test";
+import { devices, expect, test, type Page, type Route } from "@playwright/test";
 import { E2E_ADMIN } from "./admin-login";
 import { en, expectFloor, ms, watch } from "./helpers";
 import { HASH, stubWorker } from "./stub-worker";
@@ -50,30 +50,43 @@ test("the judge guide opens by itself on the first visit, hides for good, and th
   log.expectClean();
 });
 
-test("on a phone the open guide leaves the hero and its phone frame on the first screen", async ({ page }) => {
-  // iPhone 13 screen: 390 x 844. The guide is open on the first visit; it must not push the product below the fold.
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+test("on a phone the open guide leaves the headline and the top of the phone frame on the first screen", async ({ page }) => {
+  // The iPhone 13 viewport (390 x 664: the screen less the status and Safari bars), in both projects. The 346 px
+  // frame cannot fit under a four-line headline at the token size, so the promise (ADR 0013) is the frame's top:
+  // state, amount, lock bar and payment hash are visible above the fold, with the guide open, in both languages.
+  const phone = devices["iPhone 13"].viewport;
+  await page.setViewportSize(phone);
   const guide = page.getByRole("complementary", { name: en.guide.title });
-  await expect(guide).toBeVisible();
-  await expect(guide.getByRole("button", { name: en.guide.title })).toHaveAttribute("aria-expanded", "false");
-  await expect(guide.getByRole("link", { name: en.guide.start })).toBeVisible();
-  const bottom = async (selector: string) =>
+  const bottom = (selector: string) =>
     page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY);
-  expect(await bottom(".hero-title")).toBeLessThanOrEqual(844);
-  expect(await bottom("figure.device")).toBeLessThanOrEqual(844);
-  await evidence(page, "guide-phone-fold");
+  for (const lang of ["en", "ms"] as const) {
+    const copy = lang === "en" ? en : ms;
+    await page.goto("/");
+    await page.evaluate((l) => localStorage.setItem("sesen.lang", l), lang);
+    await page.reload();
+    const row = page.getByRole("complementary", { name: copy.guide.title });
+    await expect(row).toBeVisible();
+    await expect(row.getByRole("button", { name: copy.guide.title })).toHaveAttribute("aria-expanded", "false");
+    await expect(row.getByRole("link", { name: copy.guide.start })).toBeVisible();
+    expect(await bottom(".hero-title")).toBeLessThanOrEqual(phone.height);
+    expect(await bottom("figure.device .task-head")).toBeLessThanOrEqual(phone.height);
+    expect(await bottom("figure.device .task-hash")).toBeLessThanOrEqual(phone.height);
+    await evidence(page, `guide-phone-fold-${lang}`);
+  }
   // The full list is one tap away, and the compact row fits a 320 px phone.
+  await page.evaluate(() => localStorage.setItem("sesen.lang", "en"));
+  await page.reload();
   await page.setViewportSize(NARROW);
   await expectFloor(page);
   await guide.getByRole("button", { name: en.guide.title }).click();
   for (const s of ["work", "task", "wallet", "live"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
   await expectFloor(page);
-  // Step 1 from the row goes to the worker page and folds the guide.
+  // The row's own "Start step 1" button goes to the worker page and leaves the guide as one row.
   await page.reload();
-  await guide.getByRole("button", { name: en.guide.title }).click();
-  await guide.getByRole("link", { name: en.guide.steps.work.title }).click();
+  await guide.getByRole("link", { name: en.guide.start }).click();
   await expect(page).toHaveURL(/\/work$/);
+  await expect(guide.getByText(en.guide.step.replace("{n}", "1").replace("{total}", "4"))).toBeVisible();
+  await expect(guide.getByRole("link")).toHaveCount(0);
 });
 
 test("judge path: guide, paid task, wallet, then the payment on the proof wall, within five minutes", async ({ page }) => {
