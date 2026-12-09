@@ -27,6 +27,13 @@
   gap: calc(var(--u) * 4);
   padding-block: calc(var(--u) * 5) var(--section);
 }
+/* Phones: a tighter top so the headline and the phone frame share the first screen, even under the open guide. */
+@media (max-width: 699px) {
+  .hero-grid {
+    gap: calc(var(--u) * 3);
+    padding-top: calc(var(--u) * 3);
+  }
+}
 .hero-text {
   grid-area: text;
   min-width: 0;

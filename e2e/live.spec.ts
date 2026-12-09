@@ -30,6 +30,11 @@ test("the judge guide opens by itself on the first visit, hides for good, and th
   await page.goto("/");
   const guide = page.getByRole("complementary", { name: en.guide.title });
   await expect(guide).toBeVisible();
+  // A phone starts with one row; its title opens the list.
+  if ((page.viewportSize()?.width ?? 0) < 700) {
+    await expect(guide.getByRole("link", { name: en.guide.start })).toBeVisible();
+    await guide.getByRole("button", { name: en.guide.title }).click();
+  }
   for (const s of ["work", "task", "wallet", "live"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
   await expectFloor(page);
   await page.setViewportSize(NARROW);
@@ -45,6 +50,32 @@ test("the judge guide opens by itself on the first visit, hides for good, and th
   log.expectClean();
 });
 
+test("on a phone the open guide leaves the hero and its phone frame on the first screen", async ({ page }) => {
+  // iPhone 13 screen: 390 x 844. The guide is open on the first visit; it must not push the product below the fold.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const guide = page.getByRole("complementary", { name: en.guide.title });
+  await expect(guide).toBeVisible();
+  await expect(guide.getByRole("button", { name: en.guide.title })).toHaveAttribute("aria-expanded", "false");
+  await expect(guide.getByRole("link", { name: en.guide.start })).toBeVisible();
+  const bottom = async (selector: string) =>
+    page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY);
+  expect(await bottom(".hero-title")).toBeLessThanOrEqual(844);
+  expect(await bottom("figure.device")).toBeLessThanOrEqual(844);
+  await evidence(page, "guide-phone-fold");
+  // The full list is one tap away, and the compact row fits a 320 px phone.
+  await page.setViewportSize(NARROW);
+  await expectFloor(page);
+  await guide.getByRole("button", { name: en.guide.title }).click();
+  for (const s of ["work", "task", "wallet", "live"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
+  await expectFloor(page);
+  // Step 1 from the row goes to the worker page and folds the guide.
+  await page.reload();
+  await guide.getByRole("button", { name: en.guide.title }).click();
+  await guide.getByRole("link", { name: en.guide.steps.work.title }).click();
+  await expect(page).toHaveURL(/\/work$/);
+});
+
 test("judge path: guide, paid task, wallet, then the payment on the proof wall, within five minutes", async ({ page }) => {
   // The whole judge path in one test: allowed the five minutes the PRD gives it (M4), measured below.
   test.setTimeout(5 * 60_000);
@@ -52,7 +83,9 @@ test("judge path: guide, paid task, wallet, then the payment on the proof wall, 
   // A worker whose node is ready (onboarding has its own spec); the judge then arrives at the start page.
   const seen = await stubWorker(page, { practised: ["T2", "T3"] });
   await page.goto("/");
-  await page.getByRole("complementary", { name: en.guide.title }).getByRole("link", { name: en.guide.steps.work.title }).click();
+  // Step 1: a list link on a laptop, the row's start button on a phone.
+  const stepOne = new RegExp(`^(${en.guide.steps.work.title}|${en.guide.start})$`);
+  await page.getByRole("complementary", { name: en.guide.title }).getByRole("link", { name: stepOne }).click();
   await expect(page).toHaveURL(/\/work$/);
   // Off the start page the guide is one row naming the step; it opens to the full list.
   const guide = page.getByRole("complementary", { name: en.guide.title });

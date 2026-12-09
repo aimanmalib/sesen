@@ -435,7 +435,8 @@
       }
     },
     "step": "Langkah {n} daripada {total}",
-    "short": "Empat langkah, kira-kira lima minit"
+    "short": "Empat langkah, kira-kira lima minit",
+    "start": "Mula langkah 1"
   },
   "live": {
     "title": "Setiap bayaran, seperti yang berlaku",

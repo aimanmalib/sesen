@@ -37,3 +37,19 @@ export function useGuideMode(): [GuideMode, (mode: GuideMode) => void] {
   const set = useCallback((m: GuideMode) => setGuideMode(m), []);
   return [mode, set];
 }
+
+/** Phone widths, where the open guide starts as one row so the hero stays on the first screen (same width as guide.css). */
+const PHONE = "(max-width: 699px)";
+
+export function usePhoneWidth(): boolean {
+  const query = () => typeof window.matchMedia === "function" && window.matchMedia(PHONE).matches;
+  const [phone, setPhone] = useState(query);
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const list = window.matchMedia(PHONE);
+    const on = () => setPhone(list.matches);
+    list.addEventListener("change", on);
+    return () => list.removeEventListener("change", on);
+  }, []);
+  return phone;
+}

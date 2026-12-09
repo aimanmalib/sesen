@@ -435,7 +435,8 @@
       }
     },
     "step": "Step {n} of {total}",
-    "short": "Four steps, about five minutes"
+    "short": "Four steps, about five minutes",
+    "start": "Start step 1"
   },
   "live": {
     "title": "Every payment, as it happened",
