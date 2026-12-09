@@ -42,6 +42,9 @@ export interface SesenConfig {
     invois_min_ckb: number;
     invois_maks_ckb: number;
     invois_tamat_s: number;
+    /** Smallest withdrawal of unused Fiber-funded money, and how long a payment the node never saw may stay pending. */
+    keluar_min_ckb: number;
+    keluar_sabar_s: number;
   };
   /** Fee rate the worker's node offers when it closes its channel to withdraw (shannons per 1000 bytes). */
   pengeluaran_kadar_yuran: number;
@@ -161,6 +164,8 @@ export function parseConfig(raw: unknown): SesenConfig {
       invois_min_ckb: num(pem, "invois_min_ckb", "peminta.", Number.MIN_VALUE),
       invois_maks_ckb: num(pem, "invois_maks_ckb", "peminta.", Number.MIN_VALUE),
       invois_tamat_s: num(pem, "invois_tamat_s", "peminta.", 60),
+      keluar_min_ckb: num(pem, "keluar_min_ckb", "peminta.", Number.MIN_VALUE),
+      keluar_sabar_s: num(pem, "keluar_sabar_s", "peminta.", 30),
     },
     pengeluaran_kadar_yuran: num(raw, "pengeluaran_kadar_yuran", "", 1000),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },

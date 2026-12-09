@@ -31,7 +31,9 @@
     "teks_maks_aksara": 500,
     "invois_min_ckb": 10,
     "invois_maks_ckb": 5000,
-    "invois_tamat_s": 3600
+    "invois_tamat_s": 3600,
+    "keluar_min_ckb": 1,
+    "keluar_sabar_s": 300
   },
   "pengeluaran_kadar_yuran": 1000,
   "nod": {

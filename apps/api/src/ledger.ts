@@ -8,6 +8,7 @@ import type { Db } from "./db.js";
  *   funding:<source>   money entering from outside (demo credit, a paid Fiber invoice); goes negative by design
  *   requester:<id>     a requester's spendable balance (held by the platform node, K-9)
  *   lock:task:<id>     pay + fee locked for one task while its hold invoice is in flight
+ *   lock:withdraw:<id> a requester withdrawal while the platform node pays the requester's invoice
  *   worker:<id>        paid to the worker's own channel
  *   fee:platform       platform fee earned
  */
@@ -15,6 +16,7 @@ export const account = {
   funding: (source: string) => `funding:${source}`,
   requester: (id: number) => `requester:${id}`,
   lock: (taskId: number) => `lock:task:${taskId}`,
+  withdrawLock: (withdrawalId: number) => `lock:withdraw:${withdrawalId}`,
   worker: (id: number) => `worker:${id}`,
   fee: "fee:platform",
 } as const;

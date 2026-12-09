@@ -19,6 +19,7 @@ import {
 } from "./requesters.js";
 import { csvColumns, parseRows, type RowFormat } from "./rows.js";
 import type { Template } from "./templates.js";
+import { refreshWithdrawals, startWithdrawal, withdrawable } from "./withdrawals.js";
 
 export interface RequesterRouteDeps {
   config: SesenConfig;
@@ -91,6 +92,7 @@ export function registerRequesterRoutes(app: FastifyInstance, { config, db, temp
     return {
       name: r.name,
       balance: balance(db, account.requester(r.id)),
+      withdrawable: withdrawable(db, r.id),
       batches: batchBoards(db, r.id),
       templates: [...templates.values()].map((t) => ({ id: t.id, kind: t.jenis, columns: csvColumns(t), gold: t.emas.length })),
       limits: {
@@ -106,6 +108,7 @@ export function registerRequesterRoutes(app: FastifyInstance, { config, db, temp
         demoCreditCkb: config.kredit_demo_ckb,
         invoiceMinCkb: p.invois_min_ckb,
         invoiceMaxCkb: p.invois_maks_ckb,
+        withdrawMinCkb: p.keluar_min_ckb,
       },
       fiber: !!fiber,
     };
@@ -137,6 +140,29 @@ export function registerRequesterRoutes(app: FastifyInstance, { config, db, temp
       if (!fiber) return reply.code(503).send({ error: "fiber_unavailable", message: "the platform Fiber node is not connected" });
       try {
         return reply.code(201).send(await issueFundingInvoice(db, config, fiber, r.id, req.body.ckb, now()));
+      } catch (e) {
+        return fail(reply, e);
+      }
+    },
+  );
+
+  app.get("/api/requester/withdrawals", async (req, reply) => {
+    const r = auth(req, reply);
+    if (!r) return reply;
+    const withdrawals = await refreshWithdrawals(db, config, fiber, r.id, now());
+    return { withdrawals, balance: balance(db, account.requester(r.id)), withdrawable: withdrawable(db, r.id) };
+  });
+
+  app.post<{ Body: { invoice: string } }>(
+    "/api/requester/withdrawals",
+    { schema: { body: { type: "object", required: ["invoice"], additionalProperties: false, properties: { invoice: { type: "string", maxLength: 4096 } } } } },
+    async (req, reply) => {
+      const r = auth(req, reply);
+      if (!r) return reply;
+      if (!fiber) return reply.code(503).send({ error: "fiber_unavailable", message: "the platform Fiber node is not connected" });
+      try {
+        const w = await startWithdrawal(db, config, fiber, r.id, req.body.invoice, now());
+        return reply.code(201).send({ withdrawal: w, balance: balance(db, account.requester(r.id)), withdrawable: withdrawable(db, r.id) });
       } catch (e) {
         return fail(reply, e);
       }

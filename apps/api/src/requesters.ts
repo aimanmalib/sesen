@@ -22,7 +22,8 @@ export type RequesterErrorCode =
   | "not_found"
   | "wrong_state"
   | "insufficient_funds"
-  | "bad_amount";
+  | "bad_amount"
+  | "bad_invoice";
 
 export class RequesterError extends Error {
   override name = "RequesterError";
@@ -45,6 +46,7 @@ export const REQUESTER_STATUS: Record<RequesterErrorCode, number> = {
   wrong_state: 409,
   insufficient_funds: 409,
   bad_amount: 422,
+  bad_invoice: 422,
 };
 
 export const NAME_MAX = 60;

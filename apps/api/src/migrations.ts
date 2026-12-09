@@ -174,6 +174,21 @@ export const MIGRATIONS: readonly string[] = [
   `
   alter table seeds add column kind text not null default 'seed' check (kind in ('seed', 'channel'));
   `,
+  // 8: requester withdrawals (PRD 3.4 S3). The platform node pays an invoice from the requester's own Fiber node; the
+  // amount sits in lock:withdraw:<id> until the node reports the payment. A new table only.
+  `
+  create table withdrawals (
+    id integer primary key,
+    requester_id integer not null references requesters(id),
+    payment_hash text not null unique,
+    invoice text not null,
+    amount integer not null check (amount > 0),
+    status text not null check (status in ('pending', 'paid', 'failed')),
+    created_at integer not null,
+    settled_at integer
+  );
+  create index withdrawals_requester on withdrawals(requester_id);
+  `,
 ];
 
 /**
@@ -182,6 +197,9 @@ export const MIGRATIONS: readonly string[] = [
  * shipped before this map and have no down step; a rollback that would need one is refused.
  */
 export const DOWN: Readonly<Record<number, string>> = {
+  8: `
+  drop table withdrawals;
+  `,
   7: `
   alter table seeds drop column kind;
   `,
