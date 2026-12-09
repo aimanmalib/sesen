@@ -224,3 +224,24 @@ batch from config: 100 ordinary items × redundancy 3 / 4 ordinary items per tas
 (100 + 12 gold), team balance 621.2 CKB. Worker skills in the live database: the smoke worker that was paid for T2
 holds `T2`; the four never paid hold none (migration 3 rule).
 
+
+## E2E stability: quiz on phones (2026-12-09)
+
+Repeated Playwright runs on a Depot Sandbox from a clean `git archive` copy, `CI=1` (2 workers for the suite, 4 for
+repeats). Decision and cause: ADR 0012.
+
+| Code | Check | n | Failed | Run |
+|---|---|---|---|---|
+| `2ab59b7` (setup above quiz) | WebKit iPhone 13 quiz test | 40 | 2 | `berat-20261209-030115-07dc` |
+| `2ab59b7` | full suite | 3 | 1 | `berat-20261209-030115-07dc` |
+| `2ab59b7` | WebKit iPhone 13 quiz test | 100 | 6 | `berat-20261209-033857-044c` |
+| `03e08e2` (quiz first) | WebKit iPhone 13 quiz test | 100 | 0 | `berat-20261209-072942-ed9e` |
+| `03e08e2` | quiz position test, Chromium + WebKit at 390 × 844 | 80 (40 each) | 0 | `berat-20261209-072942-ed9e` |
+| `03e08e2` | full suite (70 tests) | 3 | 0 | `berat-20261209-072942-ed9e` |
+
+Quiz position test on the old order (host, n = 1 each): the quiz moved 596 px (Chromium) and 660 px (WebKit) while
+setup finished; limit 1 px. On `03e08e2`: 0 px.
+
+Live `sesen@03e08e232bbf`, WebKit iPhone 13, API stubbed in the browser so no worker or seed is created: quiz top at
+y = 818 px, setup panel at y = 1461 px, no horizontal overflow. Desktop 1440 (local build): quiz and setup side by
+side in two columns (x = 654 and x = 100, same top).
