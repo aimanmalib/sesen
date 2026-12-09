@@ -27,6 +27,9 @@ export interface ChannelInfo {
   remoteBalance: number;
 }
 
+/** fnn invoice states (get_invoice). "Paid" is final; "Cancelled" and "Expired" mean nothing arrived. */
+export type InvoiceStatus = "Open" | "Received" | "Paid" | "Cancelled" | "Expired";
+
 export interface FiberAdapter {
   /** "fnn" for the real node; anything else is a test stand-in. */
   readonly kind: string;
@@ -37,6 +40,13 @@ export interface FiberAdapter {
   getPayment(paymentHash: string): Promise<{ status: PaymentStatus } | null>;
   /** The platform node's channel with this peer (a ready one first); null when there is none. */
   channelWith(peerPubkey: string): Promise<ChannelInfo | null>;
+  /**
+   * Issues an ordinary (not hold) invoice from the platform node, payable from any testnet Fiber node; it settles by
+   * itself when paid. Used to add money to a requester workspace (PRD 3.2).
+   */
+  issueInvoice(p: { amount: number; description: string; expirySeconds: number }): Promise<{ invoice: string; paymentHash: string }>;
+  /** State of an invoice the platform node issued; null when the node does not know the hash. */
+  invoiceStatus(paymentHash: string): Promise<InvoiceStatus | null>;
 }
 
 export class AdapterNotAllowedError extends Error {

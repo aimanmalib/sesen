@@ -10,6 +10,7 @@ import { Onboarding } from "./onboarding.js";
 import { loadQuiz, type Quiz } from "./quiz.js";
 import { registerOnboardingRoutes } from "./routes-onboarding.js";
 import { registerRoutes } from "./routes.js";
+import { registerRequesterRoutes } from "./routes-requester.js";
 import { registerWorkerRoutes } from "./routes-wallet.js";
 import { loadTemplates, type Template } from "./templates.js";
 import type { CkbSeeder } from "./seeder.js";
@@ -61,6 +62,7 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   app.get("/api/config", async () => publicConfig(config));
   registerRoutes(app, { config, db, fiber, ...(now ? { now } : {}) });
   registerWorkerRoutes(app, { config, db, templates, ...(now ? { now } : {}) });
+  registerRequesterRoutes(app, { config, db, templates, fiber, ...(now ? { now } : {}) });
   const onboarding = new Onboarding({ db, config, quiz, seeder, fiber, ...(now ? { now } : {}) });
   registerOnboardingRoutes(app, { db, quiz, onboarding, hasFiber: !!fiber });
 

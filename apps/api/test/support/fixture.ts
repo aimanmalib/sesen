@@ -32,6 +32,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   kredit_demo_ckb: 500,
   kredit_demo_had_sejam: 5,
   kelompok_butir_maks: 500,
+  peminta: { bayaran_min_ckb: 1, bayaran_maks_ckb: 20, lebihan_maks: 5, teks_maks_aksara: 500, invois_min_ckb: 10, invois_maks_ckb: 5000, invois_tamat_s: 3600 },
   pengeluaran_kadar_yuran: 1000,
   nod: { pubkey: "02" + "11".repeat(32), alamat_wss: "/dns4/node.example/tcp/443/wss/p2p/QmTest", alamat_ckb: "ckt1qtest" },
   onboarding: { semak_ms: 1000, sabar_s: 600 },

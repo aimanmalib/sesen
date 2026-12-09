@@ -1,4 +1,5 @@
-import type { ChannelInfo, FiberAdapter, ParsedInvoice, PaymentStatus } from "./fiber.js";
+import { randomBytes } from "node:crypto";
+import type { ChannelInfo, FiberAdapter, InvoiceStatus, ParsedInvoice, PaymentStatus } from "./fiber.js";
 
 /**
  * The real Fiber adapter: JSON-RPC to the platform's fnn v0.10.1 over the private docker network (PRD 5.1).
@@ -30,6 +31,7 @@ interface RawChannel {
   remote_balance: string;
 }
 
+const INVOICE_STATUSES: readonly InvoiceStatus[] = ["Open", "Received", "Paid", "Cancelled", "Expired"];
 const STATUSES: readonly PaymentStatus[] = ["Created", "Inflight", "Success", "Failed"];
 
 function hexToNumber(hex: string | null | undefined): number {
@@ -109,5 +111,32 @@ export class FnnAdapter implements FiberAdapter {
       localBalance: hexToNumber(ready.local_balance),
       remoteBalance: hexToNumber(ready.remote_balance),
     };
+  }
+
+  async issueInvoice(p: { amount: number; description: string; expirySeconds: number }): Promise<{ invoice: string; paymentHash: string }> {
+    // The node keeps the preimage and settles by itself when paid; this process never needs it.
+    const preimage = "0x" + randomBytes(32).toString("hex");
+    const r = await this.call<{ invoice_address: string; invoice: RawInvoice }>("new_invoice", [
+      {
+        amount: "0x" + BigInt(p.amount).toString(16),
+        currency: "Fibt",
+        description: p.description,
+        expiry: "0x" + BigInt(p.expirySeconds).toString(16),
+        payment_preimage: preimage,
+        hash_algorithm: "sha256",
+      },
+    ]);
+    return { invoice: r.invoice_address, paymentHash: r.invoice.data.payment_hash.toLowerCase() };
+  }
+
+  async invoiceStatus(paymentHash: string): Promise<InvoiceStatus | null> {
+    try {
+      const r = await this.call<{ status: unknown }>("get_invoice", [{ payment_hash: paymentHash }]);
+      if (typeof r.status === "string" && (INVOICE_STATUSES as readonly string[]).includes(r.status)) return r.status as InvoiceStatus;
+      throw new FnnRpcError("get_invoice", null, `unexpected invoice status ${JSON.stringify(r.status)}`);
+    } catch (e) {
+      if (e instanceof FnnRpcError && /not found/i.test(e.message)) return null;
+      throw e;
+    }
   }
 }

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { ChannelInfo, FiberAdapter, ParsedInvoice, PaymentStatus } from "../../src/fiber.js";
+import type { ChannelInfo, FiberAdapter, InvoiceStatus, ParsedInvoice, PaymentStatus } from "../../src/fiber.js";
 
 /**
  * Test stand-in for both ends of a hold invoice: the worker's browser node (newInvoice / settle / cancel) and the
@@ -74,5 +74,26 @@ export class MockFiber implements FiberAdapter {
 
   async channelWith(peerPubkey: string): Promise<ChannelInfo | null> {
     return this.channels.get(peerPubkey.toLowerCase().replace(/^0x/, "")) ?? null;
+  }
+
+  /** Invoices the platform node issued (requester funding), keyed by payment hash. */
+  readonly issued = new Map<string, { amount: number; status: InvoiceStatus }>();
+  private issuedCount = 0;
+
+  async issueInvoice(p: { amount: number; description: string; expirySeconds: number }): Promise<{ invoice: string; paymentHash: string }> {
+    const paymentHash = "0x" + createHash("sha256").update(`issued-${++this.issuedCount}-${p.amount}`).digest("hex");
+    this.issued.set(paymentHash, { amount: p.amount, status: "Open" });
+    return { invoice: `fibt${p.amount}mock${this.issuedCount}`, paymentHash };
+  }
+
+  async invoiceStatus(paymentHash: string): Promise<InvoiceStatus | null> {
+    return this.issued.get(paymentHash)?.status ?? null;
+  }
+
+  /** Test helper: someone outside pays (or the node expires) an issued invoice. */
+  setIssued(paymentHash: string, status: InvoiceStatus): void {
+    const inv = this.issued.get(paymentHash);
+    if (!inv) throw new Error("unknown issued invoice");
+    inv.status = status;
   }
 }

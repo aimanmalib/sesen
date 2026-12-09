@@ -33,6 +33,16 @@ export interface SesenConfig {
   kredit_demo_ckb: number;
   kredit_demo_had_sejam: number;
   kelompok_butir_maks: number;
+  /** Requester workspace limits (/request): pay per task, redundancy, item length, and Fiber funding invoices. */
+  peminta: {
+    bayaran_min_ckb: number;
+    bayaran_maks_ckb: number;
+    lebihan_maks: number;
+    teks_maks_aksara: number;
+    invois_min_ckb: number;
+    invois_maks_ckb: number;
+    invois_tamat_s: number;
+  };
   /** Fee rate the worker's node offers when it closes its channel to withdraw (shannons per 1000 bytes). */
   pengeluaran_kadar_yuran: number;
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
@@ -94,6 +104,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const nod = obj(raw, "nod");
   const onb = obj(raw, "onboarding");
   const tug = obj(raw, "tugasan");
+  const pem = obj(raw, "peminta");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
     aset: str(raw, "aset"),
@@ -116,6 +127,15 @@ export function parseConfig(raw: unknown): SesenConfig {
     kredit_demo_ckb: num(raw, "kredit_demo_ckb", ""),
     kredit_demo_had_sejam: num(raw, "kredit_demo_had_sejam", ""),
     kelompok_butir_maks: num(raw, "kelompok_butir_maks", "", 1),
+    peminta: {
+      bayaran_min_ckb: num(pem, "bayaran_min_ckb", "peminta.", Number.MIN_VALUE),
+      bayaran_maks_ckb: num(pem, "bayaran_maks_ckb", "peminta.", Number.MIN_VALUE),
+      lebihan_maks: num(pem, "lebihan_maks", "peminta.", 1),
+      teks_maks_aksara: num(pem, "teks_maks_aksara", "peminta.", 1),
+      invois_min_ckb: num(pem, "invois_min_ckb", "peminta.", Number.MIN_VALUE),
+      invois_maks_ckb: num(pem, "invois_maks_ckb", "peminta.", Number.MIN_VALUE),
+      invois_tamat_s: num(pem, "invois_tamat_s", "peminta.", 60),
+    },
     pengeluaran_kadar_yuran: num(raw, "pengeluaran_kadar_yuran", "", 1000),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
     onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
@@ -132,6 +152,9 @@ export function parseConfig(raw: unknown): SesenConfig {
   if (cfg.masa_minimum_tugasan_s >= cfg.had_masa_tugasan_s) {
     throw new ConfigError("masa_minimum_tugasan_s must be below had_masa_tugasan_s");
   }
+  if (cfg.peminta.bayaran_min_ckb > cfg.peminta.bayaran_maks_ckb) throw new ConfigError("peminta.bayaran_min_ckb cannot exceed peminta.bayaran_maks_ckb");
+  if (cfg.peminta.invois_min_ckb > cfg.peminta.invois_maks_ckb) throw new ConfigError("peminta.invois_min_ckb cannot exceed peminta.invois_maks_ckb");
+  if (cfg.lebihan_lalai > cfg.peminta.lebihan_maks) throw new ConfigError("lebihan_lalai cannot exceed peminta.lebihan_maks");
   if (cfg.benih_ckb - cfg.dana_pekerja_ckb < MIN_CELL_CKB) {
     throw new ConfigError(`benih_ckb must exceed dana_pekerja_ckb by at least ${MIN_CELL_CKB} (change cell), see docs/decisions/0002`);
   }

@@ -133,6 +133,23 @@ export const MIGRATIONS: readonly string[] = [
   insert into worker_skills (worker_id, kind, passed_at)
     select t.worker_id, 'T2', min(t.decided_at) from tasks t where t.status = 'passed' group by t.worker_id;
   `,
+  // 4: requester workspaces (PRD 3.2 Requester). A batch gets the requester's own name; a Fiber invoice from the
+  // platform node adds money to a workspace once it is paid. Added columns and a new table only.
+  `
+  alter table batches add column name text not null default '';
+  create table funding_invoices (
+    id integer primary key,
+    requester_id integer not null references requesters(id),
+    payment_hash text not null unique,
+    invoice text not null,
+    amount integer not null check (amount > 0),
+    status text not null check (status in ('open', 'paid', 'closed')),
+    created_at integer not null,
+    expires_at integer not null,
+    paid_at integer
+  );
+  create index funding_invoices_requester on funding_invoices(requester_id);
+  `,
 ];
 
 export function migrate(db: Database.Database): number {
