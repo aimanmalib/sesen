@@ -6,11 +6,10 @@
 // Output: spike/p0/results/<time>.json with a time stamp per step, tx hashes and payment hashes. No key is printed or written.
 //   node spike/p0/run.mjs [--seed-ckb N] [--fund-ckb N] [--pay-ckb N] [--browser chromium|webkit] [--headed]
 //                         [--channel-timeout-min N]
-import { createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { arg, config, nodeWithChannel, openHarness, root, shannon, stepper, until } from "./harness.mjs";
+import { arg, config, holdInvoiceRun, nodeWithChannel, openHarness, root, stepper } from "./harness.mjs";
 import { rpc } from "./rpc.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -19,7 +18,6 @@ const fundCkb = Number(arg("--fund-ckb", config.dana_pekerja_ckb));
 const payCkb = Number(arg("--pay-ckb", config.bayaran_tugasan_ckb));
 const channelTimeoutMs = Number(arg("--channel-timeout-min", 15)) * 60_000;
 const port = Number(process.env.P0_PORT ?? 47830);
-const SHANNON = 100_000_000n;
 const logFile = resolve(root, "state", "spike-p0.log");
 
 const t0 = Date.now();
@@ -66,38 +64,7 @@ async function main() {
   }
 }
 
-async function holdInvoice(call, outcome) {
-  const preimage = `0x${randomBytes(32).toString("hex")}`;
-  const hash = `0x${createHash("sha256").update(Buffer.from(preimage.slice(2), "hex")).digest("hex")}`;
-  const amount = shannon(payCkb);
-  const inv = await call("holdInvoice", hash, amount.toString(), config.had_masa_tugasan_s, `sesen p0 ${outcome}`);
-  step(`${outcome}_invoice_created`, { payment_hash: hash });
-  const parsed = await rpc("parse_invoice", [{ invoice: inv.invoice_address }]);
-  if (parsed.invoice.data.payment_hash !== hash || BigInt(parsed.invoice.amount) !== amount) throw new Error("invoice mismatch");
-  const sent = await rpc("send_payment", [{ invoice: inv.invoice_address }]);
-  step(`${outcome}_payment_sent_by_p`, { status: sent.status });
-  await until("invoice Received", async () => {
-    const s = (await call("invoice", hash)).status;
-    return { ok: s === "Received", seen: s };
-  }, 120_000, 500);
-  const lockedAt = Date.now();
-  step(`${outcome}_locked`, { invoice_status: "Received" });
-  if (outcome === "pass") await call("settle", hash, preimage);
-  else await call("cancel", hash);
-  const want = outcome === "pass" ? "Paid" : "Cancelled";
-  await until(`invoice ${want}`, async () => {
-    const s = (await call("invoice", hash)).status;
-    return { ok: s === want, seen: s };
-  }, 120_000, 200);
-  const wDone = Date.now() - lockedAt;
-  const pWant = outcome === "pass" ? "Success" : "Failed";
-  const p = await until(`payment ${pWant}`, async () => {
-    const r = await rpc("get_payment", [{ payment_hash: hash }]);
-    return { ok: r.status === pWant, value: r, seen: r.status };
-  }, 120_000, 300);
-  step(`${outcome}_${want.toLowerCase()}`, { invoice_status: want, p_payment_status: p.status, release_ms: wDone });
-  return { payment_hash: hash, amount_ckb: Number(amount) / Number(SHANNON), invoice: want, payment: p.status, release_ms: wDone };
-}
+const holdInvoice = (call, outcome) => holdInvoiceRun({ call, step, rpc, payCkb }, outcome);
 
 main().then(
   () => process.exit(0),

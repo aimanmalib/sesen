@@ -31,6 +31,23 @@ async function openChannel(pubkey: string, fundingShannon: string) {
   return fiber.openChannel({ pubkey, funding_amount: hex(BigInt(fundingShannon)), public: false });
 }
 
+// S2 (PRD 3.4): the channel is funded straight from the platform's seed wallet, so seed + channel open is one transaction.
+// The node builds the funding transaction from the seed wallet's cells; the driver signs it outside the page.
+type Script = { code_hash: string; hash_type: string; args: string };
+async function openExternal(pubkey: string, fundingShannon: string, fundingLock: Script, shutdownLock: Script) {
+  return fiber.openChannelWithExternalFunding({
+    pubkey,
+    funding_amount: hex(BigInt(fundingShannon)),
+    public: false,
+    funding_lock_script: fundingLock,
+    shutdown_script: shutdownLock,
+  } as never);
+}
+
+async function submitFunding(channelId: string, signedTx: unknown) {
+  return fiber.submitSignedFundingTx({ channel_id: channelId, signed_funding_tx: signedTx } as never);
+}
+
 async function channels() {
   return fiber.listChannels({ include_closed: true } as never);
 }
@@ -76,5 +93,5 @@ declare global {
   }
 }
 
-window.p0 = { start, connect, peers, openChannel, channels, holdInvoice, invoice, settle, cancel, pay, payment } as Window["p0"];
+window.p0 = { start, connect, peers, openChannel, openExternal, submitFunding, channels, holdInvoice, invoice, settle, cancel, pay, payment } as Window["p0"];
 document.getElementById("log")!.textContent += `\nready crossOriginIsolated=${String(globalThis.crossOriginIsolated)}`;

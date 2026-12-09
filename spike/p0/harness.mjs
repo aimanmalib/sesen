@@ -2,6 +2,7 @@
 // the live requester-funding check (scripts/requester-funding.mjs). It serves spike/p0/index.html with COOP/COEP,
 // opens a browser, starts a node with fresh keys, seeds it from the treasury and opens a channel to the platform node.
 // No key is printed or written: output is public keys, addresses and transaction hashes.
+import { createHash, randomBytes } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -144,4 +145,38 @@ export async function nodeWithChannel(call, step, { dbPrefix, seedCkb, fundCkb, 
   const left = await client.getBalance([wLock]);
   step("w_change_after_funding", { ckb: ccc.fixedPointToString(left) });
   return { info, wAddress, seedTx, channel, fundingTx };
+}
+
+/** One hold invoice from the page's node, paid by P, then settled ("pass") or cancelled ("fail"). */
+export async function holdInvoiceRun({ call, step, rpc, payCkb }, outcome) {
+  const preimage = `0x${randomBytes(32).toString("hex")}`;
+  const hash = `0x${createHash("sha256").update(Buffer.from(preimage.slice(2), "hex")).digest("hex")}`;
+  const amount = shannon(payCkb);
+  const inv = await call("holdInvoice", hash, amount.toString(), config.had_masa_tugasan_s, `sesen p0 ${outcome}`);
+  step(`${outcome}_invoice_created`, { payment_hash: hash });
+  const parsed = await rpc("parse_invoice", [{ invoice: inv.invoice_address }]);
+  if (parsed.invoice.data.payment_hash !== hash || BigInt(parsed.invoice.amount) !== amount) throw new Error("invoice mismatch");
+  const sent = await rpc("send_payment", [{ invoice: inv.invoice_address }]);
+  step(`${outcome}_payment_sent_by_p`, { status: sent.status });
+  await until("invoice Received", async () => {
+    const s = (await call("invoice", hash)).status;
+    return { ok: s === "Received", seen: s };
+  }, 120_000, 500);
+  const lockedAt = Date.now();
+  step(`${outcome}_locked`, { invoice_status: "Received" });
+  if (outcome === "pass") await call("settle", hash, preimage);
+  else await call("cancel", hash);
+  const want = outcome === "pass" ? "Paid" : "Cancelled";
+  await until(`invoice ${want}`, async () => {
+    const s = (await call("invoice", hash)).status;
+    return { ok: s === want, seen: s };
+  }, 120_000, 200);
+  const wDone = Date.now() - lockedAt;
+  const pWant = outcome === "pass" ? "Success" : "Failed";
+  const p = await until(`payment ${pWant}`, async () => {
+    const r = await rpc("get_payment", [{ payment_hash: hash }]);
+    return { ok: r.status === pWant, value: r, seen: r.status };
+  }, 120_000, 300);
+  step(`${outcome}_${want.toLowerCase()}`, { invoice_status: want, p_payment_status: p.status, release_ms: wDone });
+  return { payment_hash: hash, amount_ckb: Number(amount) / 1e8, invoice: want, payment: p.status, release_ms: wDone };
 }
