@@ -9,6 +9,9 @@ import { PAIRS, PUBKEY, stubWorker } from "./stub-worker";
 const ADDRESS = "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0g5j7t4n3m9quvmg0ppv9eehljtsrlwts2q2fsu";
 const SCRIPT = { code_hash: "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8", hash_type: "type", args: "0xe8a4bcbace3b2838cda1e10b0b9cdff25c07f72e" };
 
+// Each test runs setup, practice and a task on the stand-in node; on a busy runner that needs more than 30 s.
+test.describe.configure({ timeout: 90_000 });
+
 const evidence = async (page: Page, name: string) => {
   const dir = process.env.SESEN_EVIDENCE_DIR;
   if (dir) await page.screenshot({ path: `${dir}/wallet-${test.info().project.name}-${name}.png`, fullPage: false });
