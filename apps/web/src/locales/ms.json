@@ -70,7 +70,7 @@
       },
       "requester": {
         "part": "Kelompok peminta dan eksport",
-        "state": "Dibina: kredit demo, kelompok, papan, eksport; membayar invois ruang kerja dari nod lain belum diuji di testnet"
+        "state": "Berfungsi di testnet: invois ruang kerja yang dibayar dari nod Fiber lain dikredit sekali; kredit demo, kelompok, papan, eksport"
       },
       "live": {
         "part": "Dinding bukti setiap bayaran",
@@ -78,7 +78,7 @@
       },
       "wallet": {
         "part": "Dompet: baki, sejarah, pengeluaran, fail pemulihan",
-        "state": "Dibina; diuji atas nod tiruan, pengeluaran testnet pertama belum direkod"
+        "state": "Berfungsi di testnet: Keluarkan menutup saluran dan transaksi penutupan membayar baki pekerja ke alamat yang ditaip"
       }
     }
   },

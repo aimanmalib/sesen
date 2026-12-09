@@ -70,7 +70,7 @@
       },
       "requester": {
         "part": "Requester batches and export",
-        "state": "Built: demo credit, batches, board, export; paying a workspace invoice from another node not yet tested on testnet"
+        "state": "Working on testnet: a workspace invoice paid from another Fiber node is credited once; demo credit, batches, board, export"
       },
       "live": {
         "part": "Proof wall of every payment",
@@ -78,7 +78,7 @@
       },
       "wallet": {
         "part": "Wallet: balance, history, withdraw, recovery file",
-        "state": "Built; tested on a stand-in node, first testnet withdrawal not yet recorded"
+        "state": "Working on testnet: Withdraw closes the channel and the closing transaction pays the worker’s balance to the typed address"
       }
     }
   },
