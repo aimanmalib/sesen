@@ -344,3 +344,18 @@ the seed follows, abandon, unseen after `sabar_s` = failed, limits/pause/off). B
 when it cannot broadcast; pause shown, never asked when off). Playwright `e2e/onboarding.spec.ts` adds the direct path;
 `onboarding`, `wallet` and `pilot` specs on Chromium 1440 + WebKit iPhone 13: 38 of 38. Setup panel at 320 px:
 `scrollWidth <= clientWidth` in both engines.
+
+## Requester withdrawal, stretch S3 (2026-12-09)
+
+What: a requester takes unused Fiber-funded money back by pasting an invoice from their own Fiber node (ADR 0016).
+Not yet run against testnet: the live check (`node scripts/requester-funding.mjs --ckb 50 --withdraw-ckb 25`) waits
+for the deploy.
+
+**Tests.** API (Vitest, stand-in node): `apps/api/test/withdrawals.test.ts` 6 tests (lock then pay out on `Success`
+with a balanced ledger and the same invoice refused twice; money back on `Failed`; refused when larger than the Fiber
+money in, demo-only, a foreign currency, the platform's own invoice, below `keluar_min_ckb`, not an invoice; capped at
+the balance after spending; a `send_payment` error settles from `get_payment`, and an unseen payment fails only after
+`keluar_sabar_s`; empty invoice). The whole API suite: 16 files, 134 tests, all passed. Browser (Playwright, stubbed
+node routes): `e2e/request.spec.ts` "takes unused Fiber money back", Chromium 1440 + WebKit iPhone 13, 2 passed, 320 px
+without overflow.
+
