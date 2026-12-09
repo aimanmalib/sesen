@@ -187,3 +187,40 @@ the wallet and the payment on the wall, timed under 5 minutes; guide open on fir
 from the footer; wall refresh with one new cell; empty wall on the real API; How it works / Real and simulated in
 both languages; admin 401, pause and resume, invite code; floor at 320 px. Floor spec now also covers `/live`,
 `/how`, `/real`.
+
+## Requester funding, withdrawal and team batches (2026-12-09)
+
+Build `sesen@7d04cf77d280` for the two live checks (02:27–02:36 UTC), then `sesen@af7db1b7090b` (status text only).
+CKB testnet, from the host. n = 1 each.
+
+**Requester funding** — `node scripts/requester-funding.mjs --ckb 50`: a workspace made through `POST /api/requesters`
+asks the platform node for a 50 CKB invoice; a different Fiber node pays it. The payer is a fresh in-browser node
+(Chromium, `spike/p0/harness.mjs`) seeded 222 CKB from the treasury, with its own 160 CKB channel to the platform node.
+
+| Step | Time from start | Result |
+|---|---|---|
+| Invoice issued by the platform node | 0.8 s | payment hash `0x230874463490e462a0551c01de569d6bacc8707689edbc187d902331ee68461a` |
+| Payer seed committed | 46.5 s | [`0x1aea2c7c…0adcf74e`](https://testnet.explorer.nervos.org/transaction/0x1aea2c7cc7466832e8b9a4abeeebee2944a1d53024ecce69c6c553200adcf74e) |
+| Payer channel ready | 96.2 s | funding [`0x80715ced…942d370d`](https://testnet.explorer.nervos.org/transaction/0x80715ced3aacf974a9dc86cb6fb7ad6c55c50b56402f6d87ec91066c942d370d); payer 60 CKB spendable |
+| Payment sent → `Success` on the payer | 96.8 s → 97.5 s | 0.7 s |
+| Workspace credited | 97.7 s | invoice `paid`, balance 50 CKB; a second refresh leaves it at 50 CKB (credited once) |
+
+**Withdrawal** — `node scripts/withdraw-live.mjs --profile <kept smoke profile>`: the Chromium smoke worker from
+"First paid task" opens `/work`, the wallet shows 9 CKB, Withdraw to the treasury address
+`ckt1qzda0cr0…2q2fsu`.
+
+| Step | Time from start | Result |
+|---|---|---|
+| Wallet shown, Withdraw pressed | 13.1 s → 13.8 s | "Withdrawal started" notice |
+| Platform node sees the channel `Closed` | 74.7 s | channel `0xf7d23f57…`, closing transaction [`0x4722d02e…92af1ac7`](https://testnet.explorer.nervos.org/transaction/0x4722d02e09f6baf8e0eb673f3afee5ee4ba578dbaf580ef4ba64b40392af1ac7) |
+| Closing transaction committed | 75.2 s | block 23326041; input = the worker's channel funding `0x3a9708ab…83e09b42`; outputs 108.99999472 CKB (worker: 9 CKB balance + its 100 CKB opening reserve, less a 0.00000528 CKB fee) and 592 CKB (platform side) |
+
+Both outputs pay the same lock because the address typed was the treasury, which shares its key with the platform
+node; the worker's output is the one that is not the platform's balance plus reserve.
+
+**Team batches** — `batch-cli.js load t1-terjemahan`, `load t3-niat`, `fund 1 330` in the app container. Cost per
+batch from config: 100 ordinary items × redundancy 3 / 4 ordinary items per task = 75 tasks × (2 CKB pay + 10 % fee)
+= 165 CKB. `batch-cli.js list`: batches 1 (`t2-rojak`), 2 (`t1-terjemahan`), 3 (`t3-niat`) running, 112 items each
+(100 + 12 gold), team balance 621.2 CKB. Worker skills in the live database: the smoke worker that was paid for T2
+holds `T2`; the four never paid hold none (migration 3 rule).
+
