@@ -96,6 +96,17 @@ testnet explorer. `/how`: a sequence between two lifelines drawn in HTML and CSS
 320 px); the pass path is accent, the failure path dashed and quiet. `/real`: the declared real/simulated split,
 then the build status table the start page also shows.
 
+## Pilot (`/work?pilot=CODE`, under the task card, `/admin`)
+
+Consent lives inside the start form, between the invite code and the start button, framed by two rules rather than a
+card: a sub-heading, one quiet line, four plain points each led by a small hollow accent sen cell, and one full-width
+checkbox row (44 px+) that takes the soft accent when ticked. The start button stays the one accent button. The
+survey sits under the task card, separated by a rule like the wallet: four 1–5 questions as rows of sen cells (mono
+numerals; hollow until chosen, then filled with the accent), the scale's ends named under the row, one open question
+in a plain text area, and an outlined send button so the task card keeps the screen's accent button. After sending,
+one line confirms. Admin adds a pilot checkbox to the invite form (the new code is shown with its link), a pilot tag
+in the code list, a pilot column in the workers table and a pilot block of five facts in the admin fact style.
+
 ## Admin (`/admin`)
 
 An operate screen behind basic auth. Four facts (node, seed wallet, channels, seeds in 24 h), then blocks

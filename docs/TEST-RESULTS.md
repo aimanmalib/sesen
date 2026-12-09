@@ -269,3 +269,44 @@ count, stamp) is below the fold and the whole frame does not fit under the four-
 At 320 px wide in both languages and both themes the row fits with no horizontal overflow (`scrollWidth` −
 `clientWidth` = 0). `e2e/live.spec.ts`: 14 of 14 passed (Chromium 1440 and WebKit iPhone 13); the fold test holds the
 headline, amount row and hash row at or above the device viewport height in both languages, and failed on `9095bac`.
+
+## Pilot mode, metrics script and rollback across a schema change (2026-12-09)
+
+Decision: ADR 0014. Times UTC.
+
+**Tests.** Vitest `apps/api/test/pilot.test.ts` 12 passed (pilot code without consent = 422 `consent_required` and the
+code keeps its use; ordinary codes need no consent; survey opens after the configured paid tasks, answered once,
+five kinds of bad answers rejected with nothing stored; non-pilot workers refused; metrics split pilot / automated /
+other with H2 median and p95 = 600 ms on a frozen clock, H3 paid 2 of 2, 1 not passed with its lock returned; a
+not-passed task whose lock is still held is counted as still locked). `migrations.test.ts` 4 passed (migration 6
+stepped down keeps workers and invite codes, migrates up again; a step below a migration without a down step is
+refused and changes nothing). `live-admin.test.ts` adds the admin pilot code test; `tests/web.test.ts` checks every
+survey question id in config has words in both languages. Playwright `e2e/pilot.spec.ts` 12 of 12 (6 tests × Chromium
+1440 and WebKit iPhone 13: consent required before setup, a typed pilot code brings consent back, the survey, no
+survey outside the pilot, 320 px in Malay, admin pilot code with link); with `wallet`, `task` and `request` specs in
+the same run 34 of 34.
+
+**Live.** Deployed `sesen@b90bdac4c690`, then `sesen@45263f25670d`; `meta-awam` passed both times. A pilot code made
+with `invite-cli.js pilot` on the production container: sign-up without consent → HTTP 422, with consent → 201 (the
+check worker is named `smoke-…`, so it counts as automated). `bash scripts/pilot-metrics.sh` on the production
+database, 09:33 (no pilot participants yet):
+
+| Cohort | Workers | Paid workers | H2 n | H2 median | H2 p95 | H3 passed | H3 paid | Not passed | Lock returned | Still locked | Judgments |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| pilot | 0 | 0 | 0 | none | none | 0 | 0 | 0 | 0 | 0 | 0 |
+| automated | 8 | 2 | 5 | 503 ms | 1750 ms | 5 | 5 | 5 | 5 | 0 | 25 |
+| other | 0 | 0 | 0 | none | none | 0 | 0 | 0 | 0 | 0 | 0 |
+
+H2 here is n = 5 scripted runs, far below the PRD's n ≥ 100; it is not the H2 result.
+
+**Rollback.** With `sesen@45263f25670d` live (schema 6), `bash deploy/deploy.sh --rollback` to `03e08e232bbf`
+(schema 5): the app was stopped, `before-rollback-20261209T093153Z-schema-6.db` written to the data volume, the schema
+stepped down to 5, and `03e08e232bbf` came up healthy, public check 200 + WSS 101 on the first try; the database still
+held all 7 workers and 11 tasks. Redeploying `45263f25670d` migrated it to 6 again (`db-cli.js schema` = `6 6`).
+
+**Treasury.** `node scripts/treasury.mjs show`, 09:22: 274,135.99984767 CKB on testnet, above the 50,000 CKB the PRD
+asks for before the pilot (Q5); seed and channel sizes unchanged.
+
+**Video frames.** `scripts/capture-video.mjs` against the live site: 18 frames (WebKit iPhone 13: home, work, pilot
+consent, live; Chromium 1440: home, live, how, real, request; each dark and light), every page HTTP 200 with no
+horizontal overflow and no page errors. The frames stay outside the repository (they show live data).
