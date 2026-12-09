@@ -145,9 +145,10 @@ on the first sentence. Settle time = platform `paidAt - decidedAt` (decision to 
 | 2026-12-08 06:02 | `99658321351e` | Chromium 1440, fresh profile | ready at 77.4 s; seed [`0xa2d31fff…092714b5`](https://testnet.explorer.nervos.org/transaction/0xa2d31fff3595b6f6e91a2d719e9e347473d7a0e110d8e07a48d89760092714b5), channel [`0x3a9708ab…83e09b42`](https://testnet.explorer.nervos.org/transaction/0x3a9708abed32407b771907f542ca5e8f644aad70a75d0b309a8be1bc83e09b42), both committed | `0xa3f1ff51ba24682a5f8b2c3bc199b623962079b9a21e6f5c468330dcdd14ffbd` | 520 ms | `0x8e34780a28e846ac988a602e05c3c6d8d472b08e0f74f65db60b8d3b830fb20f` | not every sentence was answered |
 | 2026-12-08 06:05 | `99658321351e` | Chromium 1440, same profile (resumed) | resumed, no new seed | `0x490168d51fa924ccaee3c73ca0f5eed6edf973f2baeb7f4a858e81499bb7aa31` | 494 ms | `0x772cbb3f58864609db7898113b8d802e648f2c123eb52f664a6bbd230aac466e` | not every sentence was answered |
 | 2026-12-08 06:17 | `828740df5eb0` | Chromium 1440, same profile (resumed) | resumed, no new seed | `0xb247253ec86ad2e03f21abbfc9cae34fe957994ebe72ce3edf94a920fb694109` | 503 ms | `0x4dc7b8c50c157a3cca831e1ce54cd9189bd07beab706fcea6181cb482ea802ce` | not every sentence was answered |
+| 2026-12-09 08:07 | `03e08e232bbf` | WebKit iPhone 13, fresh profile, new invite code | ready at 115.7 s; seed [`0x0607f16d…9e48b2a3`](https://testnet.explorer.nervos.org/transaction/0x0607f16dfe91726ac2124744a7acbb557b9c2c07731bb514221187d19e48b2a3), channel [`0x3c68b95f…e1534c5ba5`](https://testnet.explorer.nervos.org/transaction/0x3c68b95f4b7fd27d44c1841437044d01301d7892707c27bdc63844e1534c5ba5), both committed; eligibility quiz and T2 practice passed | `0xfb05806c769ac3f5aa0c141e2df4fb38e68fa4f347979e8cc25970f7452ba6fb` | 1750 ms | `0x20c6a767339e4fd4f4f6f9e6ab6dabd86e17e98dffcedecc865913bf13b1c415` | not every sentence was answered |
 
-n = 3 runs, all PASS (rc 0). Read back from the platform node (`get_payment`): first run's paid hash `Success`,
-failed hash `Failed`. Platform ledger after the first run: every lock account 0, ledger total 0, worker 2 CKB,
+n = 4 runs (3 Chromium, 1 WebKit), all PASS (rc 0). Read back from the platform node (`get_payment`): first run's
+paid hash `Success`, failed hash `Failed`; WebKit run's paid hash `Success`, failed hash `Failed`. Platform ledger after the first run: every lock account 0, ledger total 0, worker 2 CKB,
 fee 0.2 CKB; team balance after the three runs 293.4 CKB (3 × 2.2 CKB).
 
 The first attempt at 05:56 UTC (build `af1c850b0b17`) did not lock: fnn answered `send_payment` with `Created` and
@@ -155,9 +156,12 @@ the API accepted only `Inflight`/`Success`, released the reservation and showed 
 moved). Fixed in `c98ea56`; the test node now answers
 `Created` by default (11 tests red on the old code).
 
-WebKit (iPhone 13) on testnet: not yet run for the task stage. The per-network seed limit (4 a day) was used up by
-the host's smoke runs on 2026-12-08; next fresh WebKit run after 2026-12-09 03:51 UTC. WebKit runs the task card
-in the browser tests (stand-in node): `e2e/task.spec.ts` 8/8 on Chromium 1440 + WebKit iPhone 13.
+WebKit (iPhone 13) on testnet, 2026-12-09 08:07 UTC: `SESEN_INVITE=<new code> node scripts/asap-hidup.mjs --browser webkit`
+with a fresh browser (no profile), on the live build `03e08e232bbf`. Step times from start: node 18.0 s, seed 42.3 s,
+channel 114.2 s, ready 115.7 s, quiz 119.8 s, practice 127.7 s, paid 153.1 s, failed check 163.4 s; no page errors.
+n = 1 run. The higher settle time than the Chromium runs (1750 ms against 494–520 ms) is one sample, not a WebKit
+measure; H1 timing with n = 10 is a later measurement.
+WebKit also runs the task card in the browser tests (stand-in node): `e2e/task.spec.ts` on Chromium 1440 + WebKit iPhone 13.
 
 | Check | Result |
 |---|---|
