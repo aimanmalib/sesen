@@ -177,7 +177,7 @@ tr[data-result="not_paid"] .pay-result {
   }
   .pay-table td {
     display: grid;
-    grid-template-columns: 11ch minmax(0, 1fr);
+    grid-template-columns: 13ch minmax(0, 1fr);
     gap: var(--u);
     padding: 2px 0;
     border: 0;

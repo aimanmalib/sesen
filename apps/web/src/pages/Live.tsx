@@ -80,8 +80,10 @@ export function Live() {
                 {view.payments.map((p) => (
                   <tr key={p.paymentHash} data-result={p.result}>
                     <td data-label={t("live.col.result")}>
-                      <span className="pay-result">{t(`live.result.${p.result}`)}</span>
-                      {p.automated && <span className="pay-tag mono">{t("live.scripted")}</span>}
+                      <span>
+                        <span className="pay-result">{t(`live.result.${p.result}`)}</span>
+                        {p.automated && <span className="pay-tag mono">{t("live.scripted")}</span>}
+                      </span>
                     </td>
                     <td data-label={t("live.col.amount")} className="mono">
                       {ckb(p.amount)}
