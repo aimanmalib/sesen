@@ -61,6 +61,19 @@ for the recovery file and the download button becomes the one accent button; oth
 Withdraw opens an inline form (address field, the amount in the hint, one accent button). History is a plain list
 of rows: amount, kind, time, short hash in mono at the end.
 
+## Requester workspace (`/request`)
+
+An operate screen for language-model teams on laptops. Before a workspace exists: one name field and one accent
+button. After: two columns on a laptop (batches and the new-batch form on the left, the workspace on the right and
+sticky), one column on a phone with the workspace first. The workspace shows the balance in heavy display type with
+tabular figures, the custody note, "Add money" (the demo button carries a small outlined DEMO tag in mono; the Fiber
+invoice opens inline and shows the invoice in a mono box), and the secret link in the same mono box. Batches are rows
+separated by rules, not cards: the name in heavy type with a status pill (soft accent while running), then the
+judgments as a row of sen cells (filled accent per judgment done, at most 40 cells), then five figures as a
+definition list (judgments, pass rate, agreement, spent, locked now), then outlined buttons and "End batch" as a
+quiet text button. The new-batch form's one accent button is "Create batch"; the cost preview is the form's one
+figure in display type, on the soft accent.
+
 ## Tokens
 
 All colour, font and size values live in `apps/web/src/styles/tokens.css`; no other file may hold a colour

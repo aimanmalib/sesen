@@ -48,6 +48,11 @@ export function Home() {
               </a>
             </div>
             <p className="how">{t("hero.how")}</p>
+            <p className="small">
+              <Link href="/request" className="hero-data">
+                {t("hero.data")}
+              </Link>
+            </p>
             <p className="quiet small mono">{t("hero.network")}</p>
           </div>
         </div>

@@ -284,3 +284,13 @@
 .state-off {
   color: var(--ink-quiet);
 }
+
+/* The requester's way in (PRD 3.1 step 1): a plain link under the hero buttons. */
+.hero-data {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}

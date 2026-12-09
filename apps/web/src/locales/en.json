@@ -13,7 +13,8 @@
     "primary": "Try as a worker (no wallet needed)",
     "secondary": "See how it works",
     "how": "Before you start a task, its pay is locked to you over Fiber Network. When the automatic check passes, the lock opens and the pay is yours. If it fails, nothing moves.",
-    "network": "CKB testnet. Testnet coins have no value."
+    "network": "CKB testnet. Testnet coins have no value.",
+    "data": "I need data: open a requester workspace"
   },
   "phone": {
     "label": "Example task in the worker app",
@@ -280,6 +281,119 @@
       "not_recovery": "That is not a Sesen recovery file.",
       "wrong_network": "That recovery file is for another network.",
       "bad_key": "The keys in that file are damaged. Use another copy."
+    }
+  },
+  "request": {
+    "title": "Order Malay language data",
+    "lead": "For language-model teams and researchers who need Malay judgments. Open a workspace, add testnet money, paste your sentences, and watch workers label them. Each task is paid over Fiber only when its hidden check passes.",
+    "name": "Team or project name",
+    "nameHint": "Shown only inside your workspace. No e-mail, no password.",
+    "create": "Open a workspace",
+    "custody": "Money in a workspace is held by the Sesen node while your batches run, and leaves it only as pay for passed tasks and the platform fee. CKB testnet: these coins have no value.",
+    "balance": "Workspace balance",
+    "link": "Your secret link",
+    "linkHint": "This link is the only key to the workspace. Keep it; anyone who has it can spend the balance.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "forget": "Forget on this device",
+    "batches": "Batches",
+    "noBatches": "No batches yet. Create the first one below; it starts as a draft and costs nothing until you launch it.",
+    "batchMeta": "{kind}, {pay} per task, {redundancy} workers per item",
+    "status": {
+      "draft": "Draft",
+      "running": "Running",
+      "paused": "Paused",
+      "ended": "Ended"
+    },
+    "fig": {
+      "done": "Judgments",
+      "doneValue": "{done} of {wanted}",
+      "passRate": "Pass rate",
+      "agreement": "Agreement",
+      "spent": "Spent",
+      "locked": "Locked now"
+    },
+    "needFunds": "Launching needs at least {amount} in the workspace (pay and fee for one task).",
+    "launch": "Launch",
+    "pause": "Pause",
+    "end": "End batch",
+    "exportJsonl": "Download JSONL",
+    "exportCsv": "Download CSV",
+    "errors": {
+      "unknownLink": "That workspace link is not known here. Check the link, or open a new workspace.",
+      "unreachable": "Sesen could not be reached. Check the connection and reload the page.",
+      "createFailed": "The workspace could not be opened. Try again in a moment.",
+      "insufficientFunds": "Not enough money in the workspace for one task. Add money, then launch.",
+      "failed": "That did not work. Try again in a moment."
+    },
+    "fund": {
+      "title": "Add money",
+      "demoTag": "DEMO",
+      "demo": "Add {amount} testnet credit",
+      "demoNote": "Demo credit is for trying Sesen: once per workspace per hour, and a few per hour overall.",
+      "fiber": "Pay a Fiber invoice",
+      "amount": "Amount in CKB",
+      "amountHint": "Between {min} and {max}.",
+      "issue": "Make invoice",
+      "copyInvoice": "Copy invoice",
+      "payHint": "Pay it from any Fiber node on CKB testnet. The balance updates here when the payment arrives.",
+      "invoice": {
+        "open": "Waiting for {amount}",
+        "paid": "{amount} received",
+        "closed": "Invoice for {amount} expired unpaid"
+      },
+      "notices": {
+        "demoAdded": "Demo credit added.",
+        "demoLimited": "Demo credit was already given recently. Try again within the hour, or pay a Fiber invoice.",
+        "badAmount": "That amount is outside the allowed range.",
+        "invoicePaid": "Payment received; the balance is updated.",
+        "failed": "That did not work. Try again in a moment."
+      }
+    },
+    "form": {
+      "title": "New batch",
+      "name": "Batch name",
+      "template": "Task kind",
+      "what": {
+        "T1": "Workers see an English sentence and two Malay translations and pick the more natural one. {gold} hidden check pairs from Sesen are mixed in.",
+        "T2": "Workers tap every English word in a Malay sentence. {gold} hidden check sentences from Sesen are mixed in.",
+        "T3": "Workers pick the intent of a short customer message: price, complaint, booking, support or other. {gold} hidden check messages from Sesen are mixed in."
+      },
+      "items": "Your items",
+      "placeholder": {
+        "T1": "The meeting starts at nine. | Mesyuarat bermula pukul sembilan. | Mesyuarat mula pada sembilan.",
+        "T2": "Saya dah submit report tu semalam.",
+        "T3": "Berapa harga untuk pakej keluarga?"
+      },
+      "linesHint": {
+        "T1": "One item per line: English | translation A | translation B (a tab also works). Up to {max} items, {chars} characters per part.",
+        "T2": "One sentence per line. Up to {max} items, {chars} characters each.",
+        "T3": "One message per line. Up to {max} items, {chars} characters each."
+      },
+      "csv": "Upload CSV",
+      "fromFile": "From {name}",
+      "clearFile": "Use pasted lines instead",
+      "csvHint": "CSV with a header row and the columns {columns}.",
+      "pay": "Pay per task (CKB)",
+      "redundancy": "Workers per item",
+      "termsHint": "Pay is {min} to {max} CKB per task of {size} judgments; the platform fee is {fee}% on top.",
+      "previewLine": "{items} items × {redundancy} workers = {tasks} tasks at {pay} + {fee} fee",
+      "problems": {
+        "fields": "Line {line}: wrong number of parts for this task kind.",
+        "empty": "Line {line}: a part is empty, or both translations are the same.",
+        "too_long": "Line {line}: too long.",
+        "duplicate": "Line {line}: repeats an earlier item.",
+        "header": "Line {line}: the CSV header does not name the needed columns.",
+        "too_many": "Line {line}: more items than one batch takes."
+      },
+      "errors": {
+        "bad_pay": "Pay per task is outside the allowed range.",
+        "bad_redundancy": "Workers per item is outside the allowed range.",
+        "bad_name": "Give the batch a name.",
+        "no_items": "Add at least one item.",
+        "failed": "The batch could not be created. Try again in a moment."
+      },
+      "create": "Create batch"
     }
   }
 }

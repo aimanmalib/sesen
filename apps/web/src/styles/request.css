@@ -1,0 +1,273 @@
+/* Requester workspace (/request). Tokens only; see docs/DESIGN.md "Requester workspace". */
+.req {
+  display: grid;
+  gap: calc(var(--u) * 5);
+}
+.req-grid {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  min-width: 0;
+}
+.req-side,
+.req-main,
+.req-fund,
+.req-link,
+.req-board,
+.req-form {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+.req-main {
+  gap: calc(var(--u) * 6);
+}
+@media (min-width: 960px) {
+  .req-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    grid-template-areas: "main side";
+    align-items: start;
+  }
+  .req-side {
+    grid-area: side;
+    position: sticky;
+    top: calc(var(--u) * 3);
+  }
+  .req-main {
+    grid-area: main;
+  }
+}
+
+.req-label {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.req-balance {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.req-fund,
+.req-link {
+  width: 100%;
+  padding-top: calc(var(--u) * 3);
+  border-top: 1px solid var(--rule);
+}
+.req-demo {
+  gap: var(--u);
+}
+.req-tag {
+  padding: 2px calc(var(--u) * 0.75);
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-data);
+  letter-spacing: 0.04em;
+}
+.req-link-text {
+  width: 100%;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.req-invoice {
+  display: grid;
+  gap: var(--u);
+  justify-items: start;
+  width: 100%;
+}
+.req-invoice-state {
+  font-weight: 600;
+}
+.req-invoice[data-status="paid"] .req-invoice-state {
+  color: var(--accent);
+}
+
+.text-btn {
+  min-height: var(--touch);
+  padding: 0 var(--u);
+  border: 0;
+  background: none;
+  color: var(--ink-quiet);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Batches: rows separated by rules, not cards. Judgments are a row of sen cells, the product's motif. */
+.req-board,
+.req-batches {
+  width: 100%;
+}
+.req-batches {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.req-batch {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  justify-items: start;
+  min-width: 0;
+  padding-block: calc(var(--u) * 3);
+  border-top: 1px solid var(--rule);
+}
+.req-batch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u) calc(var(--u) * 2);
+  min-width: 0;
+}
+.req-batch-head h3 {
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+  overflow-wrap: anywhere;
+}
+.req-status {
+  padding: 2px calc(var(--u) * 1.25);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.req-batch[data-status="running"] .req-status {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.req-batch[data-status="ended"] .req-status {
+  color: var(--ink-quiet);
+}
+.req-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+}
+.req-cell {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+}
+.req-cell[data-on="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.req-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: calc(var(--u) * 2) calc(var(--u) * 3);
+  width: 100%;
+  margin: 0;
+}
+.req-figures dt {
+  color: var(--ink-quiet);
+  font-size: var(--fs-small);
+}
+.req-figures dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* New batch: one column; the cost preview is the form's one figure in display type. */
+.req-form {
+  width: 100%;
+  max-width: 44rem;
+  padding-top: calc(var(--u) * 4);
+  border-top: 1px solid var(--rule);
+}
+.req-fieldset {
+  display: grid;
+  gap: var(--u);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.req-text {
+  width: 100%;
+  min-height: 10rem;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  caret-color: var(--accent);
+  resize: vertical;
+}
+.req-text:focus-visible {
+  border-color: var(--ink);
+}
+.req-text:disabled {
+  opacity: 0.5;
+}
+.req-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u) calc(var(--u) * 2);
+  min-width: 0;
+}
+.req-file-pick {
+  cursor: pointer;
+}
+.req-file-pick:has(:focus-visible) {
+  outline: var(--ring) solid var(--accent);
+  outline-offset: 2px;
+}
+.req-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: calc(var(--u) * 2);
+  width: 100%;
+}
+.req-preview {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  width: 100%;
+  padding: calc(var(--u) * 2);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+}
+.req-preview-total {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.req-problems {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2) calc(var(--u) * 1.5) calc(var(--u) * 4);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-control);
+}
+
+/* Buttons here carry the page's own face (WebKit otherwise falls back to the system font for <button>). */
+.req .btn,
+.req .text-btn {
+  font-family: inherit;
+  font-size: var(--fs-body);
+}
+.req .btn {
+  font-weight: 600;
+}

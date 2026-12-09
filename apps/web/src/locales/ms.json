@@ -13,7 +13,8 @@
     "primary": "Cuba sebagai pekerja (tanpa dompet)",
     "secondary": "Lihat cara ia berfungsi",
     "how": "Sebelum anda mula satu tugasan, bayarannya dikunci untuk anda melalui Fiber Network. Bila semakan automatik lulus, kunci dibuka dan bayaran jadi milik anda. Jika gagal, tiada apa yang bergerak.",
-    "network": "CKB testnet. Syiling testnet tiada nilai."
+    "network": "CKB testnet. Syiling testnet tiada nilai.",
+    "data": "Saya perlukan data: buka ruang kerja peminta"
   },
   "phone": {
     "label": "Contoh tugasan dalam aplikasi pekerja",
@@ -280,6 +281,119 @@
       "not_recovery": "Itu bukan fail pemulihan Sesen.",
       "wrong_network": "Fail pemulihan itu untuk rangkaian lain.",
       "bad_key": "Kunci dalam fail itu rosak. Guna salinan lain."
+    }
+  },
+  "request": {
+    "title": "Tempah data bahasa Melayu",
+    "lead": "Untuk pasukan model bahasa dan penyelidik yang memerlukan penilaian bahasa Melayu. Buka ruang kerja, tambah wang testnet, tampal ayat anda, dan lihat pekerja melabelnya. Setiap tugasan dibayar melalui Fiber hanya bila semakan tersembunyinya lulus.",
+    "name": "Nama pasukan atau projek",
+    "nameHint": "Dipapar dalam ruang kerja anda sahaja. Tiada e-mel, tiada kata laluan.",
+    "create": "Buka ruang kerja",
+    "custody": "Wang dalam ruang kerja dipegang nod Sesen semasa kelompok anda berjalan, dan keluar hanya sebagai bayaran tugasan yang lulus dan yuran platform. CKB testnet: syiling ini tiada nilai.",
+    "balance": "Baki ruang kerja",
+    "link": "Pautan rahsia anda",
+    "linkHint": "Pautan ini satu-satunya kunci ruang kerja. Simpan baik-baik; sesiapa yang memilikinya boleh membelanjakan baki.",
+    "copy": "Salin pautan",
+    "copied": "Disalin",
+    "forget": "Lupakan pada peranti ini",
+    "batches": "Kelompok",
+    "noBatches": "Belum ada kelompok. Cipta yang pertama di bawah; ia bermula sebagai draf dan tiada kos sehingga dilancar.",
+    "batchMeta": "{kind}, {pay} setiap tugasan, {redundancy} pekerja setiap butir",
+    "status": {
+      "draft": "Draf",
+      "running": "Berjalan",
+      "paused": "Dijeda",
+      "ended": "Tamat"
+    },
+    "fig": {
+      "done": "Penilaian",
+      "doneValue": "{done} daripada {wanted}",
+      "passRate": "Kadar lulus",
+      "agreement": "Persetujuan",
+      "spent": "Dibelanja",
+      "locked": "Dikunci kini"
+    },
+    "needFunds": "Pelancaran memerlukan sekurang-kurangnya {amount} dalam ruang kerja (bayaran dan yuran satu tugasan).",
+    "launch": "Lancar",
+    "pause": "Jeda",
+    "end": "Tamatkan kelompok",
+    "exportJsonl": "Muat turun JSONL",
+    "exportCsv": "Muat turun CSV",
+    "errors": {
+      "unknownLink": "Pautan ruang kerja itu tidak dikenali di sini. Semak pautan, atau buka ruang kerja baharu.",
+      "unreachable": "Sesen tidak dapat dihubungi. Semak sambungan dan muat semula halaman.",
+      "createFailed": "Ruang kerja tidak dapat dibuka. Cuba lagi sebentar lagi.",
+      "insufficientFunds": "Wang dalam ruang kerja tidak cukup untuk satu tugasan. Tambah wang, kemudian lancar.",
+      "failed": "Itu tidak berjaya. Cuba lagi sebentar lagi."
+    },
+    "fund": {
+      "title": "Tambah wang",
+      "demoTag": "DEMO",
+      "demo": "Tambah kredit testnet {amount}",
+      "demoNote": "Kredit demo untuk mencuba Sesen: sekali setiap ruang kerja sejam, dan beberapa kali sejam keseluruhannya.",
+      "fiber": "Bayar invois Fiber",
+      "amount": "Jumlah dalam CKB",
+      "amountHint": "Antara {min} dan {max}.",
+      "issue": "Buat invois",
+      "copyInvoice": "Salin invois",
+      "payHint": "Bayar dari mana-mana nod Fiber di CKB testnet. Baki dikemas kini di sini bila bayaran tiba.",
+      "invoice": {
+        "open": "Menunggu {amount}",
+        "paid": "{amount} diterima",
+        "closed": "Invois {amount} tamat tempoh tanpa dibayar"
+      },
+      "notices": {
+        "demoAdded": "Kredit demo ditambah.",
+        "demoLimited": "Kredit demo sudah diberi baru-baru ini. Cuba lagi dalam sejam, atau bayar invois Fiber.",
+        "badAmount": "Jumlah itu di luar julat yang dibenarkan.",
+        "invoicePaid": "Bayaran diterima; baki dikemas kini.",
+        "failed": "Itu tidak berjaya. Cuba lagi sebentar lagi."
+      }
+    },
+    "form": {
+      "title": "Kelompok baharu",
+      "name": "Nama kelompok",
+      "template": "Jenis tugasan",
+      "what": {
+        "T1": "Pekerja melihat ayat Inggeris dan dua terjemahan Melayu, lalu memilih yang lebih natural. {gold} pasangan semakan tersembunyi dari Sesen dicampur masuk.",
+        "T2": "Pekerja mengetik setiap perkataan Inggeris dalam ayat Melayu. {gold} ayat semakan tersembunyi dari Sesen dicampur masuk.",
+        "T3": "Pekerja memilih niat mesej pelanggan pendek: harga, aduan, tempahan, sokongan atau lain. {gold} mesej semakan tersembunyi dari Sesen dicampur masuk."
+      },
+      "items": "Butir anda",
+      "placeholder": {
+        "T1": "The meeting starts at nine. | Mesyuarat bermula pukul sembilan. | Mesyuarat mula pada sembilan.",
+        "T2": "Saya dah submit report tu semalam.",
+        "T3": "Berapa harga untuk pakej keluarga?"
+      },
+      "linesHint": {
+        "T1": "Satu butir setiap baris: Inggeris | terjemahan A | terjemahan B (tab juga boleh). Sehingga {max} butir, {chars} aksara setiap bahagian.",
+        "T2": "Satu ayat setiap baris. Sehingga {max} butir, {chars} aksara setiap satu.",
+        "T3": "Satu mesej setiap baris. Sehingga {max} butir, {chars} aksara setiap satu."
+      },
+      "csv": "Muat naik CSV",
+      "fromFile": "Dari {name}",
+      "clearFile": "Guna baris yang ditampal",
+      "csvHint": "CSV dengan baris kepala dan lajur {columns}.",
+      "pay": "Bayaran setiap tugasan (CKB)",
+      "redundancy": "Pekerja setiap butir",
+      "termsHint": "Bayaran {min} hingga {max} CKB setiap tugasan {size} penilaian; yuran platform {fee}% di atasnya.",
+      "previewLine": "{items} butir × {redundancy} pekerja = {tasks} tugasan pada {pay} + yuran {fee}",
+      "problems": {
+        "fields": "Baris {line}: bilangan bahagian salah untuk jenis tugasan ini.",
+        "empty": "Baris {line}: ada bahagian kosong, atau kedua-dua terjemahan sama.",
+        "too_long": "Baris {line}: terlalu panjang.",
+        "duplicate": "Baris {line}: mengulang butir sebelumnya.",
+        "header": "Baris {line}: kepala CSV tidak menamakan lajur yang diperlukan.",
+        "too_many": "Baris {line}: butir melebihi had satu kelompok."
+      },
+      "errors": {
+        "bad_pay": "Bayaran setiap tugasan di luar julat yang dibenarkan.",
+        "bad_redundancy": "Pekerja setiap butir di luar julat yang dibenarkan.",
+        "bad_name": "Beri nama kelompok.",
+        "no_items": "Tambah sekurang-kurangnya satu butir.",
+        "failed": "Kelompok tidak dapat dicipta. Cuba lagi sebentar lagi."
+      },
+      "create": "Cipta kelompok"
     }
   }
 }
