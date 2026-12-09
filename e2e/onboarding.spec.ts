@@ -85,6 +85,30 @@ test("the quiz shows Malay with an English gloss, refuses below the pass mark an
   await expectFloor(page);
 });
 
+test("on a phone the quiz stays put while the setup steps finish", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await stubApi(page);
+  // Hold the seed request until the quiz position is recorded; the test releases it, no fixed waits.
+  let release!: () => void;
+  const held = new Promise<void>((r) => (release = r));
+  await page.route("**/api/workers/me/seed", async (route) => {
+    if (route.request().method() === "POST") await held;
+    await route.fallback();
+  });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  const quiz = page.locator(".quiz");
+  await expect(quiz).toBeVisible();
+  const before = (await quiz.boundingBox())!.y;
+  release();
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  await expect(page.locator('.setup-step[data-step="channel"] .tx-link')).toBeVisible();
+  const after = (await quiz.boundingBox())!.y;
+  expect(Math.abs(after - before)).toBeLessThanOrEqual(1);
+});
+
 test("a wrong invite code returns to the form with the reason", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));

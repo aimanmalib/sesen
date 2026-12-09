@@ -128,14 +128,8 @@ export function Work() {
 
       {running && config && (
         <div className="work-grid">
-          <SetupPanel progress={progress} config={config} onRetry={() => void start()} />
-          {progress.steps.ready === "done" && (
-            <section className="ready" aria-labelledby="ready-title">
-              <h2 id="ready-title">{t("ready.title")}</h2>
-              {quizPassed ? <TaskPanel config={config} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
-              <WalletPanel config={config} refresh={settled} />
-            </section>
-          )}
+          {/* The quiz comes first so that on one-column phones nothing above it grows while setup runs;
+              on desktop the grid places it in column 2 explicitly (ADR 0012). */}
           {quizPassed !== null && (
             <EligibilityQuiz
               alreadyPassed={quizPassed}
@@ -144,6 +138,14 @@ export function Work() {
               need={config.kuiz.ambang_lulus}
               onPassed={() => setQuizPassed(true)}
             />
+          )}
+          <SetupPanel progress={progress} config={config} onRetry={() => void start()} />
+          {progress.steps.ready === "done" && (
+            <section className="ready" aria-labelledby="ready-title">
+              <h2 id="ready-title">{t("ready.title")}</h2>
+              {quizPassed ? <TaskPanel config={config} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
+              <WalletPanel config={config} refresh={settled} />
+            </section>
           )}
         </div>
       )}

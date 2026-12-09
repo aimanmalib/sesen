@@ -12,7 +12,8 @@ export default defineConfig({
   reporter: process.env.CI ? [["list"]] : [["line"]],
   // The PWA service worker would fetch API calls itself, past the stubs specs set with page.route (seen in WebKit:
   // a stubbed worker got the real server's 401 after the worker installed). No spec tests the service worker.
-  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "off", serviceWorkers: "block" },
+  // A step that cannot happen names its locator instead of ending as a bare "Test timeout".
+  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "off", serviceWorkers: "block", actionTimeout: 15_000 },
   projects: [
     { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "webkit-iphone13", use: { ...devices["iPhone 13"] } },
