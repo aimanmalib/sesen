@@ -11,7 +11,13 @@ export const ms = read("apps/web/src/locales/ms.json");
 /** Collects console errors, page errors, failed requests and HTTP errors; call expectClean() at the end. */
 export function watch(page: Page, allowStatus: (url: string, status: number) => boolean = () => false) {
   const problems: string[] = [];
-  page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    // The browser also logs an allowed HTTP error response; that log line is allowed with it.
+    const status = /^Failed to load resource: the server responded with a status of (\d+)/.exec(m.text())?.[1];
+    if (status && allowStatus(m.location().url, Number(status))) return;
+    problems.push(`console: ${m.text()}`);
+  });
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   page.on("requestfailed", (r) => problems.push(`requestfailed: ${r.url()} ${r.failure()?.errorText ?? ""}`));
   page.on("response", (r) => r.status() >= 400 && !allowStatus(r.url(), r.status()) && problems.push(`http ${r.status()}: ${r.url()}`));

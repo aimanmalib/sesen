@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { BatchBoard } from "../components/BatchBoard";
 import { BatchForm } from "../components/BatchForm";
 import { FundPanel } from "../components/FundPanel";
+import { WithdrawPanel } from "../components/WithdrawPanel";
 import { ApiError } from "../lib/api";
 import { formatCkb, usePublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
@@ -127,6 +128,9 @@ export function Request() {
             </p>
             <p className="quiet small">{t("request.custody")}</p>
             <FundPanel limits={ws.limits} fiber={ws.fiber} pollMs={config?.onboarding.semak_ms ?? 3000} onFunded={refresh} />
+            {ws.fiber && (
+              <WithdrawPanel withdrawable={ws.withdrawable} minCkb={ws.limits.withdrawMinCkb} pollMs={config?.onboarding.semak_ms ?? 3000} onChanged={refresh} />
+            )}
             <div className="req-link">
               <h2 className="req-label">{t("request.link")}</h2>
               <p className="quiet small">{t("request.linkHint")}</p>

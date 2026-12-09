@@ -376,6 +376,26 @@
         "failed": "That did not work. Try again in a moment."
       }
     },
+    "withdraw": {
+      "title": "Take money back",
+      "available": "{amount} can go back to your own Fiber node: money you paid in through Fiber and have not spent. Demo credit stays here.",
+      "none": "Nothing to take back yet. Only money paid in through a Fiber invoice, and not spent on tasks, can go back out.",
+      "open": "Withdraw to my Fiber node",
+      "invoice": "Invoice from your Fiber node",
+      "hint": "Make an invoice on your own CKB testnet Fiber node for {min} to {amount} and paste it here. Sesen's node pays it.",
+      "send": "Send the money",
+      "status": {
+        "pending": "Sending {amount} to your node",
+        "paid": "{amount} sent to your node",
+        "failed": "{amount} did not reach your node; it is back in your balance"
+      },
+      "notices": {
+        "badInvoice": "That is not a usable invoice. Paste a new CKB testnet invoice from your own Fiber node, with an amount.",
+        "tooMuch": "The invoice is for more than you can take back. Make one for a smaller amount.",
+        "tooSmall": "The invoice is below the smallest withdrawal. Make one for a larger amount.",
+        "failed": "That did not work. Try again in a moment."
+      }
+    },
     "form": {
       "title": "New batch",
       "name": "Batch name",

@@ -86,11 +86,14 @@ export interface Limits {
   demoCreditCkb: number;
   invoiceMinCkb: number;
   invoiceMaxCkb: number;
+  withdrawMinCkb: number;
 }
 
 export interface Workspace {
   name: string;
   balance: number;
+  /** Shannons that can go back out to the requester's own Fiber node (Fiber money in, not yet spent or withdrawn). */
+  withdrawable: number;
   batches: Board[];
   templates: { id: string; kind: Kind; columns: string[]; gold: number }[];
   limits: Limits;
@@ -114,6 +117,13 @@ export interface FundingInvoice {
   amount: number;
   status: "open" | "paid" | "closed";
   expiresAt: number;
+}
+
+export interface Withdrawal {
+  id: number;
+  paymentHash: string;
+  amount: number;
+  status: "pending" | "paid" | "failed";
 }
 
 export interface BatchDraft {

@@ -376,6 +376,26 @@
         "failed": "Itu tidak berjaya. Cuba lagi sebentar lagi."
       }
     },
+    "withdraw": {
+      "title": "Ambil semula wang",
+      "available": "{amount} boleh dihantar balik ke nod Fiber anda sendiri: wang yang anda bayar melalui Fiber dan belum dibelanjakan. Kredit demo kekal di sini.",
+      "none": "Belum ada wang untuk diambil semula. Hanya wang yang dibayar melalui invois Fiber, dan belum dibelanjakan untuk tugasan, boleh dikeluarkan.",
+      "open": "Keluarkan ke nod Fiber saya",
+      "invoice": "Invois dari nod Fiber anda",
+      "hint": "Buat invois pada nod Fiber CKB testnet anda sendiri untuk {min} hingga {amount} dan tampal di sini. Nod Sesen membayarnya.",
+      "send": "Hantar wang",
+      "status": {
+        "pending": "Menghantar {amount} ke nod anda",
+        "paid": "{amount} dihantar ke nod anda",
+        "failed": "{amount} tidak sampai ke nod anda; ia kembali ke baki anda"
+      },
+      "notices": {
+        "badInvoice": "Invois itu tidak boleh dipakai. Tampal invois CKB testnet baharu dari nod Fiber anda sendiri, dengan jumlah.",
+        "tooMuch": "Invois itu melebihi jumlah yang boleh diambil semula. Buat invois yang lebih kecil.",
+        "tooSmall": "Invois itu di bawah jumlah keluar terkecil. Buat invois yang lebih besar.",
+        "failed": "Itu tidak berjaya. Cuba lagi sebentar lagi."
+      }
+    },
     "form": {
       "title": "Kelompok baharu",
       "name": "Nama kelompok",

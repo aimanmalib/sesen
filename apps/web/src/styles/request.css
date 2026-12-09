@@ -87,8 +87,18 @@
 .req-invoice-state {
   font-weight: 600;
 }
-.req-invoice[data-status="paid"] .req-invoice-state {
+.req-invoice[data-status="paid"] .req-invoice-state,
+.req-withdraw-state[data-status="paid"] {
   color: var(--accent);
+}
+.req-withdraw {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  justify-items: start;
+}
+.req-invoice-input {
+  min-height: 7rem;
+  overflow-wrap: anywhere;
 }
 
 .text-btn {

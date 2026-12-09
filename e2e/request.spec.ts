@@ -108,3 +108,41 @@ test("problems name their line, a Fiber invoice credits the workspace when paid,
   await evidence(page, "320-ms");
   seen.expectClean();
 });
+
+test("a requester takes unused Fiber money back by pasting an invoice from their own node", async ({ page }) => {
+  // The one refused invoice below answers 422 on purpose.
+  const seen = watch(page, (url, status) => url.endsWith("/api/requester/withdrawals") && status === 422);
+  const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+  const W = R.withdraw;
+  let sent = false;
+  const withdrawal = { id: 1, paymentHash: "0x" + "cd".repeat(32), amount: 30e8, status: "pending" };
+  await page.route("**/api/requester", async (route) =>
+    json(route, 200, { ...(await (await route.fetch()).json()), fiber: true, withdrawable: sent ? 0 : 30e8 }),
+  );
+  await page.route("**/api/requester/withdrawals", (route) => {
+    if (route.request().method() === "GET") return json(route, 200, { balance: 0, withdrawable: 0, withdrawals: [{ ...withdrawal, status: "paid" }] });
+    const { invoice } = route.request().postDataJSON() as { invoice: string };
+    if (invoice === "wrong") return json(route, 422, { error: "bad_invoice" });
+    sent = true;
+    return json(route, 201, { withdrawal, balance: 0, withdrawable: 0 });
+  });
+  await openWorkspace(page, "Withdraw lab");
+
+  await expect(page.locator(".req-withdraw")).toContainText(/30\s?CKB can go back/);
+  await page.getByRole("button", { name: W.open }).click();
+  const field = page.getByLabel(W.invoice);
+  await field.fill("wrong");
+  await page.getByRole("button", { name: W.send }).click();
+  await expect(page.locator(".req-withdraw .wallet-notice")).toHaveText(W.notices.badInvoice);
+
+  await field.fill("fibt3000000000" + "q".repeat(120));
+  await page.getByRole("button", { name: W.send }).click();
+  // Pending first, then the poll reports the node's Success; the panel then says nothing is left to take back.
+  await expect(page.locator(".req-withdraw-state")).toHaveText(/^30\s?CKB sent to your node$/);
+  await expect(page.locator(".req-withdraw")).toContainText(W.none);
+  await expect(page.getByRole("button", { name: W.open })).toHaveCount(0);
+  await evidence(page, "withdraw");
+  await page.setViewportSize({ width: 320, height: 720 });
+  await expectFloor(page);
+  seen.expectClean();
+});
