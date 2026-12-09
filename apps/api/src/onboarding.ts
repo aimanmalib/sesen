@@ -5,6 +5,7 @@ import { logEvent } from "./events.js";
 import type { FiberAdapter } from "./fiber.js";
 import { gradeQuiz, type Quiz } from "./quiz.js";
 import { LockNotAllowedError, type CkbSeeder, type FundingLock } from "./seeder.js";
+import { isPaused } from "./settings.js";
 import type { WorkerRow } from "./workers.js";
 
 /**
@@ -97,7 +98,7 @@ export class Onboarding {
     const seeder = this.deps.seeder as CkbSeeder;
     const existing = this.latestSeed(worker.id);
     if (existing && existing.status !== "failed") return this.view(existing, worker.ckb_address ?? null);
-    if (config.jeda) throw new OnboardingError("paused", "onboarding is paused");
+    if (isPaused(db, config)) throw new OnboardingError("paused", "onboarding is paused");
 
     let address: string;
     try {

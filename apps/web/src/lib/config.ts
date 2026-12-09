@@ -15,6 +15,7 @@ export interface PublicConfig {
   had_masa_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
   tugasan: { semak_ms: number; sabar_s: number };
+  dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
   // Wallet and the platform node
   benih_ckb: number;
   dana_pekerja_ckb: number;

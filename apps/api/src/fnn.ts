@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { ChannelInfo, FiberAdapter, InvoiceStatus, ParsedInvoice, PaymentStatus } from "./fiber.js";
+import type { ChannelInfo, FiberAdapter, InvoiceStatus, NodeSummary, ParsedInvoice, PaymentStatus } from "./fiber.js";
 
 /**
  * The real Fiber adapter: JSON-RPC to the platform's fnn v0.10.1 over the private docker network (PRD 5.1).
@@ -129,6 +129,11 @@ export class FnnAdapter implements FiberAdapter {
     return { invoice: r.invoice_address, paymentHash: r.invoice.data.payment_hash.toLowerCase() };
   }
 
+  async nodeInfo(): Promise<NodeSummary> {
+    const r = await this.call<{ version?: unknown; channel_count?: unknown; peers_count?: unknown }>("node_info", []);
+    return { version: String(r.version ?? ""), channelCount: countOf(r.channel_count), peersCount: countOf(r.peers_count) };
+  }
+
   async invoiceStatus(paymentHash: string): Promise<InvoiceStatus | null> {
     try {
       const r = await this.call<{ status: unknown }>("get_invoice", [{ payment_hash: paymentHash }]);
@@ -139,4 +144,11 @@ export class FnnAdapter implements FiberAdapter {
       throw e;
     }
   }
+}
+
+/** fnn reports counts as 0x-hex strings; accepts a plain number too. */
+function countOf(v: unknown): number {
+  if (typeof v === "number") return v;
+  if (typeof v === "string" && /^0x[0-9a-f]+$/i.test(v)) return Number.parseInt(v, 16);
+  return 0;
 }

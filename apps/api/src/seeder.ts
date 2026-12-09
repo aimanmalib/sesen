@@ -22,6 +22,8 @@ export interface CkbSeeder {
   /** Sends `shannons` to the lock; resolves with the transaction hash once the CKB node accepted it. */
   send(lock: FundingLock, shannons: bigint): Promise<string>;
   txStatus(txHash: string): Promise<SeedTxStatus>;
+  /** Shannons left in the seed wallet; optional so test stand-ins may leave it out. */
+  balance?(): Promise<bigint>;
 }
 
 export class LockNotAllowedError extends Error {

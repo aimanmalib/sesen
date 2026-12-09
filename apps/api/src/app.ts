@@ -2,18 +2,22 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance } from "fastify";
+import { registerAdminGuard, type AdminCredentials } from "./admin-auth.js";
 import { publicConfig, REPO_ROOT, type SesenConfig } from "./config.js";
 import { dbHealthy, type Db } from "./db.js";
 import { assertAdapterAllowed, type FiberAdapter } from "./fiber.js";
 import { registerHeaders } from "./headers.js";
+import { liveView } from "./live.js";
 import { Onboarding } from "./onboarding.js";
 import { loadQuiz, type Quiz } from "./quiz.js";
+import { registerAdminRoutes } from "./routes-admin.js";
 import { registerOnboardingRoutes } from "./routes-onboarding.js";
 import { registerRoutes } from "./routes.js";
 import { registerRequesterRoutes } from "./routes-requester.js";
 import { registerWorkerRoutes } from "./routes-wallet.js";
 import { loadTemplates, type Template } from "./templates.js";
 import type { CkbSeeder } from "./seeder.js";
+import { isPaused } from "./settings.js";
 
 const ROUTES = new WeakMap<FastifyInstance, { method: string; url: string }[]>();
 
@@ -39,6 +43,8 @@ export interface AppOptions {
   /** Task templates (practice quizzes); read from config/tugasan when not given. */
   templates?: ReadonlyMap<string, Template>;
   now?: () => number;
+  /** Basic auth for /admin. Missing = /admin answers 503. */
+  admin?: AdminCredentials | undefined;
 }
 
 export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
@@ -54,17 +60,21 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
     for (const method of [r.method].flat()) routes.push({ method, url: r.url });
   });
   registerHeaders(app, config);
+  registerAdminGuard(app, opts.admin);
 
   app.get("/api/health", async (_req, reply) => {
     const ok = dbHealthy(db);
     return reply.code(ok ? 200 : 503).send({ ok, mod: config.mod, rangkaian: config.rangkaian });
   });
-  app.get("/api/config", async () => publicConfig(config));
+  // The pause switch can change at run time (admin screen); everything else comes from the config file.
+  app.get("/api/config", async () => ({ ...publicConfig(config), jeda: isPaused(db, config) }));
+  app.get("/api/live", async (_req, reply) => reply.header("cache-control", "no-store").send(liveView(db, config)));
   registerRoutes(app, { config, db, fiber, ...(now ? { now } : {}) });
   registerWorkerRoutes(app, { config, db, templates, ...(now ? { now } : {}) });
   registerRequesterRoutes(app, { config, db, templates, fiber, ...(now ? { now } : {}) });
   const onboarding = new Onboarding({ db, config, quiz, seeder, fiber, ...(now ? { now } : {}) });
   registerOnboardingRoutes(app, { db, quiz, onboarding, hasFiber: !!fiber });
+  registerAdminRoutes(app, { config, db, fiber, seeder, ...(now ? { now } : {}) });
 
   const hasWeb = existsSync(resolve(webDist, "index.html"));
   if (hasWeb) {

@@ -150,6 +150,14 @@ export const MIGRATIONS: readonly string[] = [
   );
   create index funding_invoices_requester on funding_invoices(requester_id);
   `,
+  // 5: switches the admin screen changes at run time (PRD 6.3: pause from the admin screen). A new table only.
+  `
+  create table settings (
+    key text primary key,
+    value text not null,
+    updated_at integer not null
+  );
+  `,
 ];
 
 export function migrate(db: Database.Database): number {

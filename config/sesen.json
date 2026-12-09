@@ -47,6 +47,11 @@
     "semak_ms": 400,
     "sabar_s": 120
   },
+  "dinding": {
+    "semak_ms": 5000,
+    "bayaran_maks": 100,
+    "saluran_maks": 40
+  },
   "ckb_rpc_url": "https://testnet.ckbapp.dev/",
   "penjelajah_tx_url": "https://testnet.explorer.nervos.org/transaction/{tx}",
   "penjelajah_alamat_url": "https://testnet.explorer.nervos.org/address/{alamat}",

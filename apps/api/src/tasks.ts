@@ -7,6 +7,7 @@ import type { FiberAdapter, PaymentStatus } from "./fiber.js";
 import { account, balance, post, transfer } from "./ledger.js";
 import { skillsOf } from "./practice.js";
 import { pickTask } from "./task-pick.js";
+import { isPaused } from "./settings.js";
 import { assertTransition, type TaskState } from "./task-state.js";
 
 /** Fiber invoice currency code per network. */
@@ -115,7 +116,7 @@ export class TaskService {
    * kind; tasks come only from kinds whose practice quiz the worker passed, else practice_required names the kind.
    */
   request(workerId: number, kind?: string): TaskView {
-    if (this.config.jeda) throw new TaskError("paused", "new tasks are paused");
+    if (isPaused(this.db, this.config)) throw new TaskError("paused", "new tasks are paused");
     this.expireDue();
     const at = this.now();
     return this.db.transaction(() => {

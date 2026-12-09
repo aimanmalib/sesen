@@ -50,6 +50,8 @@ export interface SesenConfig {
   onboarding: { semak_ms: number; sabar_s: number };
   /** One task in the browser: how often it polls its invoice and the platform, and how long it waits for a lock or a release. */
   tugasan: { semak_ms: number; sabar_s: number };
+  /** Public proof wall /live (PRD 3.1 step 5): refresh period and how many rows it lists. */
+  dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
   ckb_rpc_url: string;
   penjelajah_tx_url: string;
   penjelajah_alamat_url: string;
@@ -105,6 +107,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const onb = obj(raw, "onboarding");
   const tug = obj(raw, "tugasan");
   const pem = obj(raw, "peminta");
+  const din = obj(raw, "dinding");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
     aset: str(raw, "aset"),
@@ -140,6 +143,11 @@ export function parseConfig(raw: unknown): SesenConfig {
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
     onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
     tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10) },
+    dinding: {
+      semak_ms: num(din, "semak_ms", "dinding.", 1000),
+      bayaran_maks: num(din, "bayaran_maks", "dinding.", 1),
+      saluran_maks: num(din, "saluran_maks", "dinding.", 1),
+    },
     ckb_rpc_url: url(raw, "ckb_rpc_url"),
     penjelajah_tx_url: url(raw, "penjelajah_tx_url"),
     penjelajah_alamat_url: url(raw, "penjelajah_alamat_url"),
@@ -193,6 +201,7 @@ export function publicConfig(c: SesenConfig) {
     nod: c.nod,
     onboarding: c.onboarding,
     tugasan: c.tugasan,
+    dinding: c.dinding,
     ckb_rpc_url: c.ckb_rpc_url,
     penjelajah_tx_url: c.penjelajah_tx_url,
     penjelajah_alamat_url: c.penjelajah_alamat_url,

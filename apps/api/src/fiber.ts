@@ -47,6 +47,14 @@ export interface FiberAdapter {
   issueInvoice(p: { amount: number; description: string; expirySeconds: number }): Promise<{ invoice: string; paymentHash: string }>;
   /** State of an invoice the platform node issued; null when the node does not know the hash. */
   invoiceStatus(paymentHash: string): Promise<InvoiceStatus | null>;
+  /** The node's own summary for the admin screen; optional so test stand-ins may leave it out. */
+  nodeInfo?(): Promise<NodeSummary>;
+}
+
+export interface NodeSummary {
+  version: string;
+  channelCount: number;
+  peersCount: number;
 }
 
 export class AdapterNotAllowedError extends Error {

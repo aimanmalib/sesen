@@ -37,6 +37,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   nod: { pubkey: "02" + "11".repeat(32), alamat_wss: "/dns4/node.example/tcp/443/wss/p2p/QmTest", alamat_ckb: "ckt1qtest" },
   onboarding: { semak_ms: 1000, sabar_s: 600 },
   tugasan: { semak_ms: 200, sabar_s: 60 },
+  dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40 },
   ckb_rpc_url: "https://rpc.example/",
   penjelajah_tx_url: "https://explorer.example/tx/{tx}",
   penjelajah_alamat_url: "https://explorer.example/address/{alamat}",
