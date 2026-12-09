@@ -171,6 +171,33 @@ export const MIGRATIONS: readonly string[] = [
   `,
 ];
 
+/**
+ * Down steps for a rollback (deploy/deploy.sh --rollback): DOWN[v] undoes migration v (1-based), so an older build,
+ * which refuses a newer schema, can start again. Only the data the undone migration added is lost. Migrations 1-5
+ * shipped before this map and have no down step; a rollback that would need one is refused.
+ */
+export const DOWN: Readonly<Record<number, string>> = {
+  6: `
+  drop table survey_responses;
+  alter table workers drop column consent_at;
+  alter table invite_codes drop column pilot;
+  `,
+};
+
+/** Steps the schema back to version `to`, newest first, each in one transaction. Returns the version reached. */
+export function downgrade(db: Database.Database, to: number): number {
+  const current = db.pragma("user_version", { simple: true }) as number;
+  if (!Number.isInteger(to) || to < 0 || to > current) throw new Error(`cannot step schema ${current} down to ${to}`);
+  for (let v = current; v > to; v--) if (DOWN[v] === undefined) throw new Error(`migration ${v} has no down step; refusing`);
+  for (let v = current; v > to; v--) {
+    db.transaction(() => {
+      db.exec(DOWN[v] as string);
+      db.pragma(`user_version = ${v - 1}`);
+    })();
+  }
+  return to;
+}
+
 export function migrate(db: Database.Database): number {
   const current = db.pragma("user_version", { simple: true }) as number;
   if (current > MIGRATIONS.length) {

@@ -135,10 +135,31 @@ up() {  # $1 = app tag
   wait_healthy sesen-fnn && wait_healthy sesen-app
 }
 
+db_tool() {  # $1 = app tag, rest = db-cli.js arguments; runs on the data volume with no network
+  local t=$1
+  shift
+  docker run --rm --network none -v sesen_data:/data --tmpfs /tmp:size=8m --entrypoint node "sesen-app:$t" apps/api/dist/db-cli.js "$@"
+}
+
+schema_down_for() {  # $1 = tag to roll back to. An older build refuses a newer schema (ADR 0014), so step it down first.
+  local prev=$1 cur want have
+  want=$(docker run --rm --network none --entrypoint node "sesen-app:$prev" -e \
+    "import('/app/apps/api/dist/migrations.js').then((m) => console.log(m.MIGRATIONS.length))") || fail "cannot read the schema version of $prev"
+  cur=$(label sesen-app sasateguh.tag)
+  [ -n "$cur" ] || cur=$(cat deploy/CURRENT_TAG)
+  have=$(db_tool "$cur" schema | cut -d' ' -f1) || fail "cannot read the database schema with sesen-app:$cur (no db-cli.js before ADR 0014)"
+  [ "$have" -gt "$want" ] || return 0
+  step "database schema $have is newer than $prev ($want): backup, then step down with sesen-app:$cur"
+  docker stop sesen-app >/dev/null
+  db_tool "$cur" backup "/data/before-rollback-$(date -u +%Y%m%dT%H%M%SZ)-schema-$have.db" || fail "backup before schema step-down failed"
+  db_tool "$cur" down "$want" || fail "schema step-down to $want failed; the backup is in the sesen_data volume"
+}
+
 rollback() {
   local prev
   prev=$(cat deploy/PREVIOUS_TAG 2>/dev/null) || fail "no deploy/PREVIOUS_TAG"
   docker image inspect "sesen-app:$prev" >/dev/null 2>&1 || fail "sesen-app:$prev not on disk"
+  schema_down_for "$prev"
   step "rolling back app to $prev"
   up "$prev" || fail "rollback image $prev did not come up"
   route
