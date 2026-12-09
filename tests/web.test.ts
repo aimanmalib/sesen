@@ -88,4 +88,17 @@ describe("what-is-real table data", () => {
       }
     }
   });
+
+  it("a row is marked working in the data exactly when its state text says it works, in both languages", () => {
+    const e = keys(en as Tree);
+    const m = keys(ms as Tree);
+    const saysWorking = /^(Working|Running)\b/;
+    const saysBerfungsi = /^(Berfungsi|Berjalan)\b/;
+    for (const [row, on] of Object.entries(realStatus.rows)) {
+      const se = e.get(`real.rows.${row}.state`) ?? "";
+      const sm = m.get(`real.rows.${row}.state`) ?? "";
+      expect(saysWorking.test(se), `${row} en "${se}" vs data ${on}`).toBe(on);
+      expect(saysBerfungsi.test(sm), `${row} ms "${sm}" vs data ${on}`).toBe(on);
+    }
+  });
 });

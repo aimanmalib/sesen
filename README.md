@@ -10,14 +10,16 @@ check fails, the lock is cancelled and nothing moves.
 Built for **Show Me the Use Case: Fiber Network Product Hackathon** (Nervos Network, December 2026). Built
 during the event: the first commit is `7911ac1` (2026-12-07, an empty repository).
 
-> Status: early build. Live at https://sesen.sasateguh.com (CKB testnet). Running: the landing page and bilingual
-> interface (Malay and English), the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
-> `wss://sesen-node.sasateguh.com`), worker onboarding at level L1 (a Fiber node in the browser, a starting balance,
-> its own channel to the platform node) and one paid task: the pay is locked to the worker with a hold invoice, then
-> settled when the automatic check passes or cancelled when it fails. Measured runs with transaction and payment
-> hashes: [test results](docs/TEST-RESULTS.md). Not built yet: the worker wallet screen, task types T1 and T3, the
-> requester workspace, the public payments page. The table "What is real in this build" on the landing page is
-> updated with every release.
+> Status: built and running on CKB testnet at https://sesen.sasateguh.com. Working: the landing page and bilingual
+> interface (Malay and English); the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
+> `wss://sesen-node.sasateguh.com`); worker onboarding at level L1 (a Fiber node in the browser, a starting balance,
+> its own channel to the platform node); paid tasks, each locked to the worker with a hold invoice, then settled when
+> the automatic check passes or cancelled when it fails; the worker wallet (balance, history, withdraw by closing the
+> channel, recovery file); the requester workspace (funding by a Fiber invoice paid from another node, batches,
+> board, export); team batches for task types T1, T2 and T3; the public proof wall at `/live`; the admin screen.
+> Not done yet: trials with outside users (none so far). Measured runs with transaction and payment hashes:
+> [test results](docs/TEST-RESULTS.md). The page [Real and simulated](https://sesen.sasateguh.com/real) lists what
+> is real in the deployed build and is updated with every release.
 
 ## Run it yourself
 
@@ -76,6 +78,8 @@ seminit dan dibayar bagi setiap tugasan melalui Fiber Network di CKB testnet. Ba
 (hold invoice) sebelum dia mula, dan dilepaskan bila semakan automatik lulus. Jika semakan gagal, kunci
 dibatalkan dan tiada apa yang bergerak.
 
-Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 2026), semasa acara. Binaan ini
-masih awal: halaman utama dan antara muka dwibahasa sudah ada; nod Fiber, onboarding pekerja dan tugasan
-berbayar belum dibina.
+Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 2026), semasa acara. Berjalan di
+CKB testnet: halaman utama dwibahasa, nod Fiber platform, onboarding pekerja dengan nod dalam pelayar, tugasan
+berbayar dengan hold invoice, dompet pekerja (baki, sejarah, pengeluaran, fail pemulihan), ruang kerja peminta
+(dana melalui invois Fiber, kelompok, papan, eksport), kelompok T1, T2 dan T3, dinding bukti `/live` dan skrin
+pentadbir. Belum: percubaan dengan pengguna luar (tiada setakat ini). Ukuran: [keputusan ujian](docs/TEST-RESULTS.md).
