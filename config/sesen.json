@@ -43,6 +43,11 @@
     "semak_ms": 3000,
     "sabar_s": 900
   },
+  "dana_luar": {
+    "aktif": true,
+    "yuran_maks_ckb": 0.1,
+    "sabar_s": 120
+  },
   "tugasan": {
     "semak_ms": 400,
     "sabar_s": 120

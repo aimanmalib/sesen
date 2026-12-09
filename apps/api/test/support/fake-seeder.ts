@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { LockNotAllowedError, type CkbSeeder, type FundingLock, type SeedTxStatus } from "../../src/seeder.js";
+import { FundingRefusedError, LockNotAllowedError, type CkbSeeder, type FundingLock, type RpcScript, type SeedTxStatus, type SignedFunding } from "../../src/seeder.js";
 
 /** Test stand-in for the seed wallet: records sends, answers with deterministic hashes, never touches a chain. */
 export const GOOD_LOCK: FundingLock = {
@@ -31,6 +31,22 @@ export class FakeSeeder implements CkbSeeder {
     this.sent.push({ lock, shannons, txHash });
     this.status.set(txHash, "pending");
     return txHash;
+  }
+
+  /** What a signed funding takes from the seed wallet; set above the cap to see a refusal. */
+  fundingSpend = 0n;
+  readonly signedFunding: { tx: unknown; maxSpend: bigint; txHash: string }[] = [];
+
+  async fundingLock(): Promise<RpcScript> {
+    return { code_hash: GOOD_LOCK.codeHash, hash_type: "type", args: "0x" + "5e".repeat(20) };
+  }
+
+  async signFunding(tx: unknown, maxSpend: bigint): Promise<SignedFunding> {
+    const spend = this.fundingSpend || maxSpend - 1000n;
+    if (spend > maxSpend) throw new FundingRefusedError(`would take ${spend}`);
+    const txHash = "0x" + createHash("sha256").update(`funding:${this.signedFunding.length}:${JSON.stringify(tx)}`).digest("hex");
+    this.signedFunding.push({ tx, maxSpend, txHash });
+    return { txHash, signedTx: { ...(tx as object), witnesses: ["0xsigned"] }, spend };
   }
 
   async txStatus(txHash: string): Promise<SeedTxStatus> {

@@ -18,6 +18,7 @@ import { registerRequesterRoutes } from "./routes-requester.js";
 import { registerWorkerRoutes } from "./routes-wallet.js";
 import { loadTemplates, type Template } from "./templates.js";
 import type { CkbSeeder } from "./seeder.js";
+import { DirectFunding } from "./direct-funding.js";
 import { isPaused } from "./settings.js";
 
 const ROUTES = new WeakMap<FastifyInstance, { method: string; url: string }[]>();
@@ -74,7 +75,8 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   registerWorkerRoutes(app, { config, db, templates, ...(now ? { now } : {}) });
   registerRequesterRoutes(app, { config, db, templates, fiber, ...(now ? { now } : {}) });
   const onboarding = new Onboarding({ db, config, quiz, seeder, fiber, ...(now ? { now } : {}) });
-  registerOnboardingRoutes(app, { db, quiz, onboarding, hasFiber: !!fiber });
+  const direct = new DirectFunding({ db, config, seeder, ...(now ? { now } : {}) });
+  registerOnboardingRoutes(app, { db, quiz, onboarding, direct, hasFiber: !!fiber });
   registerPilotRoutes(app, { config, db, ...(now ? { now } : {}) });
   registerAdminRoutes(app, { config, db, fiber, seeder, ...(now ? { now } : {}) });
 

@@ -36,6 +36,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   pengeluaran_kadar_yuran: 1000,
   nod: { pubkey: "02" + "11".repeat(32), alamat_wss: "/dns4/node.example/tcp/443/wss/p2p/QmTest", alamat_ckb: "ckt1qtest" },
   onboarding: { semak_ms: 1000, sabar_s: 600 },
+  dana_luar: { aktif: true, yuran_maks_ckb: 0.1, sabar_s: 120 },
   tugasan: { semak_ms: 200, sabar_s: 60 },
   dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40 },
   pilot: { soalan_skala: ["easy", "trust"], soalan_terbuka: ["confusing"], skala_maks: 5, teks_maks_aksara: 200, borang_selepas_bayaran: 1 },

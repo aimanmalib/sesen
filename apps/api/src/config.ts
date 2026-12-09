@@ -48,6 +48,13 @@ export interface SesenConfig {
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   /** Onboarding in the browser: how often it polls and how long it waits for the seed and the channel. */
   onboarding: { semak_ms: number; sabar_s: number };
+  /**
+   * Direct channel funding (PRD 3.4 S2): the worker's node funds its channel straight from the seed wallet, so seed and
+   * channel open are one transaction. `aktif` switches it on; `yuran_maks_ckb` caps the fee the seed wallet pays on top
+   * of dana_pekerja_ckb; `sabar_s` is how long one worker may hold the turn, and how long a signed transaction may stay
+   * unseen on chain before it counts as failed. A worker who cannot get the turn gets the separate seed instead.
+   */
+  dana_luar: { aktif: boolean; yuran_maks_ckb: number; sabar_s: number };
   /** One task in the browser: how often it polls its invoice and the platform, and how long it waits for a lock or a release. */
   tugasan: { semak_ms: number; sabar_s: number };
   /** Public proof wall /live (PRD 3.1 step 5): refresh period and how many rows it lists. */
@@ -123,6 +130,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const pem = obj(raw, "peminta");
   const din = obj(raw, "dinding");
   const pil = obj(raw, "pilot");
+  const dl = obj(raw, "dana_luar");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
     aset: str(raw, "aset"),
@@ -157,6 +165,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     pengeluaran_kadar_yuran: num(raw, "pengeluaran_kadar_yuran", "", 1000),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
     onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
+    dana_luar: { aktif: bool(dl, "aktif"), yuran_maks_ckb: num(dl, "yuran_maks_ckb", "dana_luar.", Number.MIN_VALUE), sabar_s: num(dl, "sabar_s", "dana_luar.", 10) },
     tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10) },
     dinding: {
       semak_ms: num(din, "semak_ms", "dinding.", 1000),
@@ -223,6 +232,7 @@ export function publicConfig(c: SesenConfig) {
     pengeluaran_kadar_yuran: c.pengeluaran_kadar_yuran,
     nod: c.nod,
     onboarding: c.onboarding,
+    dana_luar: { aktif: c.dana_luar.aktif },
     tugasan: c.tugasan,
     dinding: c.dinding,
     pilot: c.pilot,

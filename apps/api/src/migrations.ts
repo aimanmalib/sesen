@@ -169,6 +169,11 @@ export const MIGRATIONS: readonly string[] = [
     created_at integer not null
   );
   `,
+  // 7: direct channel funding (PRD 3.4 S2). A seed row is either a separate seed transfer ('seed') or the seed wallet's
+  // share of a channel funding transaction the worker's node built ('channel'). An added column only.
+  `
+  alter table seeds add column kind text not null default 'seed' check (kind in ('seed', 'channel'));
+  `,
 ];
 
 /**
@@ -177,6 +182,9 @@ export const MIGRATIONS: readonly string[] = [
  * shipped before this map and have no down step; a rollback that would need one is refused.
  */
 export const DOWN: Readonly<Record<number, string>> = {
+  7: `
+  alter table seeds drop column kind;
+  `,
   6: `
   drop table survey_responses;
   alter table workers drop column consent_at;

@@ -18,6 +18,8 @@ export type OnboardingErrorCode =
   | "seed_limit_ip"
   | "lock_not_allowed"
   | "seed_failed"
+  | "funding_turn"
+  | "funding_refused"
   | "quiz_mismatch";
 
 export class OnboardingError extends Error {
@@ -36,10 +38,24 @@ export const ONBOARDING_STATUS: Record<OnboardingErrorCode, number> = {
   seed_limit_ip: 429,
   lock_not_allowed: 422,
   seed_failed: 502,
+  funding_turn: 409,
+  funding_refused: 422,
   quiz_mismatch: 422,
 };
 
 const DAY_MS = 86_400_000;
+
+/** Seed limits from config (per rolling day, per client network). Both kinds of seed row count. Throws OnboardingError. */
+export function checkSeedLimits(db: Db, config: SesenConfig, ip: string, at: number): void {
+  const since = at - DAY_MS;
+  const count = (sql: string, ...args: unknown[]) => (db.prepare(sql).get(...args) as { n: number }).n;
+  if (count("select count(*) as n from seeds where status <> 'failed' and created_at > ?", since) >= config.benih_had_sehari) {
+    throw new OnboardingError("seed_limit_day", "the seed limit for today is reached");
+  }
+  if (count("select count(*) as n from seeds where status <> 'failed' and ip = ? and created_at > ?", ip, since) >= config.benih_had_setiap_ip_sehari) {
+    throw new OnboardingError("seed_limit_ip", "the seed limit for this network today is reached");
+  }
+}
 
 export interface SeedView {
   status: "pending" | "sent" | "confirmed" | "failed";
@@ -69,6 +85,27 @@ export interface OnboardingDeps {
   seeder?: CkbSeeder | undefined;
   fiber?: FiberAdapter | undefined;
   now?: () => number;
+}
+
+/**
+ * Brings one 'sent' seed row up to date with the chain and returns its status. A channel funding row (S2) that the
+ * chain still does not know after dana_luar.sabar_s was never broadcast by the worker's node, so it counts as failed.
+ */
+export async function refreshSeed(db: Db, config: SesenConfig, seeder: CkbSeeder | undefined, id: number, at: number): Promise<SeedView["status"]> {
+  const row = db.prepare("select worker_id, tx_hash, kind, created_at, status from seeds where id = ?").get(id) as
+    | { worker_id: number; tx_hash: string | null; kind: string; created_at: number; status: SeedView["status"] }
+    | undefined;
+  if (!row || row.status !== "sent" || !row.tx_hash || !seeder) return row?.status ?? "failed";
+  const s = await seeder.txStatus(row.tx_hash);
+  let next: SeedView["status"] = "sent";
+  if (s === "committed") next = "confirmed";
+  else if (s === "rejected") next = "failed";
+  else if (s === "unknown" && row.kind === "channel" && at - row.created_at > config.dana_luar.sabar_s * 1000) next = "failed";
+  if (next !== "sent") {
+    db.prepare("update seeds set status = ? where id = ? and status = 'sent'").run(next, id);
+    logEvent(db, `seed.${next}`, `worker:${row.worker_id}`, at, { tx: row.tx_hash, kind: row.kind });
+  }
+  return next;
 }
 
 export class Onboarding {
@@ -112,14 +149,7 @@ export class Onboarding {
     const seedId = db.transaction(() => {
       const again = this.latestSeed(worker.id);
       if (again && again.status !== "failed") return null;
-      const since = at - DAY_MS;
-      const count = (sql: string, ...args: unknown[]) => (db.prepare(sql).get(...args) as { n: number }).n;
-      if (count("select count(*) as n from seeds where status <> 'failed' and created_at > ?", since) >= config.benih_had_sehari) {
-        throw new OnboardingError("seed_limit_day", "the seed limit for today is reached");
-      }
-      if (count("select count(*) as n from seeds where status <> 'failed' and ip = ? and created_at > ?", ip, since) >= config.benih_had_setiap_ip_sehari) {
-        throw new OnboardingError("seed_limit_ip", "the seed limit for this network today is reached");
-      }
+      checkSeedLimits(db, config, ip, at);
       db.prepare("update workers set ckb_address = ? where id = ?").run(address, worker.id);
       return Number(
         db.prepare("insert into seeds (worker_id, amount, status, ip, created_at) values (?, ?, 'pending', ?, ?)").run(worker.id, amount, ip, at)
@@ -144,15 +174,7 @@ export class Onboarding {
   async seedStatus(worker: WorkerRow): Promise<SeedView | null> {
     const row = this.latestSeed(worker.id);
     if (!row) return null;
-    if (row.status === "sent" && row.tx_hash && this.deps.seeder) {
-      const s = await this.deps.seeder.txStatus(row.tx_hash);
-      if (s === "committed" || s === "rejected") {
-        const next = s === "committed" ? "confirmed" : "failed";
-        this.deps.db.prepare("update seeds set status = ? where id = ?").run(next, row.id);
-        logEvent(this.deps.db, `seed.${next}`, `worker:${worker.id}`, this.now(), { tx: row.tx_hash });
-        row.status = next;
-      }
-    }
+    if (row.status === "sent") row.status = await refreshSeed(this.deps.db, this.deps.config, this.deps.seeder, row.id, this.now());
     return this.view(row, worker.ckb_address ?? null);
   }
 
