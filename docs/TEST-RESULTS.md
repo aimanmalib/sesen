@@ -310,3 +310,37 @@ asks for before the pilot (Q5); seed and channel sizes unchanged.
 **Video frames.** `scripts/capture-video.mjs` against the live site: 18 frames (WebKit iPhone 13: home, work, pilot
 consent, live; Chromium 1440: home, live, how, real, request; each dark and light), every page HTTP 200 with no
 horizontal overflow and no page errors. The frames stay outside the repository (they show live data).
+
+## Direct channel funding, stretch S2 (2026-12-09)
+
+What: seed and channel open as one transaction (ADR 0015). fiber-js 0.10.1, `fnn` 0.10.1, CKB testnet,
+`dana_pekerja_ckb` 101, signing cap 101.1 CKB.
+
+**Spike** (`node spike/p0/s2.mjs --browser <engine>`, result files in `spike/p0/results/s2-*.json`), n = 2:
+
+| Run (UTC start) | Browser | Funding tx (one transaction) | Seed wallet gave up | Channel ready (from start) | Pass payment | Release |
+|---|---|---|---|---|---|---|
+| 2026-12-09 09:49 | Chromium | [`0x7bb5d7ba…81f74fdf`](https://testnet.explorer.nervos.org/transaction/0x7bb5d7babdfe729d05ab768f72e08a7d7b43579ea54b85a455e4575381f74fdf) | 101.00000464 CKB | 64.9 s | `0xc80f6c0e…8c30d6b6` Success | 306 ms |
+| 2026-12-09 09:50 | WebKit iPhone 13 | [`0x0195c2b6…2f3d1ae0`](https://testnet.explorer.nervos.org/transaction/0x0195c2b6699a6090dd0f8d05d6379ce4ca0b03e7f918b4d3fac94dfd2f3d1ae0) | 101.00000464 CKB | 93.0 s | `0x1657753f…8e32bafc` Success | 324 ms |
+
+**Live app** after deploy `sesen@fef536907e91`: `SESEN_INVITE=<new code> node scripts/asap-hidup.mjs --browser <engine>`,
+fresh browser, n = 1 per engine, both PASS. The setup panel's seed and channel steps link the same transaction, and
+the script checked it committed on chain.
+
+| Run (UTC) | Browser | Funding tx | Node | Seed step | Channel | Ready | Paid (settle) | Failed check |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-09 10:04 | Chromium 1440 | [`0x1eda1f13…0a7df0e7`](https://testnet.explorer.nervos.org/transaction/0x1eda1f1356b06fe7b03eb1b2afdcec0162266aa9e5b7b4211754f99c0a7df0e7) | 8.3 s | 19.3 s | 79.9 s | 79.9 s | 101.6 s (513 ms) | 103.4 s |
+| 2026-12-09 10:06 | WebKit iPhone 13 | [`0x0ded2e2b…d218c52d`](https://testnet.explorer.nervos.org/transaction/0x0ded2e2bc816b630a40b3dffff4be6fd083ed288793c9540070dc602d218c52d) | 9.1 s | 18.8 s | 67.8 s | 68.5 s | 96.2 s (1190 ms) | 99.6 s |
+
+Before S2, with the separate seed: ready at 77.4 s (Chromium, 2026-12-08 06:02) and 115.7 s (WebKit, 2026-12-09
+08:07), one run each. One run per engine on each side is not enough to state an H1 change; the H1 measurement with
+n = 10 is still to come. What S2 changes for certain: one on-chain transaction per worker instead of two, and the seed
+wallet gives up 101 CKB per worker instead of 163.
+
+**Tests.** API (Vitest, stand-in seed wallet): `apps/api/test/direct-funding.test.ts` 7 tests (sign once within the
+cap, one turn at a time and none while a seed-wallet transaction is unconfirmed, the turn lapses, over-cap refused and
+the seed follows, abandon, unseen after `sabar_s` = failed, limits/pause/off). Browser flow (Vitest, stand-in node):
+`tests/direct-funding.test.ts` 5 tests (one transaction for both steps; fallback when busy, when the node cannot open,
+when it cannot broadcast; pause shown, never asked when off). Playwright `e2e/onboarding.spec.ts` adds the direct path;
+`onboarding`, `wallet` and `pilot` specs on Chromium 1440 + WebKit iPhone 13: 38 of 38. Setup panel at 320 px:
+`scrollWidth <= clientWidth` in both engines.

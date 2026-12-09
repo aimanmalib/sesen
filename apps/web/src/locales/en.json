@@ -84,7 +84,7 @@
   },
   "work": {
     "title": "Set up your worker wallet",
-    "lead": "Sesen runs a small Fiber node in this browser. Its keys are made here and stay on this device. Sesen sends it a starting balance on CKB testnet, the node opens a payment channel to Sesen, and from then on each task can pay you the moment its check passes.",
+    "lead": "Sesen runs a small Fiber node in this browser. Its keys are made here and stay on this device. The node opens a payment channel to Sesen on CKB testnet, funded from Sesen's wallet, usually in one transaction (a separate starting balance first when another setup is in flight), and from then on each task can pay you the moment its check passes.",
     "pseudonym": "Pick a short name",
     "pseudonymHint": "Not your real name. It labels your own work history; Sesen does not ask for a name, phone number or ID.",
     "invite": "Invite code",
@@ -430,7 +430,7 @@
     "steps": {
       "work": {
         "title": "Try as a worker",
-        "body": "Pick a short name and answer four quick questions. Beside them your node starts in this browser, a starting balance arrives on chain and a Fiber channel opens. Each step links its transaction."
+        "body": "Pick a short name and answer four quick questions. Beside them your node starts in this browser and Sesen funds a Fiber channel to it on chain. Each step links its transaction."
       },
       "task": {
         "title": "Do one paid task, then a failed one",

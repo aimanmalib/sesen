@@ -84,7 +84,7 @@
   },
   "work": {
     "title": "Sediakan dompet pekerja anda",
-    "lead": "Sesen menjalankan satu nod Fiber kecil dalam pelayar ini. Kuncinya dijana di sini dan kekal pada peranti ini. Sesen menghantar baki permulaan di CKB testnet, nod itu membuka saluran bayaran ke Sesen, dan selepas itu setiap tugasan boleh membayar anda sebaik semakannya lulus.",
+    "lead": "Sesen menjalankan satu nod Fiber kecil dalam pelayar ini. Kuncinya dijana di sini dan kekal pada peranti ini. Nod itu membuka saluran bayaran ke Sesen di CKB testnet, dibiayai dari dompet Sesen, biasanya dalam satu transaksi (baki permulaan berasingan dahulu bila persediaan lain sedang berjalan), dan selepas itu setiap tugasan boleh membayar anda sebaik semakannya lulus.",
     "pseudonym": "Pilih nama pendek",
     "pseudonymHint": "Bukan nama sebenar anda. Ia melabel sejarah kerja anda sendiri; Sesen tidak meminta nama, nombor telefon atau IC.",
     "invite": "Kod jemputan",
@@ -430,7 +430,7 @@
     "steps": {
       "work": {
         "title": "Cuba sebagai pekerja",
-        "body": "Pilih nama pendek dan jawab empat soalan ringkas. Di sebelahnya nod anda bermula dalam pelayar ini, baki permulaan tiba di rantaian dan saluran Fiber dibuka. Setiap langkah memaut transaksinya."
+        "body": "Pilih nama pendek dan jawab empat soalan ringkas. Di sebelahnya nod anda bermula dalam pelayar ini dan Sesen membiayai saluran Fiber kepadanya di rantaian. Setiap langkah memaut transaksinya."
       },
       "task": {
         "title": "Buat satu tugasan berbayar, kemudian satu yang gagal",
