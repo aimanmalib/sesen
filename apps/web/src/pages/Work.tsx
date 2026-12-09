@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { EligibilityQuiz } from "../components/EligibilityQuiz";
+import { PilotConsent } from "../components/PilotConsent";
 import { SetupPanel } from "../components/SetupPanel";
+import { SurveyPanel } from "../components/SurveyPanel";
 import { RestoreLink } from "../components/RestoreLink";
 import { TaskPanel } from "../components/TaskPanel";
 import { WalletPanel } from "../components/WalletPanel";
@@ -12,7 +14,16 @@ import { loadWorkerNode, nodeSupported } from "../node/load";
 
 const PSEUDONYM_MAX = 40;
 /** Errors that mean the start form must be filled again (nothing was set up yet). */
-const FORM_ERRORS = new Set(["invite_required", "invite_invalid", "pubkey_taken", "no_session"]);
+const FORM_ERRORS = new Set(["invite_required", "invite_invalid", "consent_required", "pubkey_taken", "no_session"]);
+
+/** A pilot link (/work?pilot=CODE, PRD 8.1) fills the invite code and shows the consent screen first. */
+function pilotCodeFromUrl(): string {
+  try {
+    return (new URLSearchParams(window.location.search).get("pilot") ?? "").trim().slice(0, 32);
+  } catch {
+    return "";
+  }
+}
 
 function onboardConfig(c: PublicConfig) {
   return {
@@ -36,6 +47,8 @@ export function Work() {
   const [quizPassed, setQuizPassed] = useState<boolean | null>(hasSession() ? null : false);
   const [settled, setSettled] = useState(0);
   const who = useRef<Registration | null>(null);
+  const [pilotCode] = useState(pilotCodeFromUrl);
+  const askConsent = pilotCode !== "" || formError === "consent_required";
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => heading.current?.focus(), []);
@@ -84,7 +97,7 @@ export function Work() {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    who.current = { pseudonym: String(f.get("pseudonym") ?? "").trim(), inviteCode: String(f.get("invite") ?? "").trim() };
+    who.current = { pseudonym: String(f.get("pseudonym") ?? "").trim(), inviteCode: String(f.get("invite") ?? "").trim(), consent: f.get("consent") === "on" };
     setFormError(null);
     setQuizPassed(false);
     void start();
@@ -106,13 +119,14 @@ export function Work() {
             <input name="pseudonym" required maxLength={PSEUDONYM_MAX} autoComplete="nickname" spellCheck={false} />
             <span className="quiet small">{t("work.pseudonymHint")}</span>
           </label>
-          {config?.gerbang_jemputan && (
+          {(config?.gerbang_jemputan || pilotCode) && (
             <label className="work-field">
               <span className="work-field-label">{t("work.invite")}</span>
-              <input name="invite" required autoComplete="off" autoCapitalize="none" spellCheck={false} />
+              <input name="invite" required defaultValue={pilotCode} autoComplete="off" autoCapitalize="none" spellCheck={false} />
               <span className="quiet small">{t("work.inviteHint")}</span>
             </label>
           )}
+          {askConsent && <PilotConsent />}
           {formError && (
             <p className="form-error" role="alert">
               {t(`setup.errors.${errorKey(formError)}`)}
@@ -144,6 +158,7 @@ export function Work() {
             <section className="ready" aria-labelledby="ready-title">
               <h2 id="ready-title">{t("ready.title")}</h2>
               {quizPassed ? <TaskPanel config={config} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
+              {quizPassed && <SurveyPanel config={config} refresh={settled} />}
               <WalletPanel config={config} refresh={settled} />
             </section>
           )}

@@ -10,8 +10,16 @@ export interface AdminStatus {
   seeds: { lastDay: number; limit: number };
   pause: { config: boolean; switch: boolean; paused: boolean };
   config: Record<string, unknown>;
-  workers: { id: number; pseudonym: string; createdAt: number; guest: number; invite: string; paid: number; notPaid: number; skills: string | null }[];
-  invites: { code: string; label: string; usesLeft: number; createdAt: number }[];
+  workers: { id: number; pseudonym: string; createdAt: number; guest: number; invite: string; pilot: number; consentAt: number | null; survey: number; paid: number; notPaid: number; skills: string | null }[];
+  invites: { code: string; label: string; usesLeft: number; pilot: boolean; createdAt: number }[];
+  /** Pilot summary (PRD 8.1); the full H2-H4 tables come from scripts/pilot-metrics.sh. */
+  pilot: {
+    invites: number;
+    joined: number;
+    consented: number;
+    surveys: number;
+    cohort: { workersPaid: number; judgments: number; release: { n: number; medianMs: number | null }; reliability: { paid: number } };
+  };
 }
 
 async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
@@ -26,4 +34,4 @@ async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Pr
 
 export const adminStatus = () => call<AdminStatus>("GET", "status");
 export const setPause = (paused: boolean) => call<{ switch: boolean; paused: boolean }>("POST", "pause", { paused });
-export const newInvite = (uses: number, label: string) => call<{ code: string }>("POST", "invites", { uses, label });
+export const newInvite = (uses: number, label: string, pilot: boolean) => call<{ code: string }>("POST", "invites", { uses, label, pilot });

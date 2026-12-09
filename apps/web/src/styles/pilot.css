@@ -1,0 +1,166 @@
+/* Pilot consent (start form) and the five-question survey (under the task card). Tokens only; see docs/DESIGN.md "Pilot". */
+.consent {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--u) * 3) 0;
+  border: 0;
+  border-block: 1px solid var(--rule);
+  min-width: 0;
+}
+.consent-title {
+  font-size: var(--fs-h3);
+}
+.consent-points {
+  display: grid;
+  gap: var(--u);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each point is led by a small hollow sen cell, the product's own motif. */
+.consent-points li {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 1.5) minmax(0, 1fr);
+  gap: calc(var(--u) * 1.5);
+  align-items: baseline;
+}
+.consent-points li::before {
+  content: "";
+  width: calc(var(--u) * 1.5);
+  height: calc(var(--u) * 1.5);
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  transform: translateY(1px);
+}
+.consent-agree {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  min-height: calc(var(--touch) + 8px);
+  padding: var(--u) calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  cursor: pointer;
+}
+.consent-agree:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.consent-agree input,
+.scale-cell input {
+  appearance: none;
+  margin: 0;
+}
+.consent-agree input {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink-quiet);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.consent-agree input:checked {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 4px var(--bg);
+  background: var(--accent);
+}
+.consent-agree input:focus-visible,
+.scale-cell:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Survey: separated from the card above by a rule, like the wallet; no second card. */
+.survey {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  width: 100%;
+  padding-top: calc(var(--u) * 3);
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.survey h2 {
+  font-size: var(--fs-h3);
+}
+.survey-form {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  justify-items: start;
+  margin-top: var(--u);
+}
+.survey-q {
+  display: grid;
+  gap: var(--u);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.survey-q legend,
+.survey-open-q {
+  font-weight: 600;
+  padding-bottom: var(--u);
+}
+/* The scale is a row of sen cells: hollow until chosen, then filled with the accent. */
+.scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--touch), 1fr));
+  gap: var(--u);
+  max-width: 22rem;
+}
+.scale-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--touch) + 8px);
+  border: 2px solid var(--ink-quiet);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.scale-cell input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.scale-cell:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.scale-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--u);
+  max-width: 22rem;
+}
+.survey-open {
+  display: grid;
+  gap: var(--u);
+  width: 100%;
+}
+.survey-open textarea {
+  width: 100%;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  caret-color: var(--accent);
+  resize: vertical;
+}
+.survey-open textarea:focus-visible {
+  border-color: var(--ink);
+  outline: none;
+}
+.survey-done {
+  font-weight: 600;
+}

@@ -15,7 +15,8 @@ export interface Seen {
   paid: Record<string, unknown>[];
 }
 
-export async function stubWorker(page: Page, opts: { practised: string[] }) {
+/** `ownPilot`: the spec stubs /api/workers/me/pilot itself; otherwise the worker is outside the pilot. */
+export async function stubWorker(page: Page, opts: { practised: string[]; ownPilot?: boolean }) {
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   const paid: Record<string, unknown>[] = [];
   const seen: Seen = { paid };
@@ -30,6 +31,7 @@ export async function stubWorker(page: Page, opts: { practised: string[] }) {
   await page.route("**/api/workers/me", (route) =>
     json(route, 200, { pseudonym: "x", nodePubkey: PUBKEY, quizPassed: true, skills: [...skills], seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }),
   );
+  if (!opts.ownPilot) await page.route("**/api/workers/me/pilot", (route) => json(route, 200, { member: false, survey: "none", paidTasks: 0 }));
   await page.route("**/api/workers/me/seed", (route) => json(route, 200, { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }));
   await page.route("**/api/workers/me/channel", (route) => json(route, 200, { ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }));
   await page.route("**/api/workers/me/payments", (route) => json(route, 200, { payments: paid, count: paid.length, totalShannons: paid.length * 2e8 }));

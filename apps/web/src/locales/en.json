@@ -136,7 +136,8 @@
       "peer_timeout": "Your node could not reach Sesen's node. Check your connection and try again.",
       "channel_timeout": "The channel has not opened yet. Testnet may be slow; try again to keep waiting.",
       "confirm_timeout": "Sesen's node has not seen the channel yet. Try again to keep waiting.",
-      "unknown": "Something went wrong in setup. Try again; finished steps are kept."
+      "unknown": "Something went wrong in setup. Try again; finished steps are kept.",
+      "consent_required": "This invite is for the Sesen pilot. Read the points above and tick the box to take part."
     },
     "retry": "Try again"
   },
@@ -557,7 +558,9 @@
       "create": "Create code",
       "created": "New code: {code}",
       "none": "No codes yet.",
-      "left": "{n} left"
+      "left": "{n} left",
+      "pilot": "Pilot code: consent screen first, then the survey",
+      "pilotTag": "pilot"
     },
     "workers": {
       "title": "Workers",
@@ -567,11 +570,56 @@
       "invite": "Invite",
       "skills": "Practice passed",
       "paid": "Paid",
-      "notPaid": "Not paid"
+      "notPaid": "Not paid",
+      "pilot": "Pilot",
+      "consented": "consented",
+      "surveyed": "consented, survey answered",
+      "pilotNoConsent": "no consent recorded"
     },
     "config": {
       "title": "Config in force",
       "lead": "Read from config/sesen.json at start. Edit the file and restart the app to change it."
+    },
+    "pilot": {
+      "title": "Pilot",
+      "lead": "Workers who joined with a pilot code, without smoke runs. Full tables: scripts/pilot-metrics.sh on the host.",
+      "joined": "Joined",
+      "joinedValue": "{joined} joined, {consented} consented",
+      "paid": "Paid",
+      "paidValue": "{workers} workers, {tasks} tasks",
+      "judgments": "Judgments",
+      "surveys": "Surveys answered",
+      "release": "Pass to paid, median",
+      "releaseValue": "{ms} ms over {n} tasks",
+      "none": "none yet"
     }
+  },
+  "consent": {
+    "title": "Before you take part",
+    "lead": "This is a pilot test of Sesen. Please read these four points.",
+    "points": {
+      "voluntary": "Taking part is voluntary. You can stop at any time and leave the page.",
+      "noValue": "Payments are in CKB testnet coins. They have no money value and cannot be sold or exchanged.",
+      "dataset": "Your task answers are published as an open dataset without your short name or anything that identifies you.",
+      "quotes": "What you write in the short survey may be quoted without your name. Sesen does not ask for your real name, phone number or ID."
+    },
+    "agree": "I have read these points and agree to take part"
+  },
+  "survey": {
+    "title": "Five questions about the pilot",
+    "lead": "Your answers shape what Sesen fixes next. It takes about a minute.",
+    "q": {
+      "easyStart": "How easy was it to get started?",
+      "understandLocked": "How well did you understand what “locked for you” means?",
+      "trustPayment": "How much do you trust that a passed task pays you?",
+      "useAgain": "How likely are you to use Sesen again?",
+      "mostConfusing": "What was the most confusing part?"
+    },
+    "low": "1 = not at all",
+    "high": "5 = very",
+    "openHint": "Optional. Please leave out names and phone numbers.",
+    "send": "Send my answers",
+    "error": "Your answers could not be saved. Check that every question has a number, then send again.",
+    "done": "Thank you. Your pilot answers are saved."
   }
 }

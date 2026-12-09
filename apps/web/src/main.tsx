@@ -8,6 +8,7 @@ import "./styles/home.css";
 import "./styles/work.css";
 import "./styles/task.css";
 import "./styles/wallet.css";
+import "./styles/pilot.css";
 import "./styles/request.css";
 import "./styles/guide.css";
 import "./styles/live.css";

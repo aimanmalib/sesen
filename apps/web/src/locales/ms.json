@@ -136,7 +136,8 @@
       "peer_timeout": "Nod anda tidak dapat mencapai nod Sesen. Semak sambungan dan cuba lagi.",
       "channel_timeout": "Saluran belum dibuka. Testnet mungkin perlahan; cuba lagi untuk terus menunggu.",
       "confirm_timeout": "Nod Sesen belum nampak saluran itu. Cuba lagi untuk terus menunggu.",
-      "unknown": "Ada yang tidak kena semasa penyediaan. Cuba lagi; langkah yang siap disimpan."
+      "unknown": "Ada yang tidak kena semasa penyediaan. Cuba lagi; langkah yang siap disimpan.",
+      "consent_required": "Kod jemputan ini untuk pilot Sesen. Baca perkara di atas dan tanda kotak untuk menyertai."
     },
     "retry": "Cuba lagi"
   },
@@ -557,7 +558,9 @@
       "create": "Cipta kod",
       "created": "Kod baharu: {code}",
       "none": "Belum ada kod.",
-      "left": "{n} lagi"
+      "left": "{n} lagi",
+      "pilot": "Kod pilot: skrin keizinan dahulu, kemudian tinjauan",
+      "pilotTag": "pilot"
     },
     "workers": {
       "title": "Pekerja",
@@ -567,11 +570,56 @@
       "invite": "Jemputan",
       "skills": "Latihan lulus",
       "paid": "Dibayar",
-      "notPaid": "Tidak dibayar"
+      "notPaid": "Tidak dibayar",
+      "pilot": "Pilot",
+      "consented": "izin diberi",
+      "surveyed": "izin diberi, tinjauan dijawab",
+      "pilotNoConsent": "tiada izin direkod"
     },
     "config": {
       "title": "Config yang berkuat kuasa",
       "lead": "Dibaca dari config/sesen.json semasa mula. Sunting fail itu dan mulakan semula aplikasi untuk mengubahnya."
+    },
+    "pilot": {
+      "title": "Pilot",
+      "lead": "Pekerja yang masuk dengan kod pilot, tanpa larian asap. Jadual penuh: scripts/pilot-metrics.sh di hos.",
+      "joined": "Masuk",
+      "joinedValue": "{joined} masuk, {consented} beri izin",
+      "paid": "Dibayar",
+      "paidValue": "{workers} pekerja, {tasks} tugasan",
+      "judgments": "Pertimbangan",
+      "surveys": "Tinjauan dijawab",
+      "release": "Lulus ke dibayar, median",
+      "releaseValue": "{ms} ms bagi {n} tugasan",
+      "none": "belum ada"
     }
+  },
+  "consent": {
+    "title": "Sebelum anda menyertai",
+    "lead": "Ini ujian pilot Sesen. Sila baca empat perkara ini.",
+    "points": {
+      "voluntary": "Penyertaan adalah sukarela. Anda boleh berhenti bila-bila masa dan tinggalkan halaman ini.",
+      "noValue": "Bayaran dibuat dalam syiling testnet CKB. Syiling ini tiada nilai wang dan tidak boleh dijual atau ditukar.",
+      "dataset": "Jawapan tugasan anda diterbitkan sebagai set data terbuka tanpa nama pendek anda atau apa-apa yang mengenal pasti anda.",
+      "quotes": "Apa yang anda tulis dalam tinjauan ringkas boleh dipetik tanpa nama anda. Sesen tidak meminta nama sebenar, nombor telefon atau nombor IC."
+    },
+    "agree": "Saya sudah membaca perkara ini dan setuju untuk menyertai"
+  },
+  "survey": {
+    "title": "Lima soalan tentang pilot",
+    "lead": "Jawapan anda menentukan apa yang Sesen baiki seterusnya. Kira-kira seminit.",
+    "q": {
+      "easyStart": "Betapa mudah untuk bermula?",
+      "understandLocked": "Sejauh mana anda faham maksud “dikunci untuk anda”?",
+      "trustPayment": "Sejauh mana anda percaya tugasan yang lulus akan membayar anda?",
+      "useAgain": "Betapa mungkin anda guna Sesen lagi?",
+      "mostConfusing": "Bahagian mana paling mengelirukan?"
+    },
+    "low": "1 = langsung tidak",
+    "high": "5 = sangat",
+    "openHint": "Pilihan. Jangan tulis nama atau nombor telefon.",
+    "send": "Hantar jawapan saya",
+    "error": "Jawapan anda tidak dapat disimpan. Pastikan setiap soalan ada nombor, kemudian hantar semula.",
+    "done": "Terima kasih. Jawapan pilot anda sudah disimpan."
   }
 }

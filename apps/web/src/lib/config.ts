@@ -16,6 +16,8 @@ export interface PublicConfig {
   kuiz: { soalan: number; ambang_lulus: number };
   tugasan: { semak_ms: number; sabar_s: number };
   dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
+  /** Pilot survey: question ids (words in survey.q.<id>), the scale's top value, open answer length, paid tasks before it. */
+  pilot: { soalan_skala: string[]; soalan_terbuka: string[]; skala_maks: number; teks_maks_aksara: number; borang_selepas_bayaran: number };
   // Wallet and the platform node
   benih_ckb: number;
   dana_pekerja_ckb: number;

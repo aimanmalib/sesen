@@ -44,6 +44,7 @@ async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: 
     json(route, 200, { pseudonym: "x", quizPassed: true, seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }),
   );
   await page.route("**/api/workers/me/payments", (route) => json(route, 200, { payments: [], count: 0, totalShannons: 0 }));
+  await page.route("**/api/workers/me/pilot", (route) => json(route, 200, { member: false, survey: "none", paidTasks: 0 }));
   await page.route("**/api/workers/me/seed", (route) => json(route, 200, { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }));
   await page.route("**/api/workers/me/channel", (route) => json(route, 200, { ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }));
   await page.route("**/api/tasks**", async (route) => {

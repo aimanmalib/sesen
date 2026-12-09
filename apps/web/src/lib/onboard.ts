@@ -14,6 +14,7 @@ export const ERROR_CODES = [
   "node_unsupported",
   "invite_required",
   "invite_invalid",
+  "consent_required",
   "pubkey_taken",
   "paused",
   "seed_limit_day",
@@ -84,6 +85,8 @@ export async function until<T>(
 export interface Registration {
   pseudonym: string;
   inviteCode: string;
+  /** The pilot consent screen was accepted (PRD 8.1). */
+  consent?: boolean;
 }
 
 export function hasSession(): boolean {
@@ -113,6 +116,7 @@ export async function runOnboarding(
         pseudonym: who.pseudonym,
         nodePubkey: pubkey,
         ...(who.inviteCode ? { inviteCode: who.inviteCode } : {}),
+        ...(who.consent ? { consent: true } : {}),
       });
       saveSession(r.token);
     }

@@ -41,6 +41,14 @@ describe("languages", () => {
     }
   });
 
+  it("every pilot survey question in config has words in both languages", () => {
+    const pilot = (JSON.parse(readFileSync(new URL("../config/sesen.json", import.meta.url), "utf8")) as { pilot: { soalan_skala: string[]; soalan_terbuka: string[] } }).pilot;
+    for (const id of [...pilot.soalan_skala, ...pilot.soalan_terbuka]) {
+      expect(e.has(`survey.q.${id}`), `en.json missing survey.q.${id}`).toBe(true);
+      expect(m.has(`survey.q.${id}`), `ms.json missing survey.q.${id}`).toBe(true);
+    }
+  });
+
   it("placeholders match between languages", () => {
     const ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((x) => x[1]).sort();
     for (const [k, v] of e) expect(ph(m.get(k) ?? ""), k).toEqual(ph(v));

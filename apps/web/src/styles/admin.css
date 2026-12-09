@@ -115,3 +115,16 @@
   border-radius: var(--radius-control);
   background: var(--surface);
 }
+.admin-invite .admin-check {
+  display: flex;
+  align-items: center;
+  gap: var(--u);
+  min-height: calc(var(--touch) + 8px);
+  cursor: pointer;
+}
+.admin-invite .admin-check input {
+  min-height: 0;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}

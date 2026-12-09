@@ -1,3 +1,4 @@
+import { AdminPilot } from "../components/AdminPilot";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { formatCkb } from "../lib/config";
 import { adminStatus, newInvite, setPause, type AdminStatus } from "../lib/admin";
@@ -43,7 +44,11 @@ export function Admin() {
   const invite = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    void act(async () => setCode((await newInvite(Number(f.get("uses")), String(f.get("label") ?? ""))).code));
+    const pilot = f.get("pilot") === "on";
+    void act(async () => {
+      const made = (await newInvite(Number(f.get("uses")), String(f.get("label") ?? ""), pilot)).code;
+      setCode(pilot ? `${made}  ${window.location.origin}/work?pilot=${made}` : made);
+    });
   };
 
   return (
@@ -106,6 +111,10 @@ export function Admin() {
                 <span className="small">{t("admin.invites.label")}</span>
                 <input name="label" type="text" maxLength={60} />
               </label>
+              <label className="admin-check">
+                <input name="pilot" type="checkbox" />
+                <span className="small">{t("admin.invites.pilot")}</span>
+              </label>
               <button type="submit" className="btn btn-secondary" disabled={busy}>
                 {t("admin.invites.create")}
               </button>
@@ -123,6 +132,7 @@ export function Admin() {
                   <li key={i.code}>
                     <span className="mono">{i.code}</span>
                     <span>{i.label}</span>
+                    {i.pilot && <span className="small">{t("admin.invites.pilotTag")}</span>}
                     <span className="quiet small">{t("admin.invites.left", { n: i.usesLeft })}</span>
                   </li>
                 ))}
@@ -142,6 +152,7 @@ export function Admin() {
                       <th scope="col">{t("admin.workers.name")}</th>
                       <th scope="col">{t("admin.workers.joined")}</th>
                       <th scope="col">{t("admin.workers.invite")}</th>
+                      <th scope="col">{t("admin.workers.pilot")}</th>
                       <th scope="col">{t("admin.workers.skills")}</th>
                       <th scope="col">{t("admin.workers.paid")}</th>
                       <th scope="col">{t("admin.workers.notPaid")}</th>
@@ -153,6 +164,7 @@ export function Admin() {
                         <td>{w.pseudonym}</td>
                         <td>{date(w.createdAt)}</td>
                         <td>{w.invite}</td>
+                        <td>{w.pilot ? t(w.survey ? "admin.workers.surveyed" : w.consentAt ? "admin.workers.consented" : "admin.workers.pilotNoConsent") : ""}</td>
                         <td className="mono">{w.skills ?? ""}</td>
                         <td className="mono">{w.paid}</td>
                         <td className="mono">{w.notPaid}</td>
@@ -163,6 +175,8 @@ export function Admin() {
               </div>
             )}
           </div>
+
+          <AdminPilot pilot={s.pilot} />
 
           <div className="admin-block">
             <h2>{t("admin.config.title")}</h2>
