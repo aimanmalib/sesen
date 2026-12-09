@@ -165,3 +165,25 @@ in the browser tests (stand-in node): `e2e/task.spec.ts` 8/8 on Chromium 1440 + 
 | Browser task logic (Vitest) | settle only with the preimage; failure cancels; reload finishes a pass; leave abandons + refunds |
 | Paid tasks before the quiz | 403 `quiz_required` |
 | Template loader | gold word missing, short quiz, repeated sentence refused; gold = every position of the word |
+
+## Proof wall, judge guide and admin (2026-12-09)
+
+Build `sesen@7d04cf77d280` (commit `7d04cf7`), CKB testnet, measured 2026-12-09 ~02:35 UTC from the host.
+
+| Check | How | Result |
+|---|---|---|
+| `/live`, `/how`, `/real`, `/work` | `curl -o /dev/null -w %{http_code}` | 200 each; COOP `same-origin`, COEP `require-corp`, `x-robots-tag: noindex` |
+| Proof wall data | `curl https://sesen.sasateguh.com/api/live` | 8 locked tasks from the first paid task runs above: 4 paid, 4 locks cancelled, 4 channels with funding transactions; all 8 from the scripted live check (`automated: true`); paid hashes include `0xa3f1ff51…14ffbd` with settle 520 ms; no `preimage` in the body |
+| Proof wall in a browser | Playwright against the live domain, Chromium 1440 and WebKit iPhone 13 | 8 payment rows each, no horizontal overflow, no page errors |
+| Admin without a login | `curl /admin`, `curl /admin/api/status` | 401 with a Basic challenge |
+| Admin with the login from `.env` | `curl -u … /admin/api/status` | 200: node reachable, fnn 0.10.1, 10 channels, 3 peers; worker channels 4 ready of 4; seeds in 24 h 4 of 40; not paused |
+| Link preview | `meta-awam https://sesen.sasateguh.com/` | rc 0 (og:image 87 KB) |
+
+Tests (stand-in Fiber node): Vitest `apps/api/test/live-admin.test.ts` 8 (wall without preimage/pseudonym/key, scripted
+runs marked, funding transactions limited by config; 401 on page and API, 503 without a login configured; invite
+codes open sign-up while the gate is on; pause stops seeds and tasks and shows in `/api/config`; removing the pause
+check from new tasks = 1 red). Playwright `e2e/live.spec.ts` 6 × 2 browsers: judge path from the guide to a paid task,
+the wallet and the payment on the wall, timed under 5 minutes; guide open on first visit, hidden for good, reopened
+from the footer; wall refresh with one new cell; empty wall on the real API; How it works / Real and simulated in
+both languages; admin 401, pause and resume, invite code; floor at 320 px. Floor spec now also covers `/live`,
+`/how`, `/real`.
