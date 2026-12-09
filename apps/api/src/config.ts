@@ -52,6 +52,11 @@ export interface SesenConfig {
   tugasan: { semak_ms: number; sabar_s: number };
   /** Public proof wall /live (PRD 3.1 step 5): refresh period and how many rows it lists. */
   dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
+  /**
+   * Pilot survey (PRD 8.1): ids of the 1..skala_maks questions and of the open questions (their text lives in the two
+   * language files under survey.q.<id>), the open answer length, and how many paid tasks come before the form.
+   */
+  pilot: { soalan_skala: string[]; soalan_terbuka: string[]; skala_maks: number; teks_maks_aksara: number; borang_selepas_bayaran: number };
   ckb_rpc_url: string;
   penjelajah_tx_url: string;
   penjelajah_alamat_url: string;
@@ -87,6 +92,15 @@ function obj(o: Obj, key: string): Obj {
   if (!isObj(v)) throw new ConfigError(`${key} must be an object`);
   return v;
 }
+const ID_RE = /^[a-z][A-Za-z0-9]{0,39}$/;
+function ids(o: Obj, key: string, where: string, min: number): string[] {
+  const v = o[key];
+  if (!Array.isArray(v) || v.length < min || v.some((x) => typeof x !== "string" || !ID_RE.test(x))) {
+    throw new ConfigError(`${where}${key} must list at least ${min} ids (letters and digits, starting lower case)`);
+  }
+  if (new Set(v).size !== v.length) throw new ConfigError(`${where}${key} has a repeated id`);
+  return v as string[];
+}
 function url(o: Obj, key: string): string {
   const v = str(o, key);
   if (!/^https:\/\//.test(v)) throw new ConfigError(`${key} must be an https URL`);
@@ -108,6 +122,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const tug = obj(raw, "tugasan");
   const pem = obj(raw, "peminta");
   const din = obj(raw, "dinding");
+  const pil = obj(raw, "pilot");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
     aset: str(raw, "aset"),
@@ -148,6 +163,13 @@ export function parseConfig(raw: unknown): SesenConfig {
       bayaran_maks: num(din, "bayaran_maks", "dinding.", 1),
       saluran_maks: num(din, "saluran_maks", "dinding.", 1),
     },
+    pilot: {
+      soalan_skala: ids(pil, "soalan_skala", "pilot.", 1),
+      soalan_terbuka: ids(pil, "soalan_terbuka", "pilot.", 0),
+      skala_maks: num(pil, "skala_maks", "pilot.", 2),
+      teks_maks_aksara: num(pil, "teks_maks_aksara", "pilot.", 1),
+      borang_selepas_bayaran: num(pil, "borang_selepas_bayaran", "pilot.", 0),
+    },
     ckb_rpc_url: url(raw, "ckb_rpc_url"),
     penjelajah_tx_url: url(raw, "penjelajah_tx_url"),
     penjelajah_alamat_url: url(raw, "penjelajah_alamat_url"),
@@ -155,6 +177,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     pelancaran_awam: bool(raw, "pelancaran_awam"),
     jeda: bool(raw, "jeda"),
   };
+  if (cfg.pilot.soalan_skala.some((id) => cfg.pilot.soalan_terbuka.includes(id))) throw new ConfigError("pilot question ids must be unique across soalan_skala and soalan_terbuka");
   if (cfg.kuiz.ambang_lulus > cfg.kuiz.soalan) throw new ConfigError("kuiz.ambang_lulus cannot exceed kuiz.soalan");
   if (cfg.yuran_platform_peratus > 100) throw new ConfigError("yuran_platform_peratus must be 100 or less");
   if (cfg.masa_minimum_tugasan_s >= cfg.had_masa_tugasan_s) {
@@ -202,6 +225,7 @@ export function publicConfig(c: SesenConfig) {
     onboarding: c.onboarding,
     tugasan: c.tugasan,
     dinding: c.dinding,
+    pilot: c.pilot,
     ckb_rpc_url: c.ckb_rpc_url,
     penjelajah_tx_url: c.penjelajah_tx_url,
     penjelajah_alamat_url: c.penjelajah_alamat_url,

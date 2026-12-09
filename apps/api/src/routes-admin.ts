@@ -3,6 +3,7 @@ import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import type { FiberAdapter, NodeSummary } from "./fiber.js";
 import { createInvite, INVITE_USES_MAX, listInvites } from "./invites.js";
+import { computeMetrics } from "./metrics.js";
 import type { CkbSeeder } from "./seeder.js";
 import { isPaused, pauseSwitch, setPauseSwitch } from "./settings.js";
 
@@ -50,6 +51,8 @@ export function registerAdminRoutes(app: FastifyInstance, { config, db, fiber, s
     const workers = db
       .prepare(
         `select w.id, w.pseudonym, w.created_at as createdAt, w.guest, coalesce(i.label, '') as invite,
+           coalesce(i.pilot, 0) as pilot, w.consent_at as consentAt,
+           exists(select 1 from survey_responses s where s.worker_id = w.id) as survey,
            (select count(*) from tasks t where t.worker_id = w.id and t.paid_at is not null) as paid,
            (select count(*) from tasks t where t.worker_id = w.id and t.status in ('failed', 'abandoned', 'expired') and t.locked_at is not null) as notPaid,
            (select group_concat(kind, ' ') from (select kind from worker_skills s where s.worker_id = w.id order by kind)) as skills
@@ -57,6 +60,7 @@ export function registerAdminRoutes(app: FastifyInstance, { config, db, fiber, s
          order by w.created_at desc limit ?`,
       )
       .all(WORKERS_SHOWN);
+    const metrics = computeMetrics(db, config, at);
     return {
       node,
       seedWallet: { balance },
@@ -68,7 +72,8 @@ export function registerAdminRoutes(app: FastifyInstance, { config, db, fiber, s
       pause: { config: config.jeda, switch: pauseSwitch(db), paused: isPaused(db, config) },
       config,
       workers,
-      invites: listInvites(db).map((r) => ({ code: r.code, label: r.label, usesLeft: r.uses_left, createdAt: r.created_at })),
+      invites: listInvites(db).map((r) => ({ code: r.code, label: r.label, usesLeft: r.uses_left, pilot: r.pilot === 1, createdAt: r.created_at })),
+      pilot: { ...metrics.pilot, cohort: metrics.cohorts.pilot },
     };
   });
 
@@ -81,7 +86,7 @@ export function registerAdminRoutes(app: FastifyInstance, { config, db, fiber, s
     },
   );
 
-  app.post<{ Body: { uses: number; label?: string } }>(
+  app.post<{ Body: { uses: number; label?: string; pilot?: boolean } }>(
     "/admin/api/invites",
     {
       schema: {
@@ -89,10 +94,10 @@ export function registerAdminRoutes(app: FastifyInstance, { config, db, fiber, s
           type: "object",
           required: ["uses"],
           additionalProperties: false,
-          properties: { uses: { type: "integer", minimum: 1, maximum: INVITE_USES_MAX }, label: { type: "string", maxLength: LABEL_MAX } },
+          properties: { uses: { type: "integer", minimum: 1, maximum: INVITE_USES_MAX }, label: { type: "string", maxLength: LABEL_MAX }, pilot: { type: "boolean" } },
         },
       },
     },
-    async (req, reply) => reply.code(201).send({ code: createInvite(db, req.body.uses, (req.body.label ?? "").trim(), now()) }),
+    async (req, reply) => reply.code(201).send({ code: createInvite(db, req.body.uses, (req.body.label ?? "").trim(), now(), req.body.pilot === true) }),
   );
 }

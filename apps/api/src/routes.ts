@@ -56,7 +56,7 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
     return tasks;
   };
 
-  app.post<{ Body: { pseudonym: string; nodePubkey: string; inviteCode?: string } }>(
+  app.post<{ Body: { pseudonym: string; nodePubkey: string; inviteCode?: string; consent?: boolean } }>(
     "/api/workers",
     {
       schema: {
@@ -64,7 +64,7 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
           type: "object",
           required: ["pseudonym", "nodePubkey"],
           additionalProperties: false,
-          properties: { pseudonym: { type: "string" }, nodePubkey: { type: "string" }, inviteCode: { type: "string" } },
+          properties: { pseudonym: { type: "string" }, nodePubkey: { type: "string" }, inviteCode: { type: "string" }, consent: { type: "boolean" } },
         },
       },
     },

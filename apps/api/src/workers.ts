@@ -11,7 +11,7 @@ import { logEvent } from "./events.js";
 export class WorkerError extends Error {
   override name = "WorkerError";
   constructor(
-    readonly code: "invalid_pseudonym" | "invalid_pubkey" | "invite_required" | "invite_invalid" | "pubkey_taken",
+    readonly code: "invalid_pseudonym" | "invalid_pubkey" | "invite_required" | "invite_invalid" | "pubkey_taken" | "consent_required",
     message: string,
   ) {
     super(message);
@@ -29,6 +29,8 @@ export interface RegisterInput {
   pseudonym: string;
   nodePubkey: string;
   inviteCode?: string | undefined;
+  /** The pilot consent screen was accepted (PRD 8.1). Required when the invite code is a pilot code. */
+  consent?: boolean | undefined;
 }
 
 export function registerWorker(
@@ -46,6 +48,9 @@ export function registerWorker(
   const code = input.inviteCode?.trim() || null;
 
   return db.transaction(() => {
+    // A pilot code asks for consent first; this throws before the code loses a use.
+    const pilot = code !== null && (db.prepare("select pilot from invite_codes where code = ?").get(code) as { pilot: number } | undefined)?.pilot === 1;
+    if (pilot && input.consent !== true) throw new WorkerError("consent_required", "this pilot invite needs the consent screen accepted");
     if (config.gerbang_jemputan) {
       if (!code) throw new WorkerError("invite_required", "an invite code is required");
       const used = db.prepare("update invite_codes set uses_left = uses_left - 1 where code = ? and uses_left > 0").run(code);
@@ -57,10 +62,10 @@ export function registerWorker(
     const token = randomBytes(32).toString("base64url");
     const id = Number(
       db
-        .prepare("insert into workers (pseudonym, node_pubkey, invite_code, token_hash, created_at) values (?, ?, ?, ?, ?)")
-        .run(pseudonym, pubkey, code, hashToken(token), at).lastInsertRowid,
+        .prepare("insert into workers (pseudonym, node_pubkey, invite_code, token_hash, created_at, consent_at) values (?, ?, ?, ?, ?, ?)")
+        .run(pseudonym, pubkey, code, hashToken(token), at, pilot ? at : null).lastInsertRowid,
     );
-    logEvent(db, "worker.registered", `worker:${id}`, at);
+    logEvent(db, "worker.registered", `worker:${id}`, at, pilot ? { pilot: true } : {});
     return { workerId: id, token };
   })();
 }

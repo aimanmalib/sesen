@@ -158,6 +158,17 @@ export const MIGRATIONS: readonly string[] = [
     updated_at integer not null
   );
   `,
+  // 6: pilot mode (PRD 8.1). A pilot invite code asks for consent on the first screen; the consent time sits on the
+  // worker; the five-question survey keeps one row per worker. Added columns and a new table only.
+  `
+  alter table invite_codes add column pilot integer not null default 0;
+  alter table workers add column consent_at integer;
+  create table survey_responses (
+    worker_id integer primary key references workers(id),
+    answers text not null,
+    created_at integer not null
+  );
+  `,
 ];
 
 export function migrate(db: Database.Database): number {

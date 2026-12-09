@@ -52,6 +52,13 @@
     "bayaran_maks": 100,
     "saluran_maks": 40
   },
+  "pilot": {
+    "soalan_skala": ["easyStart", "understandLocked", "trustPayment", "useAgain"],
+    "soalan_terbuka": ["mostConfusing"],
+    "skala_maks": 5,
+    "teks_maks_aksara": 500,
+    "borang_selepas_bayaran": 1
+  },
   "ckb_rpc_url": "https://testnet.ckbapp.dev/",
   "penjelajah_tx_url": "https://testnet.explorer.nervos.org/transaction/{tx}",
   "penjelajah_alamat_url": "https://testnet.explorer.nervos.org/address/{alamat}",

@@ -12,6 +12,7 @@ import { Onboarding } from "./onboarding.js";
 import { loadQuiz, type Quiz } from "./quiz.js";
 import { registerAdminRoutes } from "./routes-admin.js";
 import { registerOnboardingRoutes } from "./routes-onboarding.js";
+import { registerPilotRoutes } from "./routes-pilot.js";
 import { registerRoutes } from "./routes.js";
 import { registerRequesterRoutes } from "./routes-requester.js";
 import { registerWorkerRoutes } from "./routes-wallet.js";
@@ -74,6 +75,7 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   registerRequesterRoutes(app, { config, db, templates, fiber, ...(now ? { now } : {}) });
   const onboarding = new Onboarding({ db, config, quiz, seeder, fiber, ...(now ? { now } : {}) });
   registerOnboardingRoutes(app, { db, quiz, onboarding, hasFiber: !!fiber });
+  registerPilotRoutes(app, { config, db, ...(now ? { now } : {}) });
   registerAdminRoutes(app, { config, db, fiber, seeder, ...(now ? { now } : {}) });
 
   const hasWeb = existsSync(resolve(webDist, "index.html"));

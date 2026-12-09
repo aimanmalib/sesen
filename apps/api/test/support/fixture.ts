@@ -38,6 +38,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   onboarding: { semak_ms: 1000, sabar_s: 600 },
   tugasan: { semak_ms: 200, sabar_s: 60 },
   dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40 },
+  pilot: { soalan_skala: ["easy", "trust"], soalan_terbuka: ["confusing"], skala_maks: 5, teks_maks_aksara: 200, borang_selepas_bayaran: 1 },
   ckb_rpc_url: "https://rpc.example/",
   penjelajah_tx_url: "https://explorer.example/tx/{tx}",
   penjelajah_alamat_url: "https://explorer.example/address/{alamat}",
@@ -120,10 +121,11 @@ export async function newWorker(
   app: FastifyInstance,
   inviteCode?: string,
   quiz = true,
+  extra: { consent?: boolean; pseudonym?: string } = {},
 ): Promise<{ pubkey: string; auth: { authorization: string }; workerId: number }> {
   keyCounter += 1;
   const pubkey = "03" + keyCounter.toString(16).padStart(64, "0");
-  const res = await app.inject({ method: "POST", url: "/api/workers", payload: { pseudonym: `tester${keyCounter}`, nodePubkey: pubkey, ...(inviteCode ? { inviteCode } : {}) } });
+  const res = await app.inject({ method: "POST", url: "/api/workers", payload: { pseudonym: `tester${keyCounter}`, nodePubkey: pubkey, ...(inviteCode ? { inviteCode } : {}), ...extra } });
   if (res.statusCode !== 201) throw new Error(`register failed: ${res.statusCode} ${res.body}`);
   const body = res.json() as { token: string; workerId: number };
   if (quiz) {

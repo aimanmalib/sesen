@@ -23,6 +23,9 @@ describe("config/sesen.json", () => {
     ["quiz threshold above questions", { kuiz: { soalan: 4, ambang_lulus: 5 } }, /ambang_lulus/],
     ["minimum time above limit", { masa_minimum_tugasan_s: 400 }, /masa_minimum/],
     ["seed leaves change below one cell", { benih_ckb: 160, dana_pekerja_ckb: 101 }, /change cell/],
+    ["pilot question id with spaces", { pilot: { ...(raw().pilot as object), soalan_skala: ["easy start"] } }, /soalan_skala/],
+    ["pilot id in both lists", { pilot: { ...(raw().pilot as object), soalan_terbuka: ["easyStart"] } }, /unique/],
+    ["pilot scale of one", { pilot: { ...(raw().pilot as object), skala_maks: 1 } }, /skala_maks/],
   ])("rejects %s", (_name, patch, message) => {
     expect(() => parseConfig({ ...raw(), ...patch })).toThrow(ConfigError);
     expect(() => parseConfig({ ...raw(), ...patch })).toThrow(message);

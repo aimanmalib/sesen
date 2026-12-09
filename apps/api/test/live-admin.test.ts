@@ -140,6 +140,24 @@ describe("admin screen API", () => {
     expect(s.workers[0]?.invite).toBe("pilot group A");
   });
 
+  it("creates pilot invite codes whose workers show consent in the worker list and the pilot summary", async () => {
+    const db = openDb(":memory:");
+    const app = await buildApp({ config: { ...TEST_CONFIG, gerbang_jemputan: true }, db, quiz: TEST_QUIZ, webDist: "/nonexistent", admin: CREDS });
+    const made = await app.inject({ method: "POST", url: "/admin/api/invites", headers: ADMIN, payload: { uses: 5, label: "campus pilot", pilot: true } });
+    const { code } = made.json() as { code: string };
+    const reg = await app.inject({ method: "POST", url: "/api/workers", payload: { pseudonym: "p1", nodePubkey: "03" + "9".repeat(64), inviteCode: code, consent: true } });
+    expect(reg.statusCode).toBe(201);
+    const s = (await app.inject({ method: "GET", url: "/admin/api/status", headers: ADMIN })).json() as {
+      invites: { pilot: boolean }[];
+      workers: { pilot: number; consentAt: number | null; survey: number }[];
+      pilot: { invites: number; joined: number; consented: number; surveys: number; cohort: { workers: number } };
+    };
+    expect(s.invites[0]?.pilot).toBe(true);
+    expect(s.workers[0]).toMatchObject({ pilot: 1, survey: 0 });
+    expect(s.workers[0]?.consentAt).toEqual(expect.any(Number));
+    expect(s.pilot).toMatchObject({ invites: 1, joined: 1, consented: 1, surveys: 0, cohort: { workers: 1 } });
+  });
+
   it("pause switch stops new seeds and new tasks, shows in /api/config, and lifts again", async () => {
     const h = await adminHarness();
     const w = await newWorker(h.app);
