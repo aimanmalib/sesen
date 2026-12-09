@@ -18,14 +18,16 @@ export function SetupPanel({ progress, config, onRetry }: { progress: Progress; 
         {STEP_IDS.map((id) => {
           const state = progress.steps[id];
           const tx = txFor[id];
+          // Direct funding: one transaction is both the starting balance and the channel, so both steps say so.
+          const key = progress.mode === "direct" && (id === "seed" || id === "channel") ? `setup.direct.${id}` : `setup.steps.${id}`;
           return (
             <li key={id} className="setup-step" data-step={id} data-state={state}>
               <span className="sen-cell" aria-hidden="true" />
               <div className="setup-text">
-                <h3>{t(`setup.steps.${id}.title`)}</h3>
-                <p className="quiet small">{t(`setup.steps.${id}.body`, vars)}</p>
+                <h3>{t(`${key}.title`)}</h3>
+                <p className="quiet small">{t(`${key}.body`, vars)}</p>
                 <p className="setup-state small" aria-live="polite">
-                  <span className="visually-hidden">{t(`setup.steps.${id}.title`)}: </span>
+                  <span className="visually-hidden">{t(`${key}.title`)}: </span>
                   {t(`setup.state.${state}`)}
                 </p>
                 {tx && (

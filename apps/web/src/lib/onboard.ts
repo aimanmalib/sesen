@@ -1,5 +1,6 @@
 import type { WorkerNode } from "../node/types";
 import { api, ApiError, saveSession, session } from "./api";
+import { fundDirect } from "./direct-funding";
 
 /**
  * Worker onboarding at level L1 (PRD 5.2): start the node on this device, register, receive the seed, open the
@@ -34,6 +35,8 @@ export type StepState = "waiting" | "working" | "done";
 
 export interface Progress {
   steps: Record<StepId, StepState>;
+  /** "direct": the seed wallet funded the channel itself, one transaction for both steps (S2); null until known. */
+  mode: "direct" | "seed" | null;
   seedTx: string | null;
   fundingTx: string | null;
   /** An error code for the failing step, shown with a retry button. */
@@ -48,10 +51,13 @@ export interface OnboardConfig {
   pollMs: number;
   /** How long to wait for the seed and for the channel before giving up with a retry (ms). */
   patienceMs: number;
+  /** Ask for direct channel funding first (config dana_luar.aktif, PRD 3.4 S2). */
+  direct: boolean;
 }
 
 export const initialProgress = (): Progress => ({
   steps: { node: "waiting", seed: "waiting", channel: "waiting", ready: "waiting" },
+  mode: null,
   seedTx: null,
   fundingTx: null,
   error: null,
@@ -89,6 +95,13 @@ export interface Registration {
   consent?: boolean;
 }
 
+/** Connects the node to the platform node unless it already is. */
+export async function ensurePeer(node: WorkerNode, c: OnboardConfig, signal: AbortSignal): Promise<void> {
+  if (await node.hasPeer(c.nodePubkey)) return;
+  await node.connect(c.nodeAddress);
+  await until(async () => ((await node.hasPeer(c.nodePubkey)) ? true : null), c, signal, "peer_timeout");
+}
+
 export function hasSession(): boolean {
   return session() !== null;
 }
@@ -123,27 +136,31 @@ export async function runOnboarding(
     set({}, { node: "done", seed: "working" });
 
     current = "seed";
-    const seed = await api<{ txHash: string | null; status: string }>("POST", "/api/workers/me/seed", { fundingLock });
-    set({ seedTx: seed.txHash });
-    const confirmed = await until(
-      async () => {
-        const s = await api<{ txHash: string | null; status: string }>("GET", "/api/workers/me/seed");
-        if (s.status === "failed") throw new Error("seed_failed");
-        if (s.txHash && s.txHash !== p.seedTx) set({ seedTx: s.txHash });
-        return s.status === "confirmed" ? s : null;
-      },
-      c,
-      signal,
-      "seed_timeout",
-    );
-    set({ seedTx: confirmed.txHash }, { seed: "done", channel: "working" });
+    const directTx = c.direct ? await fundDirect(node, c, signal) : null;
+    if (directTx) {
+      set({ mode: "direct", seedTx: directTx, fundingTx: directTx }, { seed: "done", channel: "working" });
+      current = "channel";
+    } else {
+      set({ mode: "seed" });
+      const seed = await api<{ txHash: string | null; status: string }>("POST", "/api/workers/me/seed", { fundingLock });
+      set({ seedTx: seed.txHash });
+      const confirmed = await until(
+        async () => {
+          const s = await api<{ txHash: string | null; status: string }>("GET", "/api/workers/me/seed");
+          if (s.status === "failed") throw new Error("seed_failed");
+          if (s.txHash && s.txHash !== p.seedTx) set({ seedTx: s.txHash });
+          return s.status === "confirmed" ? s : null;
+        },
+        c,
+        signal,
+        "seed_timeout",
+      );
+      set({ seedTx: confirmed.txHash }, { seed: "done", channel: "working" });
 
-    current = "channel";
-    if (!(await node.hasPeer(c.nodePubkey))) {
-      await node.connect(c.nodeAddress);
-      await until(async () => ((await node.hasPeer(c.nodePubkey)) ? true : null), c, signal, "peer_timeout");
+      current = "channel";
+      await ensurePeer(node, c, signal);
+      if (!(await node.channelWith(c.nodePubkey))) await node.openChannel(c.nodePubkey, c.channelShannons);
     }
-    if (!(await node.channelWith(c.nodePubkey))) await node.openChannel(c.nodePubkey, c.channelShannons);
     const ch = await until(
       async () => {
         const x = await node.channelWith(c.nodePubkey);

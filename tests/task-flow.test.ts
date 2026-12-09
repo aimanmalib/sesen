@@ -22,7 +22,7 @@ function node(status: string | null) {
     invoiceStatus: async () => s,
     settle: async (_h, pre) => void (calls.push(`settle ${pre.slice(0, 6)}`), (s = "Paid")),
     cancel: async () => void (calls.push("cancel"), (s = "Cancelled")),
-    balance: vi.fn(), withdraw: vi.fn(),
+    balance: vi.fn(), withdraw: vi.fn(), openFunded: vi.fn(), submitFunding: vi.fn(), abandon: vi.fn(),
   };
   return { n, calls };
 }

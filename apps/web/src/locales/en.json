@@ -113,6 +113,16 @@
         "body": "Checked from Sesen's own node. Then you are ready for paid tasks."
       }
     },
+    "direct": {
+      "seed": {
+        "title": "Sesen funds your channel",
+        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel, signed by Sesen."
+      },
+      "channel": {
+        "title": "Payment channel opens",
+        "body": "The same single transaction opens the channel. It waits for a few testnet blocks."
+      }
+    },
     "state": {
       "waiting": "Waiting",
       "working": "In progress",

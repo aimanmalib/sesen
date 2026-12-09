@@ -23,6 +23,13 @@ export interface ChannelBalance {
   pendingShannons: bigint;
 }
 
+/** A lock script in Fiber's JSON-RPC form, as the seed wallet's lock comes from the API (S2). */
+export interface RpcScript {
+  code_hash: string;
+  hash_type: string;
+  args: string;
+}
+
 export interface CloseScript {
   code_hash: string;
   hash_type: string;
@@ -36,6 +43,15 @@ export interface WorkerNode {
   hasPeer(pubkey: string): Promise<boolean>;
   channelWith(pubkey: string): Promise<NodeChannel | null>;
   openChannel(pubkey: string, fundingShannons: bigint): Promise<void>;
+  /**
+   * Opens the channel with external funding (PRD 3.4 S2): the node builds the funding transaction from `fundingLock`'s
+   * cells (the platform's seed wallet) and returns it unsigned; its own lock receives the balance when it closes.
+   */
+  openFunded(pubkey: string, fundingShannons: bigint, fundingLock: RpcScript): Promise<{ channelId: string; unsignedTx: unknown }>;
+  /** Hands the node the funding transaction the seed wallet signed; the node broadcasts it. */
+  submitFunding(channelId: string, signedTx: unknown): Promise<void>;
+  /** Drops a channel with this peer that never became ready, so a fresh one can be opened. */
+  abandon(pubkey: string): Promise<void>;
   /**
    * Hold invoice for one task (PRD 5.3): the node knows only the payment hash; the preimage stays with the platform
    * until the check passes. Returns the encoded invoice.

@@ -33,6 +33,7 @@ function onboardConfig(c: PublicConfig) {
     channelShannons: BigInt(Math.round(c.dana_pekerja_ckb * 1e8)),
     pollMs: c.onboarding.semak_ms,
     patienceMs: c.onboarding.sabar_s * 1000,
+    direct: c.dana_luar?.aktif === true,
   };
 }
 

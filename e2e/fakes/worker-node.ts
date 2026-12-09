@@ -42,6 +42,17 @@ export function createWorkerNode(): WorkerNode {
     async openChannel() {
       polls = 0;
     },
+    async openFunded(_pubkey, fundingShannons, fundingLock) {
+      (globalThis as { __sesenFunded?: unknown }).__sesenFunded = { fundingShannons: String(fundingShannons), fundingLock };
+      return { channelId: "0xc4", unsignedTx: { version: "0x0", inputs: [], outputs: [], witnesses: [] } };
+    },
+    async submitFunding(_channelId, signedTx) {
+      (globalThis as { __sesenSubmitted?: unknown }).__sesenSubmitted = signedTx;
+      polls = 0;
+    },
+    async abandon() {
+      polls = -1;
+    },
     async holdInvoice(paymentHash, amountShannons) {
       invoices.set(paymentHash, "Open");
       amounts.set(paymentHash, amountShannons);

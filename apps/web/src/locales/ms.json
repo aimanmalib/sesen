@@ -113,6 +113,16 @@
         "body": "Disemak dari nod Sesen sendiri. Selepas itu anda sedia untuk tugasan berbayar."
       }
     },
+    "direct": {
+      "seed": {
+        "title": "Sesen membiayai saluran anda",
+        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda, ditandatangani Sesen."
+      },
+      "channel": {
+        "title": "Saluran bayaran dibuka",
+        "body": "Transaksi yang sama membuka saluran. Ia menunggu beberapa blok testnet."
+      }
+    },
     "state": {
       "waiting": "Menunggu",
       "working": "Sedang berjalan",

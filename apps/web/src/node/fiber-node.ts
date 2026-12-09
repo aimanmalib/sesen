@@ -21,6 +21,7 @@ interface RawChannel {
 export function createWorkerNode(): WorkerNode {
   const fiber = new Fiber();
   let started: Promise<{ pubkey: string; fundingLock: FundingLock }> | null = null;
+  let ownLock: { code_hash: string; hash_type: string; args: string } | null = null;
   const boot = async (ckbRpcUrl: string) => {
     const keys = await loadOrCreateKeys(() => ({ fiberKey: randomSecretKey(), ckbKey: randomSecretKey() }));
     const config = parseDocument(fiber.getDefaultConfig("testnet", ckbRpcUrl), { schema: "failsafe" });
@@ -36,6 +37,7 @@ export function createWorkerNode(): WorkerNode {
       default_funding_lock_script: { code_hash: string; hash_type: string; args: string };
     };
     const l = info.default_funding_lock_script;
+    ownLock = l;
     return { pubkey: bare(info.pubkey), fundingLock: { codeHash: l.code_hash, hashType: l.hash_type, args: l.args } };
   };
   /** The live channel with a peer: the ready one first, else any not yet closed. */
@@ -67,6 +69,25 @@ export function createWorkerNode(): WorkerNode {
     },
     async openChannel(pubkey, fundingShannons) {
       await fiber.openChannel({ pubkey: bare(pubkey), funding_amount: hex(fundingShannons), public: false } as never);
+    },
+    // External funding as the S2 spike measured it (spike/p0/s2.mjs, ADR 0015).
+    async openFunded(pubkey, fundingShannons, fundingLock) {
+      if (!ownLock) throw new Error("node_not_started");
+      const r = (await fiber.openChannelWithExternalFunding({
+        pubkey: bare(pubkey),
+        funding_amount: hex(fundingShannons),
+        public: false,
+        funding_lock_script: fundingLock,
+        shutdown_script: ownLock,
+      } as never)) as unknown as { channel_id: string; unsigned_funding_tx: unknown };
+      return { channelId: r.channel_id, unsignedTx: r.unsigned_funding_tx };
+    },
+    async submitFunding(channelId, signedTx) {
+      await fiber.submitSignedFundingTx({ channel_id: channelId, signed_funding_tx: signedTx } as never);
+    },
+    async abandon(pubkey) {
+      const c = await channel(pubkey);
+      if (c && c.state.state_name !== "ChannelReady") await fiber.abandonChannel({ channel_id: c.channel_id } as never);
     },
     // Same calls the P0 spike measured (spike/p0/node.ts); settle_invoice has no wrapper in fiber-js 0.10.1.
     async holdInvoice(paymentHash, amountShannons, expirySeconds, description) {

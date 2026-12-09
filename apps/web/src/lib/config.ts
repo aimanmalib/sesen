@@ -24,6 +24,8 @@ export interface PublicConfig {
   /** Withdraw (channel close) fee rate, shannons per 1000 bytes. */
   pengeluaran_kadar_yuran: number;
   onboarding: { semak_ms: number; sabar_s: number };
+  /** Direct channel funding from the seed wallet, one transaction for seed + channel (PRD 3.4 S2). */
+  dana_luar?: { aktif: boolean };
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   ckb_rpc_url: string;
   penjelajah_tx_url: string;

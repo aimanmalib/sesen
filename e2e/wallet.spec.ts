@@ -113,6 +113,7 @@ test("recovery file: downloaded keys restore on a fresh browser and download aga
   await other.route("**/api/workers/me/payments", (route) => route.fulfill({ status: 200, contentType: "application/json", body: '{"payments":[],"count":0,"totalShannons":0}' }));
   await other.route("**/api/workers/me", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ pseudonym: "x", nodePubkey: PUBKEY, quizPassed: true, skills: ["T2"], seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }) }));
   await other.route("**/api/workers/me/seed", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }) }));
+  await other.route("**/api/workers/me/funding", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ mode: "seed", reason: "seeded" }) }));
   await other.route("**/api/workers/me/channel", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }) }));
   await other.route("**/api/tasks/current", (route) => route.fulfill({ status: 200, contentType: "application/json", body: '{"task":null}' }));
   await other.goto(`${origin}/work`);

@@ -16,7 +16,10 @@ const QUIZ = {
   })),
 };
 
-async function stubApi(page: Page, opts: { invite?: "ok" | "bad" } = {}) {
+const FUNDING_TX = "0x" + "fd".repeat(32);
+
+/** `direct`: the platform offers direct channel funding (S2); otherwise it sends the worker to the separate seed. */
+async function stubApi(page: Page, opts: { invite?: "ok" | "bad"; direct?: boolean } = {}) {
   let seedPolls = 0;
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   await page.route("**/api/config", async (route) => {
@@ -34,6 +37,10 @@ async function stubApi(page: Page, opts: { invite?: "ok" | "bad" } = {}) {
     seedPolls += 1;
     return json(route, 200, { status: seedPolls >= 2 ? "confirmed" : "sent", txHash: SEED_TX, amountCkb: 1, address: "ckt1q" });
   });
+  await page.route("**/api/workers/me/funding", (route) =>
+    json(route, 200, opts.direct ? { mode: "direct", fundingCkb: 101, fundingLock: { code_hash: "0x" + "9b".repeat(32), hash_type: "type", args: "0x" + "5e".repeat(20) } } : { mode: "seed", reason: "off" }),
+  );
+  await page.route("**/api/workers/me/funding/sign", (route) => json(route, 200, { txHash: FUNDING_TX, signedTx: { inputs: [], witnesses: ["0x01"] } }));
   await page.route("**/api/workers/me/channel", (route) => json(route, 200, { ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }));
   await page.route("**/api/workers/me/payments", (route) => json(route, 200, { payments: [], count: 0, totalShannons: 0 }));
   await page.route("**/api/workers/me/quiz", async (route) => {
@@ -59,6 +66,29 @@ test("a new worker goes from the start form to a ready wallet with both transact
   await expect(page.locator('.setup-step[data-step="seed"] .tx-link')).toHaveAttribute("href", new RegExp(SEED_TX));
   await expect(page.locator('.setup-step[data-step="channel"] .tx-link')).toHaveAttribute("href", /0xfdfd/);
   await expect(page.getByRole("heading", { name: /wallet is ready/i })).toBeVisible();
+  await expectFloor(page);
+  w.expectClean();
+});
+
+test("with direct funding one transaction is both the starting balance and the channel, and no separate seed is asked for", async ({ page }) => {
+  const w = watch(page);
+  await stubApi(page, { direct: true });
+  const seedPosts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST" && r.url().endsWith("/api/workers/me/seed")) seedPosts.push(r.url());
+  });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  await expect(page.locator('.setup-step[data-step="seed"] h3')).toHaveText(/Sesen funds your channel/);
+  for (const id of ["seed", "channel"]) await expect(page.locator(`.setup-step[data-step="${id}"] .tx-link`)).toHaveAttribute("href", new RegExp(FUNDING_TX));
+  const funded = await page.evaluate(() => (globalThis as { __sesenFunded?: { fundingShannons: string; fundingLock: { args: string } } }).__sesenFunded);
+  expect(funded?.fundingLock.args).toBe("0x" + "5e".repeat(20));
+  expect(await page.evaluate(() => (globalThis as { __sesenSubmitted?: unknown }).__sesenSubmitted)).toEqual({ inputs: [], witnesses: ["0x01"] });
+  expect(seedPosts).toEqual([]);
   await expectFloor(page);
   w.expectClean();
 });
