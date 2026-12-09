@@ -1,0 +1,370 @@
+/* Shared top of the read pages (/live, /how, /real). */
+.live-top {
+  padding-top: calc(var(--section) * 0.75);
+}
+.page-title {
+  max-width: 18ch;
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+.page-title:focus {
+  outline: none;
+}
+.live-top .lead {
+  max-width: 60ch;
+}
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 3);
+}
+.page-links a,
+.real-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+.real-more {
+  margin-top: calc(var(--u) * 2);
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--u) * 3);
+}
+
+/* Proof wall */
+.live-status {
+  margin-top: calc(var(--u) * 2);
+}
+.live-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 3) calc(var(--u) * 2);
+  margin: calc(var(--u) * 5) 0 0;
+}
+.live-totals div {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  padding-top: calc(var(--u) * 1.5);
+  border-top: 2px solid var(--ink);
+  min-width: 0;
+}
+.live-totals div:first-child {
+  border-top-color: var(--accent);
+}
+.live-totals dt {
+  color: var(--ink-quiet);
+  font-size: var(--fs-small);
+}
+.live-totals dd {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 860px) {
+  .live-top .live-field {
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 3), 1fr));
+    max-width: 960px;
+  }
+  .live-totals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The field: the hero's sen cells, one per real locked task. */
+.live-field {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 2.5), 1fr));
+  gap: 6px;
+  margin-top: calc(var(--u) * 5);
+}
+.live-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink-quiet);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.live-cell[data-result="paid"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.live-cell[data-result="settling"],
+.live-cell[data-result="locked"] {
+  border-color: var(--accent);
+  animation: cell-breathe 1.4s ease-in-out infinite;
+}
+.live-cell[data-result="not_paid"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--ink-quiet) calc(50% - 1px), var(--ink-quiet) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.live-cell[data-new] {
+  animation: cell-arrive 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cell-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Payments: a table on wide screens, labelled rows on phones. */
+.pay-table {
+  width: 100%;
+  margin-top: calc(var(--u) * 3);
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.pay-table th,
+.pay-table td {
+  padding: calc(var(--u) * 1.5) var(--u) calc(var(--u) * 1.5) 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.pay-table th {
+  color: var(--ink-quiet);
+  font-weight: 600;
+}
+.pay-result {
+  font-weight: 700;
+}
+tr[data-result="paid"] .pay-result::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--u);
+  border-radius: 2px;
+  background: var(--accent);
+}
+tr[data-result="not_paid"] .pay-result {
+  color: var(--ink-quiet);
+}
+.pay-tag {
+  display: inline-block;
+  margin-left: var(--u);
+  padding: 0 6px;
+  border: 1px solid var(--ink-quiet);
+  border-radius: 4px;
+  color: var(--ink-quiet);
+  font-size: var(--fs-data);
+}
+@media (max-width: 859px) {
+  /* Each cell carries its column name (data-label), so the header row is not needed here. */
+  .pay-table thead {
+    display: none;
+  }
+  .pay-table,
+  .pay-table tbody,
+  .pay-table tr,
+  .pay-table td {
+    display: block;
+  }
+  .pay-table tr {
+    padding-block: calc(var(--u) * 1.5);
+    border-bottom: 1px solid var(--rule);
+  }
+  .pay-table td {
+    display: grid;
+    grid-template-columns: 11ch minmax(0, 1fr);
+    gap: var(--u);
+    padding: 2px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .pay-table td::before {
+    content: attr(data-label);
+    color: var(--ink-quiet);
+  }
+  .pay-table td:empty {
+    display: none;
+  }
+}
+.live-empty {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 3);
+}
+.chain-list {
+  list-style: none;
+  margin: calc(var(--u) * 2) 0 0;
+  padding: 0;
+}
+.chain-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 calc(var(--u) * 2);
+  border-bottom: 1px solid var(--rule);
+}
+.chain-list .tx-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  text-underline-offset: 0.2em;
+}
+
+/* Real and simulated: two columns on wide screens, labelled pairs on phones. */
+.real-split td:first-child {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .real-split thead {
+    display: none;
+  }
+  .real-split,
+  .real-split tbody,
+  .real-split tr,
+  .real-split td {
+    display: block;
+  }
+  .real-split td {
+    border: 0;
+    padding-bottom: var(--u);
+  }
+  .real-split td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-quiet);
+    font-weight: 600;
+  }
+  .real-split tr {
+    padding-top: calc(var(--u) * 1.5);
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+/* How it works: a sequence between two lifelines. */
+.flow {
+  position: relative;
+  margin: calc(var(--u) * 6) 0 0;
+  max-width: 880px;
+}
+.flow-heads {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+}
+.flow-head {
+  max-width: 14ch;
+  padding: var(--u) calc(var(--u) * 1.5);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.flow-head:last-child {
+  border-color: var(--accent);
+  text-align: right;
+}
+.flow-msgs {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--u) * 2) 0;
+  display: grid;
+  gap: calc(var(--u) * 2.5);
+}
+.flow-msgs::before,
+.flow-msgs::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed var(--rule);
+}
+.flow-msgs::before {
+  left: calc(var(--u) * 2);
+}
+.flow-msgs::after {
+  right: calc(var(--u) * 2);
+}
+.flow-msg {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding-inline: calc(var(--u) * 3.5);
+}
+.flow-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.flow-msg[data-dir="left"] .flow-label,
+.flow-msg[data-dir="self"] .flow-label {
+  text-align: right;
+}
+.flow-arrow {
+  position: relative;
+  height: 2px;
+  background: var(--ink);
+}
+.flow-arrow::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+}
+.flow-msg[data-dir="right"] .flow-arrow::after {
+  right: 0;
+  transform: rotate(45deg);
+}
+.flow-msg[data-dir="left"] .flow-arrow::after {
+  left: 0;
+  transform: rotate(-135deg);
+}
+.flow-msg[data-dir="self"] .flow-label {
+  justify-self: end;
+  padding: var(--u) calc(var(--u) * 1.5);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-control);
+}
+.flow-msg:nth-child(4) .flow-arrow,
+.flow-msg:nth-child(5) .flow-arrow {
+  background: var(--accent);
+}
+.flow-msg:nth-child(4) .flow-arrow::after,
+.flow-msg:nth-child(5) .flow-arrow::after {
+  border-color: var(--accent);
+}
+.flow-msg[data-alt] {
+  margin-top: var(--u);
+  padding-top: calc(var(--u) * 2);
+  border-top: 1px solid var(--rule);
+}
+.flow-msg[data-alt] .flow-label {
+  color: var(--ink-quiet);
+}
+.flow-msg[data-alt] .flow-arrow {
+  background: none;
+  border-top: 2px dashed var(--ink-quiet);
+  height: 0;
+}
+.flow-msg[data-alt] .flow-arrow::after {
+  top: -6px;
+  border-color: var(--ink-quiet);
+}
+.trust {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  margin: calc(var(--u) * 3) 0 0;
+  padding-left: calc(var(--u) * 2.5);
+}
+.trust li::marker {
+  color: var(--accent);
+}

@@ -1,0 +1,117 @@
+/* Admin: an operate screen, quiet; the pause button is its one accent action while running. */
+.admin {
+  display: grid;
+  gap: calc(var(--u) * 3);
+}
+.admin-title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+}
+.admin-title:focus {
+  outline: none;
+}
+.admin-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u) calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-control);
+}
+.admin-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: calc(var(--u) * 2);
+  margin: 0;
+}
+.admin-facts div {
+  display: grid;
+  gap: 4px;
+  padding-top: var(--u);
+  border-top: 2px solid var(--ink);
+  min-width: 0;
+}
+.admin-facts dt {
+  color: var(--ink-quiet);
+  font-size: var(--fs-small);
+}
+.admin-facts dd {
+  display: grid;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-block {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  justify-items: start;
+  padding-top: calc(var(--u) * 3);
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.admin-block > * {
+  max-width: 100%;
+}
+.admin-block h2 {
+  font-size: var(--fs-h3);
+}
+.admin-block[data-paused] p:first-of-type {
+  font-weight: 700;
+  color: var(--accent);
+}
+.admin-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--u) * 1.5);
+}
+.admin-invite label {
+  display: grid;
+  gap: 4px;
+}
+.admin-invite input {
+  min-height: calc(var(--touch) + 8px);
+  max-width: 100%;
+  padding: 0 calc(var(--u) * 1.5);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.admin-invite input[type="number"] {
+  width: 10ch;
+}
+.admin-code {
+  padding: var(--u) calc(var(--u) * 1.5);
+  background: var(--accent-soft);
+  border-radius: var(--radius-control);
+}
+.admin-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+.admin-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u) calc(var(--u) * 2);
+  padding-block: var(--u);
+  border-bottom: 1px solid var(--rule);
+}
+.admin-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.admin-config {
+  width: 100%;
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: calc(var(--u) * 2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}

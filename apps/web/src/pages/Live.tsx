@@ -1,0 +1,136 @@
+import { useEffect, useRef } from "react";
+import { LiveField } from "../components/LiveField";
+import { RealTable } from "../components/RealTable";
+import { formatCkb, usePublicConfig } from "../lib/config";
+import { shortHash, txUrl } from "../lib/hash";
+import { useT } from "../lib/i18n";
+import { useLive } from "../lib/live";
+import { Link } from "../lib/route";
+
+const SHANNONS = 100_000_000;
+
+/** Proof wall (PRD 3.1 step 5): every locked payment, the funding transactions, totals, and what is real. */
+export function Live() {
+  const { t, lang } = useT();
+  const config = usePublicConfig();
+  const { view, at, offline, fresh } = useLive();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+  const time = (ms: number) => new Intl.DateTimeFormat(lang === "ms" ? "ms-MY" : "en-GB", { dateStyle: "medium", timeStyle: "medium" }).format(ms);
+  const ckb = (shannons: number) => formatCkb(shannons / SHANNONS, lang);
+  const num = (n: number) => new Intl.NumberFormat(lang === "ms" ? "ms-MY" : "en-GB").format(n);
+
+  return (
+    <>
+      <section className="wrap live-top">
+        <h1 ref={heading} tabIndex={-1} className="page-title">
+          {t("live.title")}
+        </h1>
+        <p className="prose lead">{t("live.lead")}</p>
+        <p className="small quiet live-status" aria-live="polite">
+          {offline ? t("live.offline") : at ? t("live.updated", { time: time(at) }) : t("live.loading")}
+        </p>
+        {view && (
+          <dl className="live-totals">
+            <div>
+              <dt>{t("live.totals.paid")}</dt>
+              <dd className="mono">{num(view.totals.paid)}</dd>
+            </div>
+            <div>
+              <dt>{t("live.totals.amount")}</dt>
+              <dd className="mono">{ckb(view.totals.paidAmount)}</dd>
+            </div>
+            <div>
+              <dt>{t("live.totals.notPaid")}</dt>
+              <dd className="mono">{num(view.totals.notPaid)}</dd>
+            </div>
+            <div>
+              <dt>{t("live.totals.channels")}</dt>
+              <dd className="mono">{num(view.totals.channels)}</dd>
+            </div>
+          </dl>
+        )}
+        {view && view.payments.length > 0 && <LiveField payments={view.payments} fresh={fresh} label={t("live.fieldLabel")} />}
+      </section>
+
+      {view && (
+        <section className="wrap section live-list" aria-labelledby="pay-title">
+          <h2 id="pay-title">{t("live.paymentsTitle")}</h2>
+          {view.totals.automatedPaid > 0 && <p className="small quiet prose">{t("live.automated", { n: num(view.totals.automatedPaid) })}</p>}
+          {view.payments.length === 0 ? (
+            <div className="live-empty">
+              <p>{t("live.empty")}</p>
+              <Link href="/work" className="btn btn-primary">
+                {t("live.emptyAction")}
+              </Link>
+            </div>
+          ) : (
+            <table className="pay-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t("live.col.result")}</th>
+                  <th scope="col">{t("live.col.amount")}</th>
+                  <th scope="col">{t("live.col.kind")}</th>
+                  <th scope="col">{t("live.col.hash")}</th>
+                  <th scope="col">{t("live.col.locked")}</th>
+                  <th scope="col">{t("live.col.settle")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {view.payments.map((p) => (
+                  <tr key={p.paymentHash} data-result={p.result}>
+                    <td data-label={t("live.col.result")}>
+                      <span className="pay-result">{t(`live.result.${p.result}`)}</span>
+                      {p.automated && <span className="pay-tag mono">{t("live.scripted")}</span>}
+                    </td>
+                    <td data-label={t("live.col.amount")} className="mono">
+                      {ckb(p.amount)}
+                    </td>
+                    <td data-label={t("live.col.kind")}>{t(`task.kinds.${p.kind}`)}</td>
+                    <td data-label={t("live.col.hash")} className="mono" title={p.paymentHash}>
+                      {shortHash(p.paymentHash, 8)}
+                    </td>
+                    <td data-label={t("live.col.locked")}>{time(p.lockedAt)}</td>
+                    <td data-label={t("live.col.settle")} className="mono">
+                      {p.settleMs !== null ? t("live.ms", { ms: num(p.settleMs) }) : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      )}
+
+      {view && (
+        <section className="wrap section live-chain" aria-labelledby="chain-title">
+          <h2 id="chain-title">{t("live.channelsTitle")}</h2>
+          <p className="prose quiet">{view.channels.length ? t("live.channelsLead") : t("live.channelsNone")}</p>
+          {config && view.channels.length > 0 && (
+            <ul className="chain-list">
+              {view.channels.map((c) => (
+                <li key={c.fundingTxHash}>
+                  <a className="mono tx-link" href={txUrl(config.penjelajah_tx_url, c.fundingTxHash)} target="_blank" rel="noreferrer" title={c.fundingTxHash}>
+                    {shortHash(c.fundingTxHash, 8)}
+                  </a>
+                  <span className="small quiet">{t("live.openedAt", { time: time(c.openedAt) })}</span>
+                  {c.automated && <span className="pay-tag mono">{t("live.scripted")}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      <section className="wrap section" aria-labelledby="real-title">
+        <h2 id="real-title">{t("real.title")}</h2>
+        <p className="prose quiet">{t("real.lead")}</p>
+        <RealTable />
+        <p className="page-links">
+          <Link href="/how">{t("live.how")}</Link>
+          <Link href="/real">{t("live.real")}</Link>
+        </p>
+      </section>
+    </>
+  );
+}

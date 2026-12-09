@@ -15,9 +15,12 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
           <span className="brand-word">Sesen</span>
         </Link>
         <nav aria-label={t("nav.main")} className="header-nav">
-          <a href="/#how" className="nav-link">
+          <Link href="/live" className="nav-link">
+            {t("nav.live")}
+          </Link>
+          <Link href="/how" className="nav-link">
             {t("nav.how")}
-          </a>
+          </Link>
           <div className="lang" role="group" aria-label={t("nav.language")}>
             {LANGS.map((l) => (
               <button key={l} type="button" className="lang-btn" aria-pressed={lang === l} onClick={() => setLang(l)} lang={l}>

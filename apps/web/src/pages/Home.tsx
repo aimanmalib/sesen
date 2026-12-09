@@ -1,12 +1,11 @@
 import { Fragment } from "react";
 import { PhoneDemo } from "../components/PhoneDemo";
 import { PixelField } from "../components/PixelField";
+import { RealTable } from "../components/RealTable";
 import { useT } from "../lib/i18n";
 import { Link } from "../lib/route";
-import realStatus from "../content/real-status.json";
 
 const STEPS = ["lock", "work", "settle"] as const;
-const REAL_ROWS = Object.entries(realStatus.rows);
 
 /** Splits the headline into words for the one entrance the page plays; screen readers get the sentence whole. */
 function Kinetic({ text }: { text: string }) {
@@ -48,7 +47,10 @@ export function Home() {
               </a>
             </div>
             <p className="how">{t("hero.how")}</p>
-            <p className="small">
+            <p className="small hero-links">
+              <Link href="/live" className="hero-data">
+                {t("hero.live")}
+              </Link>
               <Link href="/request" className="hero-data">
                 {t("hero.data")}
               </Link>
@@ -73,22 +75,10 @@ export function Home() {
       <section className="wrap section" aria-labelledby="real-title">
         <h2 id="real-title">{t("real.title")}</h2>
         <p className="prose">{t("real.lead")}</p>
-        <table className="real">
-          <thead>
-            <tr>
-              <th scope="col">{t("real.colPart")}</th>
-              <th scope="col">{t("real.colState")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {REAL_ROWS.map(([r, on]) => (
-              <tr key={r} data-row={r}>
-                <td>{t(`real.rows.${r}.part`)}</td>
-                <td className={on ? "state-on" : "state-off"}>{t(`real.rows.${r}.state`)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <RealTable />
+        <p className="real-more">
+          <Link href="/real">{t("live.real")}</Link>
+        </p>
       </section>
     </>
   );

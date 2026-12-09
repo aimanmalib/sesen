@@ -5,7 +5,8 @@
     "main": "Utama",
     "language": "Bahasa",
     "themeToLight": "Guna tema cerah",
-    "themeToDark": "Guna tema gelap"
+    "themeToDark": "Guna tema gelap",
+    "live": "Bayaran langsung"
   },
   "hero": {
     "title": "Dibayar setiap tugasan, sebaik ia diterima.",
@@ -14,7 +15,8 @@
     "secondary": "Lihat cara ia berfungsi",
     "how": "Sebelum anda mula satu tugasan, bayarannya dikunci untuk anda melalui Fiber Network. Bila semakan automatik lulus, kunci dibuka dan bayaran jadi milik anda. Jika gagal, tiada apa yang bergerak.",
     "network": "CKB testnet. Syiling testnet tiada nilai.",
-    "data": "Saya perlukan data: buka ruang kerja peminta"
+    "data": "Saya perlukan data: buka ruang kerja peminta",
+    "live": "Lihat bayaran secara langsung"
   },
   "phone": {
     "label": "Contoh tugasan dalam aplikasi pekerja",
@@ -68,7 +70,15 @@
       },
       "requester": {
         "part": "Kelompok peminta dan eksport",
-        "state": "Belum dibina"
+        "state": "Dibina: kredit demo, kelompok, papan, eksport; membayar invois ruang kerja dari nod lain belum diuji di testnet"
+      },
+      "live": {
+        "part": "Dinding bukti setiap bayaran",
+        "state": "Berfungsi: dibaca dari rekod nod platform"
+      },
+      "wallet": {
+        "part": "Dompet: baki, sejarah, pengeluaran, fail pemulihan",
+        "state": "Dibina; diuji atas nod tiruan, pengeluaran testnet pertama belum direkod"
       }
     }
   },
@@ -149,7 +159,12 @@
   },
   "footer": {
     "event": "Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon, Disember 2026.",
-    "network": "CKB testnet sahaja. Tiada wang sebenar bergerak."
+    "network": "CKB testnet sahaja. Tiada wang sebenar bergerak.",
+    "links": "Lagi tentang Sesen",
+    "live": "Bayaran langsung",
+    "how": "Cara ia berfungsi",
+    "real": "Benar dan simulasi",
+    "guide": "Panduan juri"
   },
   "task": {
     "title": "Tugasan berbayar",
@@ -394,6 +409,168 @@
         "failed": "Kelompok tidak dapat dicipta. Cuba lagi sebentar lagi."
       },
       "create": "Cipta kelompok"
+    }
+  },
+  "guide": {
+    "title": "Panduan juri",
+    "lead": "Empat langkah, kira-kira lima minit. Tiada dompet dan tiada pendaftaran; semuanya berjalan di testnet CKB.",
+    "here": "Anda di sini",
+    "hide": "Sembunyikan panduan",
+    "steps": {
+      "work": {
+        "title": "Cuba sebagai pekerja",
+        "body": "Pilih nama pendek dan jawab empat soalan ringkas. Di sebelahnya nod anda bermula dalam pelayar ini, baki permulaan tiba di rantaian dan saluran Fiber dibuka. Setiap langkah memaut transaksinya."
+      },
+      "task": {
+        "title": "Buat satu tugasan berbayar, kemudian satu yang gagal",
+        "body": "Kad menulis DIKUNCI UNTUK ANDA sebelum anda mula: bayaran sudah dipegang untuk anda. Hantar lima pertimbangan dan ia bertukar DIBAYAR, dengan masa dalam milisaat. Kemudian pilih «Tunjukkan semakan yang gagal»: kunci dibatalkan dan tiada apa bergerak."
+      },
+      "wallet": {
+        "title": "Buka dompet anda",
+        "body": "Di bawah tugasan: baki saluran yang dilaporkan nod anda, setiap bayaran dengan hashnya, Keluarkan ke alamat testnet, dan fail pemulihan."
+      },
+      "live": {
+        "title": "Cari bayaran anda di dinding bukti",
+        "body": "Bayaran anda disenaraikan dengan hash serta masa kunci dan masa selesai, di sebelah setiap bayaran lain dan transaksi yang membiayai setiap saluran."
+      }
+    },
+    "step": "Langkah {n} daripada {total}",
+    "short": "Empat langkah, kira-kira lima minit"
+  },
+  "live": {
+    "title": "Setiap bayaran, seperti yang berlaku",
+    "lead": "Bayaran setiap tugasan dikunci kepada pekerja melalui Fiber sebelum kerja bermula, kemudian diselesaikan atau dibatalkan. Halaman ini menyenaraikan apa yang dibuat nod platform, dari rekodnya sendiri. Mana-mana nod yang terlibat boleh memadankan hash bayaran.",
+    "fieldLabel": "Satu petak bagi setiap tugasan yang dikunci, terbaharu dahulu. Penuh: dibayar. Berpangkah: kunci dibatalkan dan tiada apa bergerak. Bergaris: sedang dikunci.",
+    "totals": {
+      "paid": "Tugasan dibayar",
+      "amount": "Dibayar kepada pekerja",
+      "notPaid": "Kunci dibatalkan",
+      "channels": "Saluran dibiayai di rantaian"
+    },
+    "automated": "{n} daripada tugasan dibayar datang dari semakan hidup berskrip dan ditanda «berskrip» di bawah.",
+    "updated": "Dikemas kini {time}",
+    "offline": "Pelayan tidak dapat dicapai; ini angka terakhir.",
+    "loading": "Memuatkan bayaran…",
+    "empty": "Belum ada bayaran. Buat satu tugasan dan bayaran anda yang pertama di sini.",
+    "emptyAction": "Cuba sebagai pekerja (tanpa dompet)",
+    "paymentsTitle": "Bayaran",
+    "col": {
+      "result": "Keputusan",
+      "amount": "Jumlah",
+      "kind": "Tugasan",
+      "hash": "Hash bayaran",
+      "locked": "Dikunci pada",
+      "settle": "Selesai dalam"
+    },
+    "result": {
+      "paid": "Dibayar",
+      "settling": "Sedang selesai",
+      "not_paid": "Tidak dibayar",
+      "locked": "Sedang dikunci"
+    },
+    "ms": "{ms} ms",
+    "scripted": "berskrip",
+    "channelsTitle": "Transaksi pembiayaan saluran",
+    "channelsLead": "Saluran setiap pekerja dibuka oleh transaksi testnet CKB ini. Setiap pautan membuka penjelajah testnet.",
+    "channelsNone": "Belum ada saluran yang dibiayai.",
+    "openedAt": "dibuka {time}",
+    "how": "Cara ia berfungsi dan apa yang boleh dipercayai",
+    "real": "Apa yang benar dan apa yang disimulasi"
+  },
+  "how": {
+    "title": "Cara Sesen membayar satu tugasan",
+    "lead": "Dua nod Fiber terlibat: nod platform dan nod yang berjalan dalam pelayar pekerja. Hold invoice memastikan bayaran kekal dikunci kepada pekerja sehingga semakan automatik membuat keputusan.",
+    "diagram": {
+      "label": "Urutan satu tugasan antara nod platform dan nod pelayar pekerja",
+      "platform": "Nod platform",
+      "worker": "Nod pelayar pekerja",
+      "invoice": "Hold invoice untuk bayaran (hash sahaja)",
+      "lock": "Membayarnya: dikunci kepada pekerja",
+      "work": "Lima pertimbangan",
+      "pass": "Semakan lulus: preimage",
+      "settle": "Diselesaikan: DIBAYAR",
+      "fail": "Semakan gagal: invois dibatal, tiada apa bergerak"
+    },
+    "trustTitle": "Apa yang boleh dipercayai",
+    "trust": {
+      "lock": "Pekerja tidak boleh mengambil bayaran tanpa preimage, dan platform tidak boleh membelanjakan wang yang dikunci kepada pekerja.",
+      "judge": "Platform memegang preimage, jadi platform yang memutuskan lulus atau gagal. Peraturannya automatik dan diterbitkan, dan setiap kegagalan memaparkan sebabnya. Ini bukan escrow tanpa amanah. Ia lebih baik daripada dibayar kemudian, kerana wang terbukti wujud dan dikunci sebelum kerja bermula.",
+      "custody": "Wang peminta dipegang platform sepanjang kelompok berjalan. Bayaran yang sudah diterima pekerja berada dalam salurannya sendiri.",
+      "limits": "Had yang diketahui: kunci yang tertinggal bila tab ditutup kekal sehingga pekerja kembali atau had masa bayaran tamat (sekurang-kurangnya 16 jam); selepas itu nod boleh menutup saluran sendiri. Setiap pekerja paling banyak satu tugasan dikunci. Kehilangan data pelayar tanpa fail pemulihan bermakna baki saluran tidak boleh dituntut."
+    },
+    "live": "Lihat bayaran",
+    "real": "Benar dan simulasi"
+  },
+  "realPage": {
+    "title": "Benar dan simulasi",
+    "lead": "Apa yang berjalan di testnet CKB, dan apa yang disimulasi atau belum dibina. Jadual kedua menjejak binaan yang di-deploy dan berubah setiap keluaran.",
+    "colReal": "Benar di testnet",
+    "colSim": "Disimulasi atau belum dibina",
+    "rows": {
+      "fiber": {
+        "real": "Nod Fiber platform, nod Fiber dalam pelayar setiap pekerja, saluran, hold invoice dikunci, diselesaikan dan dibatalkan, hash bayaran",
+        "sim": "Kredit demo peminta: geran testnet, bukan bayaran"
+      },
+      "chain": {
+        "real": "Baki permulaan dihantar di rantaian; pengeluaran dengan menutup saluran",
+        "sim": "Tiada tukaran ke ringgit atau rupiah; tiada on-ramp atau off-ramp"
+      },
+      "work": {
+        "real": "Semakan automatik, kelompok, eksport",
+        "sim": "Wang peminta dipegang platform, dan platform satu-satunya penimbang"
+      },
+      "people": {
+        "real": "Percubaan dengan pengguna luar: belum ada",
+        "sim": "Syiling testnet tiada nilai; penguji tidak dibayar wang sebenar"
+      }
+    }
+  },
+  "admin": {
+    "title": "Pentadbir",
+    "lead": "Keadaan platform di testnet CKB. Perubahan di sini berkuat kuasa serta-merta.",
+    "loading": "Memuatkan…",
+    "error": "Data pentadbir tidak dapat dimuatkan.",
+    "retry": "Cuba lagi",
+    "node": "Nod platform",
+    "nodeUp": "Boleh dicapai, versi {version}",
+    "nodeDown": "Tidak dapat dicapai",
+    "nodeCounts": "{peers} rakan, {channels} saluran",
+    "seedWallet": "Dompet benih",
+    "seedUnknown": "Baki tidak tersedia",
+    "channels": "Saluran pekerja",
+    "channelsValue": "{ready} sedia daripada {total}",
+    "seeds": "Benih, 24 jam lepas",
+    "seedsValue": "{n} daripada {limit}",
+    "pause": {
+      "title": "Jeda",
+      "on": "Dijeda: tiada benih baharu dan tiada tugasan baharu.",
+      "off": "Berjalan: benih dan tugasan dibuka.",
+      "byConfig": "Fail config menjeda platform; suis ini tidak boleh membukanya.",
+      "stop": "Jeda benih dan tugasan",
+      "resume": "Sambung semula"
+    },
+    "invites": {
+      "title": "Kod jemputan",
+      "uses": "Kegunaan",
+      "label": "Untuk siapa",
+      "create": "Cipta kod",
+      "created": "Kod baharu: {code}",
+      "none": "Belum ada kod.",
+      "left": "{n} lagi"
+    },
+    "workers": {
+      "title": "Pekerja",
+      "none": "Belum ada pekerja.",
+      "name": "Nama",
+      "joined": "Sertai",
+      "invite": "Jemputan",
+      "skills": "Latihan lulus",
+      "paid": "Dibayar",
+      "notPaid": "Tidak dibayar"
+    },
+    "config": {
+      "title": "Config yang berkuat kuasa",
+      "lead": "Dibaca dari config/sesen.json semasa mula. Sunting fail itu dan mulakan semula aplikasi untuk mengubahnya."
     }
   }
 }

@@ -138,7 +138,9 @@ test("the start form shows its labels and inputs inside the form column, on top 
     expect(box.x + box.width).toBeLessThanOrEqual(formBox!.x + formBox!.width + 1);
     expect(box.width).toBeLessThan(Math.min(700, viewport.width));
     expect(box.height).toBeLessThan(120);
-    // Nothing covers the input: the element at its centre is the input itself.
+    // Nothing covers the input: the element at its centre is the input itself (checked on screen; the judge guide
+    // row above the page can put the second field just below a phone's fold).
+    await input.scrollIntoViewIfNeeded();
     const onTop = await input.evaluate((el) => {
       const r = el.getBoundingClientRect();
       return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el;

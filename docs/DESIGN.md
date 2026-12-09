@@ -74,6 +74,32 @@ definition list (judgments, pass rate, agreement, spent, locked now), then outli
 quiet text button. The new-batch form's one accent button is "Create batch"; the cost preview is the form's one
 figure in display type, on the soft accent.
 
+## Judge guide (every page but /admin)
+
+A band in the page flow under the header, on the soft accent, never an overlay. It opens by itself on the first
+visit: the title as a toggle, one line of lead, then the four steps of the judge path as a real ordered list, each
+a link with an outlined cell (filled accent for the step whose page is open, with a "You are here" pill). On a
+laptop the steps sit in four columns with their text; on a phone only titles, plus the text of the current step.
+Picking a step folds the band to one row ("Step n of 4"); the cross button hides it for good; the footer opens it
+again.
+
+## Proof wall (`/live`), How it works (`/how`), Real and simulated (`/real`)
+
+Read pages. The headline in display type, a lead, then the content. `/live`: four totals as a definition list
+(rule above each, accent rule on the first, figures in mono), then the field: one sen cell per locked task, newest
+first (filled accent = paid, crossed = lock cancelled, breathing outline = locked now); a cell that arrives while
+the page is open plays one scale-and-opacity entrance. Payments are a table on a laptop and labelled rows on a
+phone; scripted live-check runs carry a small outlined "scripted" tag. Funding transactions are mono links to the
+testnet explorer. `/how`: a sequence between two lifelines drawn in HTML and CSS (labels reflow, readable at
+320 px); the pass path is accent, the failure path dashed and quiet. `/real`: the declared real/simulated split,
+then the build status table the start page also shows.
+
+## Admin (`/admin`)
+
+An operate screen behind basic auth. Four facts (node, seed wallet, channels, seeds in 24 h), then blocks
+separated by rules: pause (the one accent button while running), invite codes (inline form, list), workers
+(scrollable table), config in force (mono, scrollable).
+
 ## Tokens
 
 All colour, font and size values live in `apps/web/src/styles/tokens.css`; no other file may hold a colour

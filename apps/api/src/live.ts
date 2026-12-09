@@ -1,5 +1,8 @@
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
+import type { LivePayment, LiveResult, LiveView } from "./live-view.js";
+
+export type { LivePayment, LiveResult, LiveView };
 
 /**
  * The public proof wall /live (PRD 3.1 step 5): every task whose pay was locked to a worker over Fiber, what happened
@@ -7,35 +10,6 @@ import type { Db } from "./db.js";
  * payment hashes, times, funding transaction hashes. No preimage, no pseudonym, no node key. Runs by the scripted
  * live check (workers named `smoke-…`, ADR 0008) are real payments too, and are marked `automated`.
  */
-export type LiveResult = "paid" | "settling" | "not_paid" | "locked";
-
-export interface LivePayment {
-  paymentHash: string;
-  kind: string;
-  /** Shannons paid to the worker (the platform fee is not part of the payment). */
-  amount: number;
-  result: LiveResult;
-  lockedAt: number;
-  decidedAt: number | null;
-  paidAt: number | null;
-  /** Settle time: from the platform's decision to the node confirming the payment (ms). */
-  settleMs: number | null;
-  automated: boolean;
-}
-
-export interface LiveChannel {
-  fundingTxHash: string;
-  openedAt: number;
-  automated: boolean;
-}
-
-export interface LiveView {
-  totals: { paid: number; paidAmount: number; notPaid: number; channels: number; automatedPaid: number };
-  payments: LivePayment[];
-  channels: LiveChannel[];
-  refreshMs: number;
-}
-
 interface TaskRow {
   payment_hash: string;
   kind: string;

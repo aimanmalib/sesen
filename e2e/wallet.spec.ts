@@ -1,14 +1,10 @@
 import { readFileSync } from "node:fs";
-import { expect, test, type Page, type Route } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { expectFloor, watch } from "./helpers";
+import { PAIRS, PUBKEY, stubWorker } from "./stub-worker";
 
 // Task kinds T1/T3 with their practice quiz, and the worker's wallet (balance, history, withdraw, recovery file), on
 // the stand-in Fiber node (SESEN_FAKE_NODE=1) with stubbed API endpoints. Values are frozen fixtures, not owner data.
-const HASH = "0x" + "ab".repeat(32);
-const PREIMAGE = "0x" + "cd".repeat(32);
-const PUBKEY = "03" + "5e".repeat(32);
-const PAIRS = [1, 2, 3, 4, 5].map((n) => ({ en: `English sentence ${n}`, a: `Ayat pertama ${n}`, b: `Ayat kedua ${n}` }));
-const INTENTS = ["harga", "aduan", "tempahan", "sokongan", "lain"];
 // A full-format testnet address (secp256k1 lock, 20-byte args); its script is what the withdraw must ask for.
 const ADDRESS = "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0g5j7t4n3m9quvmg0ppv9eehljtsrlwts2q2fsu";
 const SCRIPT = { code_hash: "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8", hash_type: "type", args: "0xe8a4bcbace3b2838cda1e10b0b9cdff25c07f72e" };
@@ -17,70 +13,6 @@ const evidence = async (page: Page, name: string) => {
   const dir = process.env.SESEN_EVIDENCE_DIR;
   if (dir) await page.screenshot({ path: `${dir}/wallet-${test.info().project.name}-${name}.png`, fullPage: false });
 };
-
-interface Seen {
-  practice?: unknown[];
-  requestedKind?: string;
-  submitted?: { itemId: number; value: unknown }[];
-}
-
-async function stubWorker(page: Page, opts: { practised: string[] }) {
-  const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
-  const seen: Seen = {};
-  const skills = new Set(opts.practised);
-  const paid: Record<string, unknown>[] = [];
-  let task: Record<string, unknown> | null = null;
-  const items = (kind: string) =>
-    kind === "T1" ? PAIRS.map((p, i) => ({ id: 200 + i, content: p })) : [1, 2, 3, 4, 5].map((n) => ({ id: 300 + n, content: { teks: `Mesej pelanggan ${n}`, niat: INTENTS } }));
-  await page.route("**/api/config", async (route) => {
-    const c = await (await route.fetch()).json();
-    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
-  });
-  await page.route("**/api/workers/me", (route) =>
-    json(route, 200, { pseudonym: "x", nodePubkey: PUBKEY, quizPassed: true, skills: [...skills], seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }),
-  );
-  await page.route("**/api/workers/me/seed", (route) => json(route, 200, { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }));
-  await page.route("**/api/workers/me/channel", (route) => json(route, 200, { ready: true, state: "ChannelReady", channelId: "0xc4", fundingTxHash: "0x" + "fd".repeat(32) }));
-  await page.route("**/api/workers/me/payments", (route) => json(route, 200, { payments: paid, count: paid.length, totalShannons: paid.length * 2e8 }));
-  await page.route("**/api/practice/*", (route) => {
-    const kind = new URL(route.request().url()).pathname.split("/").pop() as string;
-    if (route.request().method() === "GET") return json(route, 200, { kind, items: items(kind).slice(0, 4) });
-    seen.practice = (route.request().postDataJSON() as { answers: unknown[] }).answers;
-    const right = seen.practice.map((a) => a === "a");
-    const score = right.filter(Boolean).length;
-    if (score >= 3) skills.add(kind);
-    return json(route, 200, { kind, score, total: 4, passed: score >= 3, right });
-  });
-  await page.route("**/api/tasks**", async (route) => {
-    const url = new URL(route.request().url()).pathname;
-    const method = route.request().method();
-    if (url === "/api/tasks/current") return json(route, 200, { task: null });
-    if (url === "/api/tasks" && method === "POST") {
-      const kind = (route.request().postDataJSON() as { kind?: string } | null)?.kind ?? "T2";
-      seen.requestedKind = kind;
-      if (!skills.has(kind)) return json(route, 403, { error: "practice_required", kind });
-      task = { id: 9, template: "t", kind, status: "requested", held: false, paymentHash: HASH, amount: 2e8, expiresAt: Date.now() + 3e5, lockedAt: null, decidedAt: null, paidAt: null, refundedAt: null, reason: null, items: items(kind) };
-      return json(route, 201, task);
-    }
-    if (url.endsWith("/invoice")) return json(route, 200, (task = { ...task, status: "locked", held: true, lockedAt: Date.now() }));
-    if (url.endsWith("/submit")) {
-      seen.submitted = (route.request().postDataJSON() as { answers: { itemId: number; value: unknown }[] }).answers;
-      return json(route, 200, (task = { ...task, status: "passed", decidedAt: Date.now(), preimage: PREIMAGE }));
-    }
-    if (url.endsWith("/confirm")) {
-      const t = task as { decidedAt: number; kind: string };
-      task = { ...t, held: false, paidAt: t.decidedAt + 640 };
-      paid.unshift({ taskId: 9, kind: t.kind, amount: 2e8, paymentHash: HASH, lockedAt: 1, decidedAt: t.decidedAt, paidAt: t.decidedAt + 640 });
-      return json(route, 200, task);
-    }
-    return json(route, 200, task);
-  });
-  await page.goto("/work");
-  await page.evaluate(() => localStorage.setItem("sesen.session", "t-test"));
-  await page.reload();
-  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
-  return seen;
-}
 
 test("first T1 task: practice comes first, then a paid task with A/B choices, and the wallet shows the payment", async ({ page }) => {
   const seen = await stubWorker(page, { practised: ["T2"] });

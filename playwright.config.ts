@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { E2E_ADMIN } from "./e2e/admin-login";
 
 const PORT = Number(process.env.E2E_PORT ?? 47821);
 
@@ -21,6 +22,6 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { PORT: String(PORT), HOST: "127.0.0.1", SESEN_DB: ":memory:", SESEN_LOG: "0", SESEN_FAKE_NODE: "1" },
+    env: { PORT: String(PORT), HOST: "127.0.0.1", SESEN_DB: ":memory:", SESEN_LOG: "0", SESEN_FAKE_NODE: "1", SESEN_ADMIN_USER: E2E_ADMIN.user, SESEN_ADMIN_PASSWORD: E2E_ADMIN.password },
   },
 });

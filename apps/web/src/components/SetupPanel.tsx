@@ -1,10 +1,7 @@
+import { shortHash } from "../lib/hash";
 import { useT } from "../lib/i18n";
 import { formatCkb, type PublicConfig } from "../lib/config";
 import { errorKey, STEP_IDS, type Progress, type StepId } from "../lib/onboard";
-
-function shortHash(h: string): string {
-  return `${h.slice(0, 10)}…${h.slice(-6)}`;
-}
 
 /**
  * "Your wallet, on this device": the four real onboarding steps as a column of sen cells (the hero's motif).

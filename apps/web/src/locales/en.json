@@ -5,7 +5,8 @@
     "main": "Main",
     "language": "Language",
     "themeToLight": "Use light theme",
-    "themeToDark": "Use dark theme"
+    "themeToDark": "Use dark theme",
+    "live": "Live payments"
   },
   "hero": {
     "title": "Get paid for every task, the second it’s accepted.",
@@ -14,7 +15,8 @@
     "secondary": "See how it works",
     "how": "Before you start a task, its pay is locked to you over Fiber Network. When the automatic check passes, the lock opens and the pay is yours. If it fails, nothing moves.",
     "network": "CKB testnet. Testnet coins have no value.",
-    "data": "I need data: open a requester workspace"
+    "data": "I need data: open a requester workspace",
+    "live": "See payments live"
   },
   "phone": {
     "label": "Example task in the worker app",
@@ -68,7 +70,15 @@
       },
       "requester": {
         "part": "Requester batches and export",
-        "state": "Not built yet"
+        "state": "Built: demo credit, batches, board, export; paying a workspace invoice from another node not yet tested on testnet"
+      },
+      "live": {
+        "part": "Proof wall of every payment",
+        "state": "Working: read from the platform node’s records"
+      },
+      "wallet": {
+        "part": "Wallet: balance, history, withdraw, recovery file",
+        "state": "Built; tested on a stand-in node, first testnet withdrawal not yet recorded"
       }
     }
   },
@@ -149,7 +159,12 @@
   },
   "footer": {
     "event": "Built for Show Me the Use Case: Fiber Network Product Hackathon, December 2026.",
-    "network": "CKB testnet only. No real money moves."
+    "network": "CKB testnet only. No real money moves.",
+    "links": "More about Sesen",
+    "live": "Live payments",
+    "how": "How it works",
+    "real": "Real and simulated",
+    "guide": "Judge guide"
   },
   "task": {
     "title": "Paid task",
@@ -394,6 +409,168 @@
         "failed": "The batch could not be created. Try again in a moment."
       },
       "create": "Create batch"
+    }
+  },
+  "guide": {
+    "title": "Judge guide",
+    "lead": "Four steps, about five minutes. No wallet and no sign-up; everything runs on CKB testnet.",
+    "here": "You are here",
+    "hide": "Hide guide",
+    "steps": {
+      "work": {
+        "title": "Try as a worker",
+        "body": "Pick a short name and answer four quick questions. Beside them your node starts in this browser, a starting balance arrives on chain and a Fiber channel opens. Each step links its transaction."
+      },
+      "task": {
+        "title": "Do one paid task, then a failed one",
+        "body": "The card says LOCKED FOR YOU before you begin: the pay is already held for you. Send five judgments and it turns PAID, with the time in milliseconds. Then choose “Show me a failed check”: the lock is cancelled and nothing moves."
+      },
+      "wallet": {
+        "title": "Open your wallet",
+        "body": "Under the task: the channel balance your node reports, each payment with its hash, Withdraw to a testnet address, and a recovery file."
+      },
+      "live": {
+        "title": "Find your payment on the proof wall",
+        "body": "Your payment is listed with its hash and its lock and settle times, beside every other payment and the transactions that funded each channel."
+      }
+    },
+    "step": "Step {n} of {total}",
+    "short": "Four steps, about five minutes"
+  },
+  "live": {
+    "title": "Every payment, as it happened",
+    "lead": "Each task’s pay is locked to the worker over Fiber before the work starts, then settled or cancelled. This page lists what the platform node did, from its own records. Any node that took part can match the payment hashes.",
+    "fieldLabel": "One cell per locked task, newest first. Filled: paid. Crossed: the lock was cancelled and nothing moved. Outlined: locked now.",
+    "totals": {
+      "paid": "Tasks paid",
+      "amount": "Paid to workers",
+      "notPaid": "Locks cancelled",
+      "channels": "Channels funded on chain"
+    },
+    "automated": "{n} of the paid tasks came from the scripted live check and are marked “scripted” below.",
+    "updated": "Updated {time}",
+    "offline": "The server cannot be reached; these are the last figures.",
+    "loading": "Loading payments…",
+    "empty": "No payments yet. Do a task and yours is the first one here.",
+    "emptyAction": "Try as a worker (no wallet needed)",
+    "paymentsTitle": "Payments",
+    "col": {
+      "result": "Result",
+      "amount": "Amount",
+      "kind": "Task",
+      "hash": "Payment hash",
+      "locked": "Locked at",
+      "settle": "Settled in"
+    },
+    "result": {
+      "paid": "Paid",
+      "settling": "Settling",
+      "not_paid": "Not paid",
+      "locked": "Locked now"
+    },
+    "ms": "{ms} ms",
+    "scripted": "scripted",
+    "channelsTitle": "Channel funding transactions",
+    "channelsLead": "Each worker’s channel was opened by this CKB testnet transaction. Each link opens the testnet explorer.",
+    "channelsNone": "No channel has been funded yet.",
+    "openedAt": "opened {time}",
+    "how": "How it works and what you can trust",
+    "real": "What is real and what is simulated"
+  },
+  "how": {
+    "title": "How Sesen pays for one task",
+    "lead": "Two Fiber nodes take part: the platform’s node and a node running in the worker’s browser. A hold invoice keeps the pay locked to the worker until the automatic check decides.",
+    "diagram": {
+      "label": "Sequence of one task between the platform node and the worker’s browser node",
+      "platform": "Platform node",
+      "worker": "Worker’s browser node",
+      "invoice": "Hold invoice for the pay (hash only)",
+      "lock": "Pays it: locked to the worker",
+      "work": "Five judgments",
+      "pass": "Check passes: preimage",
+      "settle": "Settles: PAID",
+      "fail": "Check fails: invoice cancelled, nothing moved"
+    },
+    "trustTitle": "What you can trust",
+    "trust": {
+      "lock": "A worker cannot take the pay without the preimage, and the platform cannot spend money that is locked to a worker.",
+      "judge": "The platform holds the preimage, so the platform decides pass or fail. The rules are automatic and published, and every failure shows its reason. This is not trustless escrow. It is better than paying later, because the money is shown to exist and is locked before the work starts.",
+      "custody": "A requester’s money is held by the platform while a batch runs. Pay a worker has received sits in the worker’s own channel.",
+      "limits": "Known limits: a lock left behind when a tab closes stays until the worker comes back or the payment’s time limit ends (at least 16 hours); after that the node can close the channel on its own. Each worker has at most one task locked. Losing browser data without the recovery file means the channel balance cannot be claimed."
+    },
+    "live": "See the payments",
+    "real": "Real and simulated"
+  },
+  "realPage": {
+    "title": "Real and simulated",
+    "lead": "What runs on CKB testnet, and what is simulated or not built. The second table tracks the deployed build and changes with each release.",
+    "colReal": "Real on testnet",
+    "colSim": "Simulated or not built",
+    "rows": {
+      "fiber": {
+        "real": "The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes",
+        "sim": "Requester demo credit: a testnet grant, not a payment"
+      },
+      "chain": {
+        "real": "Starting balance sent on chain; withdrawal by closing the channel",
+        "sim": "No conversion to ringgit or rupiah; no on-ramp or off-ramp"
+      },
+      "work": {
+        "real": "Automatic checks, batches, export",
+        "sim": "Requester money is held by the platform, and the platform is the only judge"
+      },
+      "people": {
+        "real": "Trials with outside users: none yet",
+        "sim": "Testnet coins have no value; testers are not paid real money"
+      }
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "lead": "Platform state on CKB testnet. Changes here apply at once.",
+    "loading": "Loading…",
+    "error": "The admin data could not be loaded.",
+    "retry": "Try again",
+    "node": "Platform node",
+    "nodeUp": "Reachable, version {version}",
+    "nodeDown": "Not reachable",
+    "nodeCounts": "{peers} peers, {channels} channels",
+    "seedWallet": "Seed wallet",
+    "seedUnknown": "Balance not available",
+    "channels": "Worker channels",
+    "channelsValue": "{ready} ready of {total}",
+    "seeds": "Seeds, last 24 hours",
+    "seedsValue": "{n} of {limit}",
+    "pause": {
+      "title": "Pause",
+      "on": "Paused: no new seeds and no new tasks.",
+      "off": "Running: seeds and tasks are open.",
+      "byConfig": "The config file pauses the platform; this switch cannot lift that.",
+      "stop": "Pause seeds and tasks",
+      "resume": "Resume"
+    },
+    "invites": {
+      "title": "Invite codes",
+      "uses": "Uses",
+      "label": "Who it is for",
+      "create": "Create code",
+      "created": "New code: {code}",
+      "none": "No codes yet.",
+      "left": "{n} left"
+    },
+    "workers": {
+      "title": "Workers",
+      "none": "No workers yet.",
+      "name": "Name",
+      "joined": "Joined",
+      "invite": "Invite",
+      "skills": "Practice passed",
+      "paid": "Paid",
+      "notPaid": "Not paid"
+    },
+    "config": {
+      "title": "Config in force",
+      "lead": "Read from config/sesen.json at start. Edit the file and restart the app to change it."
     }
   }
 }

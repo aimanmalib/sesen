@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { en, expectFloor, ms, watch } from "./helpers";
 
 const NARROW = { width: 320, height: 640 };
-const PAGES = ["/", "/work", "/request", "/no-such-page"];
+const PAGES = ["/", "/work", "/request", "/live", "/how", "/real", "/no-such-page"];
 
 for (const path of PAGES) {
   test(`floor ${path}: no overflow, 44 px targets, clean console, in both languages and at 320 px`, async ({ page }) => {

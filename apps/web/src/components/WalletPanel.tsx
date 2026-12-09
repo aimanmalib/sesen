@@ -1,3 +1,4 @@
+import { shortHash } from "../lib/hash";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { parseCkbAddress } from "../lib/ckb-address";
 import { formatCkb, type PublicConfig } from "../lib/config";
@@ -7,7 +8,6 @@ import { backedUp, downloadRecovery, loadPayments, type PaymentList } from "../l
 import { loadWorkerNode } from "../node/load";
 import type { ChannelBalance } from "../node/types";
 
-const short = (h: string) => `${h.slice(0, 10)}…${h.slice(-6)}`;
 const CLOSING = new Set(["ShuttingDown", "Closed"]);
 
 /**
@@ -159,7 +159,7 @@ export function WalletPanel({ config, refresh }: { config: PublicConfig; refresh
                 {new Date(p.paidAt).toLocaleString(lang === "ms" ? "ms-MY" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}
               </time>
               <span className="mono small wallet-hash" title={p.paymentHash}>
-                {short(p.paymentHash)}
+                {shortHash(p.paymentHash)}
               </span>
             </li>
           ))}

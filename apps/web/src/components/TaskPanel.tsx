@@ -1,3 +1,4 @@
+import { shortHash } from "../lib/hash";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatCkb, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
@@ -11,7 +12,6 @@ type Phase = "idle" | "practice" | "locking" | "answering" | "checking" | "paid"
 
 /** Reasons the platform gives for an unpaid task (check rules, leaving, timeout). */
 const REASONS = ["incomplete", "too_fast", "gold_wrong", "left", "timeout", "cancelled"];
-const short = (h: string) => `${h.slice(0, 10)}…${h.slice(-8)}`;
 
 function taskConfig(c: PublicConfig): TaskConfig {
   return { pollMs: c.tugasan.semak_ms, patienceMs: c.tugasan.sabar_s * 1000, expirySeconds: c.had_masa_tugasan_s };
@@ -163,7 +163,7 @@ export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettl
         {task && phase !== "idle" && phase !== "locking" && phase !== "practice" && (
           <p className="job-hash mono small" title={task.paymentHash}>
             <span className="quiet">{t("task.hash")} </span>
-            {short(task.paymentHash)}
+            {shortHash(task.paymentHash, 8)}
           </p>
         )}
       </div>

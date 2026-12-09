@@ -1,0 +1,32 @@
+/**
+ * Shape of the proof wall answer (/api/live). Types only and no imports, so the web app can import it too
+ * (apps/web/src/lib/live.ts) and the two sides cannot drift apart.
+ */
+export type LiveResult = "paid" | "settling" | "not_paid" | "locked";
+
+export interface LivePayment {
+  paymentHash: string;
+  kind: string;
+  /** Shannons paid to the worker (the platform fee is not part of the payment). */
+  amount: number;
+  result: LiveResult;
+  lockedAt: number;
+  decidedAt: number | null;
+  paidAt: number | null;
+  /** Settle time: from the platform's decision to the node confirming the payment (ms). */
+  settleMs: number | null;
+  automated: boolean;
+}
+
+export interface LiveChannel {
+  fundingTxHash: string;
+  openedAt: number;
+  automated: boolean;
+}
+
+export interface LiveView {
+  totals: { paid: number; paidAmount: number; notPaid: number; channels: number; automatedPaid: number };
+  payments: LivePayment[];
+  channels: LiveChannel[];
+  refreshMs: number;
+}
