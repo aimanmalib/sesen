@@ -249,3 +249,19 @@ setup finished; limit 1 px. On `03e08e2`: 0 px.
 Live `sesen@03e08e232bbf`, WebKit iPhone 13, API stubbed in the browser so no worker or seed is created: quiz top at
 y = 818 px, setup panel at y = 1461 px, no horizontal overflow. Desktop 1440 (local build): quiz and setup side by
 side in two columns (x = 654 and x = 100, same top).
+
+## Judge guide on phones (2026-12-09)
+
+Local build with the stand-in Fiber node (`SESEN_FAKE_NODE=1`), first visit to `/`, guide open, Playwright 1.65.2,
+n = 1 per row. Decision: ADR 0013. Bottom edge of the hero's phone frame, in page pixels from the top:
+
+| Code | Browser, viewport | Language | Guide height | Frame bottom | Limit |
+|---|---|---|---|---|---|
+| `9095bac` (full list) | WebKit iPhone 13, 390 × 844 | EN | 306 px | 1108 px | 844 px |
+| this change | WebKit iPhone 13, 390 × 844 | EN | 53 px | 830 px | 844 px |
+| this change | WebKit iPhone 13, 390 × 844 | BM | 53 px | 807 px | 844 px |
+
+At 320 × 844 in both languages and both themes the row fits with no horizontal overflow (`scrollWidth` −
+`clientWidth` = 0). The headline wraps to more lines at 320 px, so the frame ends lower there (952 px EN, 970 px BM);
+the fold limit applies to the iPhone 13 width. `e2e/live.spec.ts`: 14 of 14 passed (Chromium 1440 and WebKit
+iPhone 13), including the new fold test, which failed on `9095bac` (1107.8 px).
