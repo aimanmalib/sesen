@@ -21,6 +21,18 @@ during the event: the first commit is `7911ac1` (2026-12-07, an empty repository
 > [test results](docs/TEST-RESULTS.md). The page [Real and simulated](https://sesen.sasateguh.com/real) lists what
 > is real in the deployed build and is updated with every release.
 
+## Real and simulated
+
+| Real on testnet | Simulated or not built |
+|---|---|
+| The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
+| Starting balance sent on chain; withdrawal by closing the channel | No conversion to ringgit or rupiah; no on-ramp or off-ramp |
+| Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
+| Trials with outside users: none yet | Testnet coins have no value; testers are not paid real money |
+
+Details and the state of each part: [docs/REAL-VS-SIMULATED.md](docs/REAL-VS-SIMULATED.md). How it works:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Run it yourself
 
 Requires Node 22.
