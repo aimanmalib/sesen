@@ -49,6 +49,17 @@ describe("http surface", () => {
     await app.close();
   });
 
+  it("answers HEAD on client routes like GET, so link checkers see the page", async () => {
+    const app = await make();
+    const head = await app.inject({ method: "HEAD", url: "/real" });
+    expect(head.statusCode).toBe(200);
+    expect(head.headers["content-type"]).toMatch(/text\/html/);
+    expect(head.headers["cross-origin-embedder-policy"]).toBe("require-corp");
+    expect((await app.inject({ method: "HEAD", url: "/api/nope" })).statusCode).toBe(404);
+    expect((await app.inject({ method: "POST", url: "/real" })).statusCode).toBe(404);
+    await app.close();
+  });
+
   it("caches hashed assets forever and the shell never", async () => {
     const app = await make();
     expect((await app.inject({ url: "/assets/app-abc123.js" })).headers["cache-control"]).toMatch(/immutable/);

@@ -94,7 +94,7 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   }
 
   app.setNotFoundHandler(async (req, reply) => {
-    const wantsPage = req.method === "GET" && !req.url.startsWith("/api/") && !/\.[a-z0-9]+$/i.test(req.url.split("?")[0] ?? "");
+    const wantsPage = (req.method === "GET" || req.method === "HEAD") && !req.url.startsWith("/api/") && !/\.[a-z0-9]+$/i.test(req.url.split("?")[0] ?? "");
     if (hasWeb && wantsPage) {
       // Single-page app: client routes render from index.html; unknown routes show the app's own not-found screen.
       return reply.header("cache-control", "no-cache").type("text/html").sendFile("index.html");
