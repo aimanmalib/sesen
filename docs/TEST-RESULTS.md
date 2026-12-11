@@ -359,3 +359,61 @@ the balance after spending; a `send_payment` error settles from `get_payment`, a
 node routes): `e2e/request.spec.ts` "takes unused Fiber money back", Chromium 1440 + WebKit iPhone 13, 2 passed, 320 px
 without overflow.
 
+
+## Live measurements H1–H3 (2026-12-11)
+
+Live `sesen@9f6ad9a56054` (commit `9f6ad9a`) on `https://sesen.sasateguh.com`, CKB testnet, fnn v0.10.1, level L1
+with direct channel funding (ADR 0015). Times UTC. All runs are scripted (`scripts/asap-hidup.mjs`); their workers are
+named `smoke-…` and are counted as `automated`, never as people. No pilot participant took part (see
+`docs/research/PILOT.md`).
+
+**H1 — start click to first `Paid`, fresh browser, no wallet** (target: median ≤ 150 s, aim ≤ 120 s; PRD asks n = 10).
+`SESEN_INVITE=<code> node scripts/asap-hidup.mjs --browser chromium|webkit`, each from an empty browser profile, run
+from the hosting server between 18:39 and 18:52. «Click → paid» = the `task_paid` step minus the `started` step (the
+script's own clock starts before the page loads); it includes setup, the 4-question quiz, the 4 unpaid practice items
+and the 15 s minimum task time from config.
+
+| Run | Browser | Ready (s) | Click → paid (s) | Settle (ms, worker side) | Seed + channel funding tx |
+|---|---|---|---|---|---|
+| 1 | Chromium 1440 | 124.0 | 146.7 | 801 | `0x2ee2e86d08…` |
+| 2 | WebKit iPhone 13 | 129.5 | 146.8 | 2991 | `0x7d17da466c…` |
+| 3 | Chromium 1440 | 89.4 | 102.2 | 502 | `0xe0d82bf5dd…` |
+| 4 | WebKit iPhone 13 | 78.2 | 100.1 | 1324 | `0xc7f5dac841…` |
+
+n = 4, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 124.5 s, max 146.8 s:
+under the 150 s target, above the 120 s aim. **n = 4 is not the n = 10 the PRD asks for**: the server allows
+`benih_had_setiap_ip_sehari` = 4 seeds per IP address per day (config), and all four were used from the one server
+address. The remaining six runs are scheduled after that limit resets; until then H1 stands at n = 4.
+
+**H2 — release latency, server «pass» to invoice `Paid`** (target: median ≤ 2 s, p95 ≤ 5 s, n ≥ 100). One worker from
+run 1 kept its browser profile and did five more rounds with `--profile <kept> --paid 21 --failed 2` (Chromium,
+18:52–19:39): 105 paid tasks and 10 failed checks, all rounds PASS. `bash scripts/pilot-metrics.sh`
+on the production database at 19:39 (every task since the first live run, automated cohort):
+
+| H2 n | Median | p95 | Max |
+|---|---|---|---|
+| 116 | 1003 ms | 2719 ms | 3898 ms |
+
+Both targets met. The worker-side figure the page shows for that worker (106 paid tasks including its H1 run) has median
+1007 ms, p95 2587 ms, max 3898 ms.
+
+**H3 — payment reliability** (target: ≥ 95 % of passed tasks paid on the first attempt, n ≥ 100; 100 % of failed
+tasks with the lock cancelled and the requester balance unchanged). New `bash scripts/payment-reconcile.sh` compares,
+for every decided task, the tasks row, the task's lock account in the ledger (must be back to zero) and the platform
+node's own `get_payment` result. The server sends each payment once (no retry path), so «paid» = paid on the first
+attempt. At 19:39:
+
+| Scope | Passed | Paid, node `Success` | Not passed | Lock returned, node `Failed` or never sent | Mismatches |
+|---|---|---|---|---|---|
+| All tasks to date | 116 | 116 (100.0 %) | 22 | 22 (100.0 %) | none |
+| Requested since 18:39 | 109 | 109 (100.0 %) | 14 | 14 (100.0 %) | none |
+
+The 22 not-passed tasks are 21 failed checks and 1 abandoned task whose invoice was never sent; `pilot-metrics.sh`
+counts the 21 failed ones under «Not passed».
+
+**Where the tasks came from.** A worker draws from the first running batch it has not finished: 25 of the 109 paid tasks
+since 18:39 (the four H1 runs and the kept worker's first rounds) used items of the team T2 batch, the other 84 used a separate requester workspace «Automated measurement C1
+(not a dataset)» (demo credit, 400 numbered filler lines, redundancy 1), ended after the run. Automated answers leave
+ordinary sentences blank and are excluded from the requester board and export; they still fill item slots, so the
+team T2 batch now has 128 of its 300 item slots used, all by automated workers. The «Mean agreement 100 %» in the
+automated row is between blank automated answers and means nothing about data quality.
