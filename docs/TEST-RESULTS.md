@@ -436,4 +436,4 @@ gate: outside sites change.
 
 The same check over the docs that link to the live site found that `HEAD` on client routes (`/real`, `/live`, `/how`)
 answered 404 while `GET` answered 200; the app now treats `HEAD` like `GET` there (test «answers HEAD on client routes
-like GET», `apps/api/test/app.test.ts`). Live after the next deploy.
+like GET», `apps/api/test/app.test.ts`). Deployed as `sesen@e229ecbff617`: `HEAD` on `/real`, `/live`, `/how` = 200.
