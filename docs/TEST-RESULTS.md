@@ -348,8 +348,16 @@ when it cannot broadcast; pause shown, never asked when off). Playwright `e2e/on
 ## Requester withdrawal, stretch S3 (2026-12-09)
 
 What: a requester takes unused Fiber-funded money back by pasting an invoice from their own Fiber node (ADR 0016).
-Not yet run against testnet: the live check (`node scripts/requester-funding.mjs --ckb 50 --withdraw-ckb 25`) waits
-for the deploy.
+
+**Live** after deploy `sesen@7b95db8eb21e` (2026-12-11 19:52 UTC, CKB testnet, Chromium, n = 1):
+`node scripts/requester-funding.mjs --ckb 50 --withdraw-ckb 25`, PASS. A fresh in-browser node, seeded by
+[`0x412c2b52…6fc18c2d`](https://testnet.explorer.nervos.org/transaction/0x412c2b522371bcfad9d521f1075b4aa65c98db199e18ed91e26a8b626fc18c2d)
+with its own channel to the platform node
+([`0x7af6b57e…5d5694d44`](https://testnet.explorer.nervos.org/transaction/0x7af6b57e7376fe6a2b0c797cc242244adf084782ea3adfd31f70dda5d5694d44),
+ready at 108.0 s), paid the 50 CKB funding invoice (`0x57fe90db…3f840b02`, Success at 109.3 s); the workspace read
+50 CKB once, also after a reload. It then invoiced the workspace for 25 CKB (`0x6749780d…84bb2075`); the platform
+node paid it (received and settled 0.65 s after the request), the withdrawal read "paid" at 112.1 s and the balance
+25 CKB. One run is a working check, not a timing claim.
 
 **Tests.** API (Vitest, stand-in node): `apps/api/test/withdrawals.test.ts` 6 tests (lock then pay out on `Success`
 with a balanced ledger and the same invoice refused twice; money back on `Failed`; refused when larger than the Fiber
