@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Live smoke on the real domain and CKB testnet (PRD 6.4). Not part of the test gate: testnet is slow and changes.
 //   SESEN_INVITE=<code> node scripts/asap-hidup.mjs [--url https://sesen.sasateguh.com] [--browser chromium|webkit]
+//                                                   [--paid N] [--failed M]
+// --paid / --failed (default 1 each) repeat the paid task and the failed check, for the H2/H3 runs with a kept profile.
 // A fresh browser goes through worker onboarding to "ready" (seed and channel funding transactions checked on chain),
 // passes the eligibility quiz, then does one paid task that must end PAID and one "show me a failed check" that must
 // end with nothing moved. Prints step times, payment hashes and the settle time. The invite code is never printed.
@@ -25,6 +27,13 @@ const arg = (name, dflt) => {
 const url = arg("--url", "https://sesen.sasateguh.com");
 const engine = arg("--browser", "chromium");
 const invite = process.env.SESEN_INVITE ?? "";
+const count = (name) => {
+  const n = Number(arg(name, "1"));
+  if (!Number.isInteger(n) || n < 0 || n > 200) throw new Error(`${name} takes a whole number 0..200`);
+  return n;
+};
+const paidRuns = count("--paid");
+const failedRuns = count("--failed");
 const t0 = Date.now();
 const steps = [];
 const mark = (step, extra = {}) => {
@@ -77,8 +86,8 @@ try {
   if (result.seed_status !== "committed" || result.funding_status !== "committed") throw new Error("a transaction is not committed");
   await passQuiz(page);
   mark("quiz_passed");
-  mark("task_paid", await paidTask(page));
-  mark("task_failed", await failedTask(page));
+  for (let i = 0; i < paidRuns; i++) mark("task_paid", await paidTask(page));
+  for (let i = 0; i < failedRuns; i++) mark("task_failed", await failedTask(page));
   if (errors.length) throw new Error(`page errors: ${errors.join(" | ")}`);
   rc = 0;
 } catch (e) {
