@@ -429,7 +429,7 @@ automated row is between blank automated answers and means nothing about data qu
 ## Sourced documents: link check (2026-12-11)
 
 `bash scripts/check-doc-links.sh` (HEAD with redirects, browser User-Agent) over `docs/MARKET.md` and
-`docs/REGULATION.md` at 22:3x UTC: **24 links, 0 failed**. Each quoted sentence was also matched against the page text
+`docs/REGULATION.md` at 21:50 UTC: **24 links, 0 failed**. Each quoted sentence was also matched against the page text
 fetched the same day, except the PayPal fee pages (they answer `curl` with a script shell; the figures were read in a
 browser-based fetch) and Bank Indonesia (answers only a browser User-Agent; matched with one). Not part of the test
 gate: outside sites change.
