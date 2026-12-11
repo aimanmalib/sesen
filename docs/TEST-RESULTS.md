@@ -425,3 +425,15 @@ since 18:39 (the four H1 runs and the kept worker's first rounds) used items of 
 ordinary sentences blank and are excluded from the requester board and export; they still fill item slots, so the
 team T2 batch now has 128 of its 300 item slots used, all by automated workers. The «Mean agreement 100 %» in the
 automated row is between blank automated answers and means nothing about data quality.
+
+## Sourced documents: link check (2026-12-11)
+
+`bash scripts/check-doc-links.sh` (HEAD with redirects, browser User-Agent) over `docs/MARKET.md` and
+`docs/REGULATION.md` at 22:3x UTC: **24 links, 0 failed**. Each quoted sentence was also matched against the page text
+fetched the same day, except the PayPal fee pages (they answer `curl` with a script shell; the figures were read in a
+browser-based fetch) and Bank Indonesia (answers only a browser User-Agent; matched with one). Not part of the test
+gate: outside sites change.
+
+The same check over the docs that link to the live site found that `HEAD` on client routes (`/real`, `/live`, `/how`)
+answered 404 while `GET` answered 200; the app now treats `HEAD` like `GET` there (test «answers HEAD on client routes
+like GET», `apps/api/test/app.test.ts`). Live after the next deploy.
