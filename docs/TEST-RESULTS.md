@@ -543,3 +543,18 @@ real counts and stop on a missing summary, zero tests or skipped tests.
 | Gate stops when the browser runner reports 0 passed | same run | exit 3 |
 | Gate stops when the browser runner reports skipped tests | same run | exit 3 |
 | Same four cases under bash 5.2.21 | `bash scripts/check-bash32.sh` | same exit codes |
+
+## Deploy and release v0.2.0 (2026-12-12)
+
+Commit `e936a19` deployed at 13:50 UTC with `bash deploy/deploy.sh` (app image `sesen-app:e936a19e7ad4`; the previous
+image `e229ecbff617` is held for `--rollback`). Times UTC.
+
+| Check | How | Result |
+| --- | --- | --- |
+| App and node answer after the swap | deploy script public probe | `https://sesen.sasateguh.com/` 200 and `wss://sesen-node.sasateguh.com/` upgrade 101 on the first try |
+| Isolation and indexing headers on `/live` | `curl -D -` | 200, `cross-origin-opener-policy: same-origin`, `cross-origin-embedder-policy: require-corp`, `x-robots-tag: noindex` |
+| Link preview metadata | the house link-preview checker on `https://sesen.sasateguh.com/` | pass, `og:image` 87 KB |
+| Proof wall title in the shipped bundle | `curl` the page's script and search the text | «Payments, as they happened» present; the old «Every payment, as it happened» absent |
+| Health | `curl /api/health` | `{"ok":true,"mod":"L1","rangkaian":"testnet"}` |
+| Landing page floor, live | the house page comparison, WebKit iPhone 13 and desktop 1440, at 13:54 | brand mark in the header, 320 px width 320, 4 sections (floor 4; 3 before this deploy), 1 product image, 0 style rule hits |
+| Submission checker | the house submission checker over the entry at 14:00 | 138 checks pass; 1 fails: the YouTube link (the video is not uploaded yet) |

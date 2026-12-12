@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+The judge package: video, deck and the submission texts, deployed to the live site.
+
 ### Fixed
 
 - The proof wall and the landing page's proof section no longer say they list every payment: `/api/live` returns
@@ -16,10 +20,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   wallet's history length moved from code to `dompet.bayaran_maks` in `config/sesen.json`.
 - The demo video's proof scene is voiced again: «A public proof wall lists the latest payments.» Captions and
   `video/demo.vtt` follow, and the claim test now covers the video files.
-
-## [0.2.0] - 2026-12-12
-
-The judge package: video, deck and the submission texts.
+- Browser floor checks wait for web fonts before they measure, so a slow font no longer turns into a cancelled
+  request on the next page (`e2e/fonts.spec.ts`).
 
 ### Added
 
