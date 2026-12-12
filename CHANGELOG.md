@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to Sesen. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions
+follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testnet. Measurements for each change are in
+[docs/TEST-RESULTS.md](docs/TEST-RESULTS.md); decisions in [docs/decisions/](docs/decisions/).
+
+## [0.1.0] - 2026-12-12
+
+First tagged release, built during Show Me the Use Case: Fiber Network Product Hackathon (first commit `7911ac1`,
+2026-12-07).
+
+### Added
+
+- README with the judge guide, where each Fiber call lives in the code, tests and limits; a test keeps the code links
+  and images in the README pointing at real lines and files. Contributing guide, code of conduct, security policy,
+  issue and pull request templates, and a CI workflow that runs the test gate on every push.
+- Documents for judges: architecture, runbook, real and simulated, market, regulation, go to market and roadmap
+  (2026-12-11), and a link check for the sourced documents.
+- Live measurements on testnet: start to first payment (n = 4), release time and payment reliability (n = 116), and
+  a read-only check of every decided task against the ledger and the node's own payment record (2026-12-11).
+- Requester withdrawal: unused Fiber-funded money goes back by paying an invoice from the requester's own node
+  (2026-12-09, ADR 0016).
+- Direct channel funding: the seed wallet funds the worker's channel in one transaction, with a fallback to a
+  separate starting balance (2026-12-09, ADR 0015).
+- Pilot mode: consent for pilot invite codes, a five-question survey, pilot metrics from the database, and rollback
+  across schema changes (2026-12-09, ADR 0014).
+- Proof wall `/live`, How it works, Real and simulated, the judge guide and the admin screen behind basic auth with a
+  pause switch (2026-12-09, ADR 0011).
+- Requester workspaces: secret link, demo credit, funding by Fiber invoice, batches from a template with a cost
+  preview, board, and JSONL and CSV export (2026-12-09, ADR 0010).
+- Worker wallet: channel balance from the worker's node, payment history, withdraw by closing the channel, recovery
+  file; task kinds T1 (translation) and T3 (intent) with a practice quiz per kind (2026-12-08, ADR 0009).
+- Paid task card: the pay is locked with a hold invoice before work starts, five judgments, then paid or nothing moved;
+  T2 (code-switching) template and team batch (2026-12-08, ADR 0008).
+- Worker onboarding at level L1: a Fiber node in the browser (fiber-js 0.10.1), a starting balance on chain, its own
+  channel to the platform node, an eligibility quiz and invite codes (2026-12-08, ADR 0007).
+- API core: SQLite schema, double-entry ledger, task states, the automatic check, funds reserved before each hold
+  invoice is paid (2026-12-08, ADR 0005 and 0006).
+- P0 test on testnet that chose level L1 in Chromium and WebKit (2026-12-08, ADR 0002 and 0004).
+- Platform Fiber node (`fnn` 0.10.1 release binary, pinned by sha256), container images, deploy with rollback
+  (2026-12-08, ADR 0003).
+- Bilingual landing page (Malay and English), installable web app, browser floor tests and the test gate
+  (2026-12-07, ADR 0001).
+
+### Fixed
+
+- `HEAD` on client routes answered 404 while `GET` answered 200 (2026-12-11).
+- The eligibility quiz jumped down on phones while the setup steps grew, so taps were lost; it now sits above them
+  (2026-12-09, ADR 0012).
+- The judge guide pushed the hero's phone frame below the first screen on phones (2026-12-09, ADR 0013).
+- Platform node funding timed out fetching the CKB genesis block; it now uses a faster testnet RPC (2026-12-08).
+
+[0.1.0]: https://github.com/aimanmalib/sesen/releases/tag/v0.1.0

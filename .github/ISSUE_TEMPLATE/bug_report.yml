@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the worker app, the requester workspace, the proof wall or the server doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Worker onboarding, Task, Wallet or withdrawal, Requester workspace, Proof wall, Admin, Self-hosted server]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device (for example Safari on iPhone 13, Chrome on Android)
+    validations:
+      required: true
+  - type: input
+    id: hash
+    attributes:
+      label: Payment hash or transaction hash, if the problem is about a payment (public testnet data only)
+  - type: markdown
+    attributes:
+      value: Do not paste a recovery file, a private key or an invite code. Testnet only.

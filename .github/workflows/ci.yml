@@ -1,0 +1,25 @@
+# The same test gate as scripts/gerbang-ujian.sh: lint, type checks, Vitest, Playwright (Chromium 1440 + WebKit
+# iPhone 13) with Fiber replaced by a stand-in node. No secrets and no network calls to the live site.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NO_COLOR: "1"
+      CI: "1"
+      TERM: dumb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: bash scripts/gerbang-ujian.sh
