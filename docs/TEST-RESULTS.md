@@ -437,3 +437,15 @@ gate: outside sites change.
 The same check over the docs that link to the live site found that `HEAD` on client routes (`/real`, `/live`, `/how`)
 answered 404 while `GET` answered 200; the app now treats `HEAD` like `GET` there (test «answers HEAD on client routes
 like GET», `apps/api/test/app.test.ts`). Deployed as `sesen@e229ecbff617`: `HEAD` on `/real`, `/live`, `/how` = 200.
+
+## README checks and suite size (2026-12-12)
+
+Commit `965047b`, Node 22, Vitest 5.1.2, Playwright 1.65.2.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Code links in the README name the code on their line | `npx vitest run tests/readme-code-links.test.ts` | 14 of 14 links match; every relative link and image in the README exists (48 tests in the file) |
+| Real and simulated table in the README matches the site | `npx vitest run tests/real-vs-simulated.test.ts` | 2 of 2 pass |
+| Unit test suite size | `npx vitest run` in a clean copy made with `git archive HEAD` | 211 tests in 22 files. In that run 2 API tests (one in `tasks.test.ts`, one in `concurrency.test.ts`) failed while the server's load average was above its core count; both files passed (15 of 15) when run again on their own in the same copy |
+| Browser test count | `npx playwright test --list` | 88: 44 in Chromium at 1440 px, 44 in WebKit on an iPhone 13 profile |
+| README images are the live product | `node scripts/readme-hero.mjs` and `node scripts/capture-video.mjs` against `https://sesen.sasateguh.com` | every page answered 200 with no horizontal overflow; provenance of each image in `docs/images/README.md` |
