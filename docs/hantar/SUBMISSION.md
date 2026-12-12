@@ -214,8 +214,8 @@ grant, not a payment. Testnet CKB has no value.
    Sesen funds a channel to it; each step links its testnet transaction.
 2. Do one paid task: the card says «Locked for you» before you start, then «Paid» with the time in milliseconds.
    Then choose «Show me a failed check»: the lock is cancelled and nothing moves.
-3. Open the proof wall, <https://sesen.sasateguh.com/live>: every payment with its hash and lock and settle times, and
-   the transactions that funded each channel.
+3. Open the proof wall, <https://sesen.sasateguh.com/live>: it lists the latest payments with their hashes and lock
+   and settle times, totals for all of them, and the transactions that funded the latest channels.
 
 Requester side: «I need data» on the landing page opens a workspace with demo credit, batches, a board and export.
 The browser node needs WASM and cross-origin isolation; it was tested in Chromium and in WebKit on an iPhone 13
@@ -226,7 +226,7 @@ profile, not on every phone.
 **Works today on CKB testnet:** a worker starts with no wallet, gets a funded channel to their own browser node, does
 paid tasks locked by hold invoices, sees failed checks cancel the lock, and withdraws by closing the channel.
 Requesters fund batches with demo credit or a Fiber invoice, watch a board and export results. The proof wall lists
-every payment.
+the latest payments with their hashes and totals for all of them.
 
 **Mocked or incomplete:** requester demo credit is a testnet grant; no cash-out to ringgit; the platform is the only
 judge and holds requester money; no stable-asset pay.

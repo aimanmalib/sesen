@@ -24,7 +24,7 @@ This table changes with every release and never claims more than the code does. 
 | Platform Fiber node on CKB testnet | Running; accepts the channel each worker opens |
 | Worker onboarding and the in-browser node | Working on testnet: node in the browser, starting balance, channel |
 | Hold invoice per task (lock, settle, cancel) | Working on testnet: one task's pay is locked to the worker, then settled on a pass or cancelled on a failure |
-| Proof wall of every payment | Working: read from the platform node’s records |
+| Public proof wall (latest payments + totals) | Working: read from the platform node’s records |
 | Wallet: balance, history, withdraw, recovery file | Working on testnet: Withdraw closes the channel and the closing transaction pays the worker’s balance to the typed address |
 | Requester batches and export | Working on testnet: a workspace invoice paid from another Fiber node is credited once; demo credit, batches, board, export |
 

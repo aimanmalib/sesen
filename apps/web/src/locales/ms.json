@@ -80,7 +80,7 @@
         "state": "Berfungsi di testnet: invois ruang kerja yang dibayar dari nod Fiber lain dikredit sekali; kredit demo, kelompok, papan, eksport"
       },
       "live": {
-        "part": "Dinding bukti setiap bayaran",
+        "part": "Dinding bukti awam (bayaran terkini + jumlah)",
         "state": "Berfungsi: dibaca dari rekod nod platform"
       },
       "wallet": {
@@ -305,7 +305,7 @@
       "withdrawStarted": "Pengeluaran bermula. Nod anda meminta saluran ditutup; baki sampai di rantaian sebaik transaksi penutupan masuk ke dalam blok."
     },
     "history": "Bayaran ({count})",
-    "empty": "Belum ada bayaran. Setiap tugasan berbayar dipapar di sini dengan hash bayarannya."
+    "empty": "Belum ada bayaran. Tugasan berbayar dipapar di sini dengan hash bayarannya."
   },
   "restore": {
     "open": "Pulihkan dari fail pemulihan",
@@ -465,7 +465,7 @@
       },
       "wallet": {
         "title": "Buka dompet anda",
-        "body": "Di bawah tugasan: baki saluran yang dilaporkan nod anda, setiap bayaran dengan hashnya, Keluarkan ke alamat testnet, dan fail pemulihan."
+        "body": "Di bawah tugasan: baki saluran yang dilaporkan nod anda, bayaran terkini anda dengan hashnya, Keluarkan ke alamat testnet, dan fail pemulihan."
       },
       "live": {
         "title": "Cari bayaran anda di dinding bukti",

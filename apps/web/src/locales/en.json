@@ -80,7 +80,7 @@
         "state": "Working on testnet: a workspace invoice paid from another Fiber node is credited once; demo credit, batches, board, export"
       },
       "live": {
-        "part": "Proof wall of every payment",
+        "part": "Public proof wall (latest payments + totals)",
         "state": "Working: read from the platform node’s records"
       },
       "wallet": {
@@ -305,7 +305,7 @@
       "withdrawStarted": "Withdrawal started. Your node asked to close the channel; the balance arrives on-chain once the closing transaction is in a block."
     },
     "history": "Payments ({count})",
-    "empty": "No payments yet. Every paid task appears here with its payment hash."
+    "empty": "No payments yet. Paid tasks appear here with their payment hashes."
   },
   "restore": {
     "open": "Restore from a recovery file",
@@ -465,7 +465,7 @@
       },
       "wallet": {
         "title": "Open your wallet",
-        "body": "Under the task: the channel balance your node reports, each payment with its hash, Withdraw to a testnet address, and a recovery file."
+        "body": "Under the task: the channel balance your node reports, your latest payments with their hashes, Withdraw to a testnet address, and a recovery file."
       },
       "live": {
         "title": "Find your payment on the proof wall",

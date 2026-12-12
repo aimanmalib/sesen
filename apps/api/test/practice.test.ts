@@ -124,6 +124,25 @@ describe("worker payment history", () => {
     expect(res.body).not.toContain((done.preimage as string).slice(2));
     expect((await get(h, "/api/workers/me/payments", {})).statusCode).toBe(401);
   });
+
+  it("lists only the newest dompet.bayaran_maks payments while count and total cover all of them", async () => {
+    const h = await harness({ dompet: { bayaran_maks: 1 } });
+    const w = await newWorker(h.app);
+    const paid: TaskJson[] = [];
+    for (let i = 0; i < 2; i++) {
+      const t = await lockedTask(h, w);
+      h.clock.advance(h.config.masa_minimum_tugasan_s + 1);
+      const done = (await post(h, `/api/tasks/${t.id}/submit`, w.auth, { answers: answersFor(t) })).json() as TaskJson;
+      h.fiber.settle(t.paymentHash, done.preimage as string);
+      await post(h, `/api/tasks/${t.id}/confirm`, w.auth);
+      paid.push(t);
+    }
+    const body = (await get(h, "/api/workers/me/payments", w.auth)).json() as { payments: { taskId: number }[]; count: number; totalShannons: number };
+    expect(body.payments).toHaveLength(1);
+    expect(body.payments[0]?.taskId).toBe(paid[1]?.id);
+    expect(body.count).toBe(2);
+    expect(body.totalShannons).toBe((paid[0]?.amount ?? 0) + (paid[1]?.amount ?? 0));
+  });
 });
 
 describe("migration 3", () => {

@@ -12,7 +12,6 @@ export interface WorkerRouteDeps {
   now?: () => number;
 }
 
-const PAYMENTS_SHOWN = 50;
 const kindParams = { type: "object", required: ["kind"], properties: { kind: { type: "string", enum: ["T1", "T2", "T3"] } } } as const;
 
 /**
@@ -53,7 +52,7 @@ export function registerWorkerRoutes(app: FastifyInstance, { config, db, templat
          where t.worker_id = ? and t.status = 'passed' and t.paid_at is not null
          order by t.paid_at desc limit ?`,
       )
-      .all(w.id, PAYMENTS_SHOWN);
+      .all(w.id, config.dompet.bayaran_maks);
     const total = db.prepare("select count(*) as n, coalesce(sum(amount), 0) as sum from tasks where worker_id = ? and status = 'passed' and paid_at is not null").get(w.id) as { n: number; sum: number };
     return { payments, count: total.n, totalShannons: total.sum };
   });

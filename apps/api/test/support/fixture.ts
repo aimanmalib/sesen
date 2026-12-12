@@ -39,6 +39,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   dana_luar: { aktif: true, yuran_maks_ckb: 0.1, sabar_s: 120 },
   tugasan: { semak_ms: 200, sabar_s: 60 },
   dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40 },
+  dompet: { bayaran_maks: 50 },
   pilot: { soalan_skala: ["easy", "trust"], soalan_terbuka: ["confusing"], skala_maks: 5, teks_maks_aksara: 200, borang_selepas_bayaran: 1 },
   ckb_rpc_url: "https://rpc.example/",
   penjelajah_tx_url: "https://explorer.example/tx/{tx}",

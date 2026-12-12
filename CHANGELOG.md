@@ -11,6 +11,9 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 - The proof wall and the landing page's proof section no longer say they list every payment: `/api/live` returns
   the newest `dinding.bayaran_maks`, so both now show «Showing the latest N of M locked tasks» when the list is cut
   ([ADR 0018](docs/decisions/0018-proof-wall-shown-count.md)).
+- The submission text, the real/simulated table row, the empty proof wall message, the wallet step of the guide and
+  the deck caption no longer say every payment is listed; `tests/proof-wall-claims.test.ts` guards them. The worker
+  wallet's history length moved from code to `dompet.bayaran_maks` in `config/sesen.json`.
 
 ## [0.2.0] - 2026-12-12
 

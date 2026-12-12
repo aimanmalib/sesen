@@ -62,6 +62,8 @@ export interface SesenConfig {
   tugasan: { semak_ms: number; sabar_s: number };
   /** Public proof wall /live (PRD 3.1 step 5): refresh period and how many rows it lists. */
   dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
+  /** Worker wallet: how many of the worker's latest payments its history lists (the count and total cover all of them). */
+  dompet: { bayaran_maks: number };
   /**
    * Pilot survey (PRD 8.1): ids of the 1..skala_maks questions and of the open questions (their text lives in the two
    * language files under survey.q.<id>), the open answer length, and how many paid tasks come before the form.
@@ -133,6 +135,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const pem = obj(raw, "peminta");
   const din = obj(raw, "dinding");
   const pil = obj(raw, "pilot");
+  const dom = obj(raw, "dompet");
   const dl = obj(raw, "dana_luar");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
@@ -177,6 +180,7 @@ export function parseConfig(raw: unknown): SesenConfig {
       bayaran_maks: num(din, "bayaran_maks", "dinding.", 1),
       saluran_maks: num(din, "saluran_maks", "dinding.", 1),
     },
+    dompet: { bayaran_maks: num(dom, "bayaran_maks", "dompet.", 1) },
     pilot: {
       soalan_skala: ids(pil, "soalan_skala", "pilot.", 1),
       soalan_terbuka: ids(pil, "soalan_terbuka", "pilot.", 0),

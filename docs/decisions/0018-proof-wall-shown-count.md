@@ -19,3 +19,24 @@ longer say «every payment». The limit stays in config; no number is written in
 
 Remove `<LiveShown />` from `HomeProof.tsx` and `Live.tsx` and the `locks` field from `apps/api/src/live.ts`; the
 reworded text can stay, it is true either way.
+
+## Follow-up: every remaining copy of the claim
+
+A sweep of the repository (`every payment`, `each payment`, `every one`, `setiap bayaran`, `setiap satu` and similar)
+found the same claim in the submission text, the real/simulated table row shown on `/live` (and its copy in
+`docs/REAL-VS-SIMULATED.md`), the empty proof wall message, the deck caption and the guide's wallet step. All now say
+the list holds the latest payments and the totals cover all of them. The worker wallet had the same shape: it listed
+the newest 50 payments with the 50 written in code; that number is now `dompet.bayaran_maks` in `config/sesen.json`.
+`tests/proof-wall-claims.test.ts` fails on the claim in the locale files, README, submission, real/simulated table,
+architecture notes and deck text; matches that are true (a fee on every paid task, a fixed cost per bank payout, a
+character limit per item) are named in the test with their reason.
+
+The demo video was rendered before this fix. Its proof scene still says «Every payment is listed on a public proof
+wall», in the narration, the burned-in captions and `video/demo.vtt`. Captions cannot be changed alone because they
+must match the audio, so that scene is voiced and rendered again in a later step; until then `video/` is left out of
+the test above.
+
+The live-site captures in the deck (slide 1) and in `docs/images/` were taken before this change was deployed, so the
+proof wall heading in them still reads «Every payment, as it happened»; the page now says «Payments, as they
+happened». They are captured again from the live site after the next deploy (`scripts/deck-images.py`, then the deck
+is rebuilt).
