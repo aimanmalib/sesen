@@ -3,7 +3,8 @@
 // WebKit (iPhone 13), the proof wall and requester pages in Chromium at 1440 x 900, each in dark and light.
 //   node scripts/capture-video.mjs [--url https://sesen.sasateguh.com] [--out <folder>]
 // SESEN_PILOT_CODE=<code> adds the pilot consent screen (/work?pilot=<code>); the code is never written to a file name
-// or printed. Nothing is submitted: the script only opens pages, so no seed, task or invite use is spent.
+// or printed. --desktop-scale 2 captures the desktop pages at device scale factor 2 (2880 x 1800) for the 1080p film.
+// Nothing is submitted: the script only opens pages, so no seed, task or invite use is spent.
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, devices, webkit } from "@playwright/test";
@@ -16,10 +17,11 @@ const base = arg("--url", "https://sesen.sasateguh.com").replace(/\/$/, "");
 const out = resolve(arg("--out", process.env.SESEN_CAPTURE_DIR ?? "dalaman/captures"));
 mkdirSync(out, { recursive: true });
 
+const desktopScale = Number(arg("--desktop-scale", "1"));
 const pilot = process.env.SESEN_PILOT_CODE?.trim();
 const shots = [
   { engine: webkit, device: devices["iPhone 13"], tag: "phone", pages: [["home", "/"], ["work", "/work"], ...(pilot ? [["consent", `/work?pilot=${encodeURIComponent(pilot)}`, ".consent"]] : []), ["live", "/live"]] },
-  { engine: chromium, device: { viewport: { width: 1440, height: 900 } }, tag: "desktop", pages: [["home", "/"], ["live", "/live"], ["how", "/how"], ["real", "/real"], ["request", "/request"]] },
+  { engine: chromium, device: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: desktopScale }, tag: "desktop", pages: [["home", "/"], ["live", "/live"], ["how", "/how"], ["real", "/real"], ["request", "/request"]] },
 ];
 
 let failed = 0;
