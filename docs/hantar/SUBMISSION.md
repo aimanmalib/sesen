@@ -161,7 +161,7 @@ Details: [architecture](../ARCHITECTURE.md).
 
 **Stack:** React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server.
 **CKB and Fiber tools:** `fnn` 0.10.1 (platform node), `@nervosnetwork/fiber-js` 0.10.1 (worker node in the browser),
-CKB testnet RPC and explorer. Tests: 211 unit tests and 88 browser tests (Chromium and WebKit).
+CKB testnet RPC and explorer. Tests: 211 unit tests and 94 browser tests (Chromium and WebKit).
 
 | Real on testnet | Simulated or not built |
 |---|---|

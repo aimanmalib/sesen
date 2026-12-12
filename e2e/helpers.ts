@@ -26,8 +26,21 @@ export function watch(page: Page, allowStatus: (url: string, status: number) => 
 
 export const TOUCH_MIN = 44;
 
+/**
+ * Waits until every web font the current layout asks for has loaded. Layout measured before the fonts arrive is not the
+ * layout a person sees, and navigating away while a font is still loading cancels that request (WebKit reports it as a
+ * failed request). Reading offsetHeight forces style and layout first, so fonts needed by newly shown text are requested.
+ */
+export async function settleFonts(page: Page) {
+  await page.evaluate(async () => {
+    void document.body.offsetHeight;
+    await document.fonts.ready;
+  });
+}
+
 /** Visual floor: nothing wider than the viewport, nothing tappable under 44 px. Names the offending elements. */
 export async function expectFloor(page: Page) {
+  await settleFonts(page);
   const result = await page.evaluate((min) => {
     const root = document.documentElement;
     const small: string[] = [];

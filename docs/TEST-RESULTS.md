@@ -515,6 +515,20 @@ Commits `fc6a95b` to `9f780f3`, Node 22, Vitest 5.1.2, Playwright 1.65.2. Times 
 | Same section with live data | the local build with `/api/live` answered from the live site, Chromium 1440 (dark, light) and WebKit iPhone 13 (dark; 320 px light in Malay) | page width equals viewport width in all four; no page errors |
 | Video captions | `python3 scripts/video-captions.py --check` | 22 cues, file up to date |
 
+## Browser floor checks wait for web fonts (2026-12-12)
+
+The gate failed once on WebKit `/live`: the floor check measured the page and moved on while a font
+(`geist-mono-latin-400`) was still loading, so the next navigation cancelled it and the test saw a failed request. The
+floor check (`e2e/helpers.ts`, `settleFonts`) now forces layout and waits for `document.fonts.ready` before it
+measures. Playwright 1.65.2, Node 22.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Slow fonts cancel no request (new test `e2e/fonts.spec.ts`, every `.woff2` held 1.5 s) | host, Chromium 1440 + WebKit iPhone 13, on the old helper and on the new one | old helper: fails, 7 font requests cancelled in Chromium (`net::ERR_ABORTED`); new helper: 2 of 2 pass |
+| WebKit `/live` floor test repeated, clean `git archive` copy | Depot Sandbox `berat-20261212-120102-f7d3`, `--repeat-each=40` | old helper 40 of 40 pass, new helper 40 of 40 pass (the cancel is a race the repeat did not hit) |
+| WebKit floor spec under 6 workers | Depot Sandbox `berat-20261212-122046-ee32`, `--repeat-each=30 --workers=6` | old and new: 327 of 330 pass; all 3 failures on each side are `page.goto` timeouts from the machine running 6 WebKit pages at once, none a cancelled font. The gate runs 2 workers |
+| Browser test count | `npx playwright test --list` | 94: 47 in Chromium at 1440 px, 47 in WebKit on an iPhone 13 profile |
+
 ## Gate script under bash 3.2 (2026-12-12)
 
 macOS ships bash 3.2, so the README's `bash scripts/gerbang-ujian.sh` is also run there with stand-in `node`, `npm` and
