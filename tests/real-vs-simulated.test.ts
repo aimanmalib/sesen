@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import en from "../apps/web/src/locales/en.json";
 import realStatus from "../apps/web/src/content/real-status.json";
 
-// The real/simulated split is published three times (site /real and /live, README, docs/REAL-VS-SIMULATED.md).
+// The real/simulated split is published four times (site /real and /live, README, docs/REAL-VS-SIMULATED.md and the
+// submission texts in docs/hantar/SUBMISSION.md).
 // The site text is the source; the two documents must carry its rows word for word and in the same order.
 const ROOT = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -33,5 +34,9 @@ describe("real and simulated tables", () => {
 
   it("README carries the declared split", () => {
     inOrder(read("README.md"), split);
+  });
+
+  it("the submission texts carry the declared split", () => {
+    inOrder(read("docs/hantar/SUBMISSION.md"), split);
   });
 });
