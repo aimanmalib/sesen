@@ -1,6 +1,6 @@
 [
  {
-  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nSesen\n\nGet paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.\n\nProof wall on the live site, iPhone 13 profile\n\nhttps://sesen.sasateguh.com\n\nCKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh.",
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nSesen\n\nGet paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.\n\nProof wall on the live site at 1440 px: every payment and its totals\n\nhttps://sesen.sasateguh.com\n\nCKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh.",
   "links": [
    {
     "href": "https://sesen.sasateguh.com/",
@@ -20,11 +20,11 @@
   "links": []
  },
  {
-  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nRelevance to Fiber Network and CKB\nA Fiber node in every worker’s browser\nfiber-js WASM runs in the browser; keys are made and kept on the phone.\nSesen funds the worker’s channel on CKB in one transaction.\nEach task is a hold invoice: Sesen pays it first, the worker settles with the preimage on a pass or cancels on a fail.\nNo on-chain transaction per task: only at channel open and at withdrawal.",
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nRelevance to Fiber Network and CKB\nA Fiber node in every worker’s browser\nfiber-js WASM runs in the browser; keys are made and kept on the phone.\nSesen funds the worker’s channel on CKB in one transaction.\nEach task is a hold invoice: Sesen pays it first, the worker settles with the preimage on a pass or cancels on a fail.\nNo on-chain transaction per task: only at channel open and at withdrawal.\nWorker setup on the live site: the Fiber node starts in this browser. iPhone 13 profile, dark and light",
   "links": []
  },
  {
-  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nTechnical soundness\nTrust model, real and simulated\nReal on testnet: both Fiber nodes, channels, hold invoices locked, settled and cancelled.\nEvery decided task is matched to the node’s own payment record.\nNot trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.\nSimulated: requester demo credit. No ringgit or rupiah conversion.",
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nTechnical soundness\nTrust model, real and simulated\nReal on testnet: both Fiber nodes, channels, hold invoices locked, settled and cancelled.\nEvery decided task is matched to the node’s own payment record.\nNot trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.\nSimulated: requester demo credit. No ringgit or rupiah conversion.\nReal and simulated page on the live site at 1440 px",
   "links": []
  },
  {
@@ -32,7 +32,7 @@
   "links": []
  },
  {
-  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nUser friendliness\nBuilt for a phone, two languages\nMalay first, English beside it; every screen in both.\nTested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.\nTrials with outside users: none yet. We say so instead of guessing.\nLanding page, iPhone 13 profile, dark theme",
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nUser friendliness\nBuilt for a phone, two languages\nMalay first, English beside it; every screen in both.\nTested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.\nTrials with outside users: none yet. We say so instead of guessing.\nLanding page, iPhone 13 profile, dark and light theme",
   "links": []
  },
  {

@@ -27,8 +27,8 @@
     "https://sesen.sasateguh.com",
     "CKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh."
    ],
-   "gambar": "../docs/images/phone-light-live.png",
-   "kapsyen": "Proof wall on the live site, iPhone 13 profile"
+   "gambar": "../docs/images/deck-cover.png",
+   "kapsyen": "Proof wall on the live site at 1440 px: every payment and its totals"
   },
   {
    "jenis": "biasa",
@@ -62,7 +62,9 @@
     "Sesen funds the worker’s channel on CKB in one transaction.",
     "Each task is a hold invoice: Sesen pays it first, the worker settles with the preimage on a pass or cancels on a fail.",
     "No on-chain transaction per task: only at channel open and at withdrawal."
-   ]
+   ],
+   "gambar": "../docs/images/deck-phones-work.png",
+   "kapsyen": "Worker setup on the live site: the Fiber node starts in this browser. iPhone 13 profile, dark and light"
   },
   {
    "jenis": "biasa",
@@ -73,7 +75,9 @@
     "Every decided task is matched to the node’s own payment record.",
     "Not trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.",
     "Simulated: requester demo credit. No ringgit or rupiah conversion."
-   ]
+   ],
+   "gambar": "../docs/images/deck-browser-real.png",
+   "kapsyen": "Real and simulated page on the live site at 1440 px"
   },
   {
    "jenis": "angka",
@@ -110,8 +114,8 @@
     "Tested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.",
     "Trials with outside users: none yet. We say so instead of guessing."
    ],
-   "gambar": "../docs/images/screenshot-mobile.png",
-   "kapsyen": "Landing page, iPhone 13 profile, dark theme"
+   "gambar": "../docs/images/deck-phones-home.png",
+   "kapsyen": "Landing page, iPhone 13 profile, dark and light theme"
   },
   {
    "jenis": "biasa",
@@ -123,7 +127,7 @@
     "Data labelling: USD 2.61 billion in 2026 (Mordor Intelligence). The Malay share is not published.",
     "Testnet amounts are not prices; starting each worker is the operator’s capital cost."
    ],
-   "gambar": "../docs/images/desktop-dark-request.png",
+   "gambar": "../docs/images/deck-browser-request.png",
    "kapsyen": "Requester workspace at 1440 px: batches, board, export"
   },
   {
@@ -158,7 +162,7 @@
     "One test gate runs locally and in CI: lint, types, unit and browser tests.",
     "Team: Aiman Malib, Sasa Teguh, Malaysia."
    ],
-   "gambar": "../docs/images/screenshot-desktop.png",
+   "gambar": "../docs/images/deck-browser-live.png",
    "kapsyen": "Proof wall at 1440 px: one square per paid task"
   },
   {
