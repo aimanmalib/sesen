@@ -1,0 +1,100 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "3cb5045e2ae4",
+ "masa": "2026-12-12T07:37:12Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "59ef22b789dc79129cf048b3923c7ef9a5569f2db5df2b9f9278393080362ca8",
+ "bait_mp4": 11135379,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 93.0,
+  "tempoh_audio": 92.992,
+  "lufs": -16.5,
+  "puncak_dbtp": -3.8,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -14.1,
+  "puncak_dbtp": -1.6
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "buka",
+    "sha256": "d514a8eb8fb67a3007d4c95ea5ebb07480feec6f86e0e2df5822098a0f0b12c8"
+   },
+   {
+    "id": "masalah",
+    "sha256": "7d79f1d93e1d0451fbfc2d2199ee263dcdccf6077c01fb0d110c212fd2a13f81"
+   },
+   {
+    "id": "sesen",
+    "sha256": "cf6429d0a6518e79143ce7efa978668b6e0282279bbb16e6e58ebc796a57c8dc"
+   },
+   {
+    "id": "nod",
+    "sha256": "b834aba339fa7a947802cbe651c5cb9b416c69ed7e93541a4308b82ec18a075b"
+   },
+   {
+    "id": "kunci",
+    "sha256": "43a9d702571d3b226b4c3bd26a48dc4d48f03073347b3739e5107d5d14d9a47c"
+   },
+   {
+    "id": "bayar",
+    "sha256": "3493c79396f6dec0966b624e33e2c9fb9705cd212c63ba1e9783ef337bf85d9e"
+   },
+   {
+    "id": "gagal",
+    "sha256": "c978adbf697a26fe0ffaa7fd4bb03079112453af07b97f2d0a454021048e9f65"
+   },
+   {
+    "id": "peminta",
+    "sha256": "efe27f602927b68373d5e53eecca7a684567e046ebf18e4705b4eeb07311ecb1"
+   },
+   {
+    "id": "bukti",
+    "sha256": "d5b80a462750f6d34921cf115977e89718bc2e827b91808861a9381b3aa1b661"
+   },
+   {
+    "id": "tutup",
+    "sha256": "47ed9a4394fabf42de9602b1da7e75f2ea6da5680010de09f866c4546fc09c33"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": {
+  "fail": "video/filem.json",
+  "sha256": "b2af33448006db6d5ed7f3d2dcdffc979f09657f67ab95aa14f15fccc5f00a01"
+ },
+ "tema": {
+  "fail": [
+   "apps/web/src/styles/tokens.css",
+   "deck/tema.css",
+   "node_modules/@fontsource/figtree/latin-400.css",
+   "node_modules/@fontsource/figtree/latin-800.css",
+   "node_modules/@fontsource/geist-mono/latin-400.css"
+  ],
+  "token": {
+   "latar": "--bg",
+   "dakwat": "--ink",
+   "aksen": "--accent",
+   "lembut": "--ink-soft",
+   "garis": "--rule",
+   "fon_teks": "--font-text",
+   "fon_paparan": "--font-display",
+   "fon_mono": "--font-mono"
+  },
+  "fon_dibuang": []
+ }
+}
