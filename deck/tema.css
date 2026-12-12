@@ -1,0 +1,2 @@
+/* Deck-only aliases: the deck engine reads body font and quiet ink under these names; values stay in tokens.css. */
+:root{--font-text:var(--font-display);--ink-soft:var(--ink-quiet)}

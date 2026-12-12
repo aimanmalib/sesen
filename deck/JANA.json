@@ -1,0 +1,44 @@
+{
+  "enjin": "pakej-juri",
+  "versi": "c404d4477c8e",
+  "masa": "2026-12-12T06:15:21Z",
+  "pdf": "docs/deck.pdf",
+  "sha256_pdf": "5dd1f2582bbcb532de6bff9a281103f359870110d4fac3389cbec90d45de9fa1",
+  "bait_pdf": 710820,
+  "html": "deck/index.html",
+  "slaid": 12,
+  "pptx": null,
+  "kandungan": {
+    "fail": "deck/kandungan.json",
+    "sha256": "7cb3f91ce5458cdd17af382460a39f516cb64319e21b0eb4810be4aeaf8283d3"
+  },
+  "sumber": [
+    "README.md",
+    "docs/TEST-RESULTS.md",
+    "docs/MARKET.md",
+    "docs/GTM-ROADMAP.md",
+    "docs/research/PILOT.md",
+    "docs/REAL-VS-SIMULATED.md",
+    "config/sesen.json"
+  ],
+  "tema": {
+    "fail": [
+      "apps/web/src/styles/tokens.css",
+      "deck/tema.css",
+      "node_modules/@fontsource/figtree/latin-400.css",
+      "node_modules/@fontsource/figtree/latin-800.css",
+      "node_modules/@fontsource/geist-mono/latin-400.css"
+    ],
+    "token": {
+      "latar": "--bg",
+      "dakwat": "--ink",
+      "aksen": "--accent",
+      "lembut": "--ink-soft",
+      "garis": "--rule",
+      "fon_teks": "--font-text",
+      "fon_paparan": "--font-display",
+      "fon_mono": "--font-mono"
+    },
+    "fon_dibuang": []
+  }
+}

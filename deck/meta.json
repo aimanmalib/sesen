@@ -1,0 +1,87 @@
+[
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nSesen\n\nGet paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.\n\nProof wall on the live site, iPhone 13 profile\n\nhttps://sesen.sasateguh.com\n\nCKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh.",
+  "links": [
+   {
+    "href": "https://sesen.sasateguh.com/",
+    "x": 128,
+    "y": 890.8125,
+    "w": 306,
+    "h": 31
+   }
+  ]
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nPractical usefulness\nSmall tasks are paid late, in lumps\nStudents in Malaysia can earn from small online data work, but platforms hold pay until a minimum payout.\nProlific needs £6 before a cash-out and does not accept Malaysia or Indonesia. Clickworker needs €10 for PayPal.\nA fixed fee per payout (PayPal Malaysia 3.00 MYR) is larger than a task worth a few sen.\nLanguage-model teams need human judgements in Malay and have no simple way to buy a few hundred.",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nUser flow and experience\nLocked, then paid, or nothing moved\nNo wallet, no sign-up: pick a short name, answer four questions.\nThe card says «Locked for you» before work starts.\nPass: «Paid», with the time in ms. Fail: lock cancelled, reason shown.\nOne task card on the live site, WebKit iPhone 13 profile",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nRelevance to Fiber Network and CKB\nA Fiber node in every worker’s browser\nfiber-js WASM runs in the browser; keys are made and kept on the phone.\nSesen funds the worker’s channel on CKB in one transaction.\nEach task is a hold invoice: Sesen pays it first, the worker settles with the preimage on a pass or cancels on a fail.\nNo on-chain transaction per task: only at channel open and at withdrawal.",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nTechnical soundness\nTrust model, real and simulated\nReal on testnet: both Fiber nodes, channels, hold invoices locked, settled and cancelled.\nEvery decided task is matched to the node’s own payment record.\nNot trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.\nSimulated: requester demo credit. No ringgit or rupiah conversion.",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nFunctional completeness\nWhat works today, measured live\n116 of 116\npassed tasks paid on the first attempt\n1003 ms\nmedian from «pass» to invoice «Paid» (p95 2719 ms)\n22 of 22\nfailed checks with the lock returned\n124.5 s\nmedian start click to first «Paid», no wallet (n = 4)\n\nCKB testnet, 2026-12-11. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nUser friendliness\nBuilt for a phone, two languages\nMalay first, English beside it; every screen in both.\nTested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.\nTrials with outside users: none yet. We say so instead of guessing.\nLanding page, iPhone 13 profile, dark theme",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nMarket viability\nWho pays, and what it costs today\nRequesters pay: language-model teams, ML teams and researchers who need Malay judgements.\nWorkers earn per task, with no minimum payout. Sesen keeps a 10 % platform fee.\nData labelling: USD 2.61 billion in 2026 (Mordor Intelligence). The Malay share is not published.\nTestnet amounts are not prices; starting each worker is the operator’s capital cost.\nRequester workspace at 1440 px: batches, board, export",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nUser acquisition and go-to-market\nCampus codes and requester links\nOne student organiser per campus shares an invite code; joins and paid tasks are counted per code.\nRequesters share batch links and bring their own audience.\nFinished batches become open Malay datasets that link back. None is published yet.\nPilot participants today: none. Until there are, this is a plan, not a result.",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nPotential for further development\nEach step unblocks the next\nPilot with 10–15 students, then one outside requester batch.\nPay in a stable asset (RUSD over a UDT channel) instead of CKB.\nMainnet where a worker’s reserve comes from their first earnings, not a treasury seed.\nReceive while offline through a liquidity service; Indonesian tasks; cash-out through a licensed partner.",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nDocumentation quality and team\nEvery number has a source\nREADME with a three-step judge guide and a link to the line of every Fiber call.\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\nOne test gate runs locally and in CI: lint, types, unit and browser tests.\nTeam: Aiman Malib, Sasa Teguh, Malaysia.\nProof wall at 1440 px: one square per paid task",
+  "links": []
+ },
+ {
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nLinks\nTry it in five minutes\nLive demo: https://sesen.sasateguh.com\nProof wall: https://sesen.sasateguh.com/live\nReal and simulated: https://sesen.sasateguh.com/real\nFiber Network: https://www.fiber.world/\n\nCKB testnet only. Testnet CKB has no value.",
+  "links": [
+   {
+    "href": "https://sesen.sasateguh.com/",
+    "x": 344,
+    "y": 232.078125,
+    "w": 442,
+    "h": 43
+   },
+   {
+    "href": "https://sesen.sasateguh.com/live",
+    "x": 335,
+    "y": 299.96875,
+    "w": 507,
+    "h": 43
+   },
+   {
+    "href": "https://sesen.sasateguh.com/real",
+    "x": 469,
+    "y": 367.859375,
+    "w": 509,
+    "h": 43
+   },
+   {
+    "href": "https://www.fiber.world/",
+    "x": 401,
+    "y": 435.75,
+    "w": 380,
+    "h": 43
+   }
+  ]
+ }
+]

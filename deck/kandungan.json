@@ -1,0 +1,179 @@
+{
+ "tajuk": "Sesen",
+ "bahasa": "en",
+ "label": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon",
+ "sumber": [
+  "README.md",
+  "docs/TEST-RESULTS.md",
+  "docs/MARKET.md",
+  "docs/GTM-ROADMAP.md",
+  "docs/research/PILOT.md",
+  "docs/REAL-VS-SIMULATED.md",
+  "config/sesen.json"
+ ],
+ "tema": [
+  "apps/web/src/styles/tokens.css",
+  "deck/tema.css",
+  "node_modules/@fontsource/figtree/latin-400.css",
+  "node_modules/@fontsource/figtree/latin-800.css",
+  "node_modules/@fontsource/geist-mono/latin-400.css"
+ ],
+ "slaid": [
+  {
+   "jenis": "kulit",
+   "tajuk": "Sesen",
+   "lead": "Get paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.",
+   "kaki": [
+    "https://sesen.sasateguh.com",
+    "CKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh."
+   ],
+   "gambar": "../docs/images/phone-light-live.png",
+   "kapsyen": "Proof wall on the live site, iPhone 13 profile"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Small tasks are paid late, in lumps",
+   "kriteria": "Practical usefulness",
+   "poin": [
+    "Students in Malaysia can earn from small online data work, but platforms hold pay until a minimum payout.",
+    "Prolific needs £6 before a cash-out and does not accept Malaysia or Indonesia. Clickworker needs €10 for PayPal.",
+    "A fixed fee per payout (PayPal Malaysia 3.00 MYR) is larger than a task worth a few sen.",
+    "Language-model teams need human judgements in Malay and have no simple way to buy a few hundred."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Locked, then paid, or nothing moved",
+   "kriteria": "User flow and experience",
+   "poin": [
+    "No wallet, no sign-up: pick a short name, answer four questions.",
+    "The card says «Locked for you» before work starts.",
+    "Pass: «Paid», with the time in ms. Fail: lock cancelled, reason shown."
+   ],
+   "gambar": "../docs/images/task-states.png",
+   "kapsyen": "One task card on the live site, WebKit iPhone 13 profile"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "A Fiber node in every worker’s browser",
+   "kriteria": "Relevance to Fiber Network and CKB",
+   "poin": [
+    "fiber-js WASM runs in the browser; keys are made and kept on the phone.",
+    "Sesen funds the worker’s channel on CKB in one transaction.",
+    "Each task is a hold invoice: Sesen pays it first, the worker settles with the preimage on a pass or cancels on a fail.",
+    "No on-chain transaction per task: only at channel open and at withdrawal."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Trust model, real and simulated",
+   "kriteria": "Technical soundness",
+   "poin": [
+    "Real on testnet: both Fiber nodes, channels, hold invoices locked, settled and cancelled.",
+    "Every decided task is matched to the node’s own payment record.",
+    "Not trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.",
+    "Simulated: requester demo credit. No ringgit or rupiah conversion."
+   ]
+  },
+  {
+   "jenis": "angka",
+   "tajuk": "What works today, measured live",
+   "kriteria": "Functional completeness",
+   "angka": [
+    {
+     "nilai": "116 of 116",
+     "label": "passed tasks paid on the first attempt"
+    },
+    {
+     "nilai": "1003 ms",
+     "label": "median from «pass» to invoice «Paid» (p95 2719 ms)"
+    },
+    {
+     "nilai": "22 of 22",
+     "label": "failed checks with the lock returned"
+    },
+    {
+     "nilai": "124.5 s",
+     "label": "median start click to first «Paid», no wallet (n = 4)"
+    }
+   ],
+   "kaki": [
+    "CKB testnet, 2026-12-11. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md"
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Built for a phone, two languages",
+   "kriteria": "User friendliness",
+   "poin": [
+    "Malay first, English beside it; every screen in both.",
+    "Tested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.",
+    "Trials with outside users: none yet. We say so instead of guessing."
+   ],
+   "gambar": "../docs/images/screenshot-mobile.png",
+   "kapsyen": "Landing page, iPhone 13 profile, dark theme"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Who pays, and what it costs today",
+   "kriteria": "Market viability",
+   "poin": [
+    "Requesters pay: language-model teams, ML teams and researchers who need Malay judgements.",
+    "Workers earn per task, with no minimum payout. Sesen keeps a 10 % platform fee.",
+    "Data labelling: USD 2.61 billion in 2026 (Mordor Intelligence). The Malay share is not published.",
+    "Testnet amounts are not prices; starting each worker is the operator’s capital cost."
+   ],
+   "gambar": "../docs/images/desktop-dark-request.png",
+   "kapsyen": "Requester workspace at 1440 px: batches, board, export"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Campus codes and requester links",
+   "kriteria": "User acquisition and go-to-market",
+   "poin": [
+    "One student organiser per campus shares an invite code; joins and paid tasks are counted per code.",
+    "Requesters share batch links and bring their own audience.",
+    "Finished batches become open Malay datasets that link back. None is published yet.",
+    "Pilot participants today: none. Until there are, this is a plan, not a result."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Each step unblocks the next",
+   "kriteria": "Potential for further development",
+   "poin": [
+    "Pilot with 10–15 students, then one outside requester batch.",
+    "Pay in a stable asset (RUSD over a UDT channel) instead of CKB.",
+    "Mainnet where a worker’s reserve comes from their first earnings, not a treasury seed.",
+    "Receive while offline through a liquidity service; Indonesian tasks; cash-out through a licensed partner."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Every number has a source",
+   "kriteria": "Documentation quality and team",
+   "poin": [
+    "README with a three-step judge guide and a link to the line of every Fiber call.",
+    "Architecture, runbook, test results, market, regulation and decision records, each with a way to undo it.",
+    "One test gate runs locally and in CI: lint, types, unit and browser tests.",
+    "Team: Aiman Malib, Sasa Teguh, Malaysia."
+   ],
+   "gambar": "../docs/images/screenshot-desktop.png",
+   "kapsyen": "Proof wall at 1440 px: one square per paid task"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Try it in five minutes",
+   "kriteria": "Links",
+   "poin": [
+    "Live demo: https://sesen.sasateguh.com",
+    "Proof wall: https://sesen.sasateguh.com/live",
+    "Real and simulated: https://sesen.sasateguh.com/real",
+    "Fiber Network: https://www.fiber.world/"
+   ],
+   "kaki": [
+    "CKB testnet only. Testnet CKB has no value."
+   ]
+  }
+ ]
+}
