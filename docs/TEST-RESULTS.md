@@ -498,3 +498,18 @@ Commits `fc6a95b` to `9f780f3`, Node 22, Vitest 5.1.2, Playwright 1.65.2. Times 
 | Landing page proof section | `npx playwright test e2e/live.spec.ts -g "landing page shows"`, Chromium 1440 and WebKit iPhone 13 | 2 of 2 pass: two stubbed payments give two cells, the latest paid task shows 512 ms, the scripted count and the link to `/live`; 320 px in Malay without horizontal overflow |
 | Same section with live data | the local build with `/api/live` answered from the live site, Chromium 1440 (dark, light) and WebKit iPhone 13 (dark; 320 px light in Malay) | page width equals viewport width in all four; no page errors |
 | Video captions | `python3 scripts/video-captions.py --check` | 22 cues, file up to date |
+
+## Gate script under bash 3.2 (2026-12-12)
+
+macOS ships bash 3.2, so the README's `bash scripts/gerbang-ujian.sh` is also run there with stand-in `node`, `npm` and
+`npx` (`scripts/check-bash32.sh`, CI job `bash-3-2`). The stand-ins print a chosen summary line; the gate must pass on
+real counts and stop on a missing summary, zero tests or skipped tests.
+
+| Check | How | Result |
+|---|---|---|
+| Syntax of every tracked script in `scripts/` and `deploy/` | `bash -n`, inside `docker run bash:3.2` (3.2.57) | all parse |
+| Gate passes when both runners report tests | `docker run --rm -v "$PWD":/w -w /w bash:3.2 bash scripts/check-bash32.sh` | exit 0 |
+| Gate stops when the unit runner prints no summary | same run | exit 3 |
+| Gate stops when the browser runner reports 0 passed | same run | exit 3 |
+| Gate stops when the browser runner reports skipped tests | same run | exit 3 |
+| Same four cases under bash 5.2.21 | `bash scripts/check-bash32.sh` | same exit codes |

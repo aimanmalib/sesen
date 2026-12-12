@@ -23,3 +23,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: bash scripts/gerbang-ujian.sh
+  bash-3-2:
+    # macOS ships bash 3.2: run the gate script's shell logic there with stand-in node/npm/npx.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD":/w -w /w bash:3.2 bash scripts/check-bash32.sh
