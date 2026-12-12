@@ -454,12 +454,14 @@ Commit `965047b`, Node 22, Vitest 5.1.2, Playwright 1.65.2.
 
 `docs/deck.pdf`, 12 slides, generated from `deck/kandungan.json` with the product's own tokens
 (`apps/web/src/styles/tokens.css`, Figtree and Geist Mono embedded); `deck/JANA.json` records the generator version and
-the sha256 of the PDF (`5dd1f2582bbc…`) and of the content file.
+the sha256 of the PDF (`44b5ef24cdef…`, 1434 KB) and of the content file. Images on slides 1, 4, 5, 7, 8 and 11 are live-site
+captures from 2026-12-12 placed in phone or browser frames by `scripts/deck-images.py` (provenance in
+`docs/images/README.md`).
 
 | Check | How | Result |
 | --- | --- | --- |
 | Every number on a slide is in a source document | the generator refuses to build otherwise; checked again after the build against README, test results, market, go to market, pilot notes, real and simulated, `config/sesen.json` | 17 numbers on the slides, 0 without a source |
 | Links on the slides answer | HTTP GET of each URL in the deck | 4 of 4 answered 200; 5 clickable links in the PDF |
-| Smallest content text | text sizes measured in the rendered deck at 1920 px wide | content text 30 px and up; only the slide header and footer labels are 22–24 px |
+| Smallest content text | text sizes measured in the rendered deck at 1920 px wide | content text 30 px and up; image captions, the slide header and the footer labels are 22–24 px |
 | Overflow and console | the generator fails on any slide overflow or console error | none |
-| Each slide looked at as an image | 12 pages rendered from the PDF at 50 dpi | all 12 read; no clipped text or broken image |
+| Each slide looked at as an image | 12 pages rendered from the PDF at 40 dpi as one sheet, then slides 1, 4, 5 and 7 at 1920 px | all 12 read; no clipped text or broken image. Each image fills its box on one side: the phone pairs fill the height, the browser frames and the cover crop fill the width. On the cover the heading «Every payment, as it happened» and the totals 116 and 232 CKB are legible at 1920 px. Slides 2, 9 and 10 are text only |

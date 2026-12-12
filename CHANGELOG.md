@@ -8,8 +8,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Added
 
-- Judge deck (`docs/deck.pdf`): twelve slides, one per judging criterion, built from `deck/kandungan.json` with the
-  product's own colours and fonts; every number on a slide comes from a document in the repository.
+- Judge deck (`docs/deck.pdf`): twelve slides (cover, the nine judging criteria, go-to-market and links), built from
+  `deck/kandungan.json` with the product's own colours and fonts; every number on a slide comes from a document in the
+  repository.
+- `scripts/deck-images.py`: places live-site captures in a phone frame (two phones, dark and light) or a browser frame,
+  so the deck's landscape image box shows a portrait phone screen at a readable size.
 
 ## [0.1.0] - 2026-12-12
 

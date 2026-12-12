@@ -147,7 +147,7 @@ All of these runs are scripted and labelled «automated»; none is a person.
 | --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Parts, onboarding, one task, trust model, ledger, limits |
 | [Runbook](docs/RUNBOOK.md) | From a clean clone to the full testnet stack; operate, back up, restore |
-| [Deck (PDF)](docs/deck.pdf) | Twelve slides, one per judging criterion, every number from the documents below |
+| [Deck (PDF)](docs/deck.pdf) | Twelve slides: cover, the nine judging criteria, go-to-market and links; every number from the documents below |
 | [Test results](docs/TEST-RESULTS.md) | Every measured number, with date, versions, n and method |
 | [Real and simulated](docs/REAL-VS-SIMULATED.md) | What is real on testnet and what is not |
 | [Market](docs/MARKET.md) | Payout minimums and fees today, market size, demand for Malay data, all sourced |
