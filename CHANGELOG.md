@@ -4,6 +4,13 @@ All notable changes to Sesen. The format follows [Keep a Changelog](https://keep
 follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testnet. Measurements for each change are in
 [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md); decisions in [docs/decisions/](docs/decisions/).
 
+## [Unreleased]
+
+### Added
+
+- Judge deck (`docs/deck.pdf`): twelve slides, one per judging criterion, built from `deck/kandungan.json` with the
+  product's own colours and fonts; every number on a slide comes from a document in the repository.
+
 ## [0.1.0] - 2026-12-12
 
 First tagged release, built during Show Me the Use Case: Fiber Network Product Hackathon (first commit `7911ac1`,

@@ -449,3 +449,17 @@ Commit `965047b`, Node 22, Vitest 5.1.2, Playwright 1.65.2.
 | Unit test suite size | `npx vitest run` in a clean copy made with `git archive HEAD` | 211 tests in 22 files. In that run 2 API tests (one in `tasks.test.ts`, one in `concurrency.test.ts`) failed while the server's load average was above its core count; both files passed (15 of 15) when run again on their own in the same copy |
 | Browser test count | `npx playwright test --list` | 88: 44 in Chromium at 1440 px, 44 in WebKit on an iPhone 13 profile |
 | README images are the live product | `node scripts/readme-hero.mjs` and `node scripts/capture-video.mjs` against `https://sesen.sasateguh.com` | every page answered 200 with no horizontal overflow; provenance of each image in `docs/images/README.md` |
+
+## Judge deck (2026-12-12)
+
+`docs/deck.pdf`, 12 slides, generated from `deck/kandungan.json` with the product's own tokens
+(`apps/web/src/styles/tokens.css`, Figtree and Geist Mono embedded); `deck/JANA.json` records the generator version and
+the sha256 of the PDF (`5dd1f2582bbc…`) and of the content file.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Every number on a slide is in a source document | the generator refuses to build otherwise; checked again after the build against README, test results, market, go to market, pilot notes, real and simulated, `config/sesen.json` | 17 numbers on the slides, 0 without a source |
+| Links on the slides answer | HTTP GET of each URL in the deck | 4 of 4 answered 200; 5 clickable links in the PDF |
+| Smallest content text | text sizes measured in the rendered deck at 1920 px wide | content text 30 px and up; only the slide header and footer labels are 22–24 px |
+| Overflow and console | the generator fails on any slide overflow or console error | none |
+| Each slide looked at as an image | 12 pages rendered from the PDF at 50 dpi | all 12 read; no clipped text or broken image |
