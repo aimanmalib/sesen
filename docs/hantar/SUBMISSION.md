@@ -202,8 +202,8 @@ second after the task passes. Language-model teams get native-speaker judgments 
 The YouTube link (Unlisted) goes in this field; the same 93-second film is [video/demo.mp4](../../video/demo.mp4) in
 the repository. It follows one worker journey on the live site on CKB testnet: the browser starts its own Fiber node
 and Sesen funds a channel to it; a task is locked with a hold invoice, with the amount and payment hash on the card;
-the check passes and the worker's node settles the invoice, paid 1750 ms after the check; a failed check cancels the
-lock and nothing moves; the requester workspace; the proof wall. Mocked: the requester's credit is a testnet demo
+the check passes and the worker's node settles the invoice (1750 ms after the check in the filmed run; the median
+over 116 live tasks is 1003 ms); a failed check cancels the lock and nothing moves; the requester workspace; the proof wall. Mocked: the requester's credit is a testnet demo
 grant, not a payment. Testnet CKB has no value.
 
 ## Hosted demo (or interface) and testing instructions
