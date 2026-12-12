@@ -40,3 +40,8 @@ The live-site captures in the deck (slide 1) and in `docs/images/` were taken be
 proof wall heading in them still reads «Every payment, as it happened»; the page now says «Payments, as they
 happened». They are captured again from the live site after the next deploy (`scripts/deck-images.py`, then the deck
 is rebuilt).
+
+Update 2026-12-12: the proof scene was voiced and rendered again with «A public proof wall lists the latest payments.»
+(`docs/TEST-RESULTS.md`, «Demo video»). The narration, burned-in captions and `video/demo.vtt` no longer carry the
+claim, and the test above now reads the video files too. The wall screenshots inside that scene are the same
+pre-deploy captures as the deck's and are replaced at the same time.

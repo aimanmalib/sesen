@@ -14,6 +14,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 - The submission text, the real/simulated table row, the empty proof wall message, the wallet step of the guide and
   the deck caption no longer say every payment is listed; `tests/proof-wall-claims.test.ts` guards them. The worker
   wallet's history length moved from code to `dompet.bayaran_maks` in `config/sesen.json`.
+- The demo video's proof scene is voiced again: «A public proof wall lists the latest payments.» Captions and
+  `video/demo.vtt` follow, and the claim test now covers the video files.
 
 ## [0.2.0] - 2026-12-12
 

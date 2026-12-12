@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 // The proof wall (/live, the landing page's proof section) and the worker wallet list only the latest payments
 // (config/sesen.json dinding.bayaran_maks and dompet.bayaran_maks); their totals cover all of them. No text a judge
-// reads may say a list shows every payment (ADR 0018). The narrated video is checked once its proof scene is re-voiced.
+// reads or hears may say a list shows every payment (ADR 0018), including the video narration and its captions.
 const ROOT = join(__dirname, "..");
 const FILES = [
   "apps/web/src/locales/en.json",
@@ -14,6 +14,9 @@ const FILES = [
   "docs/REAL-VS-SIMULATED.md",
   "docs/ARCHITECTURE.md",
   "deck/kandungan.json",
+  "video/skrip.json",
+  "video/demo.vtt",
+  "video/index.html",
 ];
 const CLAIM = /every payment|lists every|every one|every paid task|each payment|all payments|setiap bayaran|setiap satu|semua bayaran/i;
 

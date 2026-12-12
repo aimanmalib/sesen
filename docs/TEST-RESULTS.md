@@ -469,22 +469,38 @@ captures from 2026-12-12 placed in phone or browser frames by `scripts/deck-imag
 ## Demo video (2026-12-12)
 
 `video/demo.mp4`: rendered from `video/index.html` (generated from `video/index.tmpl`, `video/filem.json` and
-`video/skrip.json`) with Hyperframes 0.9.52 (Node 22, CRF 18, 30 fps, 2790 frames, 272 s on a separate build
-machine), then loudness-normalised in two passes. `video/JANA.json` records the generator version, the sha256 of the MP4
-(`59ef22b789dc…`, 11.1 MB) and of each narration line. Screens are live-site captures of 2026-12-12
+`video/skrip.json`) with Hyperframes 0.9.52 (Node 22, CRF 18, 30 fps, 2790 frames, on a separate build machine), then
+loudness-normalised in two passes. `video/JANA.json` records the generator version, the sha256 of the MP4
+(`24d9f3239c58…`, 11.2 MB) and of each narration line. Screens are live-site captures of 2026-12-12
 (`scripts/capture-video.mjs --desktop-scale 2`) and the task card from the WebKit live run of 2026-12-09; provenance in
 `video/assets/README.md`.
 
 | Check | How | Result |
 | --- | --- | --- |
 | Length and size | `ffprobe` | video 93.0 s, audio 92.992 s, 1920 x 1080 |
-| Loudness | ffmpeg `ebur128` on the final file | −16.5 LUFS integrated, true peak −3.8 dBTP |
+| Loudness | ffmpeg `ebur128` on the final file | −16.5 LUFS integrated, true peak −3.6 dBTP |
 | Music under the voice | `ebur128` of the music bed at the film's volume (0.13) against narration lines | music −32.2 LUFS, narration −16.3 and −16.9 LUFS (two lines measured): about 15 dB lower |
 | Product on screen early | scene timing in `video/index.tmpl` | the real landing page enters at 14.6 s; frame 0 is the payout drawing |
 | Narration matches the script | speech-to-text of the final audio, compared with `video/skrip.json` | every sentence present in order; differences are spellings of names («Sesin», «sasatogo») and «hold» heard as «whole», «two CKB» as «to CKB» |
 | Every number in the film has a source | read against this file and `docs/MARKET.md` | 1750 ms and both payment hashes («First paid task»), 116 / 116, 1003 ms and p95 2719 ms («Live measurements H1–H3»), channel funding tx `0x2ee2e86d08…` (H1 run 1), €10 and £6 (`docs/MARKET.md`) |
 | Looked at | one frame every 5 s of the final file as one sheet, plus 29.5 s at 960 px | 19 frames read; no clipped text, no caption over content; the drawing labels appear with their circles |
 | Template checks | `hyperframes check` (lint, runtime, layout, contrast) | 0 errors; warnings are structure hints (one composition file) |
+
+Proof scene voiced again (2026-12-12 11:07–11:12 UTC). The first render (272 s, `59ef22b789dc…`) said «Every payment is
+listed on a public proof wall», but the wall lists only the latest payments (ADR 0018). Only that line changed: «A public
+proof wall lists the latest payments.»; the other nine narration lines came from the cache by hash. The scene's
+animation cues moved 0.3–0.4 s to follow the new word timings, and `video/demo.vtt` was written again
+(`scripts/video-captions.py --check` exit 0). Render 207 s on a separate build machine (`berat-20261212-110733-c6c2`).
+
+| Check | How | Result |
+| --- | --- | --- |
+| Length, loudness, peak | `pakej video akhir` (ffprobe + `ebur128`) | 93.0 s video, 92.992 s audio, −16.5 LUFS, −3.6 dBTP |
+| Changed scene looked at | frames at 70.5, 72.0, 73.0, 74.5, 77.5 and 80.0 s as one sheet | caption «A public proof wall lists the / latest payments.» over the wall, then 116 / 116 and 1003 ms with their captions; no clipped text |
+| Claim gone | `git grep -i "every payment" -- video` | no match; `tests/proof-wall-claims.test.ts` now reads `video/skrip.json`, `video/demo.vtt`, `video/index.html` (3 fail on the old files, pass on the new) |
+| Speech-to-text of the new line | — | not run again; the line is checked against the script by the caption track, which is timed from the voice's own alignment |
+
+The screens of the wall inside the scene are the pre-deploy captures, so their heading still reads «Every payment, as it
+happened»; they are captured again after the next deploy (ADR 0018).
 
 ## Submission package (2026-12-12)
 
