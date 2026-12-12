@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.880
+A student in Malaysia can label a Malay sentence in one minute.
+
+2
+00:00:03.920 --> 00:00:08.120
+But the platforms that pay for that work hold the money until a minimum payout.
+
+3
+00:00:08.900 --> 00:00:10.860
+Clickworker waits for €10.
+
+4
+00:00:10.920 --> 00:00:15.140
+Prolific asks for £6, and does not take workers from Malaysia at all.
+
+5
+00:00:15.220 --> 00:00:18.100
+A task worth a few sen can't be paid on its own.
+
+6
+00:00:19.000 --> 00:00:23.800
+Sesen pays every task on its own, the second it is accepted, over Fiber Network.
+
+7
+00:00:25.200 --> 00:00:26.600
+Open the site on a phone.
+
+8
+00:00:26.650 --> 00:00:31.920
+The browser starts its own Fiber node, and Sesen funds a channel to it on CKB testnet.
+
+9
+00:00:31.973 --> 00:00:33.920
+No wallet to buy, no sign-up.
+
+10
+00:00:35.600 --> 00:00:39.760
+Before the task starts, its pay is locked to the worker with a hold invoice.
+
+11
+00:00:39.780 --> 00:00:42.160
+The card shows the amount and the payment hash.
+
+12
+00:00:43.200 --> 00:00:46.080
+When the check passes, Sesen releases the preimage.
+
+13
+00:00:46.120 --> 00:00:52.080
+The worker's node settles the invoice: 2 CKB, paid 1750 ms after the check.
+
+14
+00:00:54.200 --> 00:00:56.920
+When the check fails, the invoice is cancelled.
+
+15
+00:00:56.960 --> 00:00:59.000
+Nothing moves, and the card says why.
+
+16
+00:01:01.000 --> 00:01:07.720
+On the other side, teams building Malay language models fund a batch, set the pay per task, and export the labelled results.
+
+17
+00:01:09.600 --> 00:01:11.920
+Every payment is listed on a public proof wall.
+
+18
+00:01:11.947 --> 00:01:16.400
+On testnet, 116 of 116 passed tasks were paid.
+
+19
+00:01:16.420 --> 00:01:20.000
+The median from pass to paid: 1003 ms.
+
+20
+00:01:22.400 --> 00:01:22.880
+Sesen.
+
+21
+00:01:22.912 --> 00:01:24.560
+Paid per task, over Fiber.
+
+22
+00:01:24.620 --> 00:01:28.240
+Try it on CKB testnet.
