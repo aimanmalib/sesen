@@ -8,6 +8,9 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Added
 
+- Demo video (`video/demo.mp4`, 93 s, 1080p, English captions): built from `video/index.tmpl` with the product's tokens,
+  live-site captures and the task card from a live run; sources and licences in `video/assets/README.md`.
+- `scripts/capture-video.mjs --desktop-scale 2`: desktop captures at twice the pixel density for the film.
 - Judge deck (`docs/deck.pdf`): twelve slides (cover, the nine judging criteria, go-to-market and links), built from
   `deck/kandungan.json` with the product's own colours and fonts; every number on a slide comes from a document in the
   repository.

@@ -465,3 +465,23 @@ captures from 2026-12-12 placed in phone or browser frames by `scripts/deck-imag
 | Smallest content text | text sizes measured in the rendered deck at 1920 px wide | content text 30 px and up; image captions, the slide header and the footer labels are 22–24 px |
 | Overflow and console | the generator fails on any slide overflow or console error | none |
 | Each slide looked at as an image | 12 pages rendered from the PDF at 40 dpi as one sheet, then slides 1, 4, 5 and 7 at 1920 px | all 12 read; no clipped text or broken image. Each image fills its box on one side: the phone pairs fill the height, the browser frames and the cover crop fill the width. On the cover the heading «Every payment, as it happened» and the totals 116 and 232 CKB are legible at 1920 px. Slides 2, 9 and 10 are text only |
+
+## Demo video (2026-12-12)
+
+`video/demo.mp4`: rendered from `video/index.html` (generated from `video/index.tmpl`, `video/filem.json` and
+`video/skrip.json`) with Hyperframes 0.9.52 (Node 22, CRF 18, 30 fps, 2790 frames, 272 s on a separate build
+machine), then loudness-normalised in two passes. `video/JANA.json` records the generator version, the sha256 of the MP4
+(`59ef22b789dc…`, 11.1 MB) and of each narration line. Screens are live-site captures of 2026-12-12
+(`scripts/capture-video.mjs --desktop-scale 2`) and the task card from the WebKit live run of 2026-12-09; provenance in
+`video/assets/README.md`.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Length and size | `ffprobe` | video 93.0 s, audio 92.992 s, 1920 x 1080 |
+| Loudness | ffmpeg `ebur128` on the final file | −16.5 LUFS integrated, true peak −3.8 dBTP |
+| Music under the voice | `ebur128` of the music bed at the film's volume (0.13) against narration lines | music −32.2 LUFS, narration −16.3 and −16.9 LUFS (two lines measured): about 15 dB lower |
+| Product on screen early | scene timing in `video/index.tmpl` | the real landing page enters at 14.6 s; frame 0 is the payout drawing |
+| Narration matches the script | speech-to-text of the final audio, compared with `video/skrip.json` | every sentence present in order; differences are spellings of names («Sesin», «sasatogo») and «hold» heard as «whole», «two CKB» as «to CKB» |
+| Every number in the film has a source | read against this file and `docs/MARKET.md` | 1750 ms and both payment hashes («First paid task»), 116 / 116, 1003 ms and p95 2719 ms («Live measurements H1–H3»), channel funding tx `0x2ee2e86d08…` (H1 run 1), €10 and £6 (`docs/MARKET.md`) |
+| Looked at | one frame every 5 s of the final file as one sheet, plus 29.5 s at 960 px | 19 frames read; no clipped text, no caption over content; the drawing labels appear with their circles |
+| Template checks | `hyperframes check` (lint, runtime, layout, contrast) | 0 errors; warnings are structure hints (one composition file) |
