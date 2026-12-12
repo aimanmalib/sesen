@@ -48,7 +48,7 @@
   "links": []
  },
  {
-  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nDocumentation quality and team\nEvery number has a source\nREADME with a three-step judge guide and a link to the line of every Fiber call.\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\nOne test gate runs locally and in CI: lint, types, unit and browser tests.\nTeam: Aiman Malib, Sasa Teguh, Malaysia.\nProof wall at 1440 px: one square per paid task",
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nDocumentation quality and team\nEvery number has a source\nREADME with a three-step judge guide and a link to the line of every Fiber call.\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\nOne test gate runs locally and in CI: lint, types, unit and browser tests.\nTeam: Aiman Malib, Sasa Teguh, Malaysia.\nProof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched",
   "links": []
  },
  {
