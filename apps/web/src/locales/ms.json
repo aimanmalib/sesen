@@ -46,6 +46,13 @@
       }
     }
   },
+  "proof": {
+    "title": "Setiap bayaran, terbuka",
+    "lead": "Setiap petak ialah satu tugasan yang dikunci pada nod Fiber Sesen: penuh bila ia dibayar, berpangkah bila kunci dibatalkan dan tiada apa bergerak. Dinding bukti menyenaraikan setiap satu dengan hash bayarannya.",
+    "latest": "Tugasan terakhir dibayar",
+    "scripted": "{n} daripada {total} tugasan dibayar datang dari larian ujian berskrip.",
+    "action": "Buka dinding bukti"
+  },
   "real": {
     "title": "Apa yang sebenar dalam binaan ini",
     "lead": "Binaan ini sedang dibuat semasa acara. Jadual ini berubah setiap keluaran dan tidak pernah mendakwa lebih daripada apa yang kod lakukan.",

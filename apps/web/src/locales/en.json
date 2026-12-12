@@ -46,6 +46,13 @@
       }
     }
   },
+  "proof": {
+    "title": "Every payment, in public",
+    "lead": "Each square is one task locked on Sesen’s Fiber node: filled when it was paid, crossed when the lock was cancelled and nothing moved. The proof wall lists every one with its payment hash.",
+    "latest": "Latest paid task",
+    "scripted": "{n} of {total} paid tasks came from scripted test runs.",
+    "action": "Open the proof wall"
+  },
   "real": {
     "title": "What is real in this build",
     "lead": "This build is being made during the event. This table changes with every release and never claims more than the code does.",

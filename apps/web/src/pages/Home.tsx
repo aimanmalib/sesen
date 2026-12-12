@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { HomeProof } from "../components/HomeProof";
 import { PhoneDemo } from "../components/PhoneDemo";
 import { PixelField } from "../components/PixelField";
 import { RealTable } from "../components/RealTable";
@@ -71,6 +72,8 @@ export function Home() {
           ))}
         </ol>
       </section>
+
+      <HomeProof />
 
       <section className="wrap section" aria-labelledby="real-title">
         <h2 id="real-title">{t("real.title")}</h2>

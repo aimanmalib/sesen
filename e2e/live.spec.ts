@@ -158,6 +158,25 @@ test("the proof wall marks scripted runs, refreshes by itself, and fits 320 px i
   await evidence(page, "live-320-ms");
 });
 
+test("the landing page shows the payment field, the latest paid task and the scripted count, and fits 320 px", async ({ page }) => {
+  const payments = [
+    { paymentHash: FAILED, kind: "T2", amount: 2e8, result: "not_paid", lockedAt: 1.7e12 + 6e4, decidedAt: null, paidAt: null, settleMs: null, automated: true },
+    { paymentHash: HASH, kind: "T2", amount: 2e8, result: "paid", lockedAt: 1.7e12, decidedAt: 1.7e12 + 9e3, paidAt: 1.7e12 + 9.5e3, settleMs: 512, automated: true },
+  ];
+  await page.route("**/api/live", (route) => json(route, liveBody(payments)));
+  await page.goto("/");
+  const proof = page.locator("#proof");
+  await expect(proof.getByRole("heading", { level: 2 })).toHaveText(en.proof.title);
+  await expect(proof.locator(".live-cell")).toHaveCount(2);
+  await expect(proof.locator(".proof-data")).toContainText("512 ms");
+  await expect(proof.getByText(en.proof.scripted.replace("{n}", "1").replace("{total}", "1"))).toBeVisible();
+  await expect(proof.getByRole("link", { name: en.proof.action })).toHaveAttribute("href", "/live");
+  await page.setViewportSize(NARROW);
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(proof.getByRole("heading", { level: 2 })).toHaveText(ms.proof.title);
+  await expectFloor(page);
+});
+
 test("the proof wall on the real API starts empty and points to the worker app", async ({ page }) => {
   const log = watch(page);
   await page.goto("/live");

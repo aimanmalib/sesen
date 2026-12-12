@@ -301,3 +301,40 @@
   font-weight: 600;
   text-underline-offset: 4px;
 }
+
+/* Proof: the proof wall's field of real payments beside the words that explain it; stacked on phones. */
+.proof {
+  display: grid;
+  gap: calc(var(--u) * 5);
+}
+.proof-text {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  align-content: start;
+  justify-items: start;
+}
+.proof-text .prose {
+  max-width: 52ch;
+}
+.proof-latest {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+}
+.proof-data {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--u) * 2);
+  row-gap: calc(var(--u) * 0.5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.proof-field .live-field {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .proof {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--u) * 8);
+    align-items: center;
+  }
+}
