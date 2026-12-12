@@ -1,0 +1,61 @@
+{
+ "_nota": "Film values that change without code: length, voice start times (s), caption limits, text. After a change: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "tempoh": 93,
+ "sari": {
+  "maks_perkataan": 6,
+  "tanpa": [
+   "tutup"
+  ]
+ },
+ "suara": [
+  {
+   "id": "buka",
+   "mula": 0.6
+  },
+  {
+   "id": "masalah",
+   "mula": 8.9
+  },
+  {
+   "id": "sesen",
+   "mula": 19.0
+  },
+  {
+   "id": "nod",
+   "mula": 25.2
+  },
+  {
+   "id": "kunci",
+   "mula": 35.6
+  },
+  {
+   "id": "bayar",
+   "mula": 43.2
+  },
+  {
+   "id": "gagal",
+   "mula": 54.2
+  },
+  {
+   "id": "peminta",
+   "mula": 61.0
+  },
+  {
+   "id": "bukti",
+   "mula": 69.6
+  },
+  {
+   "id": "tutup",
+   "mula": 82.4
+  }
+ ],
+ "teks": {
+  "url": "sesen.sasateguh.com",
+  "halus": "CKB testnet only. Testnet CKB has no value.",
+  "muzik": "Music: Sascha Ende, ende.app (CC BY 4.0)",
+  "label_ai": "",
+  "tempoh_tutup": "11.4",
+  "tempoh_muzik": "78.4",
+  "muzik_vol": "0.13"
+ }
+}

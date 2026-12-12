@@ -24,3 +24,12 @@ used as dependencies, under their own licences; versions are pinned in `package-
 
 vite 8.4.1 (MIT), @vitejs/plugin-react 6.3.1 (MIT), vite-plugin-pwa 2.0.0 (MIT), typescript 6.0.3 (Apache-2.0),
 eslint 10.16.0 (MIT), typescript-eslint 8.75.0 (MIT), vitest 5.1.2 (MIT), @playwright/test 1.65.2 (Apache-2.0).
+
+## Demo film only (`video/`)
+
+| Item | Licence | Used for |
+|---|---|---|
+| «Happy Beats / Business Moves» Vol. 11 by Sascha Ende ([ende.app](https://ende.app/en)) | [CC BY 4.0](https://ende.app/en/standard-license) | Music bed (`video/assets/music/bed.mp3`), credited on the film's end card |
+| Two sound effects from [Kenney](https://kenney.nl/) audio packs | CC0 | `video/assets/sfx/paid.mp3`, `video/assets/sfx/cancel.mp3` |
+| GSAP 3.15.0 (loaded from jsDelivr when the film is rendered) | [GSAP standard licence](https://gsap.com/standard-license) | Timing of the film's scenes |
+| Hyperframes 0.9.52 (run with `npx`, not shipped) | see its package | Rendering `video/index.html` to MP4 |

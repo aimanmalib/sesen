@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- SOURCE of the demo film. index.html is generated: python3 -P -E ~/hackathon/pakej video bina <repo>. Colours and fonts
+     are the deck's tokens (apps/web/src/styles/tokens.css via deck/tema.css). Every screen image in assets/ui is the live
+     product (assets/README.md); the drawings are diagrams, never product screens. Times follow the voice word timings. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
+      .big { font: 800 112px/0.98 var(--fon-paparan); letter-spacing: -0.035em; }
+      .mid { font: 800 64px/1.02 var(--fon-paparan); letter-spacing: -0.025em; }
+      .body { font: 400 34px/1.35 var(--fon-teks); color: var(--lembut); }
+      .mono { font: 400 28px/1.3 var(--fon-mono); color: var(--lembut); }
+      .hot { color: var(--aksen); }
+      .src { position: absolute; left: 160px; bottom: 150px; font: 400 22px/1.3 var(--fon-mono); color: var(--lembut); }
+      .net { position: absolute; right: 64px; top: 52px; z-index: 40; font: 400 22px/1 var(--fon-mono); color: var(--dakwat);
+             border: 2px solid var(--garis); border-radius: 999px; padding: 10px 18px; }
+      /* Phone: the real capture (390 x 664 CSS px at 3x) shown at 448 px wide inside a plain bezel. */
+      .phone { position: absolute; width: 476px; height: 792px; border-radius: 66px; background: #000; padding: 14px;
+               box-shadow: 0 0 0 2px var(--garis); }
+      .phone img { display: block; width: 448px; height: 764px; object-fit: cover; object-position: top; border-radius: 52px; }
+      /* Browser: the real 1440 x 900 capture (2x) shown at 1296 x 810 under a quiet bar with the page address. */
+      .browser { position: absolute; width: 1300px; border-radius: 18px; overflow: hidden; border: 2px solid var(--garis); background: var(--latar); }
+      .browser .bar { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 2px solid var(--garis); }
+      .browser .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--garis); }
+      .browser .addr { margin-left: 18px; font: 400 20px/1 var(--fon-mono); color: var(--lembut); }
+      .browser img { display: block; width: 1296px; height: 810px; }
+      .card { position: absolute; left: 230px; top: 74px; width: 504px; }
+      .card img { display: block; width: 504px; border-radius: 28px; }
+      .note { position: absolute; left: 860px; width: 880px; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+
+      <!-- 1. Problem: a drawn payout meter. One task fills a sliver; the payout line sits far away. -->
+      <div id="s-masalah" class="clip scene" data-start="0" data-duration="14.6" data-track-index="1" data-track-kind="graphics">
+        <div id="m-head" class="big" style="position:absolute;left:160px;top:150px;width:1500px">One minute of work.<br><span id="m-head2">Paid out much later.</span></div>
+        <svg id="meter" style="position:absolute;left:160px;top:520px" width="1600" height="220" viewBox="0 0 1600 220" fill="none">
+          <path id="m-track" d="M2 60 C 400 57, 1000 63, 1598 59" stroke="var(--garis)" stroke-width="22" stroke-linecap="round"/>
+          <path id="m-fill" d="M2 60 L 46 60" stroke="var(--aksen)" stroke-width="22" stroke-linecap="round"/>
+          <path id="m-line" d="M1520 6 C 1522 50, 1518 80, 1521 114" stroke="var(--dakwat)" stroke-width="6" stroke-linecap="round"/>
+          <text x="0" y="160" fill="var(--lembut)" style="font:400 28px var(--fon-mono)">one task</text>
+          <text id="m-min" x="1598" y="160" text-anchor="end" fill="var(--dakwat)" style="font:400 28px var(--fon-mono)">minimum payout</text>
+        </svg>
+        <div id="m-rows" style="position:absolute;left:160px;top:740px;display:grid;gap:14px">
+          <div id="m-r1" class="mono" style="color:var(--dakwat);font-size:34px">Clickworker: €10 before a PayPal cash-out</div>
+          <div id="m-r2" class="mono" style="color:var(--dakwat);font-size:34px">Prolific: £6 before a cash-out</div>
+          <div id="m-r3" class="mono" style="color:var(--dakwat);font-size:34px">Prolific: not open to workers in Malaysia</div>
+        </div>
+        <div id="m-src" class="src" style="top:60px;bottom:auto;left:auto;right:64px">Sources: platform help pages, linked in docs/MARKET.md</div>
+      </div>
+
+      <!-- 2. Sesen: the real landing page on a phone, the answer in one line. -->
+      <div id="s-sesen" class="clip scene" data-start="14.6" data-duration="10.4" data-track-index="1" data-track-kind="graphics">
+        <div id="se-phone" class="phone" style="left:1180px;top:144px"><img src="assets/ui/phone-dark-home.png" alt="" /></div>
+        <div id="se-brand" style="position:absolute;left:160px;top:200px;display:flex;align-items:center;gap:26px">
+          <svg width="92" height="92" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--aksen)"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="var(--latar)"/></svg>
+          <span style="font:800 88px/1 var(--fon-paparan);letter-spacing:-0.03em">Sesen</span>
+        </div>
+        <div id="se-line" class="big" style="position:absolute;left:160px;top:380px;width:980px">Paid per task, over Fiber.</div>
+        <div id="se-sub" class="body" style="position:absolute;left:160px;top:640px;width:820px">Malay language tasks for university students. No wallet to buy, no minimum payout.</div>
+      </div>
+
+      <!-- 3. Setup: the real worker page; a diagram of the browser node, the channel and the funding transaction. -->
+      <div id="s-nod" class="clip scene" data-start="25" data-duration="10.2" data-track-index="1" data-track-kind="graphics">
+        <div id="n-phone" class="phone" style="left:160px;top:144px"><img src="assets/ui/phone-light-work.png" alt="" /></div>
+        <svg id="n-dia" style="position:absolute;left:800px;top:250px" width="980" height="420" viewBox="-20 0 980 420" fill="none">
+          <circle id="n-a" cx="90" cy="120" r="70" stroke="var(--dakwat)" stroke-width="6"/>
+          <circle id="n-b" cx="850" cy="120" r="70" stroke="var(--dakwat)" stroke-width="6"/>
+          <path id="n-ch" d="M170 120 C 380 112, 560 128, 770 120" stroke="var(--aksen)" stroke-width="10" stroke-linecap="round"/>
+          <path id="n-chain" d="M90 330 L 850 330" stroke="var(--garis)" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>
+          <path id="n-drop" d="M470 140 L 470 318" stroke="var(--lembut)" stroke-width="4" stroke-dasharray="10 10"/>
+          <text class="n-la" x="90" y="232" text-anchor="middle" fill="var(--dakwat)" style="font:800 30px var(--fon-paparan)">your browser</text>
+          <text class="n-la" x="90" y="268" text-anchor="middle" fill="var(--lembut)" style="font:400 22px var(--fon-mono)">fiber-js node</text>
+          <text class="n-lb" x="850" y="232" text-anchor="middle" fill="var(--dakwat)" style="font:800 30px var(--fon-paparan)">Sesen</text>
+          <text class="n-lb" x="850" y="268" text-anchor="middle" fill="var(--lembut)" style="font:400 22px var(--fon-mono)">fnn node</text>
+          <text id="n-chl" x="470" y="90" text-anchor="middle" fill="var(--dakwat)" style="font:400 24px var(--fon-mono)">payment channel</text>
+        </svg>
+        <div id="n-tx" class="mono" style="position:absolute;left:820px;top:640px;width:960px">CKB testnet · channel funding tx<br><span style="color:var(--dakwat)">0x2ee2e86d08…</span> (live run, 11 Dec)</div>
+        <div id="n-keys" class="body" style="position:absolute;left:820px;top:780px;width:900px">The node's keys are made on the phone and stay there.</div>
+      </div>
+
+      <!-- 4. Locked, then paid: the real task card from a live run in WebKit (iPhone 13 profile), 9 Dec. -->
+      <div id="s-kunci" class="clip scene" data-start="35.2" data-duration="18.6" data-track-index="1" data-track-kind="graphics">
+        <div id="k-locked" class="card"><img src="assets/ui/card-locked.png" alt="" /></div>
+        <div id="k-paid" class="card"><img src="assets/ui/card-paid.png" alt="" /></div>
+        <div id="k-n1" class="note" style="top:200px"><div class="mid">Locked before the work starts.</div>
+          <div class="body" style="margin-top:28px">A hold invoice for 2 CKB. Only Sesen's preimage can settle it.</div></div>
+        <div id="k-n2" class="note" style="top:200px"><div class="mid">Check passed. Preimage released.</div>
+          <div class="body" style="margin-top:28px">The worker's own node settled the invoice.</div></div>
+        <div id="k-ms" class="note" style="top:560px"><div style="font:400 150px/1 var(--fon-mono);letter-spacing:-0.04em" class="hot">1750 ms</div>
+          <div class="mono" style="margin-top:18px">pass to paid · payment hash 0xfb05806c…452ba6fb</div></div>
+      </div>
+
+      <!-- 5. A failed check: the same card, lock cancelled. -->
+      <div id="s-gagal" class="clip scene" data-start="53.8" data-duration="6.8" data-track-index="1" data-track-kind="graphics">
+        <div id="g-locked" class="card"><img src="assets/ui/card-locked.png" alt="" /></div>
+        <div id="g-card" class="card"><img src="assets/ui/card-not-paid.png" alt="" /></div>
+        <div id="g-n" class="note" style="top:250px"><div class="big">Nothing moved.</div>
+          <div class="body" style="margin-top:32px">The invoice was cancelled. The 2 CKB stayed with the requester, and the card says why.</div>
+          <div class="mono" style="margin-top:24px">payment hash 0x20c6a767…13b1c415</div></div>
+      </div>
+
+      <!-- 6. Requesters: the real requester page. -->
+      <div id="s-peminta" class="clip scene" data-start="60.6" data-duration="8.6" data-track-index="1" data-track-kind="graphics">
+        <div id="p-br" class="browser" style="left:310px;top:70px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/request</span></div>
+          <img src="assets/ui/desktop-dark-request.png" alt="" /></div>
+      </div>
+
+      <!-- 7. Proof: the real proof wall, desktop dark and phone light, then the measured numbers. -->
+      <div id="s-bukti" class="clip scene" data-start="69.2" data-duration="12.4" data-track-index="1" data-track-kind="graphics">
+        <div id="b-br" class="browser" style="left:120px;top:70px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/live</span></div>
+          <img src="assets/ui/desktop-dark-live.png" alt="" /></div>
+        <div id="b-phone" class="phone" style="left:1330px;top:150px"><img src="assets/ui/phone-light-live.png" alt="" /></div>
+        <div id="b-nums" style="position:absolute;inset:0;background:var(--latar)">
+          <div id="b-n1" style="position:absolute;left:160px;top:190px"><div style="font:400 190px/1 var(--fon-mono);letter-spacing:-0.05em">116 / 116</div>
+            <div class="body" style="margin-top:20px">passed tasks paid on the first attempt</div></div>
+          <div id="b-n2" style="position:absolute;left:160px;top:540px"><div class="hot" style="font:400 190px/1 var(--fon-mono);letter-spacing:-0.05em">1003 ms</div>
+            <div class="body" style="margin-top:20px">median from «pass» to the worker's invoice «Paid» (p95 2719 ms)</div></div>
+          <div class="src">docs/TEST-RESULTS.md · CKB testnet · 11 Dec 2026 · scripted runs, no outside users yet</div>
+        </div>
+      </div>
+
+      <!-- 8. End card. -->
+      <div id="s-tutup" class="clip scene" data-start="81.6" data-duration="{{tempoh_tutup}}" data-track-index="1" data-track-kind="graphics">
+        <div id="t-brand" style="position:absolute;left:160px;top:250px;display:flex;align-items:center;gap:34px">
+          <svg width="150" height="150" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--aksen)"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="var(--latar)"/></svg>
+          <span style="font:800 160px/1 var(--fon-paparan);letter-spacing:-0.04em">Sesen</span>
+        </div>
+        <div id="t-line" class="mid" style="position:absolute;left:160px;top:470px">Paid per task, over Fiber.</div>
+        <div id="t-url" style="position:absolute;left:160px;top:600px;font:400 52px/1 var(--fon-mono);color:var(--dakwat)">{{url}}</div>
+        <div id="t-small" class="mono" style="position:absolute;left:160px;top:900px;font-size:24px">{{halus}}<br>{{muzik}}</div>
+        <div id="t-phone" class="phone" style="left:1250px;top:144px"><img src="assets/ui/phone-light-home.png" alt="" /></div>
+        <div class="halus">{{label_ai}}</div>
+      </div>
+
+      <div id="net" class="net">CKB testnet</div>
+
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+      <audio id="bgm" class="clip" src="assets/music/bed.mp3" data-start="14.6" data-duration="{{tempoh_muzik}}" data-volume="{{muzik_vol}}" data-fade-in="1.2" data-fade-out="3" data-track-index="21"></audio>
+      <audio id="fx-paid" class="clip" src="assets/sfx/paid.mp3" data-start="47.0" data-duration="0.2" data-volume="0.5" data-track-index="22"></audio>
+      <audio id="fx-cancel" class="clip" src="assets/sfx/cancel.mp3" data-start="56.2" data-duration="0.19" data-volume="0.45" data-track-index="22"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out";
+      // 1. Problem. Frame 0 already shows the headline and the track (the social-player thumbnail).
+      tl.fromTo("#m-head2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.9);
+      tl.fromTo("#m-track", { strokeDasharray: 1700, strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 3.9);
+      tl.fromTo(["#m-line", "#m-min"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.4);
+      tl.fromTo("#m-r1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 8.9);
+      tl.fromTo("#m-r2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 10.9);
+      tl.fromTo("#m-r3", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 13.0);
+      tl.fromTo("#m-src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.9);
+      tl.set("#net", { opacity: 0 }, 0);
+      // 2. Sesen enters with the real product at 14.6 s.
+      tl.fromTo("#se-phone", { y: 900 }, { y: 0, duration: 0.9, ease: E }, 14.6);
+      tl.set("#net", { opacity: 1 }, 14.6);
+      tl.fromTo("#se-brand", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 15.2);
+      tl.fromTo("#se-line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 19.0);
+      tl.fromTo("#se-sub", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 20.6);
+      // 3. Setup diagram follows the words «node», «channel», «testnet».
+      tl.fromTo("#n-phone", { x: -700 }, { x: 0, duration: 0.8, ease: E }, 25.0);
+      tl.fromTo(".n-la", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.2);
+      tl.fromTo(".n-lb", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 29.1);
+      tl.fromTo(["#n-a"], { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: E }, 28.1);
+      tl.fromTo(["#n-b"], { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: E }, 29.0);
+      tl.fromTo("#n-ch", { strokeDasharray: 620, strokeDashoffset: 620 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 30.0);
+      tl.fromTo("#n-chl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 30.6);
+      tl.fromTo(["#n-chain", "#n-drop", "#n-tx"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 31.3);
+      tl.fromTo("#n-keys", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 32.4);
+      // 4. Locked → paid on «settles».
+      tl.fromTo("#k-locked", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: E }, 35.2);
+      tl.fromTo("#k-n1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 37.6);
+      tl.set("#k-paid", { opacity: 0 }, 35.2);
+      tl.to("#k-n1", { opacity: 0, duration: 0.25 }, 43.0);
+      tl.fromTo("#k-n2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 44.4);
+      tl.to("#k-locked", { opacity: 0, duration: 0.2 }, 47.0);
+      tl.fromTo("#k-paid", { opacity: 0, scale: 0.97, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: E }, 47.0);
+      tl.fromTo("#k-ms", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 49.3);
+      // 5. Failed check on «cancelled».
+      tl.set("#g-card", { opacity: 0 }, 53.8);
+      tl.to("#g-locked", { opacity: 0, duration: 0.2 }, 56.2);
+      tl.fromTo("#g-card", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 56.2);
+      tl.fromTo("#g-n", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 57.0);
+      // 6. Requester page.
+      tl.fromTo("#p-br", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: E }, 60.6);
+      tl.to("#p-br", { scale: 1.06, transformOrigin: "20% 30%", duration: 8, ease: "none" }, 61.4);
+      // 7. Proof wall, then the two measured numbers on «a hundred and sixteen» and «median».
+      tl.fromTo("#b-br", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: E }, 69.2);
+      tl.fromTo("#b-phone", { y: 900 }, { y: 0, duration: 0.9, ease: E }, 70.2);
+      tl.fromTo("#b-nums", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 72.5);
+      tl.set(["#b-br", "#b-phone"], { opacity: 0 }, 72.95);
+      tl.fromTo("#b-n2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 76.4);
+      // 8. End card.
+      tl.fromTo("#t-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 81.8);
+      tl.fromTo("#t-line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 82.9);
+      tl.fromTo("#t-phone", { y: 900 }, { y: 0, duration: 0.9, ease: E }, 82.2);
+      tl.fromTo("#t-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 86.2);
+      tl.fromTo("#t-small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 86.6);
+      tl.set("#net", { opacity: 0 }, 81.6);
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

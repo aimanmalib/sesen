@@ -24,3 +24,8 @@ test-results/
 .vite/
 *.log
 .DS_Store
+
+# Demo film: render output, tool cache and the local voice settings file
+video/out/
+video/.hyperframes/
+video/garis.json
