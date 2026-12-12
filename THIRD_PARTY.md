@@ -15,7 +15,7 @@ used as dependencies, under their own licences; versions are pinned in `package-
 | fastify | 5.12.8 | MIT | HTTP server |
 | @fastify/static | 11.0.0 | MIT | Serving the built web app |
 | better-sqlite3 | 13.2.0 | MIT | Local database |
-| @nervosnetwork/fiber-js | 0.10.1 | MIT | The worker's Fiber node, running in the browser (WebAssembly) |
+| @nervosnetwork/fiber-js | 0.10.1 | MIT | The worker's Fiber node, running in the browser (WASM) |
 | yaml | 2.9.1 | ISC | Editing the browser node's configuration |
 | @ckb-ccc/core | 1.24.0 | MIT | CKB testnet transfers from the treasury (seed) and addresses |
 | `fnn` release binary | 0.10.1 | MIT | The platform Fiber node (container `sesen-fnn`, sha256 pinned) |

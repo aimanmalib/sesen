@@ -6,8 +6,15 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+The judge package: video, deck and the submission texts.
+
 ### Added
 
+- Submission texts (`docs/hantar/SUBMISSION.md`): the answer to each official field of the submission form, with the
+  real and simulated table; `tests/submission.test.ts` keeps the word ranges, links and field order.
+- WebVTT captions for the demo video (`video/demo.vtt`), timed from the narration by `scripts/video-captions.py`.
 - Demo video (`video/demo.mp4`, 93 s, 1080p, English captions): built from `video/index.tmpl` with the product's tokens,
   live-site captures and the task card from a live run; sources and licences in `video/assets/README.md`.
 - `scripts/capture-video.mjs --desktop-scale 2`: desktop captures at twice the pixel density for the film.
@@ -16,6 +23,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   repository.
 - `scripts/deck-images.py`: places live-site captures in a phone frame (two phones, dark and light) or a browser frame,
   so the deck's landscape image box shows a portrait phone screen at a readable size.
+
+### Changed
+
+- README: the judge guide is now «Judging quick start», and the top line links the video with its length and the
+  deck PDF.
 
 ## [0.1.0] - 2026-12-12
 
@@ -63,4 +75,6 @@ First tagged release, built during Show Me the Use Case: Fiber Network Product H
 - The judge guide pushed the hero's phone frame below the first screen on phones (2026-12-09, ADR 0013).
 - Platform node funding timed out fetching the CKB genesis block; it now uses a faster testnet RPC (2026-12-08).
 
+[Unreleased]: https://github.com/aimanmalib/sesen/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/aimanmalib/sesen/releases/tag/v0.2.0
 [0.1.0]: https://github.com/aimanmalib/sesen/releases/tag/v0.1.0

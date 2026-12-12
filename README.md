@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/network-CKB%20testnet-ff2f00" alt="Network: CKB testnet"> <img src="https://img.shields.io/badge/Fiber-fnn%200.10.1%20%2B%20fiber--js%200.10.1-181818" alt="Fiber: fnn 0.10.1 and fiber-js 0.10.1"> <img src="https://img.shields.io/badge/languages-Malay%20%7C%20English-181818" alt="Languages: Malay and English"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-evaluation%20only-181818" alt="Licence: evaluation only"></a></p>
 
 <p align="center"><b>Get paid for every task, the second it’s accepted.</b> · <i>Dibayar setiap tugasan, sebaik ia diterima.</i><br>
-<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">demo video (93 s)</a> · <a href="#judge-guide-three-steps">judge guide</a> · <a href="https://sesen.sasateguh.com/live">proof wall</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 93 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#judging-quick-start">judging quick start</a> · <a href="https://sesen.sasateguh.com/live">proof wall</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 On CKB testnet, 116 of 116 passed tasks were paid; the median time from «pass» to the worker’s invoice «Paid» was 1003 ms ([test results](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11)).
@@ -30,7 +30,7 @@ the first commit is `7911ac1` (2026-12-07, an empty repository). Everything runs
 
 <p align="center"><sub>One task card on the live site, captured by the scripted check in WebKit (iPhone 13 profile) on 2026-12-09: locked, paid in 1750 ms, and a failed check with the lock cancelled. Hashes are in <a href="docs/TEST-RESULTS.md#first-paid-task-level-l1-2026-12-08">test results</a>.</sub></p>
 
-## Judge guide: three steps
+## Judging quick start
 
 No wallet and no sign-up. About five minutes; the site opens the same guide on your first visit.
 
@@ -136,7 +136,7 @@ All of these runs are scripted and labelled «automated»; none is a person.
 - **The platform pays to start each worker.** The Sesen wallet funds each worker’s channel and locks capacity on its
   side; at scale that is a capital cost ([go to market and roadmap](docs/GTM-ROADMAP.md)).
 - **One Sesen node.** It is a single point of failure for payments; task endpoints answer `503` while it is down.
-- **Browser support.** The browser node needs WebAssembly and cross-origin isolation; it was measured in Chromium and
+- **Browser support.** The browser node needs WASM and cross-origin isolation; it was measured in Chromium and
   WebKit (iPhone 13 profile), not on every phone.
 - **Payments are in CKB.** Paying in a stable asset over a UDT channel (RUSD) is not built
   ([ADR 0015](docs/decisions/0015-direct-channel-funding.md)).
@@ -147,7 +147,7 @@ All of these runs are scripted and labelled «automated»; none is a person.
 | --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Parts, onboarding, one task, trust model, ledger, limits |
 | [Runbook](docs/RUNBOOK.md) | From a clean clone to the full testnet stack; operate, back up, restore |
-| [Demo video](video/demo.mp4) | 93 s, 1080p: the payout problem, worker setup, one task locked, paid and failed, requesters, the proof wall; narrated, English captions |
+| [Demo video](video/demo.mp4) | 93 s, 1080p: the payout problem, worker setup, one task locked, paid and failed, requesters, the proof wall; narrated, English captions burned in and as a [WebVTT track](video/demo.vtt) |
 | [Deck (PDF)](docs/deck.pdf) | Twelve slides: cover, the nine judging criteria, go-to-market and links; every number from the documents below |
 | [Test results](docs/TEST-RESULTS.md) | Every measured number, with date, versions, n and method |
 | [Real and simulated](docs/REAL-VS-SIMULATED.md) | What is real on testnet and what is not |
@@ -157,6 +157,7 @@ All of these runs are scripted and labelled «automated»; none is a person.
 | [Data sources](docs/DATA-SOURCES.md) | Where task items come from, with licences |
 | [Design](docs/DESIGN.md) | Rules the interface follows |
 | [Decisions](docs/decisions/) | One record per decision, each with a way to undo it |
+| [Submission texts](docs/hantar/SUBMISSION.md) | The answers in the submission form, one section per official field |
 | [Changelog](CHANGELOG.md) | Changes by version |
 
 ## Layout
