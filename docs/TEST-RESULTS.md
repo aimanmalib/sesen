@@ -485,3 +485,16 @@ machine), then loudness-normalised in two passes. `video/JANA.json` records the 
 | Every number in the film has a source | read against this file and `docs/MARKET.md` | 1750 ms and both payment hashes («First paid task»), 116 / 116, 1003 ms and p95 2719 ms («Live measurements H1–H3»), channel funding tx `0x2ee2e86d08…` (H1 run 1), €10 and £6 (`docs/MARKET.md`) |
 | Looked at | one frame every 5 s of the final file as one sheet, plus 29.5 s at 960 px | 19 frames read; no clipped text, no caption over content; the drawing labels appear with their circles |
 | Template checks | `hyperframes check` (lint, runtime, layout, contrast) | 0 errors; warnings are structure hints (one composition file) |
+
+## Submission package (2026-12-12)
+
+Commits `fc6a95b` to `9f780f3`, Node 22, Vitest 5.1.2, Playwright 1.65.2. Times UTC.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Form fields match the CKBoost campaign | Campaign page rendered in Chromium at 08:20; quests «Share your project details» and «Project submission» read field by field | 15 + 4 fields; `docs/hantar/SUBMISSION.md` has one section for each, in the same order |
+| Field order, word ranges, links, real/simulated table | `npx vitest run tests/submission.test.ts tests/real-vs-simulated.test.ts` | 9 of 9 pass (project overview 145 words, within 120 to 150; pitch 3 sentences) |
+| Submission checker | the house submission checker over the entry at 08:45 | 134 checks pass; 2 fail: the YouTube link (not uploaded yet) and the landing page having 3 sections where the floor is 4, which `9f780f3` addresses |
+| Landing page proof section | `npx playwright test e2e/live.spec.ts -g "landing page shows"`, Chromium 1440 and WebKit iPhone 13 | 2 of 2 pass: two stubbed payments give two cells, the latest paid task shows 512 ms, the scripted count and the link to `/live`; 320 px in Malay without horizontal overflow |
+| Same section with live data | the local build with `/api/live` answered from the live site, Chromium 1440 (dark, light) and WebKit iPhone 13 (dark; 320 px light in Malay) | page width equals viewport width in all four; no page errors |
+| Video captions | `python3 scripts/video-captions.py --check` | 22 cues, file up to date |
