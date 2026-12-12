@@ -9,7 +9,7 @@
   {"id": "bayar", "sari": "When the check passes, Sesen releases the preimage. The worker's node settles the invoice: 2 CKB, paid 1750 ms after the check.", "baca": "When the check passes, Sesen releases the preimage. The worker's node settles the invoice: two C K B, paid seventeen hundred and fifty milliseconds after the check."},
   {"id": "gagal", "sari": "When the check fails, the invoice is cancelled. Nothing moves, and the card says why."},
   {"id": "peminta", "sari": "On the other side, teams building Malay language models fund a batch, set the pay per task, and export the labelled results."},
-  {"id": "bukti", "sari": "Every payment is listed on a public proof wall. On testnet, 116 of 116 passed tasks were paid. The median from pass to paid: 1003 ms.", "baca": "Every payment is listed on a public proof wall. On testnet, a hundred and sixteen of a hundred and sixteen passed tasks were paid. The median from pass to paid: one thousand and three milliseconds."},
+  {"id": "bukti", "sari": "A public proof wall lists the latest payments. On testnet, 116 of 116 passed tasks were paid. The median from pass to paid: 1003 ms.", "baca": "A public proof wall lists the latest payments. On testnet, a hundred and sixteen of a hundred and sixteen passed tasks were paid. The median from pass to paid: one thousand and three milliseconds."},
   {"id": "tutup", "sari": "Sesen. Paid per task, over Fiber. Try it on CKB testnet.", "baca": "Sesen. Paid per task, over Fiber. Try it on C K B testnet, at sesen dot sasa teguh dot com."}
  ]
 }
