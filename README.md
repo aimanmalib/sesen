@@ -40,8 +40,8 @@ No wallet and no sign-up. About five minutes; the site opens the same guide on y
 2. **Do one paid task, then a failed one.** The card says «Locked for you» before you begin: the pay is already held
    for you. Send five judgments and it turns «Paid», with the time in milliseconds. Then choose «Show me a failed
    check»: the lock is cancelled and nothing moves.
-3. **Find your payment on the proof wall.** <https://sesen.sasateguh.com/live> lists every payment with its hash and
-   lock and settle times, and the transactions that funded each channel. Under the task, your wallet shows the channel
+3. **Find your payment on the proof wall.** <https://sesen.sasateguh.com/live> lists the latest payments with their
+   hashes and lock and settle times, totals for all of them, and the transactions that funded the latest channels. Under the task, your wallet shows the channel
    balance, the history, «Withdraw» to a testnet address and a recovery file.
 
 Until the submission date, starting as a worker asks for an invite code, because the server limits how many new

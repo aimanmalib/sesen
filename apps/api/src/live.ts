@@ -54,13 +54,14 @@ export function liveView(db: Db, config: Pick<SesenConfig, "dinding">): LiveView
   const sums = db
     .prepare(
       `select
+         count(*) as locks,
          coalesce(sum(case when t.paid_at is not null then 1 else 0 end), 0) as paid,
          coalesce(sum(case when t.paid_at is not null then t.amount else 0 end), 0) as paidAmount,
          coalesce(sum(case when t.status in ('failed', 'abandoned', 'expired') then 1 else 0 end), 0) as notPaid,
          coalesce(sum(case when t.paid_at is not null and w.pseudonym like 'smoke-%' then 1 else 0 end), 0) as automatedPaid
        from tasks t join workers w on w.id = t.worker_id where t.locked_at is not null`,
     )
-    .get() as { paid: number; paidAmount: number; notPaid: number; automatedPaid: number };
+    .get() as { locks: number; paid: number; paidAmount: number; notPaid: number; automatedPaid: number };
 
   const channelRows = db
     .prepare(

@@ -15,10 +15,10 @@ const evidence = async (page: Page, name: string) => {
 };
 const json = (route: Route, body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
 
-function liveBody(payments: Record<string, unknown>[]) {
+function liveBody(payments: Record<string, unknown>[], extraLocks = 0) {
   const paid = payments.filter((p) => p.result === "paid");
   return {
-    totals: { paid: paid.length, paidAmount: paid.length * 2e8, notPaid: payments.length - paid.length, channels: 1, automatedPaid: paid.filter((p) => p.automated).length },
+    totals: { locks: payments.length + extraLocks, paid: paid.length, paidAmount: paid.length * 2e8, notPaid: payments.length - paid.length + extraLocks, channels: 1, automatedPaid: paid.filter((p) => p.automated).length },
     payments,
     channels: [{ fundingTxHash: FUNDING, openedAt: Date.UTC(2026, 11, 8, 6, 0), automated: false }],
     refreshMs: 500,
@@ -171,9 +171,29 @@ test("the landing page shows the payment field, the latest paid task and the scr
   await expect(proof.locator(".proof-data")).toContainText("512 ms");
   await expect(proof.getByText(en.proof.scripted.replace("{n}", "1").replace("{total}", "1"))).toBeVisible();
   await expect(proof.getByRole("link", { name: en.proof.action })).toHaveAttribute("href", "/live");
+  // Every lock is in the list: no count line.
+  await expect(proof.locator(".live-shown")).toHaveCount(0);
   await page.setViewportSize(NARROW);
   await page.getByRole("button", { name: "BM" }).click();
   await expect(proof.getByRole("heading", { level: 2 })).toHaveText(ms.proof.title);
+  await expectFloor(page);
+});
+
+test("when the API returns fewer payments than were locked, the landing page and the wall say how many they show", async ({ page }) => {
+  const payments = [
+    { paymentHash: HASH, kind: "T2", amount: 2e8, result: "paid", lockedAt: 1.7e12, decidedAt: 1.7e12 + 9e3, paidAt: 1.7e12 + 9.5e3, settleMs: 512, automated: false },
+  ];
+  await page.route("**/api/live", (route) => json(route, liveBody(payments, 136)));
+  const line = (dict: typeof en) => dict.live.shown.replace("{shown}", "1").replace("{total}", "137");
+  await page.goto("/");
+  const proof = page.locator("#proof");
+  await expect(proof.locator(".live-cell")).toHaveCount(1);
+  await expect(proof.getByText(line(en))).toBeVisible();
+  await page.goto("/live");
+  await expect(page.locator(".live-list").getByText(line(en))).toBeVisible();
+  await page.setViewportSize(NARROW);
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page.locator(".live-list").getByText(line(ms))).toBeVisible();
   await expectFloor(page);
 });
 

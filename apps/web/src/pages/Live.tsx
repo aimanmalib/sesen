@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { LiveField } from "../components/LiveField";
+import { LiveShown } from "../components/LiveShown";
 import { RealTable } from "../components/RealTable";
 import { formatCkb, usePublicConfig } from "../lib/config";
 import { shortHash, txUrl } from "../lib/hash";
@@ -9,7 +10,7 @@ import { Link } from "../lib/route";
 
 const SHANNONS = 100_000_000;
 
-/** Proof wall (PRD 3.1 step 5): every locked payment, the funding transactions, totals, and what is real. */
+/** Proof wall (PRD 3.1 step 5): the newest locked payments (totals count all), the funding transactions, totals, and what is real. */
 export function Live() {
   const { t, lang } = useT();
   const config = usePublicConfig();
@@ -56,6 +57,7 @@ export function Live() {
       {view && (
         <section className="wrap section live-list" aria-labelledby="pay-title">
           <h2 id="pay-title">{t("live.paymentsTitle")}</h2>
+          <LiveShown shown={view.payments.length} total={view.totals.locks} />
           {view.totals.automatedPaid > 0 && <p className="small quiet prose">{t("live.automated", { n: num(view.totals.automatedPaid) })}</p>}
           {view.payments.length === 0 ? (
             <div className="live-empty">

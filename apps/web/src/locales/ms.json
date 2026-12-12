@@ -47,8 +47,8 @@
     }
   },
   "proof": {
-    "title": "Setiap bayaran, terbuka",
-    "lead": "Setiap petak ialah satu tugasan yang dikunci pada nod Fiber Sesen: penuh bila ia dibayar, berpangkah bila kunci dibatalkan dan tiada apa bergerak. Dinding bukti menyenaraikan setiap satu dengan hash bayarannya.",
+    "title": "Bayaran, secara terbuka",
+    "lead": "Setiap petak ialah satu tugasan yang dikunci pada nod Fiber Sesen: penuh bila ia dibayar, berpangkah bila kunci dibatalkan dan tiada apa bergerak. Dinding bukti menyenaraikan yang terbaharu dengan hash bayarannya dan mengira kesemuanya dalam jumlahnya.",
     "latest": "Tugasan terakhir dibayar",
     "scripted": "{n} daripada {total} tugasan dibayar datang dari larian ujian berskrip.",
     "action": "Buka dinding bukti"
@@ -469,7 +469,7 @@
       },
       "live": {
         "title": "Cari bayaran anda di dinding bukti",
-        "body": "Bayaran anda disenaraikan dengan hash serta masa kunci dan masa selesai, di sebelah setiap bayaran lain dan transaksi yang membiayai setiap saluran."
+        "body": "Bayaran anda disenaraikan dengan hash serta masa kunci dan masa selesai, di sebelah bayaran terkini yang lain dan transaksi yang membiayai saluran terbaharu."
       }
     },
     "step": "Langkah {n} daripada {total}",
@@ -477,7 +477,7 @@
     "start": "Mula langkah 1"
   },
   "live": {
-    "title": "Setiap bayaran, seperti yang berlaku",
+    "title": "Bayaran, seperti yang berlaku",
     "lead": "Bayaran setiap tugasan dikunci kepada pekerja melalui Fiber sebelum kerja bermula, kemudian diselesaikan atau dibatalkan. Halaman ini menyenaraikan apa yang dibuat nod platform, dari rekodnya sendiri. Mana-mana nod yang terlibat boleh memadankan hash bayaran.",
     "fieldLabel": "Satu petak bagi setiap tugasan yang dikunci, terbaharu dahulu. Penuh: dibayar. Berpangkah: kunci dibatalkan dan tiada apa bergerak. Bergaris: sedang dikunci.",
     "totals": {
@@ -514,7 +514,8 @@
     "channelsNone": "Belum ada saluran yang dibiayai.",
     "openedAt": "dibuka {time}",
     "how": "Cara ia berfungsi dan apa yang boleh dipercayai",
-    "real": "Apa yang benar dan apa yang disimulasi"
+    "real": "Apa yang benar dan apa yang disimulasi",
+    "shown": "Memaparkan {shown} terbaharu daripada {total} tugasan yang dikunci. Jumlah di atas mengira kesemuanya."
   },
   "how": {
     "title": "Cara Sesen membayar satu tugasan",

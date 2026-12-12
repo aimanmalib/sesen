@@ -37,7 +37,7 @@ starts, its pay is locked to the worker with a hold invoice. When the automatic 
 preimage and the pay settles in the worker's own channel. When it fails, the lock is cancelled and nothing moves.
 
 On the other side, language-model teams and researchers fund a batch, set the pay per task and export the labelled
-results with agreement per item. A public proof wall lists every payment with its hash. Everything runs on CKB
+results with agreement per item. A public proof wall lists the latest payments with their hashes. Everything runs on CKB
 testnet today.
 
 ## Problem or pain point

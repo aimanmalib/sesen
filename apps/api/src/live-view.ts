@@ -25,7 +25,8 @@ export interface LiveChannel {
 }
 
 export interface LiveView {
-  totals: { paid: number; paidAmount: number; notPaid: number; channels: number; automatedPaid: number };
+  /** locks = every task ever locked; payments holds only the newest dinding.bayaran_maks of them. */
+  totals: { locks: number; paid: number; paidAmount: number; notPaid: number; channels: number; automatedPaid: number };
   payments: LivePayment[];
   channels: LiveChannel[];
   refreshMs: number;

@@ -1,4 +1,5 @@
 import { LiveField } from "./LiveField";
+import { LiveShown } from "./LiveShown";
 import { formatCkb } from "../lib/config";
 import { shortHash } from "../lib/hash";
 import { useT } from "../lib/i18n";
@@ -32,6 +33,7 @@ export function HomeProof() {
             </span>
           </p>
         )}
+        {view && <LiveShown shown={view.payments.length} total={view.totals.locks} />}
         {view && view.totals.automatedPaid > 0 && (
           <p className="small quiet">{t("proof.scripted", { n: num(view.totals.automatedPaid), total: num(view.totals.paid) })}</p>
         )}

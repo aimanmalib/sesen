@@ -54,11 +54,19 @@ describe("proof wall /api/live", () => {
     expect(paid).toMatchObject({ amount: ok.amount, kind: "T2", automated: false });
     expect(paid?.settleMs).toBe((paid?.paidAt ?? 0) - (paid?.decidedAt ?? 0));
     expect(paid?.settleMs).toBeGreaterThanOrEqual(0);
-    expect(live.totals).toEqual({ paid: 1, paidAmount: ok.amount, notPaid: 1, channels: 0, automatedPaid: 0 });
+    expect(live.totals).toEqual({ locks: 2, paid: 1, paidAmount: ok.amount, notPaid: 1, channels: 0, automatedPaid: 0 });
     expect(live.refreshMs).toBe(TEST_CONFIG.dinding.semak_ms);
     // Public page: no preimage, no pseudonym, no worker key.
     expect(res.body).not.toContain(preimage.slice(2));
     expect(res.body).not.toMatch(/tester\d+|"preimage"|pubkey/i);
+  });
+
+  it("returns only the newest dinding.bayaran_maks payments while totals.locks counts every lock", async () => {
+    const h = await harness({ dinding: { ...TEST_CONFIG.dinding, bayaran_maks: 1 } });
+    const { bad } = await paidAndFailed(h);
+    const live = (await h.app.inject({ method: "GET", url: "/api/live" })).json() as LiveView;
+    expect(live.payments.map((p) => p.paymentHash)).toEqual([bad.paymentHash]);
+    expect(live.totals).toMatchObject({ locks: 2, paid: 1, notPaid: 1 });
   });
 
   it("marks the scripted live check as automated and lists funding transactions, newest first, up to the config limit", async () => {
