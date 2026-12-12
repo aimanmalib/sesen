@@ -1,5 +1,5 @@
 {
- "_nota": "Film values that change without code: length, voice start times (s), caption limits, text. After a change: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "_nota": "Film values that change without code: length, voice start times (s), caption limits, text. After a change: the film build step (pakej video bina)",
  "tempoh": 93,
  "sari": {
   "maks_perkataan": 6,
