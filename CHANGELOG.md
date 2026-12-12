@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+### Changed
+
+- Start click to first «Paid» in a fresh browser is measured on four more live runs (n = 8, median 124.5 s,
+  max 162.4 s; two Chromium runs took longer than 150 s). Two runs remain for n = 10.
+
 ### Fixed
 
 - Screenshots of the proof wall in the demo video, the deck and the README images are captured again from the live

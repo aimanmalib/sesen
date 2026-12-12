@@ -387,11 +387,22 @@ and the 15 s minimum task time from config.
 | 2 | WebKit iPhone 13 | 129.5 | 146.8 | 2991 | `0x7d17da466c…` |
 | 3 | Chromium 1440 | 89.4 | 102.2 | 502 | `0xe0d82bf5dd…` |
 | 4 | WebKit iPhone 13 | 78.2 | 100.1 | 1324 | `0xc7f5dac841…` |
+| 5 | Chromium 1440 | 142.5 | 162.4 | 788 | `0x3d65974b5a…` |
+| 6 | WebKit iPhone 13 | 76.3 | 98.8 | 1101 | `0xc517937850…` |
+| 7 | Chromium 1440 | 131.4 | 150.4 | 539 | `0x1bb252058b…` |
+| 8 | WebKit iPhone 13 | 72.3 | 94.9 | 1012 | `0xe0ab967106…` |
 
-n = 4, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 124.5 s, max 146.8 s:
-under the 150 s target, above the 120 s aim. **n = 4 is not the n = 10 the PRD asks for**: the server allows
-`benih_had_setiap_ip_sehari` = 4 seeds per IP address per day (config), and all four were used from the one server
-address. The remaining six runs are scheduled after that limit resets; until then H1 stands at n = 4.
+Runs 1–4 ran on 2026-12-11 between 18:39 and 18:52 on live `sesen@9f6ad9a56054`; runs 5–8 ran on 2026-12-12 between
+20:46 and 20:56 on live `sesen@e936a19e7ad4` (commit `e936a19`), same script, same server, a new invite code, one
+empty browser profile each. For runs 5 and 7 the last column is the channel funding tx (the seed went in a separate tx);
+for the others seed and funding are one tx.
+
+n = 8, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 124.5 s, max 162.4 s:
+the median is under the 150 s target and above the 120 s aim; two of the eight runs (5 and 7, both Chromium) took
+longer than 150 s. In runs 5–8 the difference is the channel step (seed done → channel open: Chromium 102.7 s and 87.5 s, WebKit
+58.7 s and 52.4 s, from the script's step times); the quiz, practice and 15 s minimum task time are the same. **n = 8 is not
+the n = 10 the PRD asks for**: the server allows `benih_had_setiap_ip_sehari` = 4 seeds per IP address in any 24 hours
+(config), and all runs come from the one server address. Runs 9 and 10 are scheduled after that window passes.
 
 **H2 — release latency, server «pass» to invoice `Paid`** (target: median ≤ 2 s, p95 ≤ 5 s, n ≥ 100). One worker from
 run 1 kept its browser profile and did five more rounds with `--profile <kept> --paid 21 --failed 2` (Chromium,

@@ -119,7 +119,7 @@ Measured on the live site, CKB testnet ([test results](docs/TEST-RESULTS.md)):
 
 | What | Target | Result |
 | --- | --- | --- |
-| Start click to first «Paid», fresh browser, no wallet | median ≤ 150 s | median 124.5 s, max 146.8 s, n = 4 (Chromium and WebKit); n = 10 is planned, the other six runs are pending |
+| Start click to first «Paid», fresh browser, no wallet | median ≤ 150 s | median 124.5 s, max 162.4 s, n = 8 (Chromium and WebKit); n = 10 is planned, the last two runs are pending |
 | «Pass» to the worker’s invoice «Paid» | median ≤ 2 s, p95 ≤ 5 s | median 1003 ms, p95 2719 ms, max 3898 ms, n = 116 |
 | Passed tasks paid on the first attempt | ≥ 95 % | 116 of 116, each matched to the node’s `get_payment` «Success» |
 | Failed checks with the lock returned | 100 % | 22 of 22, node «Failed» or never sent |
