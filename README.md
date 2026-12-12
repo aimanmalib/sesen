@@ -52,7 +52,7 @@ with demo credit, batches, a board and export.
 | --- | --- | --- |
 | <img src="docs/images/screenshot-mobile.png" width="260" alt="Landing page on an iPhone 13 profile in the dark theme"> | <img src="docs/images/phone-light-live.png" width="260" alt="Proof wall on an iPhone 13 profile in the light theme with the number of paid tasks"> | <img src="docs/images/desktop-dark-request.png" width="400" alt="Requester workspace at 1440 pixels in the dark theme"> |
 
-![The proof wall at 1440 pixels in the light theme: 116 tasks paid, 232 CKB paid to workers, 21 locks cancelled, 11 channels funded on chain, and one square per task](docs/images/screenshot-desktop.png)
+![The proof wall at 1440 pixels in the light theme: 116 tasks paid, 232 CKB paid to workers, 21 locks cancelled, 11 channels funded on chain, and a square for each of the latest task locks](docs/images/screenshot-desktop.png)
 
 ## Where we use Fiber
 
