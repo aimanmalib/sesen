@@ -1,25 +1,83 @@
-# Sesen
+<p align="center"><img src="brand/logo-512.png" width="112" height="112" alt="Sesen"></p>
 
-**Get paid for every task, the second it’s accepted.**
+<h1 align="center">Sesen</h1>
 
-Sesen is a phone-first web app where university students in Malaysia do one-minute Malay language data tasks
-and are paid for each task over [Fiber Network](https://www.fiber.world/) on CKB testnet. The pay for a task is
-locked to the worker with a hold invoice before they start, and settles when the automatic check passes. If the
-check fails, the lock is cancelled and nothing moves.
+<p align="center"><img src="https://img.shields.io/badge/network-CKB%20testnet-ff2f00" alt="Network: CKB testnet"> <img src="https://img.shields.io/badge/Fiber-fnn%200.10.1%20%2B%20fiber--js%200.10.1-181818" alt="Fiber: fnn 0.10.1 and fiber-js 0.10.1"> <img src="https://img.shields.io/badge/languages-Malay%20%7C%20English-181818" alt="Languages: Malay and English"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-evaluation%20only-181818" alt="Licence: evaluation only"></a></p>
 
-Built for **Show Me the Use Case: Fiber Network Product Hackathon** (Nervos Network, December 2026). Built
-during the event: the first commit is `7911ac1` (2026-12-07, an empty repository).
+<p align="center"><b>Get paid for every task, the second it’s accepted.</b> · <i>Dibayar setiap tugasan, sebaik ia diterima.</i><br>
+<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="#judge-guide-three-steps">judge guide</a> · <a href="https://sesen.sasateguh.com/live">proof wall</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-> Status: built and running on CKB testnet at https://sesen.sasateguh.com. Working: the landing page and bilingual
-> interface (Malay and English); the platform Fiber node (`fnn` v0.10.1, reachable by browsers at
-> `wss://sesen-node.sasateguh.com`); worker onboarding at level L1 (a Fiber node in the browser, a starting balance,
-> its own channel to the platform node); paid tasks, each locked to the worker with a hold invoice, then settled when
-> the automatic check passes or cancelled when it fails; the worker wallet (balance, history, withdraw by closing the
-> channel, recovery file); the requester workspace (funding by a Fiber invoice paid from another node, batches,
-> board, export); team batches for task types T1, T2 and T3; the public proof wall at `/live`; the admin screen.
-> Not done yet: trials with outside users (none so far). Measured runs with transaction and payment hashes:
-> [test results](docs/TEST-RESULTS.md). The page [Real and simulated](https://sesen.sasateguh.com/real) lists what
-> is real in the deployed build and is updated with every release.
+On CKB testnet, 116 of 116 passed tasks were paid; the median time from «pass» to the worker’s invoice «Paid» was 1003 ms ([test results](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11)).
+
+<p align="center"><img src="docs/images/hero.gif" width="840" alt="The live landing page: the headline appears, and the phone beside it shows one task locked for the worker at 2 CKB, five judgments, then the Paid stamp"></p>
+
+Students in Malaysia can earn from small online data work, but the platforms that pay for it hold earnings until a
+minimum payout, because each PayPal or bank payout has a fixed cost. Prolific needs £6 or $6 before a cash-out;
+Clickworker needs €10 for PayPal. Prolific does not accept participants from Malaysia or Indonesia at all
+([market notes, with sources](docs/MARKET.md)). A one-minute task worth a few sen cannot be paid on its own.
+
+Sesen pays each task on its own, over [Fiber Network](https://www.fiber.world/). Every worker runs a small Fiber node
+in the browser, with its own channel to the Sesen node. Before a task starts, its pay is locked to the worker with a
+hold invoice. When the automatic check passes, Sesen releases the preimage and the worker’s node settles the invoice.
+When the check fails, the invoice is cancelled and nothing moves. Teams that build Malay language models fund batches
+and export the labelled results.
+
+Built for **Show Me the Use Case: Fiber Network Product Hackathon** (Nervos Network, December 2026), during the event:
+the first commit is `7911ac1` (2026-12-07, an empty repository). Everything runs on CKB testnet; testnet CKB has no value.
+
+<p align="center"><img src="docs/images/task-states.png" width="840" alt="Three states of one task card from a live run in WebKit on an iPhone 13 profile: locked for you at 2 CKB with a payment hash, settled on your node with the Paid stamp after 1750 ms, and lock cancelled with Nothing moved and the reason"></p>
+
+<p align="center"><sub>One task card on the live site, captured by the scripted check in WebKit (iPhone 13 profile) on 2026-12-09: locked, paid in 1750 ms, and a failed check with the lock cancelled. Hashes are in <a href="docs/TEST-RESULTS.md#first-paid-task-level-l1-2026-12-08">test results</a>.</sub></p>
+
+## Judge guide: three steps
+
+No wallet and no sign-up. About five minutes; the site opens the same guide on your first visit.
+
+1. **Start as a worker.** Open <https://sesen.sasateguh.com>, choose «Try as a worker», pick a short name and answer
+   four quick questions. Beside them, your browser starts its own Fiber node and Sesen funds a channel to it on chain.
+   Each step links its testnet transaction.
+2. **Do one paid task, then a failed one.** The card says «Locked for you» before you begin: the pay is already held
+   for you. Send five judgments and it turns «Paid», with the time in milliseconds. Then choose «Show me a failed
+   check»: the lock is cancelled and nothing moves.
+3. **Find your payment on the proof wall.** <https://sesen.sasateguh.com/live> lists every payment with its hash and
+   lock and settle times, and the transactions that funded each channel. Under the task, your wallet shows the channel
+   balance, the history, «Withdraw» to a testnet address and a recovery file.
+
+Until the submission date, starting as a worker asks for an invite code, because the server limits how many new
+channels it funds each day (`config/sesen.json`). Requester side: «I need data» on the landing page opens a workspace
+with demo credit, batches, a board and export.
+
+| Phone, dark | Phone, light | Requester workspace |
+| --- | --- | --- |
+| <img src="docs/images/screenshot-mobile.png" width="260" alt="Landing page on an iPhone 13 profile in the dark theme"> | <img src="docs/images/phone-light-live.png" width="260" alt="Proof wall on an iPhone 13 profile in the light theme with the number of paid tasks"> | <img src="docs/images/desktop-dark-request.png" width="400" alt="Requester workspace at 1440 pixels in the dark theme"> |
+
+![The proof wall at 1440 pixels in the light theme: 116 tasks paid, 232 CKB paid to workers, 21 locks cancelled, 11 channels funded on chain, and one square per task](docs/images/screenshot-desktop.png)
+
+## Where we use Fiber
+
+Each row links the line that makes the call. A test (`tests/readme-code-links.test.ts`) fails when a link stops
+pointing at the named code.
+
+| Step | Who | Code |
+| --- | --- | --- |
+| Start a Fiber node in the browser (fiber-js WASM, keys made and kept on the device) | worker | [`createWorkerNode`](apps/web/src/node/fiber-node.ts#L21) |
+| Dial the Sesen node over WebSocket (`wss://sesen-node.sasateguh.com`) | worker | [`fiber.connectPeer`](apps/web/src/node/fiber-node.ts#L59) |
+| Open the worker’s channel, funded by the Sesen wallet in one transaction | worker | [`fiber.openChannelWithExternalFunding`](apps/web/src/node/fiber-node.ts#L76) |
+| Make a fresh 32-byte preimage per task and keep it on the server | Sesen | [`const preimage = this.random32()`](apps/api/src/tasks.ts#L137) |
+| Issue a hold invoice for the preimage’s hash | worker | [`async holdInvoice`](apps/web/src/node/fiber-node.ts#L93) |
+| Pay the hold invoice from the Sesen node, so the pay is locked to the worker | Sesen | [`this.fiber.sendPayment(invoice)`](apps/api/src/tasks.ts#L176) |
+| Check the answers; hand out the preimage only on a pass | Sesen | [`submit(workerId: number, taskId: number`](apps/api/src/tasks.ts#L203) |
+| Settle with the preimage («Paid») | worker | [`settle_invoice`](apps/web/src/node/fiber-node.ts#L115) |
+| Cancel on a failed check («Nothing moved») | worker | [`fiber.cancelInvoice`](apps/web/src/node/fiber-node.ts#L118) |
+| Match every decided task against the node’s own payment record | Sesen | [`async reconcile`](apps/api/src/tasks.ts#L260) |
+| Withdraw: close the channel to a testnet address | worker | [`fiber.shutdownChannel`](apps/web/src/node/fiber-node.ts#L133) |
+| Fund a requester workspace with a Fiber invoice | requester | [`async issueInvoice`](apps/api/src/fnn.ts#L116) |
+| Give unspent requester money back by paying the requester’s invoice | Sesen | [`fiber.sendPayment(text)`](apps/api/src/withdrawals.ts#L99) |
+| Run the Sesen node: the official `fnn` 0.10.1 release binary, pinned by sha256 | Sesen | [`FNN_SHA256`](infra/Dockerfile.fnn#L7) |
+
+How the parts fit, the trust model and the ledger: [architecture](docs/ARCHITECTURE.md). Why level L1 (a
+node in each browser) and what was measured to choose it: [ADR 0002](docs/decisions/0002-fiber-level.md).
 
 ## Real and simulated
 
@@ -30,26 +88,21 @@ during the event: the first commit is `7911ac1` (2026-12-07, an empty repository
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
 | Trials with outside users: none yet | Testnet coins have no value; testers are not paid real money |
 
-Details and the state of each part: [docs/REAL-VS-SIMULATED.md](docs/REAL-VS-SIMULATED.md). How it works:
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The same table is on the site at [/real](https://sesen.sasateguh.com/real), with the state of each part in the
+deployed build. A test keeps the three copies word for word ([real and simulated](docs/REAL-VS-SIMULATED.md)).
 
-## Run it yourself
+## Run it
 
-Requires Node 22.
+Requires Node 22 (`.nvmrc`).
 
 ```bash
-npm ci
-npm run build
-npm start            # http://localhost:8787
+npm ci && npm run build && npm start      # http://localhost:8787
 ```
 
-Development: `npm run dev -w apps/web` (port 5173, proxies `/api` to a server started with `npm start`).
-
-## Hosting
-
-`deploy/deploy.sh` builds both images from the committed tree, checks the new app image before the swap, and rolls
-back on a failed public check (`--rollback`, `--status`). Containers, network layout, keys and rollback:
-[`docs/decisions/0003-hosting.md`](docs/decisions/0003-hosting.md). Measurements: [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md).
+This runs the app without payments: the pages, both languages, the quiz and the requester screens work, and the
+endpoints that need a Fiber node answer `503`. The full stack (Sesen node, seed wallet, Traefik, deploy and rollback)
+is in [runbook](docs/RUNBOOK.md). Development: `npm run dev -w apps/web` (port 5173, proxies `/api` to a
+server started with `npm start`).
 
 ## Tests
 
@@ -58,26 +111,76 @@ bash scripts/gerbang-ujian.sh
 ```
 
 Runs lint, type checks, unit tests (Vitest) and browser tests (Playwright: Chromium at 1440 px and WebKit on an
-iPhone 13 profile). The gate fails if a test runner reports zero tests or skips any.
+iPhone 13 profile, with Fiber replaced by a stand-in node). The gate fails when a runner reports zero tests or skips
+any. On 2026-12-12 the suite had 164 Vitest tests in 22 files and 88 Playwright tests (44 per browser); the same gate
+runs in CI on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+Measured on the live site, CKB testnet ([test results](docs/TEST-RESULTS.md)):
+
+| What | Target | Result |
+| --- | --- | --- |
+| Start click to first «Paid», fresh browser, no wallet | median ≤ 150 s | median 124.5 s, max 146.8 s, n = 4 (Chromium and WebKit); n = 10 is planned, the other six runs are pending |
+| «Pass» to the worker’s invoice «Paid» | median ≤ 2 s, p95 ≤ 5 s | median 1003 ms, p95 2719 ms, max 3898 ms, n = 116 |
+| Passed tasks paid on the first attempt | ≥ 95 % | 116 of 116, each matched to the node’s `get_payment` «Success» |
+| Failed checks with the lock returned | 100 % | 22 of 22, node «Failed» or never sent |
+
+All of these runs are scripted and labelled «automated»; none is a person.
+
+## Limits
+
+- **Testnet only.** Testnet CKB has no value, and there is no conversion to ringgit or rupiah.
+- **No outside users yet.** Every measured task above came from scripted runs. Pilot status:
+  [pilot notes](docs/research/PILOT.md).
+- **The platform is the judge.** Sesen holds the preimage, so Sesen decides pass or fail. The rules are automatic and
+  published and every failure shows its reason, but this is not trustless escrow. Requester money is held by the platform.
+- **The platform pays to start each worker.** The Sesen wallet funds each worker’s channel and locks capacity on its
+  side; at scale that is a capital cost ([go to market and roadmap](docs/GTM-ROADMAP.md)).
+- **One Sesen node.** It is a single point of failure for payments; task endpoints answer `503` while it is down.
+- **Browser support.** The browser node needs WebAssembly and cross-origin isolation; it was measured in Chromium and
+  WebKit (iPhone 13 profile), not on every phone.
+- **Payments are in CKB.** Paying in a stable asset over a UDT channel (RUSD) is not built
+  ([ADR 0015](docs/decisions/0015-direct-channel-funding.md)).
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Parts, onboarding, one task, trust model, ledger, limits |
+| [Runbook](docs/RUNBOOK.md) | From a clean clone to the full testnet stack; operate, back up, restore |
+| [Test results](docs/TEST-RESULTS.md) | Every measured number, with date, versions, n and method |
+| [Real and simulated](docs/REAL-VS-SIMULATED.md) | What is real on testnet and what is not |
+| [Market](docs/MARKET.md) | Payout minimums and fees today, market size, demand for Malay data, all sourced |
+| [Regulation](docs/REGULATION.md) | Sourced rules that apply in Malaysia and Indonesia |
+| [Go to market and roadmap](docs/GTM-ROADMAP.md) | Who pays, unit economics from config, plan |
+| [Data sources](docs/DATA-SOURCES.md) | Where task items come from, with licences |
+| [Design](docs/DESIGN.md) | Rules the interface follows |
+| [Decisions](docs/decisions/) | One record per decision, each with a way to undo it |
+| [Changelog](CHANGELOG.md) | Changes by version |
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
-| `apps/web` | Vite + React + TypeScript installable web app; text in `src/locales/en.json` and `src/locales/ms.json` |
-| `apps/api` | Fastify server: API, static files, cross-origin isolation headers |
-| `config/sesen.json` | Every value that may change without a code change (amounts, limits, switches) |
-| `docs/decisions` | Decision records, each with a way to undo it |
-| `docs/DESIGN.md` | Design rules the interface follows |
-| `e2e` | Playwright tests |
+| `apps/web` | Vite + React + TypeScript installable web app and the browser Fiber node; text in `src/locales/en.json` and `src/locales/ms.json` |
+| `apps/api` | Fastify server: tasks, ledger, Sesen node client, static files, cross-origin isolation headers |
+| `config/sesen.json` | Every value that may change without a code change (pay, fee, limits, switches); task templates in `config/tugasan/` |
+| `infra`, `deploy` | Container images, compose file, deploy with rollback |
+| `spike` | The P0 test that chose the Fiber level, kept as evidence |
+| `e2e`, `tests` | Playwright tests and repository-level tests |
 
 ## Third-party code
 
-See [THIRD_PARTY.md](THIRD_PARTY.md). No code was copied from other projects.
+Sesen depends on open-source packages, listed with their licences in [third-party notices](THIRD_PARTY.md), including
+`@nervosnetwork/fiber-js` 0.10.1 and the `fnn` 0.10.1 release binary from
+[nervosnetwork/fiber](https://github.com/nervosnetwork/fiber). No code was copied from other projects.
+
+## Contributing and security
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md)
 
 ## Licence
 
-All rights reserved, with permission for the event's judges to review and run it. See [LICENSE](LICENSE).
+All rights reserved, with permission for the event’s judges to review and run it. See [LICENSE](LICENSE).
 
 ---
 
@@ -85,13 +188,29 @@ All rights reserved, with permission for the event's judges to review and run it
 
 **Dibayar setiap tugasan, sebaik ia diterima.**
 
-Sesen ialah aplikasi web untuk telefon. Pelajar universiti di Malaysia membuat tugasan data bahasa Melayu
-seminit dan dibayar bagi setiap tugasan melalui Fiber Network di CKB testnet. Bayaran dikunci untuk pekerja
-(hold invoice) sebelum dia mula, dan dilepaskan bila semakan automatik lulus. Jika semakan gagal, kunci
-dibatalkan dan tiada apa yang bergerak.
+Pelajar di Malaysia boleh mendapat wang daripada kerja data dalam talian yang kecil, tetapi platform yang membayarnya
+menahan pendapatan sehingga had minimum pengeluaran, kerana setiap bayaran PayPal atau bank ada kos tetap. Tugasan
+seminit yang bernilai beberapa sen tidak boleh dibayar seorang diri.
 
-Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 2026), semasa acara. Berjalan di
-CKB testnet: halaman utama dwibahasa, nod Fiber platform, onboarding pekerja dengan nod dalam pelayar, tugasan
-berbayar dengan hold invoice, dompet pekerja (baki, sejarah, pengeluaran, fail pemulihan), ruang kerja peminta
-(dana melalui invois Fiber, kelompok, papan, eksport), kelompok T1, T2 dan T3, dinding bukti `/live` dan skrin
-pentadbir. Belum: percubaan dengan pengguna luar (tiada setakat ini). Ukuran: [keputusan ujian](docs/TEST-RESULTS.md).
+Sesen membayar setiap tugasan secara berasingan melalui Fiber Network di CKB testnet. Setiap pekerja menjalankan nod
+Fiber kecil dalam pelayar, dengan salurannya sendiri ke nod Sesen. Sebelum tugasan bermula, bayarannya dikunci untuk
+pekerja (hold invoice). Bila semakan automatik lulus, Sesen melepaskan preimage dan nod pekerja menyelesaikan invois
+itu. Bila semakan gagal, invois dibatalkan dan tiada apa yang bergerak. Pasukan yang membina model bahasa Melayu
+membiayai kelompok tugasan dan mengeksport hasil berlabel.
+
+Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 2026), semasa acara.
+
+**Panduan juri, tiga langkah** (tanpa dompet, tanpa daftar, kira-kira lima minit):
+
+1. Buka <https://sesen.sasateguh.com>, pilih «Cuba sebagai pekerja», pilih nama pendek dan jawab empat soalan.
+   Pelayar anda memulakan nod Fiber sendiri dan Sesen membiayai saluran kepadanya; setiap langkah memaut transaksinya.
+2. Buat satu tugasan berbayar, kemudian satu yang gagal: kad «Dikunci untuk anda» bertukar «Dibayar» dengan masa dalam
+   milisaat; «Tunjukkan semakan yang gagal» membatalkan kunci dan tiada apa yang bergerak.
+3. Cari bayaran anda di dinding bukti <https://sesen.sasateguh.com/live>.
+
+Sebelum tarikh hantar, permulaan pekerja meminta kod jemputan kerana pelayan mengehadkan bilangan saluran baharu
+sehari. Ukuran di testnet: 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms
+([keputusan ujian](docs/TEST-RESULTS.md)). Semua larian itu berskrip; belum ada pengguna luar.
+
+**Had:** testnet sahaja (CKB testnet tiada nilai); platform ialah penilai tunggal dan memegang wang peminta; satu nod
+Sesen; bayaran dalam CKB, bukan aset stabil. Jalankan sendiri: `npm ci && npm run build && npm start`.
