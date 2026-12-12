@@ -9,21 +9,34 @@ const ROOT = join(__dirname, "..");
 const FILE = "docs/hantar/SUBMISSION.md";
 const text = readFileSync(join(ROOT, FILE), "utf8");
 
+// The CKBoost quests «Share your project details» and «Project submission», fields in the order the campaign lists them.
 const FIELDS = [
-  "Project summary",
-  "Target audience, market research, product-market fit and user acquisition strategy",
-  "Team name and members",
-  "Hosted product interface",
-  "Video demonstration",
-  "Technical breakdown, including an explanation of how the project uses Fiber",
-  "Future roadmap and go-to-market strategy",
+  "Team update",
+  "Team name",
+  "Project overview",
+  "Problem or pain point",
+  "Value proposition",
+  "Target audience",
+  "Market research and size",
+  "Competition and differentiation",
+  "Product-market fit",
+  "Validation and traction",
+  "User experience, onboarding and go-to-market",
+  "Revenue model and sustainability",
+  "Fiber use and system design",
+  "Technical implementation and roadmap",
+  "Security, regulation and key risks",
+  "Project pitch",
+  "Demo video",
+  "Hosted demo (or interface) and testing instructions",
+  "What works now and what comes next",
 ];
 
 const section = (title: string): string => {
   const start = text.indexOf(`\n## ${title}\n`);
   expect(start, `missing section: ${title}`).toBeGreaterThan(-1);
   const body = text.slice(start + title.length + 5);
-  const end = body.indexOf("\n## ");
+  const end = body.search(/\n#{1,2} /);
   return end === -1 ? body : body.slice(0, end);
 };
 
@@ -42,14 +55,20 @@ describe("submission texts", () => {
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
-  it("keeps the project summary at 120 to 150 words", () => {
-    const n = words(section("Project summary"));
+  it("keeps the project overview (the announcement's project summary) at 120 to 150 words", () => {
+    const n = words(section("Project overview"));
     expect(n).toBeGreaterThanOrEqual(120);
     expect(n).toBeLessThanOrEqual(150);
   });
 
-  it("keeps the market answer at about 200 words (at most 260, sources line included)", () => {
-    expect(words(section(FIELDS[1]))).toBeLessThanOrEqual(260);
+  it("keeps the market answer at about 200 words (at most 260)", () => {
+    expect(words(section("Market research and size"))).toBeLessThanOrEqual(260);
+  });
+
+  it("keeps the project pitch at 2 to 3 sentences, as the form asks", () => {
+    const sentences = section("Project pitch").trim().split(/(?<=[.!?])\s+/);
+    expect(sentences.length).toBeGreaterThanOrEqual(2);
+    expect(sentences.length).toBeLessThanOrEqual(3);
   });
 
   it("links only to files that exist", () => {
