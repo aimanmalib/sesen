@@ -45,3 +45,7 @@ Update 2026-12-12: the proof scene was voiced and rendered again with «A public
 (`docs/TEST-RESULTS.md`, «Demo video»). The narration, burned-in captions and `video/demo.vtt` no longer carry the
 claim, and the test above now reads the video files too. The wall screenshots inside that scene are the same
 pre-deploy captures as the deck's and are replaced at the same time.
+
+Update 2026-12-12, after the deploy of `e936a19`: the proof wall screenshots were captured again from the live site
+(`scripts/capture-video.mjs`), so the film's proof scene, deck slides 1 and 11, and `docs/images/screenshot-desktop.png`
+and `phone-light-live.png` now show «Payments, as they happened». The film was rendered again with the same narration.

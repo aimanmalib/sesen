@@ -6,6 +6,13 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+### Fixed
+
+- Screenshots of the proof wall in the demo video, the deck and the README images are captured again from the live
+  site and show its current heading «Payments, as they happened». The film is rendered again with the same narration.
+- The deck's proof wall caption says the wall shows a square for each of the latest locks, cancelled ones hatched,
+  instead of one square per paid task.
+
 ## [0.2.0] - 2026-12-12
 
 The judge package: video, deck and the submission texts, deployed to the live site.

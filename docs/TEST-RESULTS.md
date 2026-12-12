@@ -558,3 +558,19 @@ image `e229ecbff617` is held for `--rollback`). Times UTC.
 | Health | `curl /api/health` | `{"ok":true,"mod":"L1","rangkaian":"testnet"}` |
 | Landing page floor, live | the house page comparison, WebKit iPhone 13 and desktop 1440, at 13:54 | brand mark in the header, 320 px width 320, 4 sections (floor 4; 3 before this deploy), 1 product image, 0 style rule hits |
 | Submission checker | the house submission checker over the entry at 14:00 | 138 checks pass; 1 fails: the YouTube link (the video is not uploaded yet) |
+
+## Proof wall screenshots captured again (2026-12-12)
+
+The deployed proof wall (`e936a19`) is titled «Payments, as they happened». Screens taken before that deploy still showed
+the old heading «Every payment, as it happened», so they were captured again and the deck and the film were rebuilt.
+Only the proof wall images changed; other screens of the same capture run differed from the committed ones in a few
+pixels of live data and were left as they were.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Captures | `node scripts/capture-video.mjs` (desktop at 1x) and `--desktop-scale 2` against `https://sesen.sasateguh.com`, 15:04 UTC | 32 pages, all HTTP 200, no horizontal overflow; WebKit iPhone 13 and Chromium 1440 x 900 |
+| Images replaced | `video/assets/ui/desktop-dark-live.png`, `phone-light-live.png`; `docs/images/screenshot-desktop.png`, `phone-light-live.png` (scaled to 1200 and 390 px), `deck-cover.png`, `deck-browser-live.png` (`python3 scripts/deck-images.py`) | each looked at: heading «Payments, as they happened», 116 tasks paid, 232 CKB, 21 locks cancelled, 11 channels |
+| Deck | generated again; the deck checker and the 24 px size check | checker passes (17 numbers, 0 without a source, 4 links HTTP 200); size check exit 0; slides 1 and 11 looked at; PDF sha256 `74fbddcd653b…` = `deck/JANA.json` |
+| Film render | same template and narration (`video/index.html` unchanged), Hyperframes 0.9.52, CRF 18, on a separate build machine (`berat-20261212-151326-7083`, 195 s) | 2790 frames |
+| Length, loudness, peak | the package's final step (ffprobe + `ebur128`) | 93.0 s video, 92.992 s audio, −16.5 LUFS, −3.6 dBTP; sha256 `7d359818660f…` = `video/JANA.json` |
+| Frames looked at | 0, 15, 30, 45, 60, 70.5, 72, 74.5, 77.5, 80, 85 and 90 s as one sheet | the proof scene shows «Payments, as they happened» on desktop and phone; captions unchanged; no clipped text |
