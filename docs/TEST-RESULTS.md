@@ -597,3 +597,40 @@ H1–H3» (115.0 s, n = 10) and its footer names the dates of those runs; nothin
 | Check | How | Result |
 | --- | --- | --- |
 | Deck | generated again; the deck checker against this file and the 24 px size check | checker passes (17 numbers, 0 without a source, 4 links HTTP 200, 0 style findings); size check exit 0; slide 6 looked at; PDF sha256 `1b292f37f74c…` = `deck/JANA.json` |
+
+## Judge access from outside the host (2026-12-14)
+
+The invite gate stays on; judges get one code (label `judges`, 200 uses, made with `invite-cli.js create 200 judges`)
+printed in the README guide and in the testing instructions. After the runs below it still had 200 uses: the live
+smoke used separate codes (labels `smoke-ph1` and `smoke-ph1b`), never the judge code.
+
+`SESEN_INVITE=<smoke code> node scripts/asap-hidup.mjs --url https://sesen.sasateguh.com --browser chromium|webkit`
+from a clean `git archive` copy at `b590106` plus the script fix below, on two networks that are not the hosting
+server: a rented machine in Miami (`23.137.104.192`) and Depot Sandbox machines on AWS (a new address per job). Each
+run starts from an empty browser profile; «ready» and «paid» are seconds from the script's start, settle is the
+worker-side time the card shows.
+
+| UTC | Browser | Network | Result | Ready (s) | Paid (s) | Settle (ms) | Paid task hash (on `/live`) |
+|---|---|---|---|---|---|---|---|
+| 19:37:56 | Chromium 1440 | Miami | pass | not kept | not kept | 687 (platform side) | `0x3d65dc3cde34…` |
+| 19:43:56 | WebKit iPhone 13 | AWS | **fail** | 68.6 | none | none | none |
+| 19:47:21 | Chromium 1440 | AWS | pass | 59.9 | 81.9 | 647 | `0xf4e1b113a3a5…` |
+| 19:53:39 | WebKit iPhone 13 | AWS | pass | 85.0 | 110.2 | 1108 | `0x2e345960f87f…` |
+| 19:55:33 | WebKit iPhone 13 | AWS | pass | 104.6 | 129.6 | 1098 | `0xa5ba2b72a232…` |
+| 20:11:21 | WebKit iPhone 13 | AWS | pass | 81.7 | 107.1 | 1098 | `0xc8354127ea90…` |
+| 20:13:12 | WebKit iPhone 13 | AWS | pass | 50.7 | 91.8 | 16454 | `0x2512f762a91f…` |
+
+Every pass also ended its «show me a failed check» with nothing moved. Chromium: 2 of 2. WebKit: 4 of 5.
+
+- **The failed WebKit run:** setup and the quiz finished, then the first task card showed «Something went wrong and
+  the task stopped. Try again.» The server log shows that browser's `GET /api/tasks/current` answered 200 and no
+  `POST /api/tasks` from it afterwards, so the error came before the task request left the page. The cause was not
+  found. The script now adds the page's console errors and failed requests to its `failed` line, so the next failure
+  names it.
+- **Repeat in one WebKit profile (AWS, from 20:01):** 8 paid tasks in a row, platform-side settle 1073 to 1111 ms;
+  the sandbox ended the job while the ninth was locked, and that lock was cancelled (`not_paid` on `/live`).
+- **Script fix found by these runs:** the invite field renders after `/api/config` loads. From Miami the «Start
+  setup» button came first, the code was never typed and the browser refused the form; the script waited 15 minutes.
+  It now waits for the field before typing the code. People see the same order, but the field appears within the
+  same second the page loads.
+- The 16454 ms settle is one run; the other WebKit runs settled in about 1.1 s. It is listed, not removed.

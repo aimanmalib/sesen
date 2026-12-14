@@ -55,6 +55,11 @@ const browser = { close: () => context.close() };
 const page = context.pages()[0] ?? (await context.newPage());
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
+// Kept for the failure line only: what the page said and which requests never got an answer.
+const trail = [];
+const keep = (s) => trail.push(s.slice(0, 200)) > 8 && trail.shift();
+page.on("console", (m) => m.type() === "error" && keep(`console: ${m.text()}`));
+page.on("requestfailed", (r) => keep(`request failed: ${r.method()} ${new URL(r.url()).pathname} ${r.failure()?.errorText ?? ""}`));
 let rc = 1;
 try {
   await page.goto(`${url}/work`);
@@ -93,7 +98,7 @@ try {
   if (errors.length) throw new Error(`page errors: ${errors.join(" | ")}`);
   rc = 0;
 } catch (e) {
-  mark("failed", { error: String(e.message ?? e).slice(0, 300) });
+  mark("failed", { error: String(e.message ?? e).slice(0, 300), trail });
 } finally {
   console.log(JSON.stringify({ result: rc === 0 ? "PASS" : "FAIL", url, browser: engine, at: new Date(t0).toISOString(), steps }));
   await browser.close();
