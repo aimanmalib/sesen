@@ -14,6 +14,9 @@ beforeAll(() => {
   mkdirSync(join(web, "assets"));
   writeFileSync(join(web, "index.html"), "<!doctype html><title>t</title>");
   writeFileSync(join(web, "assets", "app-abc123.js"), "console.log(1)");
+  mkdirSync(join(web, "evidence"));
+  writeFileSync(join(web, "evidence", "index.html"), "<!doctype html><title>Judging criteria</title>");
+  writeFileSync(join(web, "evidence", "market.html"), "<!doctype html><title>Market</title>");
 });
 afterAll(() => rmSync(web, { recursive: true, force: true }));
 
@@ -78,6 +81,20 @@ describe("http surface", () => {
     // The worker's browser node reads the public testnet CKB RPC from here (ADR 0007).
     expect(cfg).toHaveProperty("ckb_rpc_url");
     expect(cfg).toHaveProperty("bayaran_tugasan_ckb");
+    await app.close();
+  });
+
+  it("serves the static evidence pages, not the app shell, with or without the trailing slash", async () => {
+    const app = await make();
+    for (const url of ["/evidence/", "/evidence/index.html", "/evidence/market.html"]) {
+      const res = await app.inject({ url });
+      expect(res.statusCode, url).toBe(200);
+      expect(res.body, url).not.toContain("<title>t</title>");
+    }
+    expect((await app.inject({ url: "/evidence/" })).body).toContain("Judging criteria");
+    const bare = await app.inject({ url: "/evidence" });
+    expect(bare.statusCode).toBe(301);
+    expect(bare.headers.location).toBe("/evidence/");
     await app.close();
   });
 });

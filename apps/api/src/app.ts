@@ -91,6 +91,8 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
         reply.header("cache-control", immutable ? "public, max-age=31536000, immutable" : "no-cache");
       },
     });
+    // Static evidence pages (docs/decisions/0019): without the slash their relative links would resolve outside the folder.
+    app.get("/evidence", async (_req, reply) => reply.redirect("/evidence/", 301));
   }
 
   app.setNotFoundHandler(async (req, reply) => {

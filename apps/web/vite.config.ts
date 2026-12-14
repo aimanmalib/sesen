@@ -34,10 +34,12 @@ export default defineConfig({
         icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
       },
       workbox: {
-        navigateFallbackDenylist: [/^\/api\//],
+        // /evidence/ holds static pages (docs/decisions/0019): the app shell must never stand in for them.
+        navigateFallbackDenylist: [/^\/api\//, /^\/evidence(\/|$)/],
         globPatterns: ["**/*.{js,css,html,svg,woff2}"],
-        // The Fiber node chunk (WASM inlined, several MB) is fetched on the worker page, not precached.
-        globIgnores: ["**/fiber-node-*.js"],
+        // The Fiber node chunk (WASM inlined, several MB) is fetched on the worker page, not precached;
+        // the evidence pages are read once by judges and stay out of the app's offline cache.
+        globIgnores: ["**/fiber-node-*.js", "evidence/**"],
       },
     }),
   ],
