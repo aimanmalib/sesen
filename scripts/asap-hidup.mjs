@@ -62,6 +62,8 @@ try {
   await Promise.race([form.waitFor(), page.locator(".setup-step").first().waitFor()]);
   if (await form.count()) {
     await page.getByLabel(/short name/i).fill(`smoke-${t0.toString(36)}`);
+    // The invite field appears once /api/config has loaded, which can come after the button on a distant network.
+    if (invite) await page.getByLabel(/invite code/i).waitFor({ timeout: 60_000 });
     if (await page.getByLabel(/invite code/i).count()) await page.getByLabel(/invite code/i).fill(invite);
     await form.click();
   }
