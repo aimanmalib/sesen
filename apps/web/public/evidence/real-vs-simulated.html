@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Real and simulated · Sesen evidence</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
+<main class="doc"><article class="prose">
+<h1 id="real-and-simulated">Real and simulated</h1>
+<p>What runs on CKB testnet, and what is simulated or not built. The same text is on the live site at
+<a href="https://sesen.sasateguh.com/real">/real</a> and in the README; a test (<code>tests/real-vs-simulated.test.ts</code>) fails when
+this file and the site&#39;s text (<code>apps/web/src/locales/en.json</code>, <code>realPage</code> and <code>real</code>) drift apart.</p>
+<h2 id="declared-split">Declared split</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Real on testnet</th>
+<th>Simulated or not built</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes</td>
+<td>Requester demo credit: a testnet grant, not a payment</td>
+</tr>
+<tr>
+<td>Starting balance sent on chain; withdrawal by closing the channel</td>
+<td>No conversion to ringgit or rupiah; no on-ramp or off-ramp</td>
+</tr>
+<tr>
+<td>Automatic checks, batches, export</td>
+<td>Requester money is held by the platform, and the platform is the only judge</td>
+</tr>
+<tr>
+<td>Trials with outside users: none yet</td>
+<td>Testnet coins have no value; testers are not paid real money</td>
+</tr>
+</tbody></table></div>
+<h2 id="state-of-the-deployed-build">State of the deployed build</h2>
+<p>This table changes with every release and never claims more than the code does. On the site it is driven by
+<code>apps/web/src/content/real-status.json</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>State today</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>This page and the bilingual interface</td>
+<td>Working</td>
+</tr>
+<tr>
+<td>Platform Fiber node on CKB testnet</td>
+<td>Running; accepts the channel each worker opens</td>
+</tr>
+<tr>
+<td>Worker onboarding and the in-browser node</td>
+<td>Working on testnet: node in the browser, starting balance, channel</td>
+</tr>
+<tr>
+<td>Hold invoice per task (lock, settle, cancel)</td>
+<td>Working on testnet: one task&#39;s pay is locked to the worker, then settled on a pass or cancelled on a failure</td>
+</tr>
+<tr>
+<td>Public proof wall (latest payments + totals)</td>
+<td>Working: read from the platform node’s records</td>
+</tr>
+<tr>
+<td>Wallet: balance, history, withdraw, recovery file</td>
+<td>Working on testnet: Withdraw closes the channel and the closing transaction pays the worker’s balance to the typed address</td>
+</tr>
+<tr>
+<td>Requester batches and export</td>
+<td>Working on testnet: a workspace invoice paid from another Fiber node is credited once; demo credit, batches, board, export</td>
+</tr>
+</tbody></table></div>
+<h2 id="evidence">Evidence</h2>
+<p>Each «working» row above has a measured run with transaction or payment hashes in <a href="test-results.html">TEST-RESULTS.md</a>:
+onboarding and the first paid task (2026-12-08), requester funding and withdrawal (2026-12-09), live H1–H3
+(2026-12-11). How the parts fit: <a href="architecture.html">ARCHITECTURE.md</a>.</p>
+<p><a href="./">All evidence</a></p>
+</article></main>
+<footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
+</body>
+</html>

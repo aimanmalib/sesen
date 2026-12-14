@@ -55,6 +55,23 @@ with demo credit, batches, a board and export.
 
 ![The proof wall at 1440 pixels in the light theme: 116 tasks paid, 232 CKB paid to workers, 21 locks cancelled, 11 channels funded on chain, and a square for each of the latest task locks](docs/images/screenshot-desktop.png)
 
+## Judging criteria: where to look
+
+The same table, with every document as a web page that needs no repository access, is at
+<https://sesen.sasateguh.com/evidence/>. The pages are generated from the documents here (`node scripts/build-evidence.mjs`).
+
+| Criterion | In this repository | Web page |
+| --- | --- | --- |
+| Functional completeness | [Proof wall: paid tasks with payment hashes](https://sesen.sasateguh.com/live) · [What is real and what is simulated](docs/REAL-VS-SIMULATED.md) | [/live](https://sesen.sasateguh.com/live) · [real-vs-simulated.html](https://sesen.sasateguh.com/evidence/real-vs-simulated.html) |
+| User flow and experience | [Demo film](video/demo.mp4) · [Time from first tap to first payment (H1)](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11) | [demo.mp4](https://sesen.sasateguh.com/evidence/demo.mp4) · [test-results.html](https://sesen.sasateguh.com/evidence/test-results.html#live-measurements-h1h3-2026-12-11) |
+| Relevance to Fiber Network and CKB | [One task, one hold invoice](docs/ARCHITECTURE.md#one-task-hold-invoice) · [A Fiber node in the worker's browser](docs/ARCHITECTURE.md#onboarding-a-worker-level-l1) | [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#one-task-hold-invoice) · [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#onboarding-a-worker-level-l1) |
+| Technical soundness | [Trust model](docs/ARCHITECTURE.md#trust-model) · [Measurements with method and sample size](docs/TEST-RESULTS.md) | [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#trust-model) · [test-results.html](https://sesen.sasateguh.com/evidence/test-results.html) |
+| User friendliness | [Judge guide on phones](docs/TEST-RESULTS.md#judge-guide-on-phones-2026-12-09) · [Open the app](https://sesen.sasateguh.com/) | [test-results.html](https://sesen.sasateguh.com/evidence/test-results.html#judge-guide-on-phones-2026-12-09) · [/](https://sesen.sasateguh.com/) |
+| Market viability | [Market, with sources](docs/MARKET.md) · [Unit economics](docs/GTM-ROADMAP.md#unit-economics-today-testnet-from-config) | [market.html](https://sesen.sasateguh.com/evidence/market.html) · [gtm-roadmap.html](https://sesen.sasateguh.com/evidence/gtm-roadmap.html#unit-economics-today-testnet-from-config) |
+| Documentation quality | [Judge deck](docs/deck.pdf) · [Architecture](docs/ARCHITECTURE.md) | [deck.pdf](https://sesen.sasateguh.com/evidence/deck.pdf) · [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html) |
+| Practical usefulness | [Pilot with outside users](docs/research/PILOT.md) · [What a small payout costs today](docs/MARKET.md#what-a-small-payout-costs-today) | [pilot.html](https://sesen.sasateguh.com/evidence/pilot.html) · [market.html](https://sesen.sasateguh.com/evidence/market.html#what-a-small-payout-costs-today) |
+| Potential for further development | [Roadmap](docs/GTM-ROADMAP.md#roadmap) · [Regulation and the roadmap](docs/REGULATION.md#what-this-means-for-the-roadmap) | [gtm-roadmap.html](https://sesen.sasateguh.com/evidence/gtm-roadmap.html#roadmap) · [regulation.html](https://sesen.sasateguh.com/evidence/regulation.html#what-this-means-for-the-roadmap) |
+
 ## Where we use Fiber
 
 Each row links the line that makes the call. A test (`tests/readme-code-links.test.ts`) fails when a link stops

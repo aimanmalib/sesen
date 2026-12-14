@@ -22,7 +22,7 @@ used as dependencies, under their own licences; versions are pinned in `package-
 
 ## Build and test only
 
-vite 8.4.1 (MIT), @vitejs/plugin-react 6.3.1 (MIT), vite-plugin-pwa 2.0.0 (MIT), typescript 6.0.3 (Apache-2.0),
+marked 18.4.1 (MIT; turns the documents into the static evidence pages at build time), vite 8.4.1 (MIT), @vitejs/plugin-react 6.3.1 (MIT), vite-plugin-pwa 2.0.0 (MIT), typescript 6.0.3 (Apache-2.0),
 eslint 10.16.0 (MIT), typescript-eslint 8.75.0 (MIT), vitest 5.1.2 (MIT), @playwright/test 1.65.2 (Apache-2.0).
 
 ## Demo film only (`video/`)

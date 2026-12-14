@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+// Static evidence pages for judges (docs/decisions/0019-evidence-pages.md).
+//
+//   node scripts/build-evidence.mjs            write apps/web/public/evidence/*.html from the documents
+//   node scripts/build-evidence.mjs --check    exit 1 when a generated file differs from what the documents give
+//   node scripts/build-evidence.mjs --assets <dir>
+//                                              write evidence.css and copy the deck, the film, the fonts and the product shot into <dir>/evidence
+//                                              (the web build runs this into apps/web/dist; large files stay out of public/)
+//
+// What goes in comes from config/evidence.json. Links between the listed documents become links between pages;
+// links to anything else in the repository (code, decision records) become plain text with the path, because the
+// repository may be private while the pages are public.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, normalize, posix, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Marked } from "marked";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = join(ROOT, "apps/web/public/evidence");
+const SHOT = { source: "docs/images/phone-light-live.png", page: "img/proof-wall-phone.png" };
+
+export function loadEvidenceConfig(root = ROOT) {
+  return JSON.parse(readFileSync(join(root, "config/evidence.json"), "utf8"));
+}
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const unesc = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+
+/** GitHub's heading anchor: lower case, punctuation dropped, spaces to hyphens, repeats numbered. */
+export function slugger() {
+  const seen = new Map();
+  return (text) => {
+    const base = text.toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replace(/ /g, "-");
+    const n = seen.get(base) ?? 0;
+    seen.set(base, n + 1);
+    return n ? `${base}-${n}` : base;
+  };
+}
+
+/** Where a link written in `fromSource` points, as a page of the evidence set, an outside URL, or plain text. */
+export function resolveLink(href, fromSource, pages) {
+  if (/^(https?:|mailto:)/i.test(href)) return { kind: "url", href };
+  if (href.startsWith("#")) return { kind: "url", href };
+  const [path, hash] = href.split("#");
+  const target = posix.normalize(posix.join(posix.dirname(fromSource), decodeURI(path ?? "")));
+  const page = pages.get(target);
+  if (page) return { kind: "url", href: page + (hash ? `#${hash}` : "") };
+  return { kind: "text", path: target };
+}
+
+function renderMarkdown(md, source, pages) {
+  const slug = slugger();
+  const marked = new Marked({ gfm: true });
+  marked.use({
+    renderer: {
+      heading({ tokens, depth }) {
+        const inner = this.parser.parseInline(tokens);
+        const id = slug(unesc(inner.replace(/<[^>]+>/g, "")));
+        return `<h${depth} id="${esc(id)}">${inner}</h${depth}>\n`;
+      },
+      link({ href, title, tokens }) {
+        const inner = this.parser.parseInline(tokens);
+        const to = resolveLink(href, source, pages);
+        if (to.kind === "url") return `<a href="${esc(to.href)}"${title ? ` title="${esc(title)}"` : ""}>${inner}</a>`;
+        const plain = unesc(inner.replace(/<[^>]+>/g, ""));
+        return to.path.endsWith(plain.replace(/^`|`$/g, "")) ? `<code>${esc(to.path)}</code>` : `${inner} (<code>${esc(to.path)}</code>)`;
+      },
+      code({ text, lang }) {
+        // Diagrams are written in Mermaid for the repository view; the pages show their source folded, beside the prose that explains them.
+        if (lang !== "mermaid") return false;
+        return `<details class="diagram"><summary>Diagram source (Mermaid)</summary><pre><code>${esc(text)}</code></pre></details>\n`;
+      },
+      image({ href, text }) {
+        // Repository images are not part of the evidence set; keep the description and the path.
+        return /^https?:/i.test(href) ? `<img src="${esc(href)}" alt="${esc(text)}">` : `${esc(text)} (<code>${esc(resolveLink(href, source, pages).path ?? href)}</code>)`;
+      },
+    },
+  });
+  return marked.parse(md).replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, "</table></div>");
+}
+
+/** The app's design tokens, with the visitor's light preference standing in for the app's theme switch. */
+function tokensCss(root) {
+  const css = readFileSync(join(root, "apps/web/src/styles/tokens.css"), "utf8");
+  return css.replace(/:root\[data-theme="light"\]\s*\{([^}]*)\}/, (_m, body) => `@media (prefers-color-scheme: light) {\n  :root {${body}}\n}`);
+}
+
+function mark(root) {
+  return readFileSync(join(root, "brand/sesen-mark.svg"), "utf8").trim().replace(/<title>[^<]*<\/title>/, "").replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
+}
+
+function shell({ title, body, root, cfg, here }) {
+  const nav = [
+    ["Evidence", "./"],
+    ["Proof wall", "/live"],
+    ["Open the app", "/"],
+  ]
+    .map(([label, href]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a>`)
+    .join("");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>${esc(title)}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./">${mark(root)}<span>Sesen evidence</span></a><nav aria-label="Evidence">${nav}</nav></header>
+${body}
+<footer class="foot"><p>${esc(cfg.title)}. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
+</body>
+</html>
+`;
+}
+
+function indexPage(cfg, root) {
+  const criteria = cfg.criteria
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.name)}</strong><ul>${c.look.map((l) => `<li><a href="${esc(l.href)}"><span class="dot" aria-hidden="true"></span>${esc(l.label)}</a></li>`).join("")}</ul></li>`,
+    )
+    .join("\n");
+  const docs = [...cfg.documents, ...cfg.files]
+    .map((d) => `<li><a href="${esc(d.page)}"><strong>${esc(titleOf(d, root))}</strong></a><p>${esc(d.summary)}</p></li>`)
+    .join("\n");
+  const body = `<main>
+<section class="top">
+<div><h1>Evidence for judges</h1><p class="lede">${esc(cfg.lede)}</p></div>
+<figure class="shot"><img src="${SHOT.page}" width="390" height="664" alt="The proof wall on a phone: paid tasks with their payment hashes and totals"></figure>
+</section>
+<h2 id="judging-criteria">Judging criteria: where to look</h2>
+<ul class="rows">
+${criteria}
+</ul>
+<h2 id="documents">Documents</h2>
+<ul class="rows">
+${docs}
+</ul>
+</main>`;
+  return shell({ title: cfg.title, body, root, cfg, here: "./" });
+}
+
+function titleOf(d, root) {
+  if (!d.source.endsWith(".md")) return d.summary.replace(/ \(.*$/, "");
+  const m = readFileSync(join(root, d.source), "utf8").match(/^#\s+(.+)$/m);
+  return m ? m[1].trim() : d.page;
+}
+
+/** The stylesheet: the app's tokens, then the page rules. Written only into build output, never committed. */
+export function stylesheet(root = ROOT) {
+  return `/* Generated by scripts/build-evidence.mjs from apps/web/src/styles/tokens.css and scripts/evidence-page.css. */\n${tokensCss(root)}\n${readFileSync(join(root, "scripts/evidence-page.css"), "utf8")}`;
+}
+
+/** Every committed generated file and its content: the HTML pages. */
+export function generate(root = ROOT) {
+  const cfg = loadEvidenceConfig(root);
+  const pages = new Map([...cfg.documents, ...cfg.files].map((d) => [d.source, d.page]));
+  const out = new Map();
+  out.set("index.html", indexPage(cfg, root));
+  for (const d of cfg.documents) {
+    const html = renderMarkdown(readFileSync(join(root, d.source), "utf8"), d.source, pages);
+    const body = `<main class="doc"><article class="prose">\n${html}<p><a href="./">All evidence</a></p>\n</article></main>`;
+    out.set(d.page, shell({ title: `${titleOf(d, root)} · Sesen evidence`, body, root, cfg, here: d.page }));
+  }
+  return out;
+}
+
+/** Names of generated files that are missing, stale or no longer produced. */
+export function check(root = ROOT, outDir = join(root, "apps/web/public/evidence")) {
+  const want = generate(root);
+  const bad = [];
+  for (const [name, content] of want) {
+    const p = join(outDir, name);
+    if (!existsSync(p) || readFileSync(p, "utf8") !== content) bad.push(name);
+  }
+  if (existsSync(outDir)) for (const f of readdirSync(outDir)) if (!want.has(f)) bad.push(`${f} (not generated)`);
+  return bad;
+}
+
+function copyAssets(root, dir) {
+  const cfg = loadEvidenceConfig(root);
+  const dest = join(resolve(dir), "evidence");
+  const items = [...cfg.files, SHOT, ...cfg.fonts.map((f) => ({ source: f.source, page: `fonts/${posix.basename(f.source)}` }))];
+  for (const it of items) {
+    const from = join(root, it.source);
+    if (!existsSync(from)) throw new Error(`evidence asset missing: ${it.source}`);
+    mkdirSync(dirname(join(dest, it.page)), { recursive: true });
+    copyFileSync(from, join(dest, it.page));
+  }
+  writeFileSync(join(dest, "evidence.css"), stylesheet(root));
+  return items.length + 1;
+}
+
+if (process.argv[1] && normalize(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  if (args[0] === "--check") {
+    const bad = check();
+    if (bad.length) {
+      console.error(`evidence pages out of date: ${bad.join(", ")}\nrun: node scripts/build-evidence.mjs`);
+      process.exit(1);
+    }
+    console.log("evidence pages match the documents");
+  } else if (args[0] === "--assets") {
+    if (!args[1]) throw new Error("usage: --assets <dir>");
+    console.log(`evidence assets copied: ${copyAssets(ROOT, args[1])} into ${relative(process.cwd(), join(resolve(args[1]), "evidence"))}`);
+  } else {
+    mkdirSync(OUT, { recursive: true });
+    for (const [name, content] of generate()) writeFileSync(join(OUT, name), content);
+    console.log(`evidence pages written to ${relative(ROOT, OUT)}`);
+  }
+}

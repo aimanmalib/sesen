@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Architecture · Sesen evidence</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
+<main class="doc"><article class="prose">
+<h1 id="architecture">Architecture</h1>
+<p>How Sesen uses Fiber Network, what each part trusts, and where it stops. Everything here runs on <strong>CKB testnet</strong>.
+Measured numbers live in <a href="test-results.html">TEST-RESULTS.md</a>; decisions and their undo steps in
+<code>docs/decisions/</code>.</p>
+<h2 id="parts">Parts</h2>
+<details class="diagram"><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  subgraph Phone[&quot;Worker's phone (browser)&quot;]
+    PWA[&quot;Sesen web app&lt;br/&gt;React + Vite&quot;]
+    WN[&quot;Worker Fiber node&lt;br/&gt;fiber-js 0.10.1 (WASM)&lt;br/&gt;keys in IndexedDB&quot;]
+    PWA --- WN
+  end
+  subgraph Host[&quot;Server (two containers)&quot;]
+    APP[&quot;sesen-app&lt;br/&gt;Fastify API + SQLite ledger&lt;br/&gt;seed wallet key&quot;]
+    FNN[&quot;sesen-fnn&lt;br/&gt;fnn 0.10.1&lt;br/&gt;treasury key&quot;]
+    APP -- &quot;JSON-RPC, private network only&quot; --&gt; FNN
+  end
+  CKB[(&quot;CKB testnet&quot;)]
+  PWA -- &quot;HTTPS /api&quot; --&gt; APP
+  WN -- &quot;WSS P2P: channel + payments&quot; --&gt; FNN
+  APP -- &quot;seed / funding signature&quot; --&gt; CKB
+  FNN -- &quot;channel funding, close&quot; --&gt; CKB
+  WN -- &quot;reads chain&quot; --&gt; CKB</code></pre></details>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Code</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Worker web app</td>
+<td><code>apps/web</code></td>
+<td>Screens in Malay and English (<code>apps/web/src/locales/</code>), task card, wallet, requester workspace, proof wall</td>
+</tr>
+<tr>
+<td>Worker Fiber node</td>
+<td><code>apps/web/src/node/</code> (<code>fiber-node.ts</code>, <code>keystore.ts</code>)</td>
+<td>The worker&#39;s node keys (made in the browser, stored in IndexedDB, never sent to the server)</td>
+</tr>
+<tr>
+<td>API</td>
+<td><code>apps/api/src</code></td>
+<td>Workers (pseudonym + node public key), batches, tasks, answers, a double-entry ledger, the seed wallet key</td>
+</tr>
+<tr>
+<td>Platform Fiber node</td>
+<td><code>infra/Dockerfile.fnn</code>, <code>infra/fnn-entrypoint.sh</code></td>
+<td>The treasury key; one channel per worker; pays every hold invoice</td>
+</tr>
+<tr>
+<td>Config</td>
+<td><code>config/sesen.json</code>, <code>config/tugasan/*.json</code></td>
+<td>Every amount, limit and switch; the task templates</td>
+</tr>
+</tbody></table></div>
+<p>The fnn JSON-RPC listens only inside a Docker network marked <code>internal</code>; browsers reach the node only through its
+P2P WebSocket (<code>wss://sesen-node.sasateguh.com</code>). Hosting details: ADR 0003 (<code>docs/decisions/0003-hosting.md</code>).</p>
+<h2 id="onboarding-a-worker-level-l1">Onboarding a worker (level L1)</h2>
+<ol>
+<li>The browser starts its own Fiber node with fresh keys (ADR 0002 (<code>docs/decisions/0002-fiber-level.md</code>)).</li>
+<li>The worker passes a four-question eligibility quiz (<code>config/kuiz-kelayakan.json</code>).</li>
+<li>The browser asks for funding. With direct funding on (<code>dana_luar.aktif</code>, ADR 0015 (<code>docs/decisions/0015-direct-channel-funding.md</code>)),
+the browser node builds a channel-funding transaction from the platform seed wallet&#39;s cells; the API signs only the
+seed wallet&#39;s inputs and refuses one that takes more than <code>dana_pekerja_ckb</code> plus a fee cap; the browser node
+broadcasts it. One CKB transaction both funds the worker and opens the channel. If that path is busy or fails, the
+API sends a separate on-chain seed (<code>benih_ckb</code>) and the browser node opens the channel with it
+(ADR 0007 (<code>docs/decisions/0007-worker-onboarding.md</code>)).</li>
+<li>The platform node auto-accepts the channel and adds its own capacity
+(<code>auto_terima.auto_accept_channel_ckb_funding_amount</code>). The worker counts as ready only when the platform node
+itself reports <code>ChannelReady</code> for that peer.</li>
+</ol>
+<p>Seeds are limited per worker, per day and per network (<code>benih_had_sehari</code>, <code>benih_had_setiap_ip_sehari</code>); invite
+codes gate setup while <code>gerbang_jemputan</code> is on.</p>
+<h2 id="one-task-hold-invoice">One task (hold invoice)</h2>
+<details class="diagram"><summary>Diagram source (Mermaid)</summary><pre><code>sequenceDiagram
+  participant W as Worker node (browser)
+  participant A as Sesen API
+  participant P as Platform node (fnn)
+  A-&gt;&gt;A: pick task, make 32-byte preimage, keep it
+  A--&gt;&gt;W: task + payment hash (sha256 of preimage)
+  W-&gt;&gt;W: new_invoice(hash, pay) — hold invoice
+  W-&gt;&gt;A: invoice
+  A-&gt;&gt;A: reserve pay + fee: requester → lock:task (one DB transaction)
+  A-&gt;&gt;P: send_payment(invoice)
+  P--&gt;&gt;W: HTLC arrives; invoice status Received (locked)
+  W-&gt;&gt;A: answers
+  A-&gt;&gt;A: check: complete → minimum time → gold answers
+  alt pass
+    A--&gt;&gt;W: preimage
+    W-&gt;&gt;W: settle_invoice(hash, preimage) — Paid
+    A-&gt;&gt;P: get_payment → Success; lock → worker + fee
+  else fail, abandon or expiry
+    W-&gt;&gt;W: cancel_invoice — nothing moves
+    A-&gt;&gt;P: get_payment → Failed; lock → requester
+  end</code></pre></details>
+<ul>
+<li><strong>The preimage never reaches the browser before a pass.</strong> The API stores it per task; the task view adds it only
+when the status is <code>passed</code>. A test walks every registered route in every other state
+(ADR 0005 (<code>docs/decisions/0005-api-core.md</code>)).</li>
+<li><strong>Money follows the node, not the task state.</strong> Funds leave the task lock only when the platform node reports the
+payment <code>Success</code> (to worker and fee) or <code>Failed</code> (back to the requester), through <code>TaskService.reconcile</code>
+(<code>apps/api/src/tasks.ts</code>).</li>
+<li><strong>Reserve before paying.</strong> The claim on the task and the move of pay + fee into the lock are one SQLite
+transaction made before <code>send_payment</code>, so two requests cannot lock the same task or overspend a requester
+(ADR 0006 (<code>docs/decisions/0006-reserve-before-pay.md</code>)).</li>
+<li><strong>The check</strong> (<code>apps/api/src/check.ts</code>) is automatic and published: every item answered, at least
+<code>masa_minimum_tugasan_s</code> seconds, hidden gold items right. The first failing rule is shown to the worker.</li>
+<li><strong>A closed tab</strong> cancels its invoice on <code>pagehide</code>; a reloaded page resumes the open task.</li>
+</ul>
+<p>Pay per task and platform fee come from config (<code>bayaran_tugasan_ckb</code>, <code>yuran_platform_peratus</code>).</p>
+<h2 id="wallet-and-withdrawal">Wallet and withdrawal</h2>
+<ul>
+<li>The balance shown is the worker channel&#39;s <code>local_balance</code> as the worker&#39;s own node reports it; the server ledger is
+not shown as the worker&#39;s money (ADR 0009 (<code>docs/decisions/0009-wallet-and-task-kinds.md</code>)).</li>
+<li><strong>Withdraw</strong> closes the channel cooperatively; the closing transaction pays the worker&#39;s balance on chain to the
+address the worker typed (checked in the browser, RFC 0021 full format).</li>
+<li><strong>Recovery file</strong>: the node keys and session, made and read in the browser only. It does not hold channel state.</li>
+</ul>
+<h2 id="requesters">Requesters</h2>
+<p>A requester workspace is funded by demo credit or by a Fiber invoice the platform node issues and another Fiber node
+pays (ADR 0010 (<code>docs/decisions/0010-requester-workspace.md</code>)). A batch locks pay + fee per task as workers take them.
+Unused Fiber money can leave through an invoice from the requester&#39;s own node; demo credit never leaves
+(ADR 0016 (<code>docs/decisions/0016-requester-withdrawal.md</code>)). Export gives the answers and per-item agreement; automated
+smoke workers are excluded.</p>
+<h2 id="proof-wall">Proof wall</h2>
+<p><code>/live</code> lists the newest <code>dinding.bayaran_maks</code> locked payments with their payment hashes and status (a line says
+how many of all locks it shows), the newest <code>dinding.saluran_maks</code> on-chain funding transactions with explorer links,
+totals over every lock, and the table of what is real (ADR 0011 (<code>docs/decisions/0011-proof-wall-guide-admin.md</code>)). It reads the
+platform&#39;s own records, refreshed every <code>dinding.semak_ms</code>.</p>
+<h2 id="trust-model">Trust model</h2>
+<ul>
+<li>A worker cannot claim pay without the preimage; the platform cannot spend money that is locked to a worker&#39;s
+invoice.</li>
+<li>The platform holds the preimage, so <strong>the platform decides pass or fail</strong>. The rules are automatic, published, and
+the reason for a failure is shown. This is not trustless escrow. It is better than the usual arrangement because the
+money is proven to exist and is locked before the work starts.</li>
+<li>A requester&#39;s money is held by the platform while a batch runs. Pay a worker has received sits in the worker&#39;s own
+channel.</li>
+<li>Known limits: a lock left behind when a tab closes stays until the worker comes back or the payment&#39;s time limit
+ends (the invoice&#39;s <code>final_expiry_delta</code> is at least 16 hours in fnn 0.10.1); after that the node can close the
+channel on its own. Each worker has at most one task locked, which caps that exposure at one task&#39;s pay. Losing
+browser data without the recovery file means the channel balance cannot be claimed.</li>
+</ul>
+<h2 id="ledger">Ledger</h2>
+<p>Double entry in SQLite (<code>apps/api/src/ledger.ts</code>); every transaction sums to zero or is refused. Accounts:
+<code>funding:&lt;source&gt;</code>, <code>requester:&lt;id&gt;</code>, <code>lock:task:&lt;id&gt;</code>, <code>lock:withdraw:&lt;id&gt;</code>, <code>worker:&lt;id&gt;</code>, <code>fee:platform</code>.
+Amounts are whole shannons. <code>scripts/payment-reconcile.sh</code> compares each decided task, its lock account and the
+platform node&#39;s <code>get_payment</code> result (H3 in <a href="test-results.html">TEST-RESULTS.md</a>).</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Testnet only. Testnet CKB has no value; there is no conversion to ringgit or rupiah.</li>
+<li>Level L1 needs a browser that runs the fiber-js WASM node with cross-origin isolation (COOP/COEP headers).</li>
+<li>The treasury pays for each worker&#39;s start (<code>dana_pekerja_ckb</code>) and locks platform capacity in each channel
+(<code>auto_terima</code>); at scale this is a capital cost the operator carries (<a href="gtm-roadmap.html">GTM-ROADMAP.md</a>).</li>
+<li>One platform node is a single point of failure for payments; the API answers 503 on task endpoints when it is down.</li>
+<li>Payments are in CKB. Paying in a stable asset over a UDT channel (RUSD) is not built.</li>
+</ul>
+<p><a href="./">All evidence</a></p>
+</article></main>
+<footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Pilot with outside users (H4) · Sesen evidence</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
+<main class="doc"><article class="prose">
+<h1 id="pilot-with-outside-users-h4">Pilot with outside users (H4)</h1>
+<p>Status on 2026-12-14: <strong>not yet tested with outside users.</strong> No person outside the team has joined with a pilot code,
+so there are no pilot results, no survey answers, no interviews and no pilot dataset. This page says so plainly
+instead of estimating; it is updated from <code>scripts/pilot-metrics.sh</code> when that changes.</p>
+<h2 id="what-the-pilot-is-prd-81">What the pilot is (PRD 8.1)</h2>
+<ul>
+<li>A pilot invite code (<code>invite-cli.js pilot</code> or the box on <code>/admin</code>) opens <code>/work?pilot=CODE</code>. Before setup the person
+sees a consent screen with four points (taking part is voluntary and they can stop at any time; payments are CKB
+testnet coins with no money value; task answers are published as an open dataset without anything that identifies
+them; survey text may be quoted without their name) and must tick the box. Without consent the server refuses the
+code (HTTP 422) and the code keeps its use.</li>
+<li>After the configured number of paid tasks (<code>config/sesen.json</code> <code>pilot.borang_selepas_bayaran</code>) the work screen asks
+four 1–5 questions and one open question, once.</li>
+<li>Short interviews follow <code>docs/research/panduan-temu-bual.md</code>. No real names, phone numbers or ID numbers are kept;
+workers have the short name they picked.</li>
+</ul>
+<h2 id="target-and-result">Target and result</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measure (PRD H4)</th>
+<th>Target</th>
+<th>Result on 2026-12-14</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>People outside the team who finished at least one paid task</td>
+<td>≥ 10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Judgments by pilot workers</td>
+<td>≥ 300</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Short interviews</td>
+<td>≥ 5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Agreement between workers on items with 2+ pilot votes</td>
+<td>reported</td>
+<td>none (no pilot votes)</td>
+</tr>
+</tbody></table></div>
+<p>Source: <code>bash scripts/pilot-metrics.sh</code> on the production database, 2026-12-14 02:28 UTC (cohort <code>pilot</code>: 0 workers, 0 paid
+workers, 0 judgments; 1 pilot invite code, 0 joined, 0 consents, 0 surveys). Every number in this table comes from
+that script, not from notes.</p>
+<h2 id="what-we-know-without-a-pilot-and-what-it-does-not-tell-us">What we know without a pilot, and what it does not tell us</h2>
+<ul>
+<li>Scripted live runs (cohort <code>automated</code>, workers named <code>smoke-…</code>) show that the payment path works on CKB testnet:
+see <code>docs/TEST-RESULTS.md</code> § «Live measurements H1–H3». They say nothing about whether a student understands
+«locked for you», trusts it, or would come back; those are the questions the pilot exists to answer.</li>
+<li>The automated workers answer only the hidden gold sentences and leave the others blank, so their votes are excluded
+from the requester board and the export. They are not data.</li>
+</ul>
+<h2 id="uncomfortable-findings-so-far">Uncomfortable findings so far</h2>
+<ul>
+<li>Nobody outside the team has used Sesen yet. Every claim about workers&#39; experience is untested.</li>
+<li>Recruiting is planned through students the team can reach directly, with one pilot invite code for the group; no
+one has joined with it as of 2026-12-14.</li>
+</ul>
+<h2 id="dataset">Dataset</h2>
+<p>None. A dataset in <code>data/</code> with a CC BY 4.0 card is published only from pilot answers given with consent; there are
+none.</p>
+<p><a href="./">All evidence</a></p>
+</article></main>
+<footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
+</body>
+</html>

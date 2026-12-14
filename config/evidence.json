@@ -1,0 +1,89 @@
+{
+  "$comment": "Static evidence pages for judges (docs/decisions/0019-evidence-pages.md). scripts/build-evidence.mjs turns each document into apps/web/public/evidence/<page>.html and copies the files at build time. Change a title, a document or a criterion link here, then run `node scripts/build-evidence.mjs`.",
+  "site": "https://sesen.sasateguh.com",
+  "title": "Sesen evidence for judges",
+  "lede": "Every measurement, source and limit behind the entry, readable without the code repository. The pages below are generated from the documents in the repository; the live app and its proof wall run on CKB testnet.",
+  "documents": [
+    { "source": "docs/TEST-RESULTS.md", "page": "test-results.html", "summary": "Every measurement with its date, version, sample size and method" },
+    { "source": "docs/REAL-VS-SIMULATED.md", "page": "real-vs-simulated.html", "summary": "Which parts run on testnet and which are stand-ins" },
+    { "source": "docs/ARCHITECTURE.md", "page": "architecture.html", "summary": "The two Fiber nodes, the hold invoice per task, the trust model and the limits" },
+    { "source": "docs/MARKET.md", "page": "market.html", "summary": "Payout costs, market size and demand, with a source for each number" },
+    { "source": "docs/GTM-ROADMAP.md", "page": "gtm-roadmap.html", "summary": "Who pays, unit economics from config, acquisition and roadmap" },
+    { "source": "docs/REGULATION.md", "page": "regulation.html", "summary": "Malaysian and Indonesian rules that shape the roadmap" },
+    { "source": "docs/research/PILOT.md", "page": "pilot.html", "summary": "The pilot with outside users: target, result and findings" }
+  ],
+  "files": [
+    { "source": "docs/deck.pdf", "page": "deck.pdf", "summary": "Judge deck (PDF)" },
+    { "source": "video/demo.mp4", "page": "demo.mp4", "summary": "Demo film (MP4, English captions burned in)" }
+  ],
+  "fonts": [
+    { "source": "node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2", "family": "Figtree", "weight": 400 },
+    { "source": "node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2", "family": "Figtree", "weight": 700 },
+    { "source": "node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2", "family": "Geist Mono", "weight": 400 }
+  ],
+  "criteria": [
+    {
+      "name": "Functional completeness",
+      "look": [
+        { "label": "Proof wall: paid tasks with payment hashes", "href": "/live" },
+        { "label": "What is real and what is simulated", "href": "real-vs-simulated.html" }
+      ]
+    },
+    {
+      "name": "User flow and experience",
+      "look": [
+        { "label": "Demo film", "href": "demo.mp4" },
+        { "label": "Time from first tap to first payment (H1)", "href": "test-results.html#live-measurements-h1h3-2026-12-11" }
+      ]
+    },
+    {
+      "name": "Relevance to Fiber Network and CKB",
+      "look": [
+        { "label": "One task, one hold invoice", "href": "architecture.html#one-task-hold-invoice" },
+        { "label": "A Fiber node in the worker's browser", "href": "architecture.html#onboarding-a-worker-level-l1" }
+      ]
+    },
+    {
+      "name": "Technical soundness",
+      "look": [
+        { "label": "Trust model", "href": "architecture.html#trust-model" },
+        { "label": "Measurements with method and sample size", "href": "test-results.html" }
+      ]
+    },
+    {
+      "name": "User friendliness",
+      "look": [
+        { "label": "Judge guide on phones", "href": "test-results.html#judge-guide-on-phones-2026-12-09" },
+        { "label": "Open the app", "href": "/" }
+      ]
+    },
+    {
+      "name": "Market viability",
+      "look": [
+        { "label": "Market, with sources", "href": "market.html" },
+        { "label": "Unit economics", "href": "gtm-roadmap.html#unit-economics-today-testnet-from-config" }
+      ]
+    },
+    {
+      "name": "Documentation quality",
+      "look": [
+        { "label": "Judge deck", "href": "deck.pdf" },
+        { "label": "Architecture", "href": "architecture.html" }
+      ]
+    },
+    {
+      "name": "Practical usefulness",
+      "look": [
+        { "label": "Pilot with outside users", "href": "pilot.html" },
+        { "label": "What a small payout costs today", "href": "market.html#what-a-small-payout-costs-today" }
+      ]
+    },
+    {
+      "name": "Potential for further development",
+      "look": [
+        { "label": "Roadmap", "href": "gtm-roadmap.html#roadmap" },
+        { "label": "Regulation and the roadmap", "href": "regulation.html#what-this-means-for-the-roadmap" }
+      ]
+    }
+  ]
+}

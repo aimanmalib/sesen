@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node ../../scripts/build-evidence.mjs --assets dist",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {

@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Test results · Sesen evidence</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
+<main class="doc"><article class="prose">
+<h1 id="test-results">Test results</h1>
+<p>Every number in the README, the deck and the video comes from this file. Each entry gives the date, the versions,
+the sample size and how it was measured. A target that was missed is written down as missed.</p>
+<h2 id="hosting-and-platform-node-2026-12-08">Hosting and platform node (2026-12-08)</h2>
+<p>Versions: <code>fnn</code> v0.10.1 (commit <code>d9b6bbd 2026-11-14</code>, release asset <code>fnn_v0.10.1-x86_64-linux-portable.tar.gz</code>,
+sha256 <code>a60206ba5f7056ba939cb889c9468f9892f9279c4e735ff3cdd555a692586bd7</code>), Node 22, app commit as in <code>deploy/CURRENT_TAG</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result (n = 1)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Isolation headers on the app</td>
+<td><code>curl -sS -o /dev/null -D - https://sesen.sasateguh.com/</code></td>
+<td><code>200</code>, <code>cross-origin-opener-policy: same-origin</code>, <code>cross-origin-embedder-policy: require-corp</code>, <code>x-robots-tag: noindex</code></td>
+</tr>
+<tr>
+<td>Link preview metadata</td>
+<td>public metadata checker on <code>https://sesen.sasateguh.com/</code></td>
+<td>pass; <code>og:image</code> 87 KB</td>
+</tr>
+<tr>
+<td>Both names DNS-only</td>
+<td><code>dig +short sesen.sasateguh.com sesen-node.sasateguh.com</code></td>
+<td>the host address for both (no proxy address)</td>
+</tr>
+<tr>
+<td>Browser nodes can reach the platform node</td>
+<td>WebSocket upgrade request to <code>https://sesen-node.sasateguh.com/</code></td>
+<td><code>101</code> on the third try, 20 s after the route was added</td>
+</tr>
+<tr>
+<td>Platform node identity</td>
+<td><code>node_info</code> over the internal RPC (<code>docker exec</code>)</td>
+<td>version <code>0.10.1</code>; testnet chain hash <code>0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606</code>; announced address <code>/dns4/sesen-node.sasateguh.com/tcp/443/wss/p2p/QmSYqaHsR7LZPEP5KyBL4KDtmUFX2BPLmHUcH3AwrbzK21</code>; 2 peers (testnet bootnodes)</td>
+</tr>
+<tr>
+<td>Channel auto-accept from config</td>
+<td>same <code>node_info</code></td>
+<td>minimum funding <code>0x5f5e100</code> (1 CKB), accept amount <code>0xdf8475800</code> (600 CKB), as in <code>config/sesen.json</code></td>
+</tr>
+<tr>
+<td>RPC not reachable from the shared proxy network</td>
+<td>HTTP request to <code>sesen-fnn:8227</code> from a throwaway container on that network</td>
+<td>no answer (curl code <code>000</code>); from <code>sesen-app</code> over <code>sesen_int</code>: <code>200</code></td>
+</tr>
+<tr>
+<td>Rollback path</td>
+<td><code>deploy.sh --rollback</code> on the live host, then a normal deploy</td>
+<td>previous image up and public checks passed on the first try (200 / 101) both ways</td>
+</tr>
+<tr>
+<td>Treasury = node funding lock</td>
+<td>lock args of the treasury address vs <code>default_funding_lock_script.args</code></td>
+<td>equal (<code>0xe8a4bcbace3b2838cda1e10b0b9cdff25c07f72e</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="treasury-ckb-testnet">Treasury (CKB testnet)</h2>
+<p>Address: <code>ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0g5j7t4n3m9quvmg0ppv9eehljtsrlwts2q2fsu</code>
+(<a href="https://testnet.explorer.nervos.org/address/ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq0g5j7t4n3m9quvmg0ppv9eehljtsrlwts2q2fsu">explorer</a>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Date (UTC)</th>
+<th>Event</th>
+<th>Transaction</th>
+<th>Balance after</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-08 00:24</td>
+<td>Official testnet faucet claim, 300,000 CKB (the faucet&#39;s monthly limit per address)</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x23ca889d13b6aea042087cfe4ce42316385c456473933501818b93a95aa8d3d4"><code>0x23ca889d13b6aea042087cfe4ce42316385c456473933501818b93a95aa8d3d4</code></a></td>
+<td>300,000 CKB (<code>node scripts/treasury.mjs show</code>)</td>
+</tr>
+<tr>
+<td>2026-12-08 02:30</td>
+<td>After 10 P0 seeds (163–200 CKB each) and the platform node&#39;s side of 5 open channels; the treasury key is also the platform node&#39;s key</td>
+<td>—</td>
+<td>295,256.9999413 CKB (<code>node scripts/treasury.mjs show</code>)</td>
+</tr>
+</tbody></table></div>
+<p>The pilot target of at least 50,000 CKB in the treasury is met.</p>
+<h2 id="fiber-level-p0-2026-12-08">Fiber level, P0 (2026-12-08)</h2>
+<p>How: <code>node spike/p0/run.mjs</code> (Node 22, Playwright 1.65.2 headless Chromium, <code>@nervosnetwork/fiber-js</code> 0.10.1 in the
+page, the live platform node <code>fnn</code> 0.10.1, CKB testnet). The page plays the worker: fresh keys, its own node.
+The script sends the seed from the treasury, the page dials <code>wss://sesen-node.sasateguh.com</code>, opens a private
+channel, then makes two hold invoices for 2 CKB each; the platform node pays both, the first is settled with the
+preimage and the second is cancelled. Every step&#39;s time and hash is in <code>spike/p0/results/&lt;start time&gt;.json</code>.
+Times are from the start of the script; &quot;lock&quot; = platform payment sent until the worker&#39;s invoice shows <code>Received</code>;
+&quot;release&quot; = settle or cancel call until the invoice shows <code>Paid</code> / <code>Cancelled</code> (polled every 200 ms).
+Decision: <code>docs/decisions/0002-fiber-level.md</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run (UTC start)</th>
+<th>Browser</th>
+<th>Seed / funding (CKB)</th>
+<th>Seed tx</th>
+<th>Channel funding tx</th>
+<th>Seed sent → channel ready</th>
+<th>Pass: payment hash, result, release</th>
+<th>Fail: payment hash, result, release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-08 00:49:26</td>
+<td>Chromium</td>
+<td>200 / 110</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0xd09cfd2f33ab94bd75355a6a51dd342baa3d3cc7acba12d17a934d8c13d5c5e2"><code>0xd09cfd2f…13d5c5e2</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x102bc1d448f20d96c3253c984d542f23f7828a754a47d444c3c364abb7b47cf3"><code>0x102bc1d4…b7b47cf3</code></a></td>
+<td>144 s</td>
+<td><code>0x7bdb6dc09f2261c1f0eb3c54e8ccff873112083b3b7e722530c0efa7ef5b8d0f</code> Paid / Success, 1.6 s</td>
+<td><code>0x4a5e62f71f032d4323ae57ea08b2f436f0dcc26c7e5b67b747df9cce2c1d3e2c</code> Cancelled / Failed, 0.1 s</td>
+</tr>
+<tr>
+<td>2026-12-08 00:52:32</td>
+<td>Chromium</td>
+<td>165 / 100</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x4eab531b32fb56c6aac9f21596835957b22e2e6e7b1d0115569c4f50315bde5f"><code>0x4eab531b…315bde5f</code></a></td>
+<td>none</td>
+<td>no channel: the platform node refused to auto-accept (&quot;CKB funding amount 0 is less than required auto-accept minimum 100000000&quot;); 15-minute timeout</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2026-12-08 01:34:47</td>
+<td>Chromium</td>
+<td>163 / 101</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x5d1a1e4afbcd0917c5663d622a7f80f698030536f6aa49edc1b1160ccad0a350"><code>0x5d1a1e4a…cad0a350</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x6347c0dc3ca403124e26d16996f2b1673bd6a2d974155373a894a7101134c2fe"><code>0x6347c0dc…1134c2fe</code></a></td>
+<td>129 s</td>
+<td><code>0x4a4c6817fd4f3a3b79016ec33fe7862e45725e9c8d6489187d4389985634b686</code> Paid / Success, 1.9 s</td>
+<td><code>0x7436d6d6f2bc169afad209d794e9f024761065d446ccecf0e74d6b536b106b6b</code> Cancelled / Failed, 0.6 s</td>
+</tr>
+<tr>
+<td>2026-12-08 ~01:08 and ~01:21</td>
+<td>WebKit (iPhone 13 profile)</td>
+<td>200 / 110</td>
+<td>sent and committed both times</td>
+<td>none</td>
+<td>no channel in either attempt: stopped at funding negotiation; first attempt, the platform node&#39;s CKB RPC calls failed 5 times (<code>error decoding response body</code>); second, no error and no progress for 12 minutes; both runs stopped by hand, so no result file</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2026-12-08 01:56:06</td>
+<td>WebKit (iPhone 13 profile)</td>
+<td>163 / 101</td>
+<td>sent and committed</td>
+<td>none</td>
+<td>no channel: the platform node&#39;s funding failed 5 times with <code>error decoding response body</code>; run stopped by its time limit, so no result file</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2026-12-08 02:13:40</td>
+<td>WebKit (iPhone 13 profile)</td>
+<td>163 / 101</td>
+<td>sent and committed</td>
+<td>none</td>
+<td>after the CKB RPC change below: both sides reached funding-transaction collaboration, the platform node sent its last message, the page&#39;s node logged nothing more after a 15 s gossip-store warning; run stopped by its time limit</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2026-12-08 02:23:46</td>
+<td>WebKit (iPhone 13 profile)</td>
+<td>163 / 101</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x577fc2e1bf7995fd9311947c7a7460a6d8345996fe4a4aa3c1520c72a8c11853"><code>0x577fc2e1…a8c11853</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x6f777906ed482ee8fefe4d507a44bc4ad12d1032065f7c84fec06ac2b3f2e537"><code>0x6f777906…b3f2e537</code></a></td>
+<td>83 s</td>
+<td><code>0xc301656700668154ed412d5a59434961bdb926777baa04ce80d8d4061a9483d6</code> Paid / Success, 0.8 s</td>
+<td><code>0x2c6d3f7e4b49aa58f5de03cf62b867ade6da9e5e361359e19fd05895bba8d85c</code> Cancelled / Failed, 0.2 s</td>
+</tr>
+<tr>
+<td>2026-12-08 02:25:33</td>
+<td>Chromium</td>
+<td>163 / 101</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0xfddb13affb6ed314a5877c6132e704956580344ce421a53734f4ff9ccbb15285"><code>0xfddb13af…cbb15285</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x17cc5c36361782f36343366fdc7a8066b043e2b036e55b49dfc1729d0eeadc1e"><code>0x17cc5c36…0eeadc1e</code></a></td>
+<td>97 s</td>
+<td><code>0xb48c5e9e7f1cd2995f8068383dd09f7ab91d4689599872eb9e6cb3b1d807d939</code> Paid / Success, 0.6 s</td>
+<td><code>0xa3c06a5477eb4b6990c7fa6cad297e0bd3633f4b324d348c9f23c4e52a7b931b</code> Cancelled / Failed, 0.2 s</td>
+</tr>
+<tr>
+<td>2026-12-08 02:27:43</td>
+<td>WebKit (iPhone 13 profile)</td>
+<td>163 / 101</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x269aa600e376681f78de698234fb1ff0132608024de6084252bcfbb9d5a21a13"><code>0x269aa600…d5a21a13</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0xb7007c0f098f297449b17222ecf663250bf821dce19e98b664c5650e0413ccf2"><code>0xb7007c0f…0413ccf2</code></a></td>
+<td>99 s</td>
+<td><code>0xc4c17fc998eacfe66b0ab30642067ed7670df8c0c23a690408646bb65c815a12</code> Paid / Success, 1.0 s</td>
+<td><code>0x2481e3f7613fa4e7ab031224975f712024ece26fc2a6b68222c8165374b8f3bd</code> Cancelled / Failed, 0.5 s</td>
+</tr>
+</tbody></table></div>
+<p>Breakdown of the 163 / 101 run: seed committed 43 s after sending; peer connected 3 s later; channel ready 83 s
+after the open request; worker change after funding 61.99999536 CKB; lock times 1.0 s (pass) and 19.8 s (fail).
+Opener reserve: funding 110 left 10 CKB spendable, 101 left 1 CKB, 100 left 0 (refused).</p>
+<p>Runs from 02:23 on use two changes (<code>docs/decisions/0004-webkit-funding.md</code>):
+the CKB RPC is <code>https://testnet.ckbapp.dev/</code> instead of <code>https://testnet.ckb.dev/</code>, and the page&#39;s node does not sync
+the network graph (<code>sync_network_graph: false</code>). Why the RPC change: the platform node reads the genesis block
+(2,327,196 bytes) on every channel funding. Measured from this host with <code>curl</code> on 2026-12-08 between 02:05 and
+02:10 UTC: <code>testnet.ckb.dev</code> 7.2 s, 47.5 s, 13.0 s, one cut off at 60 s and two at 30 s; <code>testnet.ckbapp.dev</code>
+0.8 s, 1.5 s and 3.6 s. In these three runs: seed committed 28–32 s after sending; lock 0.7–1.0 s.</p>
+<p>Level used: <strong>L1</strong>, in Chromium (n = 3 passing runs) and WebKit, iPhone 13 profile (n = 2 passing runs, both after
+the two changes).</p>
+<h2 id="api-core-without-network-2026-12-08">API core without network (2026-12-08)</h2>
+<p>Versions: Node 22.23.5, Vitest 5.1.2, better-sqlite3 13.2.0; stand-in Fiber adapter (<code>apps/api/test/support/mock-fiber.ts</code>).
+How: <code>npx vitest run apps/api</code> on the build host.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API test files / tests</td>
+<td>6 files, 47 tests passed</td>
+</tr>
+<tr>
+<td>Ledger after pass, fail, expiry and abandon flows</td>
+<td>every transaction sums to 0, ledger total 0, lock account 0 after reconcile</td>
+</tr>
+<tr>
+<td>No preimage before pass</td>
+<td>every registered route × 4 payloads, in states requested, locked, failed, abandoned, expired: no preimage, no gold answer; audit log clean; positive control sees it once passed</td>
+</tr>
+<tr>
+<td>Second task while one is active</td>
+<td>refused (HTTP 409) and by the database unique index</td>
+</tr>
+<tr>
+<td>Production + stand-in adapter</td>
+<td><code>buildApp</code> throws <code>AdapterNotAllowedError</code></td>
+</tr>
+<tr>
+<td>Sabotage: gold rule removed from <code>check.ts</code></td>
+<td>3 tests red (rule test, preimage on failed task, end-to-end fail flow)</td>
+</tr>
+<tr>
+<td>Sabotage: preimage shown in any state but requested</td>
+<td>6 tests red (5 preimage tests, one per state, + end-to-end fail flow)</td>
+</tr>
+<tr>
+<td>Two invoices for one task at once, node waits 50 ms (ADR 0006)</td>
+<td>one 200, one 409; lock holds pay + fee once</td>
+</tr>
+<tr>
+<td>Two workers, requester funded for one task, node waits 50 ms</td>
+<td>one 200, one 409 <code>insufficient_funds</code>; requester balance 0, never negative; one payment sent</td>
+</tr>
+<tr>
+<td>Requester funded for one task, second worker asks</td>
+<td><code>no_task_available</code></td>
+</tr>
+<tr>
+<td>Node refuses the payment, or <code>sendPayment</code> throws before the node records it</td>
+<td>reservation returned; task takes a new invoice</td>
+</tr>
+<tr>
+<td>Same three concurrency tests on the 0005 code</td>
+<td>3 tests red</td>
+</tr>
+</tbody></table></div>
+<h2 id="worker-onboarding-level-l1-2026-12-08">Worker onboarding, level L1 (2026-12-08)</h2>
+<p>Build <code>c162b3263d05</code> deployed to <a href="https://sesen.sasateguh.com">https://sesen.sasateguh.com</a>. Live runs: <code>SESEN_INVITE=&lt;code&gt; node scripts/asap-hidup.mjs [--browser webkit]</code> from the host, a fresh browser profile each run; times are seconds from pressing &quot;Start setup&quot;.
+Both transactions were then read back from the CKB testnet RPC (<code>get_transaction</code>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run (UTC)</th>
+<th>Browser</th>
+<th>Node started</th>
+<th>Seed committed</th>
+<th>Channel ready</th>
+<th>Platform confirmed</th>
+<th>Seed tx</th>
+<th>Channel funding tx</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-08 03:51</td>
+<td>Chromium 1440</td>
+<td>9.8 s</td>
+<td>32.3 s</td>
+<td>93.2 s</td>
+<td>93.3 s</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x37c631aca233f0509466c4c1b6b03ea158c4ce0add7551b7d434a440ddd91575"><code>0x37c631ac…dd91575</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x289508562d65a8c097c3675d1d187947291a5e6a0f2f00e4b552cef56586551a"><code>0x28950856…6586551a</code></a></td>
+</tr>
+<tr>
+<td>2026-12-08 03:53</td>
+<td>WebKit, iPhone 13 profile</td>
+<td>17.0 s</td>
+<td>59.0 s</td>
+<td>150.3 s</td>
+<td>150.3 s</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x23e98a0ada60a1a79dd1d2c9fd5f42b3f9a23bcf47a707a803579c38a2fd7d74"><code>0x23e98a0a…a2fd7d74</code></a></td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0xb19d25dd8c7db8c38d118c540ad55a213581f6fc51a77d8b9e3d9e12bf3b11da"><code>0xb19d25dd…bf3b11da</code></a></td>
+</tr>
+</tbody></table></div>
+<p>n = 2 live runs (one per browser). A third Chromium run from the same host at 2026-12-08 04:01 UTC, after redeploying
+<code>5787fa236d88</code>, was refused at the seed step with &quot;Too many setups from this network today&quot;: the per-network limit
+(<code>benih_had_setiap_ip_sehari</code> = 2) working live, nothing sent. Server records after both: 2 seeds <code>confirmed</code>, 2 channels <code>ready</code> with funding tx.</p>
+<p>Seed wallet (ADR 0007): funded from the treasury with 60 cells of 300 CKB in
+<a href="https://testnet.explorer.nervos.org/transaction/0x41099447109ac177990543e34a8b1e089ad271f10dd36a2d9a1f2e660d8c592c"><code>0x41099447…0d8c592c</code></a>;
+after the two runs: 17,673.99999028 CKB in 59 cells (<code>node scripts/seed-wallet.mjs show</code>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check (Vitest, stand-in seed wallet and node)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API test files / tests</td>
+<td>8 files, 67 tests passed (<code>apps/api</code>)</td>
+</tr>
+<tr>
+<td>One seed per worker, also with two requests at once</td>
+<td>one send</td>
+</tr>
+<tr>
+<td>Lock other than the standard single-key lock</td>
+<td>422 <code>lock_not_allowed</code>, nothing sent</td>
+</tr>
+<tr>
+<td>Per-network and daily limits from config, rolling 24 h</td>
+<td>third request 429; other network and next day pass</td>
+</tr>
+<tr>
+<td>Failed send</td>
+<td>502, marked failed, retry allowed, not counted</td>
+</tr>
+<tr>
+<td>Production + stand-in seed wallet</td>
+<td><code>buildApp</code> throws <code>AdapterNotAllowedError</code></td>
+</tr>
+<tr>
+<td>fnn adapter against a stub RPC with v0.10.1 response shapes</td>
+<td>parse, send, unknown hash = null, channel + funding tx</td>
+</tr>
+<tr>
+<td>Sabotage: per-network limit check removed</td>
+<td>1 test red</td>
+</tr>
+<tr>
+<td>Sabotage: &quot;already seeded&quot; checks removed</td>
+<td>2 tests red</td>
+</tr>
+</tbody></table></div>
+<p>Browser (Playwright, stand-in node, stubbed onboarding endpoints): <code>e2e/onboarding.spec.ts</code> 5 tests × Chromium 1440 +
+WebKit iPhone 13 = 10 passed: form to ready with both transaction links, quiz below and at the pass mark, wrong
+invite back to the form, resume after reload, 320 px in Malay without overflow.</p>
+<p>Start form layout fix (2026-12-08, <code>f6fbbf9</code>): the hero canvas and the form labels shared the class <code>.field</code>, so on
+<code>/work</code> the inputs were absolutely positioned across the whole viewport behind the page. New test &quot;the start form
+shows its labels and inputs inside the form column&quot; (input inside the form box, under 700 px wide, the element on
+top at its centre): red on the old code (input x = 0 in both browsers, 2 failed), green after the rename (2 passed);
+the onboarding file is now 6 tests × 2 browsers = 12 passed. Live after deploy <code>sesen@f6fbbf985670</code>: both inputs
+544 px wide inside a 544 px form at 1440 (Chromium) and 358 px inside 358 px on iPhone 13 (WebKit), on top, no
+horizontal overflow.</p>
+<h2 id="first-paid-task-level-l1-2026-12-08">First paid task, level L1 (2026-12-08)</h2>
+<p>Live smoke <code>SESEN_INVITE=&lt;code&gt; node scripts/asap-hidup.mjs --profile &lt;dir&gt;</code> from the host against
+<a href="https://sesen.sasateguh.com">https://sesen.sasateguh.com</a> and CKB testnet. Batch: <code>t2-rojak</code> loaded with <code>batch-cli.js load</code>, team balance
+300 CKB (<code>batch-cli.js fund</code>). Pay 2 CKB per task, fee 10 %, minimum task time 15 s (config). The smoke answers gold
+sentences from the template and waits past the minimum time; the failed check is &quot;Show me a failed check&quot; pressed
+on the first sentence. Settle time = platform <code>paidAt - decidedAt</code> (decision to <code>get_payment</code> Success).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run start (UTC)</th>
+<th>Build</th>
+<th>Browser</th>
+<th>Onboarding</th>
+<th>Paid task: payment hash</th>
+<th>Settle</th>
+<th>Failed check: payment hash</th>
+<th>Reason shown</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-08 06:02</td>
+<td><code>99658321351e</code></td>
+<td>Chromium 1440, fresh profile</td>
+<td>ready at 77.4 s; seed <a href="https://testnet.explorer.nervos.org/transaction/0xa2d31fff3595b6f6e91a2d719e9e347473d7a0e110d8e07a48d89760092714b5"><code>0xa2d31fff…092714b5</code></a>, channel <a href="https://testnet.explorer.nervos.org/transaction/0x3a9708abed32407b771907f542ca5e8f644aad70a75d0b309a8be1bc83e09b42"><code>0x3a9708ab…83e09b42</code></a>, both committed</td>
+<td><code>0xa3f1ff51ba24682a5f8b2c3bc199b623962079b9a21e6f5c468330dcdd14ffbd</code></td>
+<td>520 ms</td>
+<td><code>0x8e34780a28e846ac988a602e05c3c6d8d472b08e0f74f65db60b8d3b830fb20f</code></td>
+<td>not every sentence was answered</td>
+</tr>
+<tr>
+<td>2026-12-08 06:05</td>
+<td><code>99658321351e</code></td>
+<td>Chromium 1440, same profile (resumed)</td>
+<td>resumed, no new seed</td>
+<td><code>0x490168d51fa924ccaee3c73ca0f5eed6edf973f2baeb7f4a858e81499bb7aa31</code></td>
+<td>494 ms</td>
+<td><code>0x772cbb3f58864609db7898113b8d802e648f2c123eb52f664a6bbd230aac466e</code></td>
+<td>not every sentence was answered</td>
+</tr>
+<tr>
+<td>2026-12-08 06:17</td>
+<td><code>828740df5eb0</code></td>
+<td>Chromium 1440, same profile (resumed)</td>
+<td>resumed, no new seed</td>
+<td><code>0xb247253ec86ad2e03f21abbfc9cae34fe957994ebe72ce3edf94a920fb694109</code></td>
+<td>503 ms</td>
+<td><code>0x4dc7b8c50c157a3cca831e1ce54cd9189bd07beab706fcea6181cb482ea802ce</code></td>
+<td>not every sentence was answered</td>
+</tr>
+<tr>
+<td>2026-12-09 08:07</td>
+<td><code>03e08e232bbf</code></td>
+<td>WebKit iPhone 13, fresh profile, new invite code</td>
+<td>ready at 115.7 s; seed <a href="https://testnet.explorer.nervos.org/transaction/0x0607f16dfe91726ac2124744a7acbb557b9c2c07731bb514221187d19e48b2a3"><code>0x0607f16d…9e48b2a3</code></a>, channel <a href="https://testnet.explorer.nervos.org/transaction/0x3c68b95f4b7fd27d44c1841437044d01301d7892707c27bdc63844e1534c5ba5"><code>0x3c68b95f…e1534c5ba5</code></a>, both committed; eligibility quiz and T2 practice passed</td>
+<td><code>0xfb05806c769ac3f5aa0c141e2df4fb38e68fa4f347979e8cc25970f7452ba6fb</code></td>
+<td>1750 ms</td>
+<td><code>0x20c6a767339e4fd4f4f6f9e6ab6dabd86e17e98dffcedecc865913bf13b1c415</code></td>
+<td>not every sentence was answered</td>
+</tr>
+</tbody></table></div>
+<p>n = 4 runs (3 Chromium, 1 WebKit), all PASS (rc 0). Read back from the platform node (<code>get_payment</code>): first run&#39;s
+paid hash <code>Success</code>, failed hash <code>Failed</code>; WebKit run&#39;s paid hash <code>Success</code>, failed hash <code>Failed</code>. Platform ledger after the first run: every lock account 0, ledger total 0, worker 2 CKB,
+fee 0.2 CKB; team balance after the three runs 293.4 CKB (3 × 2.2 CKB).</p>
+<p>The first attempt at 05:56 UTC (build <code>af1c850b0b17</code>) did not lock: fnn answered <code>send_payment</code> with <code>Created</code> and
+the API accepted only <code>Inflight</code>/<code>Success</code>, released the reservation and showed &quot;could not lock the pay&quot; (nothing
+moved). Fixed in <code>c98ea56</code>; the test node now answers
+<code>Created</code> by default (11 tests red on the old code).</p>
+<p>WebKit (iPhone 13) on testnet, 2026-12-09 08:07 UTC: <code>SESEN_INVITE=&lt;new code&gt; node scripts/asap-hidup.mjs --browser webkit</code>
+with a fresh browser (no profile), on the live build <code>03e08e232bbf</code>. Step times from start: node 18.0 s, seed 42.3 s,
+channel 114.2 s, ready 115.7 s, quiz 119.8 s, practice 127.7 s, paid 153.1 s, failed check 163.4 s; no page errors.
+n = 1 run. The higher settle time than the Chromium runs (1750 ms against 494–520 ms) is one sample, not a WebKit
+measure; H1 timing with n = 10 is in «Live measurements H1–H3».
+WebKit also runs the task card in the browser tests (stand-in node): <code>e2e/task.spec.ts</code> on Chromium 1440 + WebKit iPhone 13.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API (Vitest, stand-in node)</td>
+<td>9 files, 73 tests passed</td>
+</tr>
+<tr>
+<td>Browser task logic (Vitest)</td>
+<td>settle only with the preimage; failure cancels; reload finishes a pass; leave abandons + refunds</td>
+</tr>
+<tr>
+<td>Paid tasks before the quiz</td>
+<td>403 <code>quiz_required</code></td>
+</tr>
+<tr>
+<td>Template loader</td>
+<td>gold word missing, short quiz, repeated sentence refused; gold = every position of the word</td>
+</tr>
+</tbody></table></div>
+<h2 id="proof-wall-judge-guide-and-admin-2026-12-09">Proof wall, judge guide and admin (2026-12-09)</h2>
+<p>Build <code>sesen@7d04cf77d280</code> (commit <code>7d04cf7</code>), CKB testnet, measured 2026-12-09 ~02:35 UTC from the host.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/live</code>, <code>/how</code>, <code>/real</code>, <code>/work</code></td>
+<td><code>curl -o /dev/null -w %{http_code}</code></td>
+<td>200 each; COOP <code>same-origin</code>, COEP <code>require-corp</code>, <code>x-robots-tag: noindex</code></td>
+</tr>
+<tr>
+<td>Proof wall data</td>
+<td><code>curl https://sesen.sasateguh.com/api/live</code></td>
+<td>8 locked tasks from the first paid task runs above: 4 paid, 4 locks cancelled, 4 channels with funding transactions; all 8 from the scripted live check (<code>automated: true</code>); paid hashes include <code>0xa3f1ff51…14ffbd</code> with settle 520 ms; no <code>preimage</code> in the body</td>
+</tr>
+<tr>
+<td>Proof wall in a browser</td>
+<td>Playwright against the live domain, Chromium 1440 and WebKit iPhone 13</td>
+<td>8 payment rows each, no horizontal overflow, no page errors</td>
+</tr>
+<tr>
+<td>Admin without a login</td>
+<td><code>curl /admin</code>, <code>curl /admin/api/status</code></td>
+<td>401 with a Basic challenge</td>
+</tr>
+<tr>
+<td>Admin with the login from <code>.env</code></td>
+<td><code>curl -u … /admin/api/status</code></td>
+<td>200: node reachable, fnn 0.10.1, 10 channels, 3 peers; worker channels 4 ready of 4; seeds in 24 h 4 of 40; not paused</td>
+</tr>
+<tr>
+<td>Link preview</td>
+<td><code>meta-awam https://sesen.sasateguh.com/</code></td>
+<td>rc 0 (og:image 87 KB)</td>
+</tr>
+</tbody></table></div>
+<p>Tests (stand-in Fiber node): Vitest <code>apps/api/test/live-admin.test.ts</code> 8 (wall without preimage/pseudonym/key, scripted
+runs marked, funding transactions limited by config; 401 on page and API, 503 without a login configured; invite
+codes open sign-up while the gate is on; pause stops seeds and tasks and shows in <code>/api/config</code>; removing the pause
+check from new tasks = 1 red). Playwright <code>e2e/live.spec.ts</code> 6 × 2 browsers: judge path from the guide to a paid task,
+the wallet and the payment on the wall, timed under 5 minutes; guide open on first visit, hidden for good, reopened
+from the footer; wall refresh with one new cell; empty wall on the real API; How it works / Real and simulated in
+both languages; admin 401, pause and resume, invite code; floor at 320 px. Floor spec now also covers <code>/live</code>,
+<code>/how</code>, <code>/real</code>.</p>
+<h2 id="requester-funding-withdrawal-and-team-batches-2026-12-09">Requester funding, withdrawal and team batches (2026-12-09)</h2>
+<p>Build <code>sesen@7d04cf77d280</code> for the two live checks (02:27–02:36 UTC), then <code>sesen@af7db1b7090b</code> (status text only).
+CKB testnet, from the host. n = 1 each.</p>
+<p><strong>Requester funding</strong> — <code>node scripts/requester-funding.mjs --ckb 50</code>: a workspace made through <code>POST /api/requesters</code>
+asks the platform node for a 50 CKB invoice; a different Fiber node pays it. The payer is a fresh in-browser node
+(Chromium, <code>spike/p0/harness.mjs</code>) seeded 222 CKB from the treasury, with its own 160 CKB channel to the platform node.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time from start</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invoice issued by the platform node</td>
+<td>0.8 s</td>
+<td>payment hash <code>0x230874463490e462a0551c01de569d6bacc8707689edbc187d902331ee68461a</code></td>
+</tr>
+<tr>
+<td>Payer seed committed</td>
+<td>46.5 s</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x1aea2c7cc7466832e8b9a4abeeebee2944a1d53024ecce69c6c553200adcf74e"><code>0x1aea2c7c…0adcf74e</code></a></td>
+</tr>
+<tr>
+<td>Payer channel ready</td>
+<td>96.2 s</td>
+<td>funding <a href="https://testnet.explorer.nervos.org/transaction/0x80715ced3aacf974a9dc86cb6fb7ad6c55c50b56402f6d87ec91066c942d370d"><code>0x80715ced…942d370d</code></a>; payer 60 CKB spendable</td>
+</tr>
+<tr>
+<td>Payment sent → <code>Success</code> on the payer</td>
+<td>96.8 s → 97.5 s</td>
+<td>0.7 s</td>
+</tr>
+<tr>
+<td>Workspace credited</td>
+<td>97.7 s</td>
+<td>invoice <code>paid</code>, balance 50 CKB; a second refresh leaves it at 50 CKB (credited once)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Withdrawal</strong> — <code>node scripts/withdraw-live.mjs --profile &lt;kept smoke profile&gt;</code>: the Chromium smoke worker from
+&quot;First paid task&quot; opens <code>/work</code>, the wallet shows 9 CKB, Withdraw to the treasury address
+<code>ckt1qzda0cr0…2q2fsu</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time from start</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wallet shown, Withdraw pressed</td>
+<td>13.1 s → 13.8 s</td>
+<td>&quot;Withdrawal started&quot; notice</td>
+</tr>
+<tr>
+<td>Platform node sees the channel <code>Closed</code></td>
+<td>74.7 s</td>
+<td>channel <code>0xf7d23f57…</code>, closing transaction <a href="https://testnet.explorer.nervos.org/transaction/0x4722d02e09f6baf8e0eb673f3afee5ee4ba578dbaf580ef4ba64b40392af1ac7"><code>0x4722d02e…92af1ac7</code></a></td>
+</tr>
+<tr>
+<td>Closing transaction committed</td>
+<td>75.2 s</td>
+<td>block 23326041; input = the worker&#39;s channel funding <code>0x3a9708ab…83e09b42</code>; outputs 108.99999472 CKB (worker: 9 CKB balance + its 100 CKB opening reserve, less a 0.00000528 CKB fee) and 592 CKB (platform side)</td>
+</tr>
+</tbody></table></div>
+<p>Both outputs pay the same lock because the address typed was the treasury, which shares its key with the platform
+node; the worker&#39;s output is the one that is not the platform&#39;s balance plus reserve.</p>
+<p><strong>Team batches</strong> — <code>batch-cli.js load t1-terjemahan</code>, <code>load t3-niat</code>, <code>fund 1 330</code> in the app container. Cost per
+batch from config: 100 ordinary items × redundancy 3 / 4 ordinary items per task = 75 tasks × (2 CKB pay + 10 % fee)
+= 165 CKB. <code>batch-cli.js list</code>: batches 1 (<code>t2-rojak</code>), 2 (<code>t1-terjemahan</code>), 3 (<code>t3-niat</code>) running, 112 items each
+(100 + 12 gold), team balance 621.2 CKB. Worker skills in the live database: the smoke worker that was paid for T2
+holds <code>T2</code>; the four never paid hold none (migration 3 rule).</p>
+<h2 id="e2e-stability-quiz-on-phones-2026-12-09">E2E stability: quiz on phones (2026-12-09)</h2>
+<p>Repeated Playwright runs on a Depot Sandbox from a clean <code>git archive</code> copy, <code>CI=1</code> (2 workers for the suite, 4 for
+repeats). Decision and cause: ADR 0012.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Check</th>
+<th>n</th>
+<th>Failed</th>
+<th>Run</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>2ab59b7</code> (setup above quiz)</td>
+<td>WebKit iPhone 13 quiz test</td>
+<td>40</td>
+<td>2</td>
+<td><code>berat-20261209-030115-07dc</code></td>
+</tr>
+<tr>
+<td><code>2ab59b7</code></td>
+<td>full suite</td>
+<td>3</td>
+<td>1</td>
+<td><code>berat-20261209-030115-07dc</code></td>
+</tr>
+<tr>
+<td><code>2ab59b7</code></td>
+<td>WebKit iPhone 13 quiz test</td>
+<td>100</td>
+<td>6</td>
+<td><code>berat-20261209-033857-044c</code></td>
+</tr>
+<tr>
+<td><code>03e08e2</code> (quiz first)</td>
+<td>WebKit iPhone 13 quiz test</td>
+<td>100</td>
+<td>0</td>
+<td><code>berat-20261209-072942-ed9e</code></td>
+</tr>
+<tr>
+<td><code>03e08e2</code></td>
+<td>quiz position test, Chromium + WebKit at 390 × 844</td>
+<td>80 (40 each)</td>
+<td>0</td>
+<td><code>berat-20261209-072942-ed9e</code></td>
+</tr>
+<tr>
+<td><code>03e08e2</code></td>
+<td>full suite (70 tests)</td>
+<td>3</td>
+<td>0</td>
+<td><code>berat-20261209-072942-ed9e</code></td>
+</tr>
+</tbody></table></div>
+<p>Quiz position test on the old order (host, n = 1 each): the quiz moved 596 px (Chromium) and 660 px (WebKit) while
+setup finished; limit 1 px. On <code>03e08e2</code>: 0 px.</p>
+<p>Live <code>sesen@03e08e232bbf</code>, WebKit iPhone 13, API stubbed in the browser so no worker or seed is created: quiz top at
+y = 818 px, setup panel at y = 1461 px, no horizontal overflow. Desktop 1440 (local build): quiz and setup side by
+side in two columns (x = 654 and x = 100, same top).</p>
+<h2 id="judge-guide-on-phones-2026-12-09">Judge guide on phones (2026-12-09)</h2>
+<p>Local build with the stand-in Fiber node (<code>SESEN_FAKE_NODE=1</code>), first visit to <code>/</code>, guide open, Playwright 1.65.2,
+WebKit with the <code>iPhone 13</code> device profile: viewport 390 × 664 (the screen less the status and Safari bars), n = 1 per
+row. Decision: ADR 0013. Page pixels from the top; the first screen ends at 664 px.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Language</th>
+<th>Guide</th>
+<th>Headline bottom</th>
+<th>Frame top</th>
+<th>Amount row bottom</th>
+<th>Hash row bottom</th>
+<th>Frame bottom</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>9095bac</code> (full list)</td>
+<td>EN</td>
+<td>65–371 px</td>
+<td>620 px</td>
+<td>761 px</td>
+<td>816 px</td>
+<td>864 px</td>
+<td>1108 px</td>
+</tr>
+<tr>
+<td><code>9095bac</code> (full list)</td>
+<td>BM</td>
+<td>65–377 px</td>
+<td>573 px</td>
+<td>743 px</td>
+<td>798 px</td>
+<td>846 px</td>
+<td>1090 px</td>
+</tr>
+<tr>
+<td>this change</td>
+<td>EN</td>
+<td>65–118 px</td>
+<td>351 px</td>
+<td>484 px</td>
+<td>539 px</td>
+<td>586 px</td>
+<td>830 px</td>
+</tr>
+<tr>
+<td>this change</td>
+<td>BM</td>
+<td>65–118 px</td>
+<td>298 px</td>
+<td>460 px</td>
+<td>515 px</td>
+<td>563 px</td>
+<td>807 px</td>
+</tr>
+</tbody></table></div>
+<p>On <code>9095bac</code> no part of the phone frame was on the first screen. With this change the frame&#39;s top (state, amount,
+lock bar, payment hash) is on it in both languages; the frame is 346 px tall, so its lower part (sentence, answer
+count, stamp) is below the fold and the whole frame does not fit under the four-line headline at the token size.
+At 320 px wide in both languages and both themes the row fits with no horizontal overflow (<code>scrollWidth</code> −
+<code>clientWidth</code> = 0). <code>e2e/live.spec.ts</code>: 14 of 14 passed (Chromium 1440 and WebKit iPhone 13); the fold test holds the
+headline, amount row and hash row at or above the device viewport height in both languages, and failed on <code>9095bac</code>.</p>
+<h2 id="pilot-mode-metrics-script-and-rollback-across-a-schema-change-2026-12-09">Pilot mode, metrics script and rollback across a schema change (2026-12-09)</h2>
+<p>Decision: ADR 0014. Times UTC.</p>
+<p><strong>Tests.</strong> Vitest <code>apps/api/test/pilot.test.ts</code> 12 passed (pilot code without consent = 422 <code>consent_required</code> and the
+code keeps its use; ordinary codes need no consent; survey opens after the configured paid tasks, answered once,
+five kinds of bad answers rejected with nothing stored; non-pilot workers refused; metrics split pilot / automated /
+other with H2 median and p95 = 600 ms on a frozen clock, H3 paid 2 of 2, 1 not passed with its lock returned; a
+not-passed task whose lock is still held is counted as still locked). <code>migrations.test.ts</code> 4 passed (migration 6
+stepped down keeps workers and invite codes, migrates up again; a step below a migration without a down step is
+refused and changes nothing). <code>live-admin.test.ts</code> adds the admin pilot code test; <code>tests/web.test.ts</code> checks every
+survey question id in config has words in both languages. Playwright <code>e2e/pilot.spec.ts</code> 12 of 12 (6 tests × Chromium
+1440 and WebKit iPhone 13: consent required before setup, a typed pilot code brings consent back, the survey, no
+survey outside the pilot, 320 px in Malay, admin pilot code with link); with <code>wallet</code>, <code>task</code> and <code>request</code> specs in
+the same run 34 of 34.</p>
+<p><strong>Live.</strong> Deployed <code>sesen@b90bdac4c690</code>, then <code>sesen@45263f25670d</code>; <code>meta-awam</code> passed both times. A pilot code made
+with <code>invite-cli.js pilot</code> on the production container: sign-up without consent → HTTP 422, with consent → 201 (the
+check worker is named <code>smoke-…</code>, so it counts as automated). <code>bash scripts/pilot-metrics.sh</code> on the production
+database, 09:33 (no pilot participants yet):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Workers</th>
+<th>Paid workers</th>
+<th>H2 n</th>
+<th>H2 median</th>
+<th>H2 p95</th>
+<th>H3 passed</th>
+<th>H3 paid</th>
+<th>Not passed</th>
+<th>Lock returned</th>
+<th>Still locked</th>
+<th>Judgments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pilot</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>none</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>automated</td>
+<td>8</td>
+<td>2</td>
+<td>5</td>
+<td>503 ms</td>
+<td>1750 ms</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>25</td>
+</tr>
+<tr>
+<td>other</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>none</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>H2 here is n = 5 scripted runs, far below the PRD&#39;s n ≥ 100; it is not the H2 result.</p>
+<p><strong>Rollback.</strong> With <code>sesen@45263f25670d</code> live (schema 6), <code>bash deploy/deploy.sh --rollback</code> to <code>03e08e232bbf</code>
+(schema 5): the app was stopped, <code>before-rollback-20261209T093153Z-schema-6.db</code> written to the data volume, the schema
+stepped down to 5, and <code>03e08e232bbf</code> came up healthy, public check 200 + WSS 101 on the first try; the database still
+held all 7 workers and 11 tasks. Redeploying <code>45263f25670d</code> migrated it to 6 again (<code>db-cli.js schema</code> = <code>6 6</code>).</p>
+<p><strong>Treasury.</strong> <code>node scripts/treasury.mjs show</code>, 09:22: 274,135.99984767 CKB on testnet, above the 50,000 CKB the PRD
+asks for before the pilot (Q5); seed and channel sizes unchanged.</p>
+<p><strong>Video frames.</strong> <code>scripts/capture-video.mjs</code> against the live site: 18 frames (WebKit iPhone 13: home, work, pilot
+consent, live; Chromium 1440: home, live, how, real, request; each dark and light), every page HTTP 200 with no
+horizontal overflow and no page errors. The frames stay outside the repository (they show live data).</p>
+<h2 id="direct-channel-funding-stretch-s2-2026-12-09">Direct channel funding, stretch S2 (2026-12-09)</h2>
+<p>What: seed and channel open as one transaction (ADR 0015). fiber-js 0.10.1, <code>fnn</code> 0.10.1, CKB testnet,
+<code>dana_pekerja_ckb</code> 101, signing cap 101.1 CKB.</p>
+<p><strong>Spike</strong> (<code>node spike/p0/s2.mjs --browser &lt;engine&gt;</code>, result files in <code>spike/p0/results/s2-*.json</code>), n = 2:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run (UTC start)</th>
+<th>Browser</th>
+<th>Funding tx (one transaction)</th>
+<th>Seed wallet gave up</th>
+<th>Channel ready (from start)</th>
+<th>Pass payment</th>
+<th>Release</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-09 09:49</td>
+<td>Chromium</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x7bb5d7babdfe729d05ab768f72e08a7d7b43579ea54b85a455e4575381f74fdf"><code>0x7bb5d7ba…81f74fdf</code></a></td>
+<td>101.00000464 CKB</td>
+<td>64.9 s</td>
+<td><code>0xc80f6c0e…8c30d6b6</code> Success</td>
+<td>306 ms</td>
+</tr>
+<tr>
+<td>2026-12-09 09:50</td>
+<td>WebKit iPhone 13</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x0195c2b6699a6090dd0f8d05d6379ce4ca0b03e7f918b4d3fac94dfd2f3d1ae0"><code>0x0195c2b6…2f3d1ae0</code></a></td>
+<td>101.00000464 CKB</td>
+<td>93.0 s</td>
+<td><code>0x1657753f…8e32bafc</code> Success</td>
+<td>324 ms</td>
+</tr>
+</tbody></table></div>
+<p><strong>Live app</strong> after deploy <code>sesen@fef536907e91</code>: <code>SESEN_INVITE=&lt;new code&gt; node scripts/asap-hidup.mjs --browser &lt;engine&gt;</code>,
+fresh browser, n = 1 per engine, both PASS. The setup panel&#39;s seed and channel steps link the same transaction, and
+the script checked it committed on chain.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run (UTC)</th>
+<th>Browser</th>
+<th>Funding tx</th>
+<th>Node</th>
+<th>Seed step</th>
+<th>Channel</th>
+<th>Ready</th>
+<th>Paid (settle)</th>
+<th>Failed check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-09 10:04</td>
+<td>Chromium 1440</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x1eda1f1356b06fe7b03eb1b2afdcec0162266aa9e5b7b4211754f99c0a7df0e7"><code>0x1eda1f13…0a7df0e7</code></a></td>
+<td>8.3 s</td>
+<td>19.3 s</td>
+<td>79.9 s</td>
+<td>79.9 s</td>
+<td>101.6 s (513 ms)</td>
+<td>103.4 s</td>
+</tr>
+<tr>
+<td>2026-12-09 10:06</td>
+<td>WebKit iPhone 13</td>
+<td><a href="https://testnet.explorer.nervos.org/transaction/0x0ded2e2bc816b630a40b3dffff4be6fd083ed288793c9540070dc602d218c52d"><code>0x0ded2e2b…d218c52d</code></a></td>
+<td>9.1 s</td>
+<td>18.8 s</td>
+<td>67.8 s</td>
+<td>68.5 s</td>
+<td>96.2 s (1190 ms)</td>
+<td>99.6 s</td>
+</tr>
+</tbody></table></div>
+<p>Before S2, with the separate seed: ready at 77.4 s (Chromium, 2026-12-08 06:02) and 115.7 s (WebKit, 2026-12-09
+08:07), one run each. One run per engine on each side is not enough to state an H1 change; the H1 measurement with
+n = 10 is still to come. What S2 changes for certain: one on-chain transaction per worker instead of two, and the seed
+wallet gives up 101 CKB per worker instead of 163.</p>
+<p><strong>Tests.</strong> API (Vitest, stand-in seed wallet): <code>apps/api/test/direct-funding.test.ts</code> 7 tests (sign once within the
+cap, one turn at a time and none while a seed-wallet transaction is unconfirmed, the turn lapses, over-cap refused and
+the seed follows, abandon, unseen after <code>sabar_s</code> = failed, limits/pause/off). Browser flow (Vitest, stand-in node):
+<code>tests/direct-funding.test.ts</code> 5 tests (one transaction for both steps; fallback when busy, when the node cannot open,
+when it cannot broadcast; pause shown, never asked when off). Playwright <code>e2e/onboarding.spec.ts</code> adds the direct path;
+<code>onboarding</code>, <code>wallet</code> and <code>pilot</code> specs on Chromium 1440 + WebKit iPhone 13: 38 of 38. Setup panel at 320 px:
+<code>scrollWidth &lt;= clientWidth</code> in both engines.</p>
+<h2 id="requester-withdrawal-stretch-s3-2026-12-09">Requester withdrawal, stretch S3 (2026-12-09)</h2>
+<p>What: a requester takes unused Fiber-funded money back by pasting an invoice from their own Fiber node (ADR 0016).</p>
+<p><strong>Live</strong> after deploy <code>sesen@7b95db8eb21e</code> (2026-12-11 19:52 UTC, CKB testnet, Chromium, n = 1):
+<code>node scripts/requester-funding.mjs --ckb 50 --withdraw-ckb 25</code>, PASS. A fresh in-browser node, seeded by
+<a href="https://testnet.explorer.nervos.org/transaction/0x412c2b522371bcfad9d521f1075b4aa65c98db199e18ed91e26a8b626fc18c2d"><code>0x412c2b52…6fc18c2d</code></a>
+with its own channel to the platform node
+(<a href="https://testnet.explorer.nervos.org/transaction/0x7af6b57e7376fe6a2b0c797cc242244adf084782ea3adfd31f70dda5d5694d44"><code>0x7af6b57e…5d5694d44</code></a>,
+ready at 108.0 s), paid the 50 CKB funding invoice (<code>0x57fe90db…3f840b02</code>, Success at 109.3 s); the workspace read
+50 CKB once, also after a reload. It then invoiced the workspace for 25 CKB (<code>0x6749780d…84bb2075</code>); the platform
+node paid it (received and settled 0.65 s after the request), the withdrawal read &quot;paid&quot; at 112.1 s and the balance
+25 CKB. One run is a working check, not a timing claim.</p>
+<p><strong>Tests.</strong> API (Vitest, stand-in node): <code>apps/api/test/withdrawals.test.ts</code> 6 tests (lock then pay out on <code>Success</code>
+with a balanced ledger and the same invoice refused twice; money back on <code>Failed</code>; refused when larger than the Fiber
+money in, demo-only, a foreign currency, the platform&#39;s own invoice, below <code>keluar_min_ckb</code>, not an invoice; capped at
+the balance after spending; a <code>send_payment</code> error settles from <code>get_payment</code>, and an unseen payment fails only after
+<code>keluar_sabar_s</code>; empty invoice). The whole API suite: 16 files, 134 tests, all passed. Browser (Playwright, stubbed
+node routes): <code>e2e/request.spec.ts</code> &quot;takes unused Fiber money back&quot;, Chromium 1440 + WebKit iPhone 13, 2 passed, 320 px
+without overflow.</p>
+<h2 id="live-measurements-h1h3-2026-12-11">Live measurements H1–H3 (2026-12-11)</h2>
+<p>Live <code>sesen@9f6ad9a56054</code> (commit <code>9f6ad9a</code>) on <code>https://sesen.sasateguh.com</code>, CKB testnet, fnn v0.10.1, level L1
+with direct channel funding (ADR 0015). Times UTC. All runs are scripted (<code>scripts/asap-hidup.mjs</code>); their workers are
+named <code>smoke-…</code> and are counted as <code>automated</code>, never as people. No pilot participant took part (see
+<code>docs/research/PILOT.md</code>).</p>
+<p><strong>H1 — start click to first <code>Paid</code>, fresh browser, no wallet</strong> (target: median ≤ 150 s, aim ≤ 120 s; PRD asks n = 10).
+<code>SESEN_INVITE=&lt;code&gt; node scripts/asap-hidup.mjs --browser chromium|webkit</code>, each from an empty browser profile, run
+from the hosting server between 18:39 and 18:52. «Click → paid» = the <code>task_paid</code> step minus the <code>started</code> step (the
+script&#39;s own clock starts before the page loads); it includes setup, the 4-question quiz, the 4 unpaid practice items
+and the 15 s minimum task time from config.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Browser</th>
+<th>Ready (s)</th>
+<th>Click → paid (s)</th>
+<th>Settle (ms, worker side)</th>
+<th>Seed + channel funding tx</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Chromium 1440</td>
+<td>124.0</td>
+<td>146.7</td>
+<td>801</td>
+<td><code>0x2ee2e86d08…</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>WebKit iPhone 13</td>
+<td>129.5</td>
+<td>146.8</td>
+<td>2991</td>
+<td><code>0x7d17da466c…</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Chromium 1440</td>
+<td>89.4</td>
+<td>102.2</td>
+<td>502</td>
+<td><code>0xe0d82bf5dd…</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>WebKit iPhone 13</td>
+<td>78.2</td>
+<td>100.1</td>
+<td>1324</td>
+<td><code>0xc7f5dac841…</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Chromium 1440</td>
+<td>142.5</td>
+<td>162.4</td>
+<td>788</td>
+<td><code>0x3d65974b5a…</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>WebKit iPhone 13</td>
+<td>76.3</td>
+<td>98.8</td>
+<td>1101</td>
+<td><code>0xc517937850…</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Chromium 1440</td>
+<td>131.4</td>
+<td>150.4</td>
+<td>539</td>
+<td><code>0x1bb252058b…</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>WebKit iPhone 13</td>
+<td>72.3</td>
+<td>94.9</td>
+<td>1012</td>
+<td><code>0xe0ab967106…</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Chromium 1440</td>
+<td>98.6</td>
+<td>120.1</td>
+<td>721</td>
+<td><code>0x2209809494…</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>WebKit iPhone 13</td>
+<td>77.8</td>
+<td>109.8</td>
+<td>2110</td>
+<td><code>0xa26ddea3f7…</code></td>
+</tr>
+</tbody></table></div>
+<p>Runs 1–4 ran on 2026-12-11 between 18:39 and 18:52 on live <code>sesen@9f6ad9a56054</code>; runs 5–8 ran on 2026-12-12 between
+20:46 and 20:56 and runs 9–10 on 2026-12-14 between 02:23 and 02:28, both on live <code>sesen@e936a19e7ad4</code> (commit <code>e936a19</code>),
+same script, same server, a new invite code for each group, one empty browser profile each. For runs 5 and 7 the last
+column is the channel funding tx (the seed went in a separate tx); for the others seed and funding are one tx.</p>
+<p>n = 10, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 115.0 s, max 162.4 s:
+the median is under the 150 s target and under the 120 s aim; two of the ten runs (5 and 7, both Chromium) took longer
+than 150 s. Where runs differ, the difference is the channel step (seed done → channel open, from the script&#39;s step
+times: Chromium 102.7 s, 87.5 s and 67.4 s in runs 5, 7 and 9; WebKit 58.7 s, 52.4 s and 39.6 s in runs 6, 8 and 10);
+the quiz, practice and 15 s minimum task time are the same. The runs are spread over three days because the server
+allows <code>benih_had_setiap_ip_sehari</code> = 4 seeds per IP address in any 24 hours (config), and all runs come from the one
+server address.</p>
+<p><strong>H2 — release latency, server «pass» to invoice <code>Paid</code></strong> (target: median ≤ 2 s, p95 ≤ 5 s, n ≥ 100). One worker from
+run 1 kept its browser profile and did five more rounds with <code>--profile &lt;kept&gt; --paid 21 --failed 2</code> (Chromium,
+18:52–19:39): 105 paid tasks and 10 failed checks, all rounds PASS. <code>bash scripts/pilot-metrics.sh</code>
+on the production database at 19:39 (every task since the first live run, automated cohort):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>H2 n</th>
+<th>Median</th>
+<th>p95</th>
+<th>Max</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>116</td>
+<td>1003 ms</td>
+<td>2719 ms</td>
+<td>3898 ms</td>
+</tr>
+</tbody></table></div>
+<p>Both targets met. The worker-side figure the page shows for that worker (106 paid tasks including its H1 run) has median
+1007 ms, p95 2587 ms, max 3898 ms.</p>
+<p><strong>H3 — payment reliability</strong> (target: ≥ 95 % of passed tasks paid on the first attempt, n ≥ 100; 100 % of failed
+tasks with the lock cancelled and the requester balance unchanged). New <code>bash scripts/payment-reconcile.sh</code> compares,
+for every decided task, the tasks row, the task&#39;s lock account in the ledger (must be back to zero) and the platform
+node&#39;s own <code>get_payment</code> result. The server sends each payment once (no retry path), so «paid» = paid on the first
+attempt. At 19:39:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Passed</th>
+<th>Paid, node <code>Success</code></th>
+<th>Not passed</th>
+<th>Lock returned, node <code>Failed</code> or never sent</th>
+<th>Mismatches</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>All tasks to date</td>
+<td>116</td>
+<td>116 (100.0 %)</td>
+<td>22</td>
+<td>22 (100.0 %)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Requested since 18:39</td>
+<td>109</td>
+<td>109 (100.0 %)</td>
+<td>14</td>
+<td>14 (100.0 %)</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<p>The 22 not-passed tasks are 21 failed checks and 1 abandoned task whose invoice was never sent; <code>pilot-metrics.sh</code>
+counts the 21 failed ones under «Not passed».</p>
+<p><strong>Where the tasks came from.</strong> A worker draws from the first running batch it has not finished: 25 of the 109 paid tasks
+since 18:39 (the four H1 runs and the kept worker&#39;s first rounds) used items of the team T2 batch, the other 84 used a separate requester workspace «Automated measurement C1
+(not a dataset)» (demo credit, 400 numbered filler lines, redundancy 1), ended after the run. Automated answers leave
+ordinary sentences blank and are excluded from the requester board and export; they still fill item slots, so the
+team T2 batch now has 128 of its 300 item slots used, all by automated workers. The «Mean agreement 100 %» in the
+automated row is between blank automated answers and means nothing about data quality.</p>
+<h2 id="sourced-documents-link-check-2026-12-11">Sourced documents: link check (2026-12-11)</h2>
+<p><code>bash scripts/check-doc-links.sh</code> (HEAD with redirects, browser User-Agent) over <code>docs/MARKET.md</code> and
+<code>docs/REGULATION.md</code> at 21:50 UTC: <strong>24 links, 0 failed</strong>. Each quoted sentence was also matched against the page text
+fetched the same day, except the PayPal fee pages (they answer <code>curl</code> with a script shell; the figures were read in a
+browser-based fetch) and Bank Indonesia (answers only a browser User-Agent; matched with one). Not part of the test
+gate: outside sites change.</p>
+<p>The same check over the docs that link to the live site found that <code>HEAD</code> on client routes (<code>/real</code>, <code>/live</code>, <code>/how</code>)
+answered 404 while <code>GET</code> answered 200; the app now treats <code>HEAD</code> like <code>GET</code> there (test «answers HEAD on client routes
+like GET», <code>apps/api/test/app.test.ts</code>). Deployed as <code>sesen@e229ecbff617</code>: <code>HEAD</code> on <code>/real</code>, <code>/live</code>, <code>/how</code> = 200.</p>
+<h2 id="readme-checks-and-suite-size-2026-12-12">README checks and suite size (2026-12-12)</h2>
+<p>Commit <code>965047b</code>, Node 22, Vitest 5.1.2, Playwright 1.65.2.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Code links in the README name the code on their line</td>
+<td><code>npx vitest run tests/readme-code-links.test.ts</code></td>
+<td>14 of 14 links match; every relative link and image in the README exists (48 tests in the file)</td>
+</tr>
+<tr>
+<td>Real and simulated table in the README matches the site</td>
+<td><code>npx vitest run tests/real-vs-simulated.test.ts</code></td>
+<td>2 of 2 pass</td>
+</tr>
+<tr>
+<td>Unit test suite size</td>
+<td><code>npx vitest run</code> in a clean copy made with <code>git archive HEAD</code></td>
+<td>211 tests in 22 files. In that run 2 API tests (one in <code>tasks.test.ts</code>, one in <code>concurrency.test.ts</code>) failed while the server&#39;s load average was above its core count; both files passed (15 of 15) when run again on their own in the same copy</td>
+</tr>
+<tr>
+<td>Browser test count</td>
+<td><code>npx playwright test --list</code></td>
+<td>88: 44 in Chromium at 1440 px, 44 in WebKit on an iPhone 13 profile</td>
+</tr>
+<tr>
+<td>README images are the live product</td>
+<td><code>node scripts/readme-hero.mjs</code> and <code>node scripts/capture-video.mjs</code> against <code>https://sesen.sasateguh.com</code></td>
+<td>every page answered 200 with no horizontal overflow; provenance of each image in <code>docs/images/README.md</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="judge-deck-2026-12-12">Judge deck (2026-12-12)</h2>
+<p><code>docs/deck.pdf</code>, 12 slides, generated from <code>deck/kandungan.json</code> with the product&#39;s own tokens
+(<code>apps/web/src/styles/tokens.css</code>, Figtree and Geist Mono embedded); <code>deck/JANA.json</code> records the generator version and
+the sha256 of the PDF (<code>44b5ef24cdef…</code>, 1434 KB) and of the content file. Images on slides 1, 4, 5, 7, 8 and 11 are live-site
+captures from 2026-12-12 placed in phone or browser frames by <code>scripts/deck-images.py</code> (provenance in
+<code>docs/images/README.md</code>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Every number on a slide is in a source document</td>
+<td>the generator refuses to build otherwise; checked again after the build against README, test results, market, go to market, pilot notes, real and simulated, <code>config/sesen.json</code></td>
+<td>17 numbers on the slides, 0 without a source</td>
+</tr>
+<tr>
+<td>Links on the slides answer</td>
+<td>HTTP GET of each URL in the deck</td>
+<td>4 of 4 answered 200; 5 clickable links in the PDF</td>
+</tr>
+<tr>
+<td>Smallest content text</td>
+<td>text sizes measured in the rendered deck at 1920 px wide</td>
+<td>content text 30 px and up; image captions, the slide header and the footer labels are 22–24 px</td>
+</tr>
+<tr>
+<td>Overflow and console</td>
+<td>the generator fails on any slide overflow or console error</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Each slide looked at as an image</td>
+<td>12 pages rendered from the PDF at 40 dpi as one sheet, then slides 1, 4, 5 and 7 at 1920 px</td>
+<td>all 12 read; no clipped text or broken image. Each image fills its box on one side: the phone pairs fill the height, the browser frames and the cover crop fill the width. On the cover the heading «Every payment, as it happened» and the totals 116 and 232 CKB are legible at 1920 px. Slides 2, 9 and 10 are text only</td>
+</tr>
+</tbody></table></div>
+<h2 id="demo-video-2026-12-12">Demo video (2026-12-12)</h2>
+<p><code>video/demo.mp4</code>: rendered from <code>video/index.html</code> (generated from <code>video/index.tmpl</code>, <code>video/filem.json</code> and
+<code>video/skrip.json</code>) with Hyperframes 0.9.52 (Node 22, CRF 18, 30 fps, 2790 frames, on a separate build machine), then
+loudness-normalised in two passes. <code>video/JANA.json</code> records the generator version, the sha256 of the MP4
+(<code>24d9f3239c58…</code>, 11.2 MB) and of each narration line. Screens are live-site captures of 2026-12-12
+(<code>scripts/capture-video.mjs --desktop-scale 2</code>) and the task card from the WebKit live run of 2026-12-09; provenance in
+<code>video/assets/README.md</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Length and size</td>
+<td><code>ffprobe</code></td>
+<td>video 93.0 s, audio 92.992 s, 1920 x 1080</td>
+</tr>
+<tr>
+<td>Loudness</td>
+<td>ffmpeg <code>ebur128</code> on the final file</td>
+<td>−16.5 LUFS integrated, true peak −3.6 dBTP</td>
+</tr>
+<tr>
+<td>Music under the voice</td>
+<td><code>ebur128</code> of the music bed at the film&#39;s volume (0.13) against narration lines</td>
+<td>music −32.2 LUFS, narration −16.3 and −16.9 LUFS (two lines measured): about 15 dB lower</td>
+</tr>
+<tr>
+<td>Product on screen early</td>
+<td>scene timing in <code>video/index.tmpl</code></td>
+<td>the real landing page enters at 14.6 s; frame 0 is the payout drawing</td>
+</tr>
+<tr>
+<td>Narration matches the script</td>
+<td>speech-to-text of the final audio, compared with <code>video/skrip.json</code></td>
+<td>every sentence present in order; differences are spellings of names («Sesin», «sasatogo») and «hold» heard as «whole», «two CKB» as «to CKB»</td>
+</tr>
+<tr>
+<td>Every number in the film has a source</td>
+<td>read against this file and <code>docs/MARKET.md</code></td>
+<td>1750 ms and both payment hashes («First paid task»), 116 / 116, 1003 ms and p95 2719 ms («Live measurements H1–H3»), channel funding tx <code>0x2ee2e86d08…</code> (H1 run 1), €10 and £6 (<code>docs/MARKET.md</code>)</td>
+</tr>
+<tr>
+<td>Looked at</td>
+<td>one frame every 5 s of the final file as one sheet, plus 29.5 s at 960 px</td>
+<td>19 frames read; no clipped text, no caption over content; the drawing labels appear with their circles</td>
+</tr>
+<tr>
+<td>Template checks</td>
+<td><code>hyperframes check</code> (lint, runtime, layout, contrast)</td>
+<td>0 errors; warnings are structure hints (one composition file)</td>
+</tr>
+</tbody></table></div>
+<p>Proof scene voiced again (2026-12-12 11:07–11:12 UTC). The first render (272 s, <code>59ef22b789dc…</code>) said «Every payment is
+listed on a public proof wall», but the wall lists only the latest payments (ADR 0018). Only that line changed: «A public
+proof wall lists the latest payments.»; the other nine narration lines came from the cache by hash. The scene&#39;s
+animation cues moved 0.3–0.4 s to follow the new word timings, and <code>video/demo.vtt</code> was written again
+(<code>scripts/video-captions.py --check</code> exit 0). Render 207 s on a separate build machine (<code>berat-20261212-110733-c6c2</code>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Length, loudness, peak</td>
+<td><code>pakej video akhir</code> (ffprobe + <code>ebur128</code>)</td>
+<td>93.0 s video, 92.992 s audio, −16.5 LUFS, −3.6 dBTP</td>
+</tr>
+<tr>
+<td>Changed scene looked at</td>
+<td>frames at 70.5, 72.0, 73.0, 74.5, 77.5 and 80.0 s as one sheet</td>
+<td>caption «A public proof wall lists the / latest payments.» over the wall, then 116 / 116 and 1003 ms with their captions; no clipped text</td>
+</tr>
+<tr>
+<td>Claim gone</td>
+<td><code>git grep -i &quot;every payment&quot; -- video</code></td>
+<td>no match; <code>tests/proof-wall-claims.test.ts</code> now reads <code>video/skrip.json</code>, <code>video/demo.vtt</code>, <code>video/index.html</code> (3 fail on the old files, pass on the new)</td>
+</tr>
+<tr>
+<td>Speech-to-text of the new line</td>
+<td>—</td>
+<td>not run again; the line is checked against the script by the caption track, which is timed from the voice&#39;s own alignment</td>
+</tr>
+</tbody></table></div>
+<p>The screens of the wall inside the scene are the pre-deploy captures, so their heading still reads «Every payment, as it
+happened»; they are captured again after the next deploy (ADR 0018).</p>
+<h2 id="submission-package-2026-12-12">Submission package (2026-12-12)</h2>
+<p>Commits <code>fc6a95b</code> to <code>9f780f3</code>, Node 22, Vitest 5.1.2, Playwright 1.65.2. Times UTC.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Form fields match the CKBoost campaign</td>
+<td>Campaign page rendered in Chromium at 08:20; quests «Share your project details» and «Project submission» read field by field</td>
+<td>15 + 4 fields; <code>docs/hantar/SUBMISSION.md</code> has one section for each, in the same order</td>
+</tr>
+<tr>
+<td>Field order, word ranges, links, real/simulated table</td>
+<td><code>npx vitest run tests/submission.test.ts tests/real-vs-simulated.test.ts</code></td>
+<td>9 of 9 pass (project overview 145 words, within 120 to 150; pitch 3 sentences)</td>
+</tr>
+<tr>
+<td>Submission checker</td>
+<td>the house submission checker over the entry at 08:45</td>
+<td>134 checks pass; 2 fail: the YouTube link (not uploaded yet) and the landing page having 3 sections where the floor is 4, which <code>9f780f3</code> addresses</td>
+</tr>
+<tr>
+<td>Landing page proof section</td>
+<td><code>npx playwright test e2e/live.spec.ts -g &quot;landing page shows&quot;</code>, Chromium 1440 and WebKit iPhone 13</td>
+<td>2 of 2 pass: two stubbed payments give two cells, the latest paid task shows 512 ms, the scripted count and the link to <code>/live</code>; 320 px in Malay without horizontal overflow</td>
+</tr>
+<tr>
+<td>Same section with live data</td>
+<td>the local build with <code>/api/live</code> answered from the live site, Chromium 1440 (dark, light) and WebKit iPhone 13 (dark; 320 px light in Malay)</td>
+<td>page width equals viewport width in all four; no page errors</td>
+</tr>
+<tr>
+<td>Video captions</td>
+<td><code>python3 scripts/video-captions.py --check</code></td>
+<td>22 cues, file up to date</td>
+</tr>
+</tbody></table></div>
+<h2 id="browser-floor-checks-wait-for-web-fonts-2026-12-12">Browser floor checks wait for web fonts (2026-12-12)</h2>
+<p>The gate failed once on WebKit <code>/live</code>: the floor check measured the page and moved on while a font
+(<code>geist-mono-latin-400</code>) was still loading, so the next navigation cancelled it and the test saw a failed request. The
+floor check (<code>e2e/helpers.ts</code>, <code>settleFonts</code>) now forces layout and waits for <code>document.fonts.ready</code> before it
+measures. Playwright 1.65.2, Node 22.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Slow fonts cancel no request (new test <code>e2e/fonts.spec.ts</code>, every <code>.woff2</code> held 1.5 s)</td>
+<td>host, Chromium 1440 + WebKit iPhone 13, on the old helper and on the new one</td>
+<td>old helper: fails, 7 font requests cancelled in Chromium (<code>net::ERR_ABORTED</code>); new helper: 2 of 2 pass</td>
+</tr>
+<tr>
+<td>WebKit <code>/live</code> floor test repeated, clean <code>git archive</code> copy</td>
+<td>Depot Sandbox <code>berat-20261212-120102-f7d3</code>, <code>--repeat-each=40</code></td>
+<td>old helper 40 of 40 pass, new helper 40 of 40 pass (the cancel is a race the repeat did not hit)</td>
+</tr>
+<tr>
+<td>WebKit floor spec under 6 workers</td>
+<td>Depot Sandbox <code>berat-20261212-122046-ee32</code>, <code>--repeat-each=30 --workers=6</code></td>
+<td>old and new: 327 of 330 pass; all 3 failures on each side are <code>page.goto</code> timeouts from the machine running 6 WebKit pages at once, none a cancelled font. The gate runs 2 workers</td>
+</tr>
+<tr>
+<td>Browser test count</td>
+<td><code>npx playwright test --list</code></td>
+<td>94: 47 in Chromium at 1440 px, 47 in WebKit on an iPhone 13 profile</td>
+</tr>
+</tbody></table></div>
+<h2 id="gate-script-under-bash-32-2026-12-12">Gate script under bash 3.2 (2026-12-12)</h2>
+<p>macOS ships bash 3.2, so the README&#39;s <code>bash scripts/gerbang-ujian.sh</code> is also run there with stand-in <code>node</code>, <code>npm</code> and
+<code>npx</code> (<code>scripts/check-bash32.sh</code>, CI job <code>bash-3-2</code>). The stand-ins print a chosen summary line; the gate must pass on
+real counts and stop on a missing summary, zero tests or skipped tests.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Syntax of every tracked script in <code>scripts/</code> and <code>deploy/</code></td>
+<td><code>bash -n</code>, inside <code>docker run bash:3.2</code> (3.2.57)</td>
+<td>all parse</td>
+</tr>
+<tr>
+<td>Gate passes when both runners report tests</td>
+<td><code>docker run --rm -v &quot;$PWD&quot;:/w -w /w bash:3.2 bash scripts/check-bash32.sh</code></td>
+<td>exit 0</td>
+</tr>
+<tr>
+<td>Gate stops when the unit runner prints no summary</td>
+<td>same run</td>
+<td>exit 3</td>
+</tr>
+<tr>
+<td>Gate stops when the browser runner reports 0 passed</td>
+<td>same run</td>
+<td>exit 3</td>
+</tr>
+<tr>
+<td>Gate stops when the browser runner reports skipped tests</td>
+<td>same run</td>
+<td>exit 3</td>
+</tr>
+<tr>
+<td>Same four cases under bash 5.2.21</td>
+<td><code>bash scripts/check-bash32.sh</code></td>
+<td>same exit codes</td>
+</tr>
+</tbody></table></div>
+<h2 id="deploy-and-release-v020-2026-12-12">Deploy and release v0.2.0 (2026-12-12)</h2>
+<p>Commit <code>e936a19</code> deployed at 13:50 UTC with <code>bash deploy/deploy.sh</code> (app image <code>sesen-app:e936a19e7ad4</code>; the previous
+image <code>e229ecbff617</code> is held for <code>--rollback</code>). Times UTC.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App and node answer after the swap</td>
+<td>deploy script public probe</td>
+<td><code>https://sesen.sasateguh.com/</code> 200 and <code>wss://sesen-node.sasateguh.com/</code> upgrade 101 on the first try</td>
+</tr>
+<tr>
+<td>Isolation and indexing headers on <code>/live</code></td>
+<td><code>curl -D -</code></td>
+<td>200, <code>cross-origin-opener-policy: same-origin</code>, <code>cross-origin-embedder-policy: require-corp</code>, <code>x-robots-tag: noindex</code></td>
+</tr>
+<tr>
+<td>Link preview metadata</td>
+<td>the house link-preview checker on <code>https://sesen.sasateguh.com/</code></td>
+<td>pass, <code>og:image</code> 87 KB</td>
+</tr>
+<tr>
+<td>Proof wall title in the shipped bundle</td>
+<td><code>curl</code> the page&#39;s script and search the text</td>
+<td>«Payments, as they happened» present; the old «Every payment, as it happened» absent</td>
+</tr>
+<tr>
+<td>Health</td>
+<td><code>curl /api/health</code></td>
+<td><code>{&quot;ok&quot;:true,&quot;mod&quot;:&quot;L1&quot;,&quot;rangkaian&quot;:&quot;testnet&quot;}</code></td>
+</tr>
+<tr>
+<td>Landing page floor, live</td>
+<td>the house page comparison, WebKit iPhone 13 and desktop 1440, at 13:54</td>
+<td>brand mark in the header, 320 px width 320, 4 sections (floor 4; 3 before this deploy), 1 product image, 0 style rule hits</td>
+</tr>
+<tr>
+<td>Submission checker</td>
+<td>the house submission checker over the entry at 14:00</td>
+<td>138 checks pass; 1 fails: the YouTube link (the video is not uploaded yet)</td>
+</tr>
+</tbody></table></div>
+<h2 id="proof-wall-screenshots-captured-again-2026-12-12">Proof wall screenshots captured again (2026-12-12)</h2>
+<p>The deployed proof wall (<code>e936a19</code>) is titled «Payments, as they happened». Screens taken before that deploy still showed
+the old heading «Every payment, as it happened», so they were captured again and the deck and the film were rebuilt.
+Only the proof wall images changed; other screens of the same capture run differed from the committed ones in a few
+pixels of live data and were left as they were.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Captures</td>
+<td><code>node scripts/capture-video.mjs</code> (desktop at 1x) and <code>--desktop-scale 2</code> against <code>https://sesen.sasateguh.com</code>, 15:04 UTC</td>
+<td>32 pages, all HTTP 200, no horizontal overflow; WebKit iPhone 13 and Chromium 1440 x 900</td>
+</tr>
+<tr>
+<td>Images replaced</td>
+<td><code>video/assets/ui/desktop-dark-live.png</code>, <code>phone-light-live.png</code>; <code>docs/images/screenshot-desktop.png</code>, <code>phone-light-live.png</code> (scaled to 1200 and 390 px), <code>deck-cover.png</code>, <code>deck-browser-live.png</code> (<code>python3 scripts/deck-images.py</code>)</td>
+<td>each looked at: heading «Payments, as they happened», 116 tasks paid, 232 CKB, 21 locks cancelled, 11 channels</td>
+</tr>
+<tr>
+<td>Deck</td>
+<td>generated again; the deck checker and the 24 px size check</td>
+<td>checker passes (17 numbers, 0 without a source, 4 links HTTP 200); size check exit 0; slides 1 and 11 looked at; PDF sha256 <code>74fbddcd653b…</code> = <code>deck/JANA.json</code></td>
+</tr>
+<tr>
+<td>Film render</td>
+<td>same template and narration (<code>video/index.html</code> unchanged), Hyperframes 0.9.52, CRF 18, on a separate build machine (<code>berat-20261212-151326-7083</code>, 195 s)</td>
+<td>2790 frames</td>
+</tr>
+<tr>
+<td>Length, loudness, peak</td>
+<td>the package&#39;s final step (ffprobe + <code>ebur128</code>)</td>
+<td>93.0 s video, 92.992 s audio, −16.5 LUFS, −3.6 dBTP; sha256 <code>7d359818660f…</code> = <code>video/JANA.json</code></td>
+</tr>
+<tr>
+<td>Frames looked at</td>
+<td>0, 15, 30, 45, 60, 70.5, 72, 74.5, 77.5, 80, 85 and 90 s as one sheet</td>
+<td>the proof scene shows «Payments, as they happened» on desktop and phone; captions unchanged; no clipped text</td>
+</tr>
+</tbody></table></div>
+<h2 id="deck-after-h1-n--10-2026-12-14">Deck after H1 n = 10 (2026-12-14)</h2>
+<p>The «measured live» slide showed the H1 median from fewer runs. Its figure and label now follow «Live measurements
+H1–H3» (115.0 s, n = 10) and its footer names the dates of those runs; nothing else in the deck changed.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Deck</td>
+<td>generated again; the deck checker against this file and the 24 px size check</td>
+<td>checker passes (17 numbers, 0 without a source, 4 links HTTP 200, 0 style findings); size check exit 0; slide 6 looked at; PDF sha256 <code>1b292f37f74c…</code> = <code>deck/JANA.json</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="judge-access-from-outside-the-host-2026-12-14">Judge access from outside the host (2026-12-14)</h2>
+<p>The invite gate stays on; judges get one code (label <code>judges</code>, 200 uses, made with <code>invite-cli.js create 200 judges</code>)
+printed in the README guide and in the testing instructions. After the runs below it still had 200 uses: the live
+smoke used separate codes (labels <code>smoke-ph1</code> and <code>smoke-ph1b</code>), never the judge code.</p>
+<p><code>SESEN_INVITE=&lt;smoke code&gt; node scripts/asap-hidup.mjs --url https://sesen.sasateguh.com --browser chromium|webkit</code>
+from a clean <code>git archive</code> copy at <code>b590106</code> plus the script fix below, on two networks that are not the hosting
+server: a rented machine in Miami (<code>23.137.104.192</code>) and Depot Sandbox machines on AWS (a new address per job). Each
+run starts from an empty browser profile; «ready» and «paid» are seconds from the script&#39;s start, settle is the
+worker-side time the card shows.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Browser</th>
+<th>Network</th>
+<th>Result</th>
+<th>Ready (s)</th>
+<th>Paid (s)</th>
+<th>Settle (ms)</th>
+<th>Paid task hash (on <code>/live</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>19:37:56</td>
+<td>Chromium 1440</td>
+<td>Miami</td>
+<td>pass</td>
+<td>not kept</td>
+<td>not kept</td>
+<td>687 (platform side)</td>
+<td><code>0x3d65dc3cde34…</code></td>
+</tr>
+<tr>
+<td>19:43:56</td>
+<td>WebKit iPhone 13</td>
+<td>AWS</td>
+<td><strong>fail</strong></td>
+<td>68.6</td>
+<td>none</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>19:47:21</td>
+<td>Chromium 1440</td>
+<td>AWS</td>
+<td>pass</td>
+<td>59.9</td>
+<td>81.9</td>
+<td>647</td>
+<td><code>0xf4e1b113a3a5…</code></td>
+</tr>
+<tr>
+<td>19:53:39</td>
+<td>WebKit iPhone 13</td>
+<td>AWS</td>
+<td>pass</td>
+<td>85.0</td>
+<td>110.2</td>
+<td>1108</td>
+<td><code>0x2e345960f87f…</code></td>
+</tr>
+<tr>
+<td>19:55:33</td>
+<td>WebKit iPhone 13</td>
+<td>AWS</td>
+<td>pass</td>
+<td>104.6</td>
+<td>129.6</td>
+<td>1098</td>
+<td><code>0xa5ba2b72a232…</code></td>
+</tr>
+<tr>
+<td>20:11:21</td>
+<td>WebKit iPhone 13</td>
+<td>AWS</td>
+<td>pass</td>
+<td>81.7</td>
+<td>107.1</td>
+<td>1098</td>
+<td><code>0xc8354127ea90…</code></td>
+</tr>
+<tr>
+<td>20:13:12</td>
+<td>WebKit iPhone 13</td>
+<td>AWS</td>
+<td>pass</td>
+<td>50.7</td>
+<td>91.8</td>
+<td>16454</td>
+<td><code>0x2512f762a91f…</code></td>
+</tr>
+</tbody></table></div>
+<p>Every pass also ended its «show me a failed check» with nothing moved. Chromium: 2 of 2. WebKit: 4 of 5.</p>
+<ul>
+<li><strong>The failed WebKit run:</strong> setup and the quiz finished, then the first task card showed «Something went wrong and
+the task stopped. Try again.» The server log shows that browser&#39;s <code>GET /api/tasks/current</code> answered 200 and no
+<code>POST /api/tasks</code> from it afterwards, so the error came before the task request left the page. The cause was not
+found. The script now adds the page&#39;s console errors and failed requests to its <code>failed</code> line, so the next failure
+names it.</li>
+<li><strong>Repeat in one WebKit profile (AWS, from 20:01):</strong> 8 paid tasks in a row, platform-side settle 1073 to 1111 ms;
+the sandbox ended the job while the ninth was locked, and that lock was cancelled (<code>not_paid</code> on <code>/live</code>).</li>
+<li><strong>Script fix found by these runs:</strong> the invite field renders after <code>/api/config</code> loads. From Miami the «Start
+setup» button came first, the code was never typed and the browser refused the form; the script waited 15 minutes.
+It now waits for the field before typing the code. People see the same order, but the field appears within the
+same second the page loads.</li>
+<li>The 16454 ms settle is one run; the other WebKit runs settled in about 1.1 s. It is listed, not removed.</li>
+</ul>
+<h2 id="evidence-pages-2026-12-14">Evidence pages (2026-12-14)</h2>
+<p>Static pages under <code>/evidence/</code> generated from the documents by <code>scripts/build-evidence.mjs</code> (<code>marked</code> 18.4.1);
+decision 0019.</p>
+<ul>
+<li><strong>Freshness check:</strong> <code>node scripts/build-evidence.mjs --check</code> exits 0 on the committed pages. Appending one line to
+<code>docs/MARKET.md</code> without a rebuild: exit 1 naming <code>market.html</code>, and two tests in <code>tests/evidence-pages.test.ts</code>
+fail; restoring the file: exit 0.</li>
+<li><strong>Links:</strong> each of the 18 criterion links resolves to a generated page and, where given, a heading id on it, to the
+copied deck or film, or to <code>/</code> and <code>/live</code> (checked by the same test file).</li>
+<li><strong>Rendering</strong> (web build served locally, Playwright 1.65.2; index, test results and architecture pages):
+Chromium 1440 x 900, WebKit iPhone 13 (dark and light) and Chromium at 320 px wide all had
+<code>scrollWidth</code> equal to <code>clientWidth</code> on every page, Figtree loaded, no broken images. Wide tables scroll inside
+their own box.</li>
+<li><strong>Server:</strong> <code>/evidence/</code>, <code>/evidence/index.html</code> and a document page answer 200 with the page, not the app shell;
+<code>/evidence</code> answers 301 to <code>/evidence/</code> (<code>apps/api/test/app.test.ts</code>). The pages go live with the next deploy.</li>
+</ul>
+<p><a href="./">All evidence</a></p>
+</article></main>
+<footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
+</body>
+</html>

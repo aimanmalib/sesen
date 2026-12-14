@@ -634,3 +634,20 @@ Every pass also ended its «show me a failed check» with nothing moved. Chromiu
   It now waits for the field before typing the code. People see the same order, but the field appears within the
   same second the page loads.
 - The 16454 ms settle is one run; the other WebKit runs settled in about 1.1 s. It is listed, not removed.
+
+## Evidence pages (2026-12-14)
+
+Static pages under `/evidence/` generated from the documents by `scripts/build-evidence.mjs` (`marked` 18.4.1);
+decision 0019.
+
+- **Freshness check:** `node scripts/build-evidence.mjs --check` exits 0 on the committed pages. Appending one line to
+  `docs/MARKET.md` without a rebuild: exit 1 naming `market.html`, and two tests in `tests/evidence-pages.test.ts`
+  fail; restoring the file: exit 0.
+- **Links:** each of the 18 criterion links resolves to a generated page and, where given, a heading id on it, to the
+  copied deck or film, or to `/` and `/live` (checked by the same test file).
+- **Rendering** (web build served locally, Playwright 1.65.2; index, test results and architecture pages):
+  Chromium 1440 x 900, WebKit iPhone 13 (dark and light) and Chromium at 320 px wide all had
+  `scrollWidth` equal to `clientWidth` on every page, Figtree loaded, no broken images. Wide tables scroll inside
+  their own box.
+- **Server:** `/evidence/`, `/evidence/index.html` and a document page answer 200 with the page, not the app shell;
+  `/evidence` answers 301 to `/evidence/` (`apps/api/test/app.test.ts`). The pages go live with the next deploy.
