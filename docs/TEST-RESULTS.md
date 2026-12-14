@@ -160,7 +160,7 @@ WebKit (iPhone 13) on testnet, 2026-12-09 08:07 UTC: `SESEN_INVITE=<new code> no
 with a fresh browser (no profile), on the live build `03e08e232bbf`. Step times from start: node 18.0 s, seed 42.3 s,
 channel 114.2 s, ready 115.7 s, quiz 119.8 s, practice 127.7 s, paid 153.1 s, failed check 163.4 s; no page errors.
 n = 1 run. The higher settle time than the Chromium runs (1750 ms against 494–520 ms) is one sample, not a WebKit
-measure; H1 timing with n = 10 is a later measurement.
+measure; H1 timing with n = 10 is in «Live measurements H1–H3».
 WebKit also runs the task card in the browser tests (stand-in node): `e2e/task.spec.ts` on Chromium 1440 + WebKit iPhone 13.
 
 | Check | Result |
@@ -391,18 +391,21 @@ and the 15 s minimum task time from config.
 | 6 | WebKit iPhone 13 | 76.3 | 98.8 | 1101 | `0xc517937850…` |
 | 7 | Chromium 1440 | 131.4 | 150.4 | 539 | `0x1bb252058b…` |
 | 8 | WebKit iPhone 13 | 72.3 | 94.9 | 1012 | `0xe0ab967106…` |
+| 9 | Chromium 1440 | 98.6 | 120.1 | 721 | `0x2209809494…` |
+| 10 | WebKit iPhone 13 | 77.8 | 109.8 | 2110 | `0xa26ddea3f7…` |
 
 Runs 1–4 ran on 2026-12-11 between 18:39 and 18:52 on live `sesen@9f6ad9a56054`; runs 5–8 ran on 2026-12-12 between
-20:46 and 20:56 on live `sesen@e936a19e7ad4` (commit `e936a19`), same script, same server, a new invite code, one
-empty browser profile each. For runs 5 and 7 the last column is the channel funding tx (the seed went in a separate tx);
-for the others seed and funding are one tx.
+20:46 and 20:56 and runs 9–10 on 2026-12-14 between 02:23 and 02:28, both on live `sesen@e936a19e7ad4` (commit `e936a19`),
+same script, same server, a new invite code for each group, one empty browser profile each. For runs 5 and 7 the last
+column is the channel funding tx (the seed went in a separate tx); for the others seed and funding are one tx.
 
-n = 8, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 124.5 s, max 162.4 s:
-the median is under the 150 s target and above the 120 s aim; two of the eight runs (5 and 7, both Chromium) took
-longer than 150 s. In runs 5–8 the difference is the channel step (seed done → channel open: Chromium 102.7 s and 87.5 s, WebKit
-58.7 s and 52.4 s, from the script's step times); the quiz, practice and 15 s minimum task time are the same. **n = 8 is not
-the n = 10 the PRD asks for**: the server allows `benih_had_setiap_ip_sehari` = 4 seeds per IP address in any 24 hours
-(config), and all runs come from the one server address. Runs 9 and 10 are scheduled after that window passes.
+n = 10, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 115.0 s, max 162.4 s:
+the median is under the 150 s target and under the 120 s aim; two of the ten runs (5 and 7, both Chromium) took longer
+than 150 s. Where runs differ, the difference is the channel step (seed done → channel open, from the script's step
+times: Chromium 102.7 s, 87.5 s and 67.4 s in runs 5, 7 and 9; WebKit 58.7 s, 52.4 s and 39.6 s in runs 6, 8 and 10);
+the quiz, practice and 15 s minimum task time are the same. The runs are spread over three days because the server
+allows `benih_had_setiap_ip_sehari` = 4 seeds per IP address in any 24 hours (config), and all runs come from the one
+server address.
 
 **H2 — release latency, server «pass» to invoice `Paid`** (target: median ≤ 2 s, p95 ≤ 5 s, n ≥ 100). One worker from
 run 1 kept its browser profile and did five more rounds with `--profile <kept> --paid 21 --failed 2` (Chromium,
@@ -585,3 +588,12 @@ pixels of live data and were left as they were.
 | Film render | same template and narration (`video/index.html` unchanged), Hyperframes 0.9.52, CRF 18, on a separate build machine (`berat-20261212-151326-7083`, 195 s) | 2790 frames |
 | Length, loudness, peak | the package's final step (ffprobe + `ebur128`) | 93.0 s video, 92.992 s audio, −16.5 LUFS, −3.6 dBTP; sha256 `7d359818660f…` = `video/JANA.json` |
 | Frames looked at | 0, 15, 30, 45, 60, 70.5, 72, 74.5, 77.5, 80, 85 and 90 s as one sheet | the proof scene shows «Payments, as they happened» on desktop and phone; captions unchanged; no clipped text |
+
+## Deck after H1 n = 10 (2026-12-14)
+
+The «measured live» slide showed the H1 median from fewer runs. Its figure and label now follow «Live measurements
+H1–H3» (115.0 s, n = 10) and its footer names the dates of those runs; nothing else in the deck changed.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Deck | generated again; the deck checker against this file and the 24 px size check | checker passes (17 numbers, 0 without a source, 4 links HTTP 200, 0 style findings); size check exit 0; slide 6 looked at; PDF sha256 `1b292f37f74c…` = `deck/JANA.json` |

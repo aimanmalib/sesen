@@ -111,9 +111,9 @@ a passed task pays. Sesen pays no token incentive beyond the task pay.
 No real-world testing with outside users yet: outside workers, none; outside requesters, none
 ([pilot page](../research/PILOT.md)).
 
-Scripted runs on CKB testnet (2026-12-11 and 2026-12-12, workers named `smoke-…`, counted as automated): 116 of 116 passed tasks
+Scripted runs on CKB testnet (2026-12-11, 2026-12-12 and 2026-12-14, workers named `smoke-…`, counted as automated): 116 of 116 passed tasks
 paid on the first attempt; 22 of 22 not-passed tasks returned their lock; from «pass» to «Paid», median 1003 ms and
-p95 2719 ms (n = 116); from the first click in an empty browser to the first paid task, median 124.5 s (n = 8)
+p95 2719 ms (n = 116); from the first click in an empty browser to the first paid task, median 115.0 s (n = 10)
 ([test results](../TEST-RESULTS.md)).
 
 ## User experience, onboarding and go-to-market

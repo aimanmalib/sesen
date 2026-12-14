@@ -8,8 +8,9 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
-- Start click to first «Paid» in a fresh browser is measured on four more live runs (n = 8, median 124.5 s,
-  max 162.4 s; two Chromium runs took longer than 150 s). Two runs remain for n = 10.
+- Start click to first «Paid» in a fresh browser is measured on six more live runs (n = 10, median 115.0 s,
+  max 162.4 s; two Chromium runs took longer than 150 s).
+- Pilot page checked again on 2026-12-14: still no outside users.
 
 ### Fixed
 

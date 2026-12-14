@@ -1,6 +1,6 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-11: **not yet tested with outside users.** No person outside the team has joined with a pilot code,
+Status on 2026-12-14: **not yet tested with outside users.** No person outside the team has joined with a pilot code,
 so there are no pilot results, no survey answers, no interviews and no pilot dataset. This page says so plainly
 instead of estimating; it is updated from `scripts/pilot-metrics.sh` when that changes.
 
@@ -18,14 +18,14 @@ instead of estimating; it is updated from `scripts/pilot-metrics.sh` when that c
 
 ## Target and result
 
-| Measure (PRD H4) | Target | Result on 2026-12-11 |
+| Measure (PRD H4) | Target | Result on 2026-12-14 |
 |---|---|---|
 | People outside the team who finished at least one paid task | ≥ 10 | 0 |
 | Judgments by pilot workers | ≥ 300 | 0 |
 | Short interviews | ≥ 5 | 0 |
 | Agreement between workers on items with 2+ pilot votes | reported | none (no pilot votes) |
 
-Source: `bash scripts/pilot-metrics.sh` on the production database, 2026-12-11 (cohort `pilot`: 0 workers, 0 paid
+Source: `bash scripts/pilot-metrics.sh` on the production database, 2026-12-14 02:28 UTC (cohort `pilot`: 0 workers, 0 paid
 workers, 0 judgments; 1 pilot invite code, 0 joined, 0 consents, 0 surveys). Every number in this table comes from
 that script, not from notes.
 
@@ -41,7 +41,7 @@ that script, not from notes.
 
 - Nobody outside the team has used Sesen yet. Every claim about workers' experience is untested.
 - Recruiting is planned through students the team can reach directly, with one pilot invite code for the group; no
-  one has been invited yet at this date.
+  one has joined with it as of 2026-12-14.
 
 ## Dataset
 
