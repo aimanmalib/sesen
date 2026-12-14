@@ -598,6 +598,15 @@ H1–H3» (115.0 s, n = 10) and its footer names the dates of those runs; nothin
 | --- | --- | --- |
 | Deck | generated again; the deck checker against this file and the 24 px size check | checker passes (17 numbers, 0 without a source, 4 links HTTP 200, 0 style findings); size check exit 0; slide 6 looked at; PDF sha256 `1b292f37f74c…` = `deck/JANA.json` |
 
+## Deck «What's next» slide (2026-12-15)
+
+The roadmap slide («Each step unblocks the next») now uses the deck engine's «What's next» layout: three named steps
+(pilot, stable pay, mainnet) and a column with the later items. The wording is the same as before; no number changed.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Deck | generated again; the deck checker against README, this file, `docs/MARKET.md`, `docs/GTM-ROADMAP.md` and `config/sesen.json`; the 24 px size check | 17 numbers, 0 without a source, links HTTP 200; size check exit 0 (smallest content text 26 px); slide 10 looked at; PDF sha256 `23e693c7d029…` = `deck/JANA.json` |
+
 ## Judge access from outside the host (2026-12-14)
 
 The invite gate stays on; judges get one code (label `judges`, 200 uses, made with `invite-cli.js create 200 judges`)

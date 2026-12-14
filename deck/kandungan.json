@@ -142,14 +142,28 @@
    ]
   },
   {
-   "jenis": "biasa",
+   "jenis": "seterusnya",
    "tajuk": "Each step unblocks the next",
    "kriteria": "Potential for further development",
-   "poin": [
-    "Pilot with 10–15 students, then one outside requester batch.",
-    "Pay in a stable asset (RUSD over a UDT channel) instead of CKB.",
-    "Mainnet where a worker’s reserve comes from their first earnings, not a treasury seed.",
-    "Receive while offline through a liquidity service; Indonesian tasks; cash-out through a licensed partner."
+   "langkah": [
+    {
+     "nama": "Pilot",
+     "buka": "10–15 students, then one outside requester batch."
+    },
+    {
+     "nama": "Stable pay",
+     "buka": "Pay in RUSD over a UDT channel instead of CKB."
+    },
+    {
+     "nama": "Mainnet",
+     "buka": "A worker’s reserve comes from their first earnings, not a treasury seed."
+    }
+   ],
+   "jalan_tajuk": "After that",
+   "jalan": [
+    "Receive while offline through a liquidity service.",
+    "Indonesian tasks.",
+    "Cash-out through a licensed partner."
    ]
   },
   {
