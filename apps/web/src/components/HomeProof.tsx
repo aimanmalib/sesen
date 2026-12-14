@@ -19,7 +19,7 @@ export function HomeProof() {
   const latest = view?.payments.find((p) => p.result === "paid");
 
   return (
-    <section id="proof" className="wrap section proof" aria-labelledby="proof-title">
+    <section id="proof" className="wrap section proof" aria-labelledby="proof-title" aria-busy={!view && !offline}>
       <div className="proof-text">
         <h2 id="proof-title">{t("proof.title")}</h2>
         <p className="prose">{t("proof.lead")}</p>

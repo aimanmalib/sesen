@@ -29,9 +29,12 @@ export const TOUCH_MIN = 44;
 /**
  * Waits until every web font the current layout asks for has loaded. Layout measured before the fonts arrive is not the
  * layout a person sees, and navigating away while a font is still loading cancels that request (WebKit reports it as a
- * failed request). Reading offsetHeight forces style and layout first, so fonts needed by newly shown text are requested.
+ * failed request). It first waits until no region is marked aria-busy (its data still loading). Reading offsetHeight
+ * forces style and layout first, so fonts needed by newly shown text are requested.
  */
 export async function settleFonts(page: Page) {
+  // A region still waiting for its first data (aria-busy) will render more text, and may ask for another font, later.
+  await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'));
   await page.evaluate(async () => {
     void document.body.offsetHeight;
     await document.fonts.ready;

@@ -23,7 +23,7 @@ export function Live() {
 
   return (
     <>
-      <section className="wrap live-top">
+      <section className="wrap live-top" aria-busy={!view && !offline}>
         <h1 ref={heading} tabIndex={-1} className="page-title">
           {t("live.title")}
         </h1>
