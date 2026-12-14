@@ -284,8 +284,7 @@ with their hashes.
 There is no cash-out to ringgit. The platform is the only judge of a task and holds requester money while a batch
 runs. There is one platform node.
 
-**Since Quest 2.** No outside user has tried it yet (pilot on 14 December 2026: 0 participants, 0 survey answers), so
-there are no survey findings to act on.
+**Since Quest 2.** Pilot on 14 December 2026: 0 participants and 0 survey answers, so no findings yet.
 
 **Next, in order.** A pilot with 10 to 15 students on one campus. One batch for an outside requester, to test the 33
 sen price. Pay in a stable asset over a UDT channel. Mainnet with «first earnings become the reserve».

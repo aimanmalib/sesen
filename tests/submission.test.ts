@@ -61,8 +61,10 @@ describe("submission texts", () => {
     expect(n).toBeLessThanOrEqual(150);
   });
 
-  it("keeps the market answer at about 200 words (at most 260)", () => {
+  // The market answer asks for about 200 words; the form caps «What works now and what comes next» at 250.
+  it("keeps the word-capped answers within their limits", () => {
     expect(words(section("Market research and size"))).toBeLessThanOrEqual(260);
+    expect(words(section("What works now and what comes next"))).toBeLessThanOrEqual(250);
   });
 
   it("keeps the project pitch at 2 to 3 sentences, as the form asks", () => {
