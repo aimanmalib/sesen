@@ -8,7 +8,7 @@
 <a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 93 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#judging-quick-start">judging quick start</a> · <a href="https://sesen.sasateguh.com/live">proof wall</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-On CKB testnet, 116 of 116 passed tasks were paid; the median time from «pass» to the worker’s invoice «Paid» was 1003 ms ([test results](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11)).
+In scripted runs on CKB testnet on 11, 12 and 14 December 2026, 116 of 116 passed tasks were paid; the median time from «pass» to the worker’s invoice «Paid» was 1003 ms ([test results](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11)).
 
 <p align="center"><img src="docs/images/hero.gif" width="840" alt="The live landing page: the headline appears, and the phone beside it shows one task locked for the worker at 2 CKB, five judgments, then the Paid stamp"></p>
 
@@ -133,7 +133,7 @@ iPhone 13 profile, with Fiber replaced by a stand-in node). The gate fails when 
 any. On 2026-12-12 the suite had 211 Vitest tests in 22 files and 88 Playwright tests (44 per browser); the same gate
 runs in CI on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-Measured on the live site, CKB testnet ([test results](docs/TEST-RESULTS.md)):
+Measured on the live site, CKB testnet, in scripted runs on 11, 12 and 14 December 2026 (the live proof wall has grown since; [test results](docs/TEST-RESULTS.md)):
 
 | What | Target | Result |
 | --- | --- | --- |
@@ -230,7 +230,7 @@ Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 202
 3. Cari bayaran anda di dinding bukti <https://sesen.sasateguh.com/live>.
 
 Kod juri: `D3AEWM`. Taip kod ini di bawah «Kod jemputan» pada skrin pertama. Kod ini menghalang trafik awam
-menghabiskan pembiayaan testnet harian sebelum anda tiba, kerana pelayan mengehadkan bilangan saluran baharu sehari. Ukuran di testnet: 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms
+menghabiskan pembiayaan testnet harian sebelum anda tiba, kerana pelayan mengehadkan bilangan saluran baharu sehari. Ukuran di testnet (larian berskrip 11, 12 dan 14 Disember 2026): 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms
 ([keputusan ujian](docs/TEST-RESULTS.md)). Semua larian itu berskrip; belum ada pengguna luar.
 
 **Had:** testnet sahaja (CKB testnet tiada nilai); platform ialah penilai tunggal dan memegang wang peminta; satu nod
