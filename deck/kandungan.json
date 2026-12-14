@@ -97,12 +97,12 @@
      "label": "failed checks with the lock returned"
     },
     {
-     "nilai": "124.5 s",
-     "label": "median start click to first «Paid», no wallet (n = 4)"
+     "nilai": "115.0 s",
+     "label": "median start click to first «Paid», no wallet (n = 10)"
     }
    ],
    "kaki": [
-    "CKB testnet, 2026-12-11. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md"
+    "CKB testnet, 2026-12-11 to 2026-12-14. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md"
    ]
   },
   {

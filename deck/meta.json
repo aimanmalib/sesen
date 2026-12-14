@@ -28,7 +28,7 @@
   "links": []
  },
  {
-  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nFunctional completeness\nWhat works today, measured live\n116 of 116\npassed tasks paid on the first attempt\n1003 ms\nmedian from «pass» to invoice «Paid» (p95 2719 ms)\n22 of 22\nfailed checks with the lock returned\n124.5 s\nmedian start click to first «Paid», no wallet (n = 4)\n\nCKB testnet, 2026-12-11. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md",
+  "text": "Sesen · Show Me the Use Case: Fiber Network Product Hackathon\nFunctional completeness\nWhat works today, measured live\n116 of 116\npassed tasks paid on the first attempt\n1003 ms\nmedian from «pass» to invoice «Paid» (p95 2719 ms)\n22 of 22\nfailed checks with the lock returned\n115.0 s\nmedian start click to first «Paid», no wallet (n = 10)\n\nCKB testnet, 2026-12-11 to 2026-12-14. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md",
   "links": []
  },
  {
