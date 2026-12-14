@@ -17,6 +17,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 - Start click to first «Paid» in a fresh browser is measured on six more live runs (n = 10, median 115.0 s,
   max 162.4 s; two Chromium runs took longer than 150 s).
 - Pilot page checked again on 2026-12-14: still no outside users.
+- Submission texts: nine fields rewritten with measured values only, every link absolute and pointing at the
+  evidence pages; the market notes gain a sizing section with five sources opened on 2026-12-14 and the working
+  price marked as an assumption. The suite is counted once (244 Vitest, 94 Playwright) and quoted the same way
+  everywhere; 116 of 116 carries the dates of its scripted runs.
 
 ### Fixed
 

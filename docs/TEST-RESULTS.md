@@ -651,3 +651,16 @@ decision 0019.
   their own box.
 - **Server:** `/evidence/`, `/evidence/index.html` and a document page answer 200 with the page, not the app shell;
   `/evidence` answers 301 to `/evidence/` (`apps/api/test/app.test.ts`). The pages go live with the next deploy.
+
+## Suite size and submission texts (2026-12-14)
+
+Commit `f2ce1d0`, Node 22.23.5, Vitest 5.1.2, Playwright 1.65.2, in a clean copy made with `git archive HEAD`.
+This count replaces the earlier 211 / 88 (2026-12-12) and the 94 quoted from a later listing; README and the
+submission texts quote this one.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Unit test suite size | `npx vitest run` | 244 tests in 25 files, all passed |
+| Browser test count | `npx playwright test --list` | 94 tests in 8 files: 47 in Chromium at 1440 px, 47 in WebKit on an iPhone 13 profile |
+| Submission texts keep absolute links and no draft slots | `npx vitest run tests/submission.test.ts` against the previous `docs/hantar/SUBMISSION.md` (commit `43f6411`) and against `f2ce1d0` | previous text: 2 of 7 fail (relative links; no evidence URL); a copy of the new text with `<<slot>>` appended: 1 of 7 fails; new text: 7 of 7 pass |
+| Pilot cohort at the time of writing | `bash scripts/pilot-metrics.sh --json` on the live server, 2026-12-14 21:10 UTC | pilot workers 0, pilot paid tasks 0, survey answers 0; automated cohort 30 workers, 137 of 137 passed tasks paid (later than the 116-task sample quoted elsewhere, which is the scripted runs of 11, 12 and 14 December) |

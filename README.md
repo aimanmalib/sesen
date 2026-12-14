@@ -130,7 +130,7 @@ bash scripts/gerbang-ujian.sh
 
 Runs lint, type checks, unit tests (Vitest) and browser tests (Playwright: Chromium at 1440 px and WebKit on an
 iPhone 13 profile, with Fiber replaced by a stand-in node). The gate fails when a runner reports zero tests or skips
-any. On 2026-12-12 the suite had 211 Vitest tests in 22 files and 88 Playwright tests (44 per browser); the same gate
+any. On 2026-12-14 the suite had 244 Vitest tests in 25 files and 94 Playwright tests (47 per browser); the same gate
 runs in CI on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 Measured on the live site, CKB testnet, in scripted runs on 11, 12 and 14 December 2026 (the live proof wall has grown since; [test results](docs/TEST-RESULTS.md)):

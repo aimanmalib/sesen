@@ -1616,6 +1616,39 @@ their own box.</li>
 <li><strong>Server:</strong> <code>/evidence/</code>, <code>/evidence/index.html</code> and a document page answer 200 with the page, not the app shell;
 <code>/evidence</code> answers 301 to <code>/evidence/</code> (<code>apps/api/test/app.test.ts</code>). The pages go live with the next deploy.</li>
 </ul>
+<h2 id="suite-size-and-submission-texts-2026-12-14">Suite size and submission texts (2026-12-14)</h2>
+<p>Commit <code>f2ce1d0</code>, Node 22.23.5, Vitest 5.1.2, Playwright 1.65.2, in a clean copy made with <code>git archive HEAD</code>.
+This count replaces the earlier 211 / 88 (2026-12-12) and the 94 quoted from a later listing; README and the
+submission texts quote this one.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unit test suite size</td>
+<td><code>npx vitest run</code></td>
+<td>244 tests in 25 files, all passed</td>
+</tr>
+<tr>
+<td>Browser test count</td>
+<td><code>npx playwright test --list</code></td>
+<td>94 tests in 8 files: 47 in Chromium at 1440 px, 47 in WebKit on an iPhone 13 profile</td>
+</tr>
+<tr>
+<td>Submission texts keep absolute links and no draft slots</td>
+<td><code>npx vitest run tests/submission.test.ts</code> against the previous <code>docs/hantar/SUBMISSION.md</code> (commit <code>43f6411</code>) and against <code>f2ce1d0</code></td>
+<td>previous text: 2 of 7 fail (relative links; no evidence URL); a copy of the new text with <code>&lt;&lt;slot&gt;&gt;</code> appended: 1 of 7 fails; new text: 7 of 7 pass</td>
+</tr>
+<tr>
+<td>Pilot cohort at the time of writing</td>
+<td><code>bash scripts/pilot-metrics.sh --json</code> on the live server, 2026-12-14 21:10 UTC</td>
+<td>pilot workers 0, pilot paid tasks 0, survey answers 0; automated cohort 30 workers, 137 of 137 passed tasks paid (later than the 116-task sample quoted elsewhere, which is the scripted runs of 11, 12 and 14 December)</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
