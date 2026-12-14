@@ -28,6 +28,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- Browser floor checks wait until the proof wall's first data has arrived before they measure, so leaving the
+  page no longer cancels its data or font requests (one gate failure in WebKit on `/live`).
 - Screenshots of the proof wall in the demo video, the deck and the README images are captured again from the live
   site and show its current heading «Payments, as they happened». The film is rendered again with the same narration.
 - The deck's proof wall caption says the wall shows a square for each of the latest locks, cancelled ones hatched,

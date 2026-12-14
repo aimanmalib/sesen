@@ -682,3 +682,22 @@ template tokens and Hyperframes 0.9.52 (Node 22, CRF 18, 30 fps) as the first cu
 | Speech-to-text of the final audio | faster-whisper 1.1.1 `medium`, int8, on a separate build machine (`berat-20261214-223638-2d9b`) | every sentence present in order; «1,750 milliseconds … in this run», «The median over 116 paid tasks is 1,003 milliseconds», «Not real in this demo. The requester's money is a testnet credit grant. Testnet CKB has no value and there is no cash out to ringgit»; name spellings differ as before («Cersen», «sasatego») |
 | Earlier wording of the last line | same model on the render before it (`berat-20261214-222343-2b5d`), plus `large-v3` (`berat-20261214-222456-6dc0`) | «What is mocked» was heard as «What is more» and «What is MOC?», so the spoken line now starts «Not real in this demo»; the card keeps the heading «What is mocked». `large-v3` int8 without voice detection repeated some lines and was not used for the comparison |
 | Looked at | 16 frames of the final file as one sheet (0 to 109 s), plus 107.5 s at 960 px | the paid scene shows «1750 ms / this run» then «median 1003 ms»; the requester scene shows the pasted sentences and «11 CKB», the running batch, then the JSONL lines; the last card lists the three mocked items with its caption; no clipped text, no caption over content |
+
+## Floor checks wait for data still loading (2026-12-14)
+
+The gate failed once more on WebKit `/live` at 320 px: a `geist-mono` font request was cancelled. The proof wall
+shows its numbers (in the mono face) only after `/api/live` answers; the floor check could measure before that answer,
+so the data request and the mono font were still loading when the test moved to the next page. The two regions that
+wait for `/api/live` (proof wall top, landing page proof) now carry `aria-busy` until the first answer or an offline
+result, and the floor check (`e2e/helpers.ts`, `settleFonts`) waits until no region is busy before it waits for
+fonts. New test in `e2e/fonts.spec.ts` holds `/api/live` 1.2 s and every `.woff2` 0.3 s. Playwright 1.65.2, Node 22,
+Depot Sandbox, clean `git archive` copies.
+
+| Check | How | Result |
+| --- | --- | --- |
+| New test on the old page and helper | `berat-20261214-230557-be82`, `e2e/fonts.spec.ts --repeat-each=10` (Chromium 1440 + WebKit iPhone 13) | 20 of 40 fail, every failure the new test: `/api/live` cancelled (`Load request cancelled` / `net::ERR_ABORTED`) |
+| Old WebKit `/live` floor test, same run | `--repeat-each=40` | 40 of 40 pass (the race did not show) |
+| New test with the fix | `berat-20261214-232303-6369`, `e2e/fonts.spec.ts --repeat-each=10` | 40 of 40 pass |
+| WebKit `/live` floor test with the fix | same run, `--repeat-each=40` | 40 of 40 pass |
+| Live and floor specs with the fix | same run, `e2e/live.spec.ts e2e/floor.spec.ts`, both browsers | 40 of 40 pass |
+| Browser test count | `npx playwright test --list` | 96 tests in 8 files, 48 per browser; replaces the 94 above (README and submission texts quote 96) |
