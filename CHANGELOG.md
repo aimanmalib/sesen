@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+### Added
+
+- Evidence pages for judges at `/evidence/`: the nine judging criteria mapped to exact pages, and the test results,
+  market, architecture, real and simulated split, go-to-market, regulation and pilot documents as web pages, plus the
+  deck and the film. Generated from the documents by `scripts/build-evidence.mjs`; the README has the same table.
+
 ### Changed
 
 - Start click to first «Paid» in a fresh browser is measured on six more live runs (n = 10, median 115.0 s,
