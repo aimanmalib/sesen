@@ -78,7 +78,8 @@ Research so far is desk research plus the product's own numbers. Every source is
 Clickworker and Appen; Prolific's country list (no Malaysia, no Indonesia); teams that build Malay and Indonesian
 models (Mesolitica, Malaya, SEA-LION, Sailor, SEACrowd).
 
-Research with users: none yet. No outside user has tried Sesen and no requester team has been asked.
+Research with users: none yet. The pilot had 0 participants and 0 survey answers on 14 December 2026, and no requester
+team has been asked.
 
 **TAM:** global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
 
@@ -119,7 +120,7 @@ workers with a track record on hidden gold items. Today that is a plan, not a mo
 Shown today: per-task pay works end to end on CKB testnet. In scripted runs on 11, 12 and 14 December 2026, 116 of
 116 passed tasks were paid on the first attempt.
 
-Not shown: whether students will do the tasks and come back.
+Not shown: whether students will do the tasks and come back. Pilot on 14 December 2026: 0 participants, 0 paid tasks.
 
 Not shown: that a requester will pay. Price is the first thing to test. My working price for mainnet is 30 sen to the
 worker for a one-minute task. At 40 tasks an hour that is RM12, above Malaysia's minimum wage of RM8.72 an hour. The
@@ -131,7 +132,9 @@ the task pay, so none of that activity is bought.
 
 ## Validation and traction
 
-No outside user has tried it yet, and no requester team has been asked.
+No outside user has tried it yet, and no requester team has been asked. Pilot count from the live database on 14
+December 2026, 21:32 UTC: 2 pilot invite codes made, 0 people joined, 0 paid tasks, 0 survey answers
+(https://sesen.sasateguh.com/evidence/pilot.html).
 
 Scripted runs on CKB testnet (11, 12 and 14 December 2026, workers named `smoke-…`, counted as automated and never as
 people): 116 of 116 passed tasks paid on the first attempt; 22 of 22 not-passed tasks returned their lock; from
@@ -281,7 +284,8 @@ with their hashes.
 There is no cash-out to ringgit. The platform is the only judge of a task and holds requester money while a batch
 runs. There is one platform node.
 
-**Since Quest 2.** No outside user has tried it yet, so there are no findings to report.
+**Since Quest 2.** No outside user has tried it yet (pilot on 14 December 2026: 0 participants, 0 survey answers), so
+there are no survey findings to act on.
 
 **Next, in order.** A pilot with 10 to 15 students on one campus. One batch for an outside requester, to test the 33
 sen price. Pay in a stable asset over a UDT channel. Mainnet with «first earnings become the reserve».

@@ -18,16 +18,26 @@ instead of estimating; it is updated from `scripts/pilot-metrics.sh` when that c
 
 ## Target and result
 
-| Measure (PRD H4) | Target | Result on 2026-12-14 |
+| Measure (PRD H4) | Target | Result on 2026-12-14 21:32 UTC |
 |---|---|---|
 | People outside the team who finished at least one paid task | ≥ 10 | 0 |
 | Judgments by pilot workers | ≥ 300 | 0 |
 | Short interviews | ≥ 5 | 0 |
 | Agreement between workers on items with 2+ pilot votes | reported | none (no pilot votes) |
 
-Source: `bash scripts/pilot-metrics.sh` on the production database, 2026-12-14 02:28 UTC (cohort `pilot`: 0 workers, 0 paid
-workers, 0 judgments; 1 pilot invite code, 0 joined, 0 consents, 0 surveys). Every number in this table comes from
-that script, not from notes.
+Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-14 21:32 UTC (cohort `pilot`: 0
+workers, 0 paid workers, 0 judgments; 2 pilot invite codes, 0 joined, 0 consents, 0 surveys). Every number in this
+table comes from that script, not from notes.
+
+## Daily count
+
+One row each time the script is run on the production database, until the submission closes. Interviews are counted
+by hand from the interview notes; there are none.
+
+| Run (UTC) | Pilot invite codes | Joined | Consents | Paid workers | Judgments | Survey answers | Interviews |
+|---|---|---|---|---|---|---|---|
+| 2026-12-14 02:28 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-14 21:32 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## What we know without a pilot, and what it does not tell us
 
@@ -40,8 +50,9 @@ that script, not from notes.
 ## Uncomfortable findings so far
 
 - Nobody outside the team has used Sesen yet. Every claim about workers' experience is untested.
-- Recruiting is planned through students the team can reach directly, with one pilot invite code for the group; no
-  one has joined with it as of 2026-12-14.
+- Recruiting is planned through students the team can reach directly, with a pilot invite code per group; no one
+  has joined with either of the two codes as of 2026-12-14 21:32 UTC.
+- There are no survey answers, so there is nothing from the survey to fix yet.
 
 ## Dataset
 

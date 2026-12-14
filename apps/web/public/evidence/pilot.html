@@ -33,7 +33,7 @@ workers have the short name they picked.</li>
 <tr>
 <th>Measure (PRD H4)</th>
 <th>Target</th>
-<th>Result on 2026-12-14</th>
+<th>Result on 2026-12-14 21:32 UTC</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -57,9 +57,46 @@ workers have the short name they picked.</li>
 <td>none (no pilot votes)</td>
 </tr>
 </tbody></table></div>
-<p>Source: <code>bash scripts/pilot-metrics.sh</code> on the production database, 2026-12-14 02:28 UTC (cohort <code>pilot</code>: 0 workers, 0 paid
-workers, 0 judgments; 1 pilot invite code, 0 joined, 0 consents, 0 surveys). Every number in this table comes from
-that script, not from notes.</p>
+<p>Source: <code>bash scripts/pilot-metrics.sh --json</code> on the production database, 2026-12-14 21:32 UTC (cohort <code>pilot</code>: 0
+workers, 0 paid workers, 0 judgments; 2 pilot invite codes, 0 joined, 0 consents, 0 surveys). Every number in this
+table comes from that script, not from notes.</p>
+<h2 id="daily-count">Daily count</h2>
+<p>One row each time the script is run on the production database, until the submission closes. Interviews are counted
+by hand from the interview notes; there are none.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run (UTC)</th>
+<th>Pilot invite codes</th>
+<th>Joined</th>
+<th>Consents</th>
+<th>Paid workers</th>
+<th>Judgments</th>
+<th>Survey answers</th>
+<th>Interviews</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-14 02:28</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2026-12-14 21:32</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
 <h2 id="what-we-know-without-a-pilot-and-what-it-does-not-tell-us">What we know without a pilot, and what it does not tell us</h2>
 <ul>
 <li>Scripted live runs (cohort <code>automated</code>, workers named <code>smoke-…</code>) show that the payment path works on CKB testnet:
@@ -71,8 +108,9 @@ from the requester board and the export. They are not data.</li>
 <h2 id="uncomfortable-findings-so-far">Uncomfortable findings so far</h2>
 <ul>
 <li>Nobody outside the team has used Sesen yet. Every claim about workers&#39; experience is untested.</li>
-<li>Recruiting is planned through students the team can reach directly, with one pilot invite code for the group; no
-one has joined with it as of 2026-12-14.</li>
+<li>Recruiting is planned through students the team can reach directly, with a pilot invite code per group; no one
+has joined with either of the two codes as of 2026-12-14 21:32 UTC.</li>
+<li>There are no survey answers, so there is nothing from the survey to fix yet.</li>
 </ul>
 <h2 id="dataset">Dataset</h2>
 <p>None. A dataset in <code>data/</code> with a CC BY 4.0 card is published only from pilot answers given with consent; there are
