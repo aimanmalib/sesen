@@ -210,6 +210,9 @@ grant, not a payment. Testnet CKB has no value.
 
 <https://sesen.sasateguh.com> on CKB testnet. No wallet and no sign-up; about five minutes.
 
+Judge code: `D3AEWM`. Type it under «Invite code» on the first screen. The code keeps public traffic from using up the
+daily testnet funding before you arrive.
+
 1. Choose «Try as a worker», pick a short name and answer four questions. Your browser starts its own Fiber node and
    Sesen funds a channel to it; each step links its testnet transaction.
 2. Do one paid task: the card says «Locked for you» before you start, then «Paid» with the time in milliseconds.

@@ -44,8 +44,9 @@ No wallet and no sign-up. About five minutes; the site opens the same guide on y
    hashes and lock and settle times, totals for all of them, and the transactions that funded the latest channels. Under the task, your wallet shows the channel
    balance, the history, «Withdraw» to a testnet address and a recovery file.
 
-Until the submission date, starting as a worker asks for an invite code, because the server limits how many new
-channels it funds each day (`config/sesen.json`). Requester side: «I need data» on the landing page opens a workspace
+Judge code: `D3AEWM`. Type it under «Invite code» on the first screen. The code keeps public traffic from using up
+the daily testnet funding before you arrive: the server limits how many new channels it funds each day
+(`config/sesen.json`). Requester side: «I need data» on the landing page opens a workspace
 with demo credit, batches, a board and export.
 
 | Phone, dark | Phone, light | Requester workspace |
@@ -211,8 +212,8 @@ Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 202
    milisaat; «Tunjukkan semakan yang gagal» membatalkan kunci dan tiada apa yang bergerak.
 3. Cari bayaran anda di dinding bukti <https://sesen.sasateguh.com/live>.
 
-Sebelum tarikh hantar, permulaan pekerja meminta kod jemputan kerana pelayan mengehadkan bilangan saluran baharu
-sehari. Ukuran di testnet: 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms
+Kod juri: `D3AEWM`. Taip kod ini di bawah «Kod jemputan» pada skrin pertama. Kod ini menghalang trafik awam
+menghabiskan pembiayaan testnet harian sebelum anda tiba, kerana pelayan mengehadkan bilangan saluran baharu sehari. Ukuran di testnet: 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms
 ([keputusan ujian](docs/TEST-RESULTS.md)). Semua larian itu berskrip; belum ada pengguna luar.
 
 **Had:** testnet sahaja (CKB testnet tiada nilai); platform ialah penilai tunggal dan memegang wang peminta; satu nod
