@@ -22,12 +22,8 @@ Where the announcement's list of submission items is answered:
 
 ## Team update
 
-N/A. I'm a one-person team: Aiman Malib, Malaysia, founder of Sasa Teguh (https://sasateguh.com). I'm still a student
-myself, the same group Sesen is built for.
-
-I built the product, the Fiber integration, the server and the tests. I know you advise bringing someone on, and the
-gap is real: I need a second person to run the campus pilot and talk to requesters. I have not found that person
-yet, and I won't list a name just to fill this field.
+N/A. One-person team: Aiman Malib, Malaysia, founder of Sasa Teguh (https://sasateguh.com) and a student myself. I
+built the product, the Fiber integration and the tests. The gap is real: I still need someone to run the campus pilot.
 
 ## Team name
 
@@ -251,9 +247,8 @@ https://sesen.sasateguh.com on CKB testnet. No wallet and no sign-up. About five
 Judge code: `D3AEWM`. Type it under «Invite code» on the first screen. The code keeps public traffic from using up the
 daily testnet funding before you arrive.
 
-1. Choose «Try as a worker», pick a short name and answer four questions. Meanwhile your browser starts its own Fiber
-   node and Sesen funds a channel to it. This waits for one CKB block, usually one to two minutes. Each step links its
-   testnet transaction.
+1. Choose «Try as a worker», pick a short name and answer four questions. Your browser starts its own Fiber
+   node and Sesen funds a channel to it. This waits for one CKB block, usually one to two minutes.
 2. After four practice items, do one paid task. It asks you to tap every English word in a Malay sentence, so you do
    not need to read Malay. The card says «Locked for you» before you start, then «Paid» with the time in
    milliseconds. Then choose «Show me a failed check»: the lock is cancelled and nothing moves.
@@ -261,10 +256,10 @@ daily testnet funding before you arrive.
 4. Requester side: «I need data» on the landing page. Open a workspace, add testnet credit, paste a few Malay
    sentences, see the cost, press «Launch», then download the results.
 
-If setup stalls, reload the page. Your node is kept in the browser. The browser node needs WASM and cross-origin
+If setup stalls, reload the page. The browser node needs WASM and cross-origin
 isolation; it was tested in Chromium and in WebKit on an iPhone 13 profile, not on every phone.
 
-Test results with transaction hashes, market notes and the list of what is real and what is simulated:
+Evidence (test results with transaction hashes, market notes, real versus simulated):
 https://sesen.sasateguh.com/evidence/
 
 Code: private repository. Send a GitHub username to my Telegram (the handle in my registration) and I will add you as
