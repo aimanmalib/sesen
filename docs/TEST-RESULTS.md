@@ -664,3 +664,21 @@ submission texts quote this one.
 | Browser test count | `npx playwright test --list` | 94 tests in 8 files: 47 in Chromium at 1440 px, 47 in WebKit on an iPhone 13 profile |
 | Submission texts keep absolute links and no draft slots | `npx vitest run tests/submission.test.ts` against the previous `docs/hantar/SUBMISSION.md` (commit `43f6411`) and against `f2ce1d0` | previous text: 2 of 7 fail (relative links; no evidence URL); a copy of the new text with `<<slot>>` appended: 1 of 7 fails; new text: 7 of 7 pass |
 | Pilot cohort at the time of writing | `bash scripts/pilot-metrics.sh --json` on the live server, 2026-12-14 21:10 UTC | pilot workers 0, pilot paid tasks 0, survey answers 0; automated cohort 30 workers, 137 of 137 passed tasks paid (later than the 116-task sample quoted elsewhere, which is the scripted runs of 11, 12 and 14 December) |
+
+## Demo video, second cut (2026-12-14)
+
+`video/demo.mp4` replaced by a 110-second cut. Three scenes changed: the paid scene now names the time of the filmed
+run (1750 ms, WebKit, 2026-12-09) and the median (1003 ms over 116 paid tasks, «Live measurements H1–H3»); the
+requester scene shows the requester flow on the live site in full screen; a last card says what is mocked. Two
+narration lines were voiced again and one was added; the other eight came from the cache by hash. Same generator,
+template tokens and Hyperframes 0.9.52 (Node 22, CRF 18, 30 fps) as the first cut.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Requester screens | `node scripts/capture-request.mjs` against `https://sesen.sasateguh.com`, Chromium 1440 x 900 at 2x, dark, 2026-12-14 21:50 UTC | workspace «Film demo (Sesen team)» opened, 500 CKB testnet demo credit added, six sentences pasted, cost 11 CKB (6 items × 3 workers = 5 tasks at 2 CKB + 0.2 CKB fee), batch created, launched («Running», 0 of 18 judgments), JSONL downloaded (`sesen-batch-6.jsonl`, 6 lines, no votes yet), batch ended; 0 px horizontal overflow on every screen; crops in `video/assets/ui/desktop-dark-request-*.png`, the file in `video/assets/ui/request-export.jsonl` |
+| Render | template above on a separate build machine (`berat-20261214-223212-6b7d`, 215 s) | 3300 frames, 0 render warnings |
+| Length, loudness, peak | the package's final step (ffprobe + `ebur128`) | 110.0 s video, 109.994 s audio, 1920 x 1080, −16.5 LUFS, −3.0 dBTP; sha256 `b20cebb84ccd…` = `video/JANA.json` |
+| Captions track | `python3 scripts/video-captions.py --check` | exit 0, 26 cues |
+| Speech-to-text of the final audio | faster-whisper 1.1.1 `medium`, int8, on a separate build machine (`berat-20261214-223638-2d9b`) | every sentence present in order; «1,750 milliseconds … in this run», «The median over 116 paid tasks is 1,003 milliseconds», «Not real in this demo. The requester's money is a testnet credit grant. Testnet CKB has no value and there is no cash out to ringgit»; name spellings differ as before («Cersen», «sasatego») |
+| Earlier wording of the last line | same model on the render before it (`berat-20261214-222343-2b5d`), plus `large-v3` (`berat-20261214-222456-6dc0`) | «What is mocked» was heard as «What is more» and «What is MOC?», so the spoken line now starts «Not real in this demo»; the card keeps the heading «What is mocked». `large-v3` int8 without voice detection repeated some lines and was not used for the comparison |
+| Looked at | 16 frames of the final file as one sheet (0 to 109 s), plus 107.5 s at 960 px | the paid scene shows «1750 ms / this run» then «median 1003 ms»; the requester scene shows the pasted sentences and «11 CKB», the running batch, then the JSONL lines; the last card lists the three mocked items with its caption; no clipped text, no caption over content |

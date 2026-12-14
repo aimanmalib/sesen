@@ -14,6 +14,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
+- Demo film, second cut (110 s): the paid scene names the filmed run (1750 ms) and the median (1003 ms over 116
+  paid tasks); the requester flow on the live site in full screen (paste, cost, launch, download); a last card says
+  what is mocked. Requester screens come from `scripts/capture-request.mjs`.
+
 - Start click to first «Paid» in a fresh browser is measured on six more live runs (n = 10, median 115.0 s,
   max 162.4 s; two Chromium runs took longer than 150 s).
 - Pilot page checked again on 2026-12-14: still no outside users.

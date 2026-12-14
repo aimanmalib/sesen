@@ -235,13 +235,14 @@ second after the task passes. Language-model teams get native-speaker judgments 
 
 ## Demo video
 
-The film: https://youtu.be/Ut_2FsznpD0 (Unlisted). The same 93-second film is also at https://sesen.sasateguh.com/evidence/demo.mp4. It follows one
+The film: https://youtu.be/Ut_2FsznpD0 (Unlisted). The current 110-second cut is at https://sesen.sasateguh.com/evidence/demo.mp4. It follows one
 worker journey on the live site on CKB testnet: the browser starts its own Fiber node and Sesen funds a channel to
 it; a task is locked with a hold invoice, with the amount and payment hash on the card; the check passes and the
-worker's node settles the invoice (the time on screen is from one WebKit run on 2026-12-09; the median over 116
+worker's node settles the invoice (1750 ms in the filmed WebKit run on 2026-12-09; the median over 116
 scripted tasks on 11, 12 and 14 December 2026 is 1003 ms); a failed check cancels the lock and
-nothing moves; the requester workspace; the proof wall. Mocked: the requester's credit is a testnet demo grant, not a
-payment. Testnet CKB has no value.
+nothing moves; a requester pastes six sentences, sees the cost, launches the batch and downloads the results file on the live
+site; the proof wall. The last card says what is mocked: the requester's credit is a testnet demo grant, not a
+payment; testnet CKB has no value; there is no cash-out to ringgit.
 
 ## Hosted demo (or interface) and testing instructions
 
