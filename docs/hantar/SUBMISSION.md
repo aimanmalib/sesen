@@ -91,7 +91,7 @@ about RM250,000 a year. It is small, and I would rather say so.
 the platform.
 
 Workers are not the limit: Malaysia had 1,264,541 students in higher education at the end of 2025 (Ministry of
-Higher Education).
+Higher Education, reported by Malay Mail: https://www.malaymail.com/news/malaysia/2026/07/05/mohe-international-students-form-126pc-of-ipt-enrolment-and-do-not-reduce-opportunities-for-malaysians/226435).
 
 Price is what moves these numbers. On Prolific a requester pays at least USD 11.42 per participant-hour (USD 8 floor
 plus a 42.8% fee). My working price costs RM13.20, about USD 3.17. Whether teams buy at that gap is the first thing to
@@ -235,8 +235,8 @@ second after the task passes. Language-model teams get native-speaker judgments 
 The film: https://youtu.be/Ut_2FsznpD0 (Unlisted). The same 93-second film is also at https://sesen.sasateguh.com/evidence/demo.mp4. It follows one
 worker journey on the live site on CKB testnet: the browser starts its own Fiber node and Sesen funds a channel to
 it; a task is locked with a hold invoice, with the amount and payment hash on the card; the check passes and the
-worker's node settles the invoice (1750 ms after the check in one WebKit run on 2026-12-09, the run on screen; the
-median over 116 scripted tasks on 11, 12 and 14 December 2026 is 1003 ms); a failed check cancels the lock and
+worker's node settles the invoice (the time on screen is from one WebKit run on 2026-12-09; the median over 116
+scripted tasks on 11, 12 and 14 December 2026 is 1003 ms); a failed check cancels the lock and
 nothing moves; the requester workspace; the proof wall. Mocked: the requester's credit is a testnet demo grant, not a
 payment. Testnet CKB has no value.
 

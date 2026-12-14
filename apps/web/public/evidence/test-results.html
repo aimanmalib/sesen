@@ -219,7 +219,7 @@ the network graph (<code>sync_network_graph: false</code>). Why the RPC change: 
 (2,327,196 bytes) on every channel funding. Measured from this host with <code>curl</code> on 2026-12-08 between 02:05 and
 02:10 UTC: <code>testnet.ckb.dev</code> 7.2 s, 47.5 s, 13.0 s, one cut off at 60 s and two at 30 s; <code>testnet.ckbapp.dev</code>
 0.8 s, 1.5 s and 3.6 s. In these three runs: seed committed 28–32 s after sending; lock 0.7–1.0 s.</p>
-<p>Level used: <strong>L1</strong>, in Chromium (n = 3 passing runs) and WebKit, iPhone 13 profile (n = 2 passing runs, both after
+<p>Level used: <strong>L1</strong>, in Chromium (n = 3 runs, all passed) and WebKit, iPhone 13 profile (n = 2 runs, all passed, both after
 the two changes).</p>
 <h2 id="api-core-without-network-2026-12-08">API core without network (2026-12-08)</h2>
 <p>Versions: Node 22.23.5, Vitest 5.1.2, better-sqlite3 13.2.0; stand-in Fiber adapter (<code>apps/api/test/support/mock-fiber.ts</code>).
@@ -233,7 +233,7 @@ How: <code>npx vitest run apps/api</code> on the build host.</p>
 </thead>
 <tbody><tr>
 <td>API test files / tests</td>
-<td>6 files, 47 tests passed</td>
+<td>6 files, 47 tests (API only), all passed</td>
 </tr>
 <tr>
 <td>Ledger after pass, fail, expiry and abandon flows</td>
@@ -332,7 +332,7 @@ after the two runs: 17,673.99999028 CKB in 59 cells (<code>node scripts/seed-wal
 </thead>
 <tbody><tr>
 <td>API test files / tests</td>
-<td>8 files, 67 tests passed (<code>apps/api</code>)</td>
+<td>8 files, 67 tests (API only), all passed (<code>apps/api</code>)</td>
 </tr>
 <tr>
 <td>One seed per worker, also with two requests at once</td>
@@ -459,7 +459,7 @@ WebKit also runs the task card in the browser tests (stand-in node): <code>e2e/t
 </thead>
 <tbody><tr>
 <td>API (Vitest, stand-in node)</td>
-<td>9 files, 73 tests passed</td>
+<td>9 files, 73 tests (API only), all passed</td>
 </tr>
 <tr>
 <td>Browser task logic (Vitest)</td>

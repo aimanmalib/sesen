@@ -66,7 +66,7 @@ the network graph (`sync_network_graph: false`). Why the RPC change: the platfor
 02:10 UTC: `testnet.ckb.dev` 7.2 s, 47.5 s, 13.0 s, one cut off at 60 s and two at 30 s; `testnet.ckbapp.dev`
 0.8 s, 1.5 s and 3.6 s. In these three runs: seed committed 28–32 s after sending; lock 0.7–1.0 s.
 
-Level used: **L1**, in Chromium (n = 3 passing runs) and WebKit, iPhone 13 profile (n = 2 passing runs, both after
+Level used: **L1**, in Chromium (n = 3 runs, all passed) and WebKit, iPhone 13 profile (n = 2 runs, all passed, both after
 the two changes).
 
 ## API core without network (2026-12-08)
@@ -76,7 +76,7 @@ How: `npx vitest run apps/api` on the build host.
 
 | Check | Result |
 |---|---|
-| API test files / tests | 6 files, 47 tests passed |
+| API test files / tests | 6 files, 47 tests (API only), all passed |
 | Ledger after pass, fail, expiry and abandon flows | every transaction sums to 0, ledger total 0, lock account 0 after reconcile |
 | No preimage before pass | every registered route × 4 payloads, in states requested, locked, failed, abandoned, expired: no preimage, no gold answer; audit log clean; positive control sees it once passed |
 | Second task while one is active | refused (HTTP 409) and by the database unique index |
@@ -110,7 +110,7 @@ after the two runs: 17,673.99999028 CKB in 59 cells (`node scripts/seed-wallet.m
 
 | Check (Vitest, stand-in seed wallet and node) | Result |
 |---|---|
-| API test files / tests | 8 files, 67 tests passed (`apps/api`) |
+| API test files / tests | 8 files, 67 tests (API only), all passed (`apps/api`) |
 | One seed per worker, also with two requests at once | one send |
 | Lock other than the standard single-key lock | 422 `lock_not_allowed`, nothing sent |
 | Per-network and daily limits from config, rolling 24 h | third request 429; other network and next day pass |
@@ -165,7 +165,7 @@ WebKit also runs the task card in the browser tests (stand-in node): `e2e/task.s
 
 | Check | Result |
 |---|---|
-| API (Vitest, stand-in node) | 9 files, 73 tests passed |
+| API (Vitest, stand-in node) | 9 files, 73 tests (API only), all passed |
 | Browser task logic (Vitest) | settle only with the preimage; failure cancels; reload finishes a pass; leave abandons + refunds |
 | Paid tasks before the quiz | 403 `quiz_required` |
 | Template loader | gold word missing, short quiz, repeated sentence refused; gold = every position of the word |
