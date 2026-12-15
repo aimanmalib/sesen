@@ -125,6 +125,22 @@ describe("submission texts without evidence links", () => {
     for (const f of FIELDS) expect(fallback).toContain(`\n## ${f}\n`);
   });
 
+  // A sentence that only sends judges to a document that was not sent goes with its link (submission-nolinks.mjs).
+  it("keeps no sentence that points at an evidence page or a document behind one", () => {
+    const fallback = readFileSync(join(ROOT, NOLINKS), "utf8");
+    expect(fallback).not.toMatch(/evidence pages/i);
+    expect(fallback).not.toMatch(/market notes|regulation notes|test results say so/i);
+    expect(fallback).not.toMatch(/(?:Sources|Details|Plan and conditions): /);
+    // The pilot count stays: it is the field's own claim, not a pointer.
+    expect(fallback).toMatch(/0 people joined, 0 paid tasks, 0 survey answers\./);
+  });
+
+  it("refuses a text whose pointer sentence was reworded", () => {
+    expect(() => withoutEvidenceLinks(text.replace("Sources are in the market notes", "See the market notes"))).toThrow(
+      /pointer sentence/,
+    );
+  });
+
   it("refuses a text whose hosted-demo evidence paragraph is gone", () => {
     expect(() => withoutEvidenceLinks(text.replace(/Evidence \(/, "Proof ("))).toThrow(/evidence paragraph/);
   });
