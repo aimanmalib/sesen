@@ -191,7 +191,7 @@
       "done": "Done"
     },
     "tx": "Transaction on the CKB testnet explorer:",
-    "keepOpen": "Testnet blocks come every few seconds, and the channel waits for a few of them. Keep this page open.",
+    "keepOpen": "Testnet blocks come every few seconds, and the channel waits for a few of them. Keep this page open. If setup stalls, it may not be your device: opening a channel depends on a public CKB testnet server, and it fails when that server is slow. Reload the page to continue; finished steps are kept.",
     "errors": {
       "no_session": "Enter a short name to start.",
       "node_unsupported": "This browser cannot run the Fiber node. Use a recent Chrome, Edge, Firefox or Safari.",
@@ -206,7 +206,7 @@
       "fiber_unavailable": "Sesen's node is not reachable right now. Try again in a few minutes.",
       "seed_timeout": "The starting balance has not confirmed yet. Testnet may be slow; try again to keep waiting.",
       "peer_timeout": "Your node could not reach Sesen's node. Check your connection and try again.",
-      "channel_timeout": "The channel has not opened yet. Testnet may be slow; try again to keep waiting.",
+      "channel_timeout": "The channel has not opened yet. Sesen’s node reads the chain from a public CKB testnet server, and a channel cannot open while that server is slow. Try again to keep waiting.",
       "confirm_timeout": "Sesen's node has not seen the channel yet. Try again to keep waiting.",
       "unknown": "Something went wrong in setup. Try again; finished steps are kept.",
       "consent_required": "This invite is for the Sesen pilot. Read the points above and tick the box to take part."
@@ -592,7 +592,7 @@
       "lock": "A worker cannot take the pay without the preimage, and the platform cannot spend money that is locked to a worker.",
       "judge": "The platform holds the preimage, so the platform decides pass or fail. The rules are automatic and published, and every failure shows its reason. This is not trustless escrow. It is better than paying later, because the money is shown to exist and is locked before the work starts.",
       "custody": "A requester’s money is held by the platform while a batch runs. Pay a worker has received sits in the worker’s own channel.",
-      "limits": "Known limits: a lock left behind when a tab closes stays until the worker comes back or the payment’s time limit ends (at least 16 hours); after that the node can close the channel on its own. Each worker has at most one task locked. Losing browser data without the recovery file means the channel balance cannot be claimed."
+      "limits": "Known limits: a lock left behind when a tab closes stays until the worker comes back or the payment’s time limit ends (from 11 hours to 13 days in the locks measured so far); after that the node can close the channel on its own. Each worker has at most one task locked. Losing browser data without the recovery file means the channel balance cannot be claimed."
     },
     "live": "See the payments",
     "real": "Real and simulated"

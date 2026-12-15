@@ -191,7 +191,7 @@
       "done": "Selesai"
     },
     "tx": "Transaksi di penjelajah CKB testnet:",
-    "keepOpen": "Blok testnet tiba setiap beberapa saat, dan saluran menunggu beberapa blok. Biarkan halaman ini terbuka.",
+    "keepOpen": "Blok testnet tiba setiap beberapa saat, dan saluran menunggu beberapa blok. Biarkan halaman ini terbuka. Jika penyediaan tersekat, puncanya mungkin bukan peranti anda: pembukaan saluran bergantung pada pelayan awam CKB testnet, dan ia gagal apabila pelayan itu perlahan. Muat semula halaman untuk meneruskan; langkah yang siap disimpan.",
     "errors": {
       "no_session": "Masukkan nama pendek untuk bermula.",
       "node_unsupported": "Pelayar ini tidak dapat menjalankan nod Fiber. Guna Chrome, Edge, Firefox atau Safari terkini.",
@@ -206,7 +206,7 @@
       "fiber_unavailable": "Nod Sesen tidak dapat dicapai sekarang. Cuba lagi dalam beberapa minit.",
       "seed_timeout": "Baki permulaan belum disahkan. Testnet mungkin perlahan; cuba lagi untuk terus menunggu.",
       "peer_timeout": "Nod anda tidak dapat mencapai nod Sesen. Semak sambungan dan cuba lagi.",
-      "channel_timeout": "Saluran belum dibuka. Testnet mungkin perlahan; cuba lagi untuk terus menunggu.",
+      "channel_timeout": "Saluran belum dibuka. Nod Sesen membaca rantaian daripada pelayan awam CKB testnet, dan saluran tidak dapat dibuka semasa pelayan itu perlahan. Cuba lagi untuk terus menunggu.",
       "confirm_timeout": "Nod Sesen belum nampak saluran itu. Cuba lagi untuk terus menunggu.",
       "unknown": "Ada yang tidak kena semasa penyediaan. Cuba lagi; langkah yang siap disimpan.",
       "consent_required": "Kod jemputan ini untuk pilot Sesen. Baca perkara di atas dan tanda kotak untuk menyertai."
@@ -592,7 +592,7 @@
       "lock": "Pekerja tidak boleh mengambil bayaran tanpa preimage, dan platform tidak boleh membelanjakan wang yang dikunci kepada pekerja.",
       "judge": "Platform memegang preimage, jadi platform yang memutuskan lulus atau gagal. Peraturannya automatik dan diterbitkan, dan setiap kegagalan memaparkan sebabnya. Ini bukan escrow tanpa amanah. Ia lebih baik daripada dibayar kemudian, kerana wang terbukti wujud dan dikunci sebelum kerja bermula.",
       "custody": "Wang peminta dipegang platform sepanjang kelompok berjalan. Bayaran yang sudah diterima pekerja berada dalam salurannya sendiri.",
-      "limits": "Had yang diketahui: kunci yang tertinggal bila tab ditutup kekal sehingga pekerja kembali atau had masa bayaran tamat (sekurang-kurangnya 16 jam); selepas itu nod boleh menutup saluran sendiri. Setiap pekerja paling banyak satu tugasan dikunci. Kehilangan data pelayar tanpa fail pemulihan bermakna baki saluran tidak boleh dituntut."
+      "limits": "Had yang diketahui: kunci yang tertinggal bila tab ditutup kekal sehingga pekerja kembali atau had masa bayaran tamat (antara 11 jam dan 13 hari bagi kunci yang diukur setakat ini); selepas itu nod boleh menutup saluran sendiri. Setiap pekerja paling banyak satu tugasan dikunci. Kehilangan data pelayar tanpa fail pemulihan bermakna baki saluran tidak boleh dituntut."
     },
     "live": "Lihat bayaran",
     "real": "Benar dan simulasi"
