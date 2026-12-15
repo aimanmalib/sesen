@@ -18,7 +18,7 @@ import { Marked } from "marked";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "apps/web/public/evidence");
 const SHOT = { source: "docs/images/phone-light-live.png", page: "img/proof-wall-phone.png" };
-// Poster frame for the film on the landing page (a still from video/demo.mp4 at 50 s, ADR 0020).
+// Poster frame for the film on the landing page (a still from video/demo.mp4 at 88 s, ADR 0020).
 const POSTER = { source: "docs/images/film-poster.jpg", page: "img/film-poster.jpg" };
 
 export function loadEvidenceConfig(root = ROOT) {

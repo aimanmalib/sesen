@@ -1,6 +1,6 @@
 {
  "_nota": "Film values that change without code: length, voice start times (s), caption limits, text. After a change: the film build step (pakej video bina)",
- "tempoh": 110,
+ "tempoh": 158,
  "sari": {
   "maks_perkataan": 6,
   "tanpa": [
@@ -25,32 +25,44 @@
    "mula": 25.2
   },
   {
+   "id": "dana",
+   "mula": 35.4
+  },
+  {
    "id": "kunci",
-   "mula": 35.6
+   "mula": 54.6
+  },
+  {
+   "id": "jawab",
+   "mula": 62.6
   },
   {
    "id": "bayar",
-   "mula": 43.2
+   "mula": 71.6
   },
   {
    "id": "gagal",
-   "mula": 59.4
+   "mula": 93.6
   },
   {
    "id": "peminta",
-   "mula": 66.2
+   "mula": 99.9
+  },
+  {
+   "id": "gelung",
+   "mula": 115.2
   },
   {
    "id": "bukti",
-   "mula": 79.2
-  },
-  {
-   "id": "tutup",
-   "mula": 92.0
+   "mula": 127.6
   },
   {
    "id": "olok",
-   "mula": 100.2
+   "mula": 139.6
+  },
+  {
+   "id": "tutup",
+   "mula": 150.0
   }
  ],
  "teks": {
@@ -58,8 +70,8 @@
   "halus": "CKB testnet only. Testnet CKB has no value.",
   "muzik": "Music: Sascha Ende, ende.app (CC BY 4.0)",
   "label_ai": "",
-  "tempoh_tutup": "8.4",
-  "tempoh_muzik": "87.6",
+  "tempoh_tutup": "8.8",
+  "tempoh_muzik": "143.4",
   "muzik_vol": "0.13"
  }
 }

@@ -37,69 +37,101 @@ The browser starts its own Fiber node, and Sesen funds a channel to it on CKB te
 No wallet to buy, no sign-up.
 
 10
-00:00:35.600 --> 00:00:39.760
-Before the task starts, its pay is locked to the worker with a hold invoice.
+00:00:35.400 --> 00:00:38.600
+The wait is for a CKB block, shown at four times speed.
 
 11
-00:00:39.780 --> 00:00:42.160
-The card shows the amount and the payment hash.
+00:00:38.648 --> 00:00:45.720
+Here is that funding transaction on the testnet explorer: 701 CKB in one channel between the phone and Sesen.
 
 12
-00:00:43.200 --> 00:00:46.160
-When the check passes, Sesen releases the preimage.
+00:00:54.600 --> 00:00:58.760
+Before the task starts, its pay is locked to the worker with a hold invoice.
 
 13
-00:00:46.260 --> 00:00:53.120
-The worker's node settles the invoice: 2 CKB, paid 1750 ms after the check in this run.
+00:00:58.780 --> 00:01:01.160
+The card shows the amount and the payment hash.
 
 14
-00:00:53.200 --> 00:00:58.400
-The median over 116 paid tasks is 1003 ms.
+00:01:02.600 --> 00:01:04.840
+Then five short judgments, at normal speed.
 
 15
-00:00:59.400 --> 00:01:02.120
-When the check fails, the invoice is cancelled.
+00:01:04.880 --> 00:01:06.440
+One of them is a hidden check.
 
 16
-00:01:02.160 --> 00:01:04.200
-Nothing moves, and the card says why.
+00:01:11.600 --> 00:01:14.560
+The check passes, and Sesen releases the preimage.
 
 17
-00:01:06.200 --> 00:01:13.080
-On the other side, a team building Malay language models pastes its sentences, sees the cost, and launches a batch.
+00:01:14.580 --> 00:01:20.240
+The worker's node settles the invoice: 2 CKB, 1100 ms after the check in this run.
 
 18
-00:01:13.140 --> 00:01:17.880
-The board counts the judgments, and the results download as JSONL.
+00:01:20.300 --> 00:01:25.440
+The median over 116 paid tasks is 1003 ms.
 
 19
-00:01:19.200 --> 00:01:21.760
-A public proof wall lists the latest payments.
+00:01:25.460 --> 00:01:28.480
+The platform node's own record says Success.
 
 20
-00:01:21.787 --> 00:01:26.400
-On testnet, 116 of 116 passed tasks were paid.
+00:01:33.600 --> 00:01:36.320
+When the check fails, the invoice is cancelled.
 
 21
-00:01:26.420 --> 00:01:29.920
-The median from pass to paid: 1003 ms.
+00:01:36.360 --> 00:01:38.400
+Nothing moves, and the card says why.
 
 22
-00:01:32.000 --> 00:01:32.480
-Sesen.
+00:01:39.900 --> 00:01:46.780
+On the other side, a team building Malay language models pastes its sentences, sees the cost, and launches a batch.
 
 23
-00:01:32.512 --> 00:01:34.160
-Paid per task, over Fiber.
+00:01:46.840 --> 00:01:51.580
+The board counts the judgments, and the results download as JSONL.
 
 24
-00:01:34.220 --> 00:01:37.840
-Try it on CKB testnet.
+00:01:55.200 --> 00:02:00.520
+Here two scripted workers did the batch: four more payments, sixteen judgments.
 
 25
-00:01:40.200 --> 00:01:44.200
-Not real in this demo: the requester's money is a testnet credit grant.
+00:02:00.560 --> 00:02:02.640
+Scripted answers are left out of the file.
 
 26
-00:01:44.264 --> 00:01:48.200
+00:02:02.680 --> 00:02:05.360
+A requester gets answers from people only.
+
+27
+00:02:07.600 --> 00:02:10.160
+A public proof wall lists the latest payments.
+
+28
+00:02:10.187 --> 00:02:14.800
+On testnet, 116 of 116 passed tasks were paid.
+
+29
+00:02:14.820 --> 00:02:18.320
+The median from pass to paid: 1003 ms.
+
+30
+00:02:19.600 --> 00:02:23.600
+Not real in this demo: the requester's money is a testnet credit grant.
+
+31
+00:02:23.664 --> 00:02:27.600
 Testnet CKB has no value, and there is no cash-out to ringgit.
+
+32
+00:02:30.000 --> 00:02:30.480
+Sesen.
+
+33
+00:02:30.512 --> 00:02:32.160
+Paid per task, over Fiber.
+
+34
+00:02:32.220 --> 00:02:35.840
+Try it on CKB testnet.

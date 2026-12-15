@@ -5,7 +5,7 @@
   "settleMedianMs": { "value": 1003, "source": "| 116 | 1003 ms | 2719 ms | 3898 ms |" },
   "firstPaidMedianS": { "value": 115, "source": "n = 10, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 115.0 s" },
   "firstPaidRuns": { "value": 10, "source": "n = 10, all PASS (each run also ended one «show me a failed check» with nothing moved). Median 115.0 s" },
-  "filmS": { "value": 110, "source": "110.0 s video, 109.994 s audio" },
+  "filmS": { "value": 158, "source": "158.0 s video, 157.994 s audio" },
   "howMeasured": "/evidence/test-results.html#live-measurements-h1h3-2026-12-11",
   "film": "/evidence/demo.mp4",
   "poster": "/evidence/img/film-poster.jpg",

@@ -34,6 +34,17 @@
       .card { position: absolute; left: 230px; top: 74px; width: 504px; }
       .card img { display: block; width: 504px; border-radius: 28px; }
       .note { position: absolute; left: 860px; width: 880px; }
+      /* Recorded run: the phone clip (390 x 664 CSS px) at 520 x 885, the run clock and the notes beside it. */
+      .rig { position: absolute; left: 110px; top: 28px; width: 548px; height: 913px; border-radius: 74px; background: #000; padding: 14px; box-shadow: 0 0 0 2px var(--garis); }
+      .rig.small { width: 428px; height: 709px; border-radius: 58px; }
+      .rig video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 60px; }
+      .rig.small video { border-radius: 44px; }
+      .browser video { display: block; width: 1296px; height: 810px; }
+      .side { position: absolute; left: 770px; width: 1060px; }
+      .clock { font: 400 118px/1 var(--fon-mono); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+      .speed { display: inline-block; font: 600 30px/1 var(--fon-teks); color: var(--latar); background: var(--dakwat); border-radius: 10px; padding: 12px 18px 14px; }
+      .term { font: 400 25px/1.55 var(--fon-mono); color: var(--dakwat); white-space: pre; border: 2px solid var(--garis); border-radius: 18px; padding: 22px 28px; }
+      .term i { font-style: normal; color: var(--lembut); }
       .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
       .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>
@@ -70,73 +81,65 @@
         <div id="se-sub" class="body" style="position:absolute;left:160px;top:640px;width:820px">Malay language tasks for university students. No wallet to buy, no minimum payout.</div>
       </div>
 
-      <!-- 3. Setup: the real worker page; a diagram of the browser node, the channel and the funding transaction. -->
-      <div id="s-nod" class="clip scene" data-start="25" data-duration="10.2" data-track-index="1" data-track-kind="graphics">
-        <div id="n-phone" class="phone" style="left:160px;top:144px"><img src="assets/ui/phone-light-work.png" alt="" /></div>
-        <svg id="n-dia" style="position:absolute;left:800px;top:250px" width="980" height="420" viewBox="-20 0 980 420" fill="none">
-          <circle id="n-a" cx="90" cy="120" r="70" stroke="var(--dakwat)" stroke-width="6"/>
-          <circle id="n-b" cx="850" cy="120" r="70" stroke="var(--dakwat)" stroke-width="6"/>
-          <path id="n-ch" d="M170 120 C 380 112, 560 128, 770 120" stroke="var(--aksen)" stroke-width="10" stroke-linecap="round"/>
-          <path id="n-chain" d="M90 330 L 850 330" stroke="var(--garis)" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>
-          <path id="n-drop" d="M470 140 L 470 318" stroke="var(--lembut)" stroke-width="4" stroke-dasharray="10 10"/>
-          <text class="n-la" x="90" y="232" text-anchor="middle" fill="var(--dakwat)" style="font:800 30px var(--fon-paparan)">your browser</text>
-          <text class="n-la" x="90" y="268" text-anchor="middle" fill="var(--lembut)" style="font:400 22px var(--fon-mono)">fiber-js node</text>
-          <text class="n-lb" x="850" y="232" text-anchor="middle" fill="var(--dakwat)" style="font:800 30px var(--fon-paparan)">Sesen</text>
-          <text class="n-lb" x="850" y="268" text-anchor="middle" fill="var(--lembut)" style="font:400 22px var(--fon-mono)">fnn node</text>
-          <text id="n-chl" x="470" y="90" text-anchor="middle" fill="var(--dakwat)" style="font:400 24px var(--fon-mono)">payment channel</text>
-        </svg>
-        <div id="n-tx" class="mono" style="position:absolute;left:820px;top:640px;width:960px">CKB testnet · channel funding tx<br><span style="color:var(--dakwat)">0x2ee2e86d08…</span> (live run, 11 Dec)</div>
-        <div id="n-keys" class="body" style="position:absolute;left:820px;top:780px;width:900px">The node's keys are made on the phone and stay there.</div>
+      <!-- 3. One recorded run on the live site (WebKit, iPhone 13 profile, 15 Dec): first tap to «PAID». The clock is the
+           recording's own time since the first tap; video/clips.json says which parts are shown faster. -->
+      <div id="s-run" class="scene">
+        <div id="r-rig" class="rig"><video id="v-run" src="assets/run/run-worker.mp4" data-start="24.6" data-duration="64.75" data-media-start="0" data-track-index="10" muted playsinline></video></div>
+        <div class="side" style="top:56px;display:flex;align-items:flex-end;gap:34px"><div id="r-clock" class="clock">0:00.0</div><div id="r-speed" class="speed" style="margin-bottom:14px">4x speed</div><div id="r-speed12" class="speed" style="position:absolute;left:423px;bottom:0">12x speed</div></div>
+        <div class="side mono" style="top:186px"><span id="r-since">since the first tap, empty browser</span></div>
+        <div id="r-n1" class="side" style="top:330px"><div class="mid">The browser starts a Fiber node.</div>
+          <div class="body" style="margin-top:28px">fiber-js runs in the page. Its keys are made on the phone and stay there.</div></div>
+        <div id="r-n2" class="side" style="top:300px"><div class="mid">One transaction funds the channel.</div>
+          <img id="r-tx" src="assets/ui/explorer-funding.png" alt="" style="display:block;width:1060px;margin-top:32px;border-radius:14px" />
+          <div class="mono" style="margin-top:22px;font-size:24px">testnet.explorer.nervos.org · output 0: 701 CKB, the channel</div></div>
+        <div id="r-n3" class="side" style="top:330px"><div class="mid">Locked before the work starts.</div>
+          <div class="body" style="margin-top:28px">A hold invoice for 2 CKB on the worker's node. Only Sesen's preimage can settle it.</div>
+          <div class="mono" style="margin-top:28px">payment hash 0xc1442c42…be505093</div></div>
+        <div id="r-n4" class="side" style="top:330px"><div class="mid">Five judgments, normal speed.</div>
+          <div class="body" style="margin-top:28px">Tap every English word in a Malay sentence. One sentence is a hidden check with a known answer.</div></div>
+        <div id="r-n5" class="side" style="top:300px"><div style="display:flex;align-items:baseline;gap:44px"><div style="font:400 108px/1 var(--fon-mono);letter-spacing:-0.05em" class="hot">1100 ms</div><div class="body">check to paid,<br>this run</div></div>
+          <div id="r-med" style="display:flex;align-items:baseline;gap:44px;margin-top:30px"><div style="font:400 60px/1 var(--fon-mono);letter-spacing:-0.04em">1003 ms</div><div class="body" style="font-size:30px">median of 116 paid tasks, 11 to 14 Dec</div></div></div>
+        <div id="r-term" class="side term" style="top:590px"><i>platform node (fnn), method get_payment</i>
+payment_hash      0xc1442c42…be505093
+status            <b id="r-ok" class="hot">Success</b>
+payment_preimage  0x2832bdd9…ee4e06cd
+failed_error      null</div>
       </div>
 
-      <!-- 4. Locked, then paid: the real task card from a live run in WebKit (iPhone 13 profile), 9 Dec; that run's time, then the median. -->
-      <div id="s-kunci" class="clip scene" data-start="35.2" data-duration="23.8" data-track-index="1" data-track-kind="graphics">
-        <div id="k-locked" class="card"><img src="assets/ui/card-locked.png" alt="" /></div>
-        <div id="k-paid" class="card"><img src="assets/ui/card-paid.png" alt="" /></div>
-        <div id="k-n1" class="note" style="top:200px"><div class="mid">Locked before the work starts.</div>
-          <div class="body" style="margin-top:28px">A hold invoice for 2 CKB. Only Sesen's preimage can settle it.</div></div>
-        <div id="k-n2" class="note" style="top:200px"><div class="mid">Check passed. Preimage released.</div>
-          <div class="body" style="margin-top:28px">The worker's own node settled the invoice.</div></div>
-        <div id="k-ms" class="note" style="top:500px"><div style="font:400 150px/1 var(--fon-mono);letter-spacing:-0.04em" class="hot">1750 ms</div>
-          <div class="mono" style="margin-top:18px">this run, pass to paid · payment hash 0xfb05806c…452ba6fb</div></div>
-        <div id="k-med" class="note" style="top:790px"><div style="font:400 64px/1 var(--fon-mono);letter-spacing:-0.03em;color:var(--dakwat)">median 1003 ms</div>
-          <div class="mono" style="margin-top:12px">116 paid tasks, runs on 11, 12 and 14 Dec 2026</div></div>
+      <!-- 4. The same worker's next task, with «Show me a failed check». -->
+      <div id="s-gagal" class="scene">
+        <div class="rig"><video id="v-fail" src="assets/run/run-failed.mp4" data-start="89.4" data-duration="10.4" data-media-start="0" data-track-index="10" muted playsinline></video></div>
+        <div id="g-0" class="side" style="top:330px"><div class="mid">Same worker, next task.</div>
+          <div class="body" style="margin-top:28px">«Show me a failed check» sends answers that cannot pass.</div></div>
+        <div id="g-n" class="side" style="top:230px"><div class="big">Nothing moved.</div>
+          <div class="body" style="margin-top:32px">The invoice was cancelled. The 2 CKB stayed with the requester.</div></div>
+        <div id="g-term" class="side term" style="top:590px"><i>platform node (fnn), method get_payment</i>
+payment_hash      0x718f7618…6ed4a435
+status            Failed
+failed_error      <b class="hot">InvoiceCancelled</b></div>
       </div>
 
-      <!-- 5. A failed check: the same card, lock cancelled. -->
-      <div id="s-gagal" class="clip scene" data-start="59" data-duration="6.8" data-track-index="1" data-track-kind="graphics">
-        <div id="g-locked" class="card"><img src="assets/ui/card-locked.png" alt="" /></div>
-        <div id="g-card" class="card"><img src="assets/ui/card-not-paid.png" alt="" /></div>
-        <div id="g-n" class="note" style="top:250px"><div class="big">Nothing moved.</div>
-          <div class="body" style="margin-top:32px">The invoice was cancelled. The 2 CKB stayed with the requester, and the card says why.</div>
-          <div class="mono" style="margin-top:24px">payment hash 0x20c6a767…13b1c415</div></div>
-      </div>
-
-      <!-- 6. Requesters: the real requester flow on the live site (scripts/capture-request.mjs, 14 Dec): six pasted sentences
-           and the cost, the launched batch on the board, then the first lines of the JSONL it downloaded. -->
-      <div id="s-peminta" class="clip scene" data-start="65.8" data-duration="13" data-track-index="1" data-track-kind="graphics">
-        <div id="p-cost" class="browser" style="left:160px;top:44px;width:904px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/request</span></div>
-          <img src="assets/ui/desktop-dark-request-cost.png" alt="" style="width:900px;height:826px" /></div>
-        <div id="p-n1" style="position:absolute;left:1160px;top:250px;width:640px"><div class="mid">Paste the sentences.</div>
-          <div class="mono" style="margin-top:24px">6 lines, one per item</div></div>
-        <div id="p-n2" style="position:absolute;left:1160px;top:560px;width:640px"><div style="font:400 120px/1 var(--fon-mono);letter-spacing:-0.04em" class="hot">11 CKB</div>
-          <div class="mono" style="margin-top:18px">5 tasks at 2 CKB + 10% fee</div></div>
-        <div id="p-board" class="browser" style="left:310px;top:120px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/request</span></div>
-          <img src="assets/ui/desktop-dark-request-board.png" alt="" style="height:641px" /></div>
-        <div id="p-file" style="position:absolute;left:160px;top:120px;width:1600px">
-          <div class="mid">sesen-batch-6.jsonl</div>
-          <pre class="mono" style="margin-top:36px;font-size:24px;line-height:1.5;color:var(--dakwat);white-space:pre-wrap;border:2px solid var(--garis);border-radius:18px;padding:28px 32px">{"item_id":767,"content":{"tokens":["Esok","saya","ada","presentation","pukul","sepuluh","pagi."]},"votes":[],"majority":null,"agreement":null}
-{"item_id":768,"content":{"tokens":["Tolong","check","email","sebelum","lunch","nanti."]},"votes":[],"majority":null,"agreement":null}
-{"item_id":769,"content":{"tokens":["Assignment","ni","kena","submit","sebelum","hari","Jumaat."]},"votes":[],"majority":null,"agreement":null}</pre>
-          <div class="mono" style="margin-top:24px">Downloaded right after launch: votes, majority and agreement fill in as workers finish.</div>
+      <!-- 5. The requester's side of the same site: a batch pasted, launched, done by two scripted workers, downloaded. -->
+      <div id="s-peminta" class="scene">
+        <div id="p-br" class="browser" style="left:60px;top:52px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/request</span></div>
+          <video id="v-loop" src="assets/run/loop-desktop.mp4" data-start="99.8" data-duration="23.2" data-media-start="0" data-track-index="10" muted playsinline></video></div>
+        <div id="p-n1" style="position:absolute;left:1410px;top:190px;width:460px"><div class="mid">Paste the sentences.</div>
+          <div class="body" style="margin-top:20px;font-size:30px">8 lines, two workers each</div></div>
+        <div id="p-n2" style="position:absolute;left:1410px;top:520px;width:460px"><div style="font:400 96px/1 var(--fon-mono);letter-spacing:-0.05em" class="hot">8.8 CKB</div>
+          <div class="body" style="margin-top:18px;font-size:30px">4 tasks at 2 CKB, plus the 10% fee</div></div>
+        <div id="p-rig" class="rig small" style="left:1426px;top:150px"><video id="v-lp" src="assets/run/loop-phone.mp4" data-start="110.2" data-duration="12.8" data-media-start="0" data-track-index="11" muted playsinline></video></div>
+        <div id="p-sp" style="position:absolute;left:1426px;top:68px"><span id="p-sp4" class="speed">4x speed</span><span id="p-sp8" class="speed" style="position:absolute;left:0;top:0">8x speed</span></div>
+        <div id="p-file" style="position:absolute;left:160px;top:230px;width:1600px">
+          <div class="mid">sesen-batch-7.jsonl</div>
+          <pre class="term" style="margin-top:36px;white-space:pre-wrap">{"item_id":785,"content":{"tokens":["Esok","saya","ada","presentation","pukul","sepuluh","pagi."]},"votes":[],"majority":null,"agreement":null}</pre>
+          <div class="body" style="margin-top:36px">Votes are empty: both workers were scripts. People's answers fill them.</div>
         </div>
       </div>
 
-      <!-- 7. Proof: the real proof wall, desktop dark and phone light, then the measured numbers. -->
-      <div id="s-bukti" class="clip scene" data-start="78.8" data-duration="12.4" data-track-index="1" data-track-kind="graphics">
-        <div id="b-br" class="browser" style="left:120px;top:70px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/live</span></div>
-          <img src="assets/ui/desktop-dark-live.png" alt="" /></div>
-        <div id="b-phone" class="phone" style="left:1330px;top:150px"><img src="assets/ui/phone-light-live.png" alt="" /></div>
+      <!-- 6. Proof: the live proof wall right after that batch, then the measured numbers. -->
+      <div id="s-bukti" class="scene">
+        <div id="b-br" class="browser" style="left:310px;top:66px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="addr">sesen.sasateguh.com/live</span></div>
+          <video id="v-wall" src="assets/run/proof-wall.mp4" data-start="127.2" data-duration="4.6" data-media-start="0" data-track-index="10" muted playsinline></video></div>
         <div id="b-nums" style="position:absolute;inset:0;background:var(--latar)">
           <div id="b-n1" style="position:absolute;left:160px;top:190px"><div style="font:400 190px/1 var(--fon-mono);letter-spacing:-0.05em">116 / 116</div>
             <div class="body" style="margin-top:20px">passed tasks paid on the first attempt</div></div>
@@ -146,21 +149,8 @@
         </div>
       </div>
 
-      <!-- 8. End card. -->
-      <div id="s-tutup" class="clip scene" data-start="91.2" data-duration="{{tempoh_tutup}}" data-track-index="1" data-track-kind="graphics">
-        <div id="t-brand" style="position:absolute;left:160px;top:250px;display:flex;align-items:center;gap:34px">
-          <svg width="150" height="150" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--aksen)"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="var(--latar)"/></svg>
-          <span style="font:800 160px/1 var(--fon-paparan);letter-spacing:-0.04em">Sesen</span>
-        </div>
-        <div id="t-line" class="mid" style="position:absolute;left:160px;top:470px">Paid per task, over Fiber.</div>
-        <div id="t-url" style="position:absolute;left:160px;top:600px;font:400 52px/1 var(--fon-mono);color:var(--dakwat)">{{url}}</div>
-        <div id="t-small" class="mono" style="position:absolute;left:160px;top:900px;font-size:24px">{{halus}}<br>{{muzik}}</div>
-        <div id="t-phone" class="phone" style="left:1250px;top:144px"><img src="assets/ui/phone-light-home.png" alt="" /></div>
-        <div class="halus">{{label_ai}}</div>
-      </div>
-
-      <!-- 9. What is mocked: said aloud and shown, so nobody reads the demo money as real. -->
-      <div id="s-olok" class="clip scene" data-start="99.6" data-duration="10.4" data-track-index="1" data-track-kind="graphics">
+      <!-- 7. What is mocked: said aloud and shown, so nobody reads the demo money as real. -->
+      <div id="s-olok" class="clip scene" data-start="139" data-duration="10.2" data-track-index="1" data-track-kind="graphics">
         <div id="o-head" class="big" style="position:absolute;left:160px;top:150px">What is mocked</div>
         <div style="position:absolute;left:160px;top:360px;width:1500px;display:grid;gap:44px">
           <div id="o-1"><div class="mid" style="font-size:52px">Requester money in the demo</div>
@@ -173,6 +163,19 @@
         <div class="src" style="bottom:150px">Real: the Fiber nodes, channels, hold invoices and payment hashes. docs/REAL-VS-SIMULATED.md</div>
       </div>
 
+      <!-- 8. End card. -->
+      <div id="s-tutup" class="clip scene" data-start="149.2" data-duration="{{tempoh_tutup}}" data-track-index="1" data-track-kind="graphics">
+        <div id="t-brand" style="position:absolute;left:160px;top:250px;display:flex;align-items:center;gap:34px">
+          <svg width="150" height="150" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--aksen)"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="var(--latar)"/></svg>
+          <span style="font:800 160px/1 var(--fon-paparan);letter-spacing:-0.04em">Sesen</span>
+        </div>
+        <div id="t-line" class="mid" style="position:absolute;left:160px;top:470px">Paid per task, over Fiber.</div>
+        <div id="t-url" style="position:absolute;left:160px;top:600px;font:400 52px/1 var(--fon-mono);color:var(--dakwat)">{{url}}</div>
+        <div id="t-small" class="mono" style="position:absolute;left:160px;top:900px;font-size:24px">{{halus}}<br>{{muzik}}</div>
+        <div id="t-phone" class="phone" style="left:1250px;top:144px"><img src="assets/ui/phone-light-home.png" alt="" /></div>
+        <div class="halus">{{label_ai}}</div>
+      </div>
+
       <div id="net" class="net">CKB testnet</div>
 
       <div id="captions" data-track-kind="captions">
@@ -180,8 +183,8 @@
       </div>
       <!--SUARA-->
       <audio id="bgm" class="clip" src="assets/music/bed.mp3" data-start="14.6" data-duration="{{tempoh_muzik}}" data-volume="{{muzik_vol}}" data-fade-in="1.2" data-fade-out="3" data-track-index="21"></audio>
-      <audio id="fx-paid" class="clip" src="assets/sfx/paid.mp3" data-start="47.3" data-duration="0.2" data-volume="0.5" data-track-index="22"></audio>
-      <audio id="fx-cancel" class="clip" src="assets/sfx/cancel.mp3" data-start="61.4" data-duration="0.19" data-volume="0.45" data-track-index="22"></audio>
+      <audio id="fx-paid" class="clip" src="assets/sfx/paid.mp3" data-start="72.58" data-duration="0.2" data-volume="0.5" data-track-index="22"></audio>
+      <audio id="fx-cancel" class="clip" src="assets/sfx/cancel.mp3" data-start="95.4" data-duration="0.19" data-volume="0.45" data-track-index="22"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -202,58 +205,62 @@
       tl.fromTo("#se-brand", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 15.2);
       tl.fromTo("#se-line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 19.0);
       tl.fromTo("#se-sub", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 20.6);
-      // 3. Setup diagram follows the words «node», «channel», «testnet».
-      tl.fromTo("#n-phone", { x: -700 }, { x: 0, duration: 0.8, ease: E }, 25.0);
-      tl.fromTo(".n-la", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.2);
-      tl.fromTo(".n-lb", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 29.1);
-      tl.fromTo(["#n-a"], { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: E }, 28.1);
-      tl.fromTo(["#n-b"], { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: E }, 29.0);
-      tl.fromTo("#n-ch", { strokeDasharray: 620, strokeDashoffset: 620 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 30.0);
-      tl.fromTo("#n-chl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 30.6);
-      tl.fromTo(["#n-chain", "#n-drop", "#n-tx"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 31.3);
-      tl.fromTo("#n-keys", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 32.4);
-      // 4. Locked → paid on «settles».
-      tl.fromTo("#k-locked", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: E }, 35.2);
-      tl.fromTo("#k-n1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 37.6);
-      tl.set("#k-paid", { opacity: 0 }, 35.2);
-      tl.to("#k-n1", { opacity: 0, duration: 0.25 }, 43.0);
-      tl.fromTo("#k-n2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 44.4);
-      tl.to("#k-locked", { opacity: 0, duration: 0.2 }, 47.3);
-      tl.fromTo("#k-paid", { opacity: 0, scale: 0.97, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: E }, 47.3);
-      tl.fromTo("#k-ms", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 49.7);
-      tl.fromTo("#k-med", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 53.5);
-      // 5. Failed check on «cancelled».
-      tl.set("#g-card", { opacity: 0 }, 59.0);
-      tl.to("#g-locked", { opacity: 0, duration: 0.2 }, 61.4);
-      tl.fromTo("#g-card", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 61.4);
-      tl.fromTo("#g-n", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 62.2);
-      // 6. Requester flow on «pastes», «cost», «launches», «download».
-      tl.fromTo("#p-cost", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: E }, 65.8);
-      tl.fromTo("#p-n1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 69.2);
-      tl.fromTo("#p-n2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 71.4);
-      tl.set(["#p-board", "#p-file"], { opacity: 0 }, 65.8);
-      tl.to(["#p-cost", "#p-n1", "#p-n2"], { opacity: 0, duration: 0.25 }, 72.1);
-      tl.fromTo("#p-board", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 72.2);
-      tl.to("#p-board", { opacity: 0, duration: 0.25 }, 75.5);
-      tl.fromTo("#p-file", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 75.6);
-      // 7. Proof wall, then the two measured numbers on «a hundred and sixteen» and «median».
-      tl.fromTo("#b-br", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: E }, 78.8);
-      tl.fromTo("#b-phone", { y: 900 }, { y: 0, duration: 0.9, ease: E }, 79.8);
-      tl.fromTo("#b-nums", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 82.4);
-      tl.set(["#b-br", "#b-phone"], { opacity: 0 }, 82.85);
-      tl.fromTo("#b-n2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 86.4);
+      // Scenes with recordings are not timed elements (a clip may not sit inside one), so they are shown and hidden here.
+      [["#s-run", 24.6, 89.4], ["#s-gagal", 89.4, 99.8], ["#s-peminta", 99.8, 127.2], ["#s-bukti", 127.2, 139]].forEach(([id, on, off]) => {
+        tl.set(id, { visibility: "hidden" }, 0).set(id, { visibility: "visible" }, on).set(id, { visibility: "hidden" }, off);
+      });
+      // 3. The recorded run. Clock: film time -> run time, from video/clips.json (the practice card passes in 0.5 s).
+      tl.fromTo("#r-rig", { y: 1000 }, { y: 0, duration: 0.7, ease: E }, 24.6);
+      const clock = { t: 0, get v() { return this.t; }, set v(x) { this.t = x; const d = Math.max(0, Math.round(x * 10));
+        document.getElementById("r-clock").textContent = Math.floor(d / 600) + ":" + String(Math.floor((d % 600) / 10)).padStart(2, "0") + "." + (d % 10); } };
+      const run = (at, from, to, x) => tl.fromTo(clock, { v: from }, { v: to, duration: (to - from) / x, ease: "none", immediateRender: false }, at);
+      run(24.6, -1.6, 7.4, 1);
+      run(33.6, 7.4, 84.6, 4);
+      run(52.9, 84.6, 90.4, 11.6);
+      run(53.4, 90.4, 109.6, 1);
+      tl.set("#r-clock", { color: "var(--aksen)" }, 72.6);
+      tl.set("#r-speed", { opacity: 0 }, 24.6).set("#r-speed", { opacity: 1 }, 33.6).set("#r-speed", { opacity: 0 }, 52.9);
+      tl.set("#r-speed12", { opacity: 0 }, 24.6).set("#r-speed12", { opacity: 1 }, 52.9).set("#r-speed12", { opacity: 0 }, 53.4);
+      const note = (id, on, off) => { tl.set(id, { opacity: 0 }, 24.6); tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, on); if (off) tl.to(id, { opacity: 0, duration: 0.2 }, off); };
+      note("#r-n1", 26.8, 38.3);
+      note("#r-n2", 38.6, 52.8);
+      note("#r-n3", 54.6, 62.2);
+      note("#r-n4", 62.5, 71.4);
+      note("#r-n5", 73.0);
+      tl.set("#r-med", { opacity: 0 }, 24.6).fromTo("#r-med", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 80.4);
+      note("#r-term", 82.6);
+      // 4. Failed check: the invoice is cancelled at 95.4 s.
+      tl.set(["#g-n", "#g-term"], { opacity: 0 }, 89.4);
+      tl.set("#g-0", { opacity: 0 }, 89.4).fromTo("#g-0", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 89.6).set("#g-0", { opacity: 0 }, 95.4);
+      tl.fromTo("#g-n", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 95.5);
+      tl.fromTo("#g-term", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 95.6);
+      // 5. Requester: paste 101.7, cost 103.3, launch 107.4, workers from 110.2, board 8 of 16 at 116.3, 16 of 16 at 120.5.
+      tl.fromTo("#p-br", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: E }, 99.8);
+      tl.set(["#p-n1", "#p-n2", "#p-rig", "#p-sp4", "#p-sp8", "#p-file"], { opacity: 0 }, 99.8);
+      tl.fromTo("#p-n1", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 101.7);
+      tl.fromTo("#p-n2", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, 103.6);
+      tl.to(["#p-n1", "#p-n2"], { opacity: 0, duration: 0.2 }, 109.8);
+      tl.fromTo("#p-rig", { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.6, ease: E, immediateRender: false }, 110.2);
+      tl.set("#p-sp4", { opacity: 1 }, 110.2).set("#p-sp4", { opacity: 0 }, 116.3).set("#p-sp8", { opacity: 1 }, 118.1).set("#p-sp8", { opacity: 0 }, 120.53);
+      tl.to(["#p-br", "#p-rig"], { opacity: 0, duration: 0.25 }, 122.7);
+      tl.fromTo("#p-file", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: E, immediateRender: false }, 122.95);
+      // 6. Proof wall, then the two measured numbers on «a hundred and sixteen» and «median».
+      tl.fromTo("#b-br", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: E }, 127.2);
+      tl.set("#b-br", { opacity: 0 }, 131.2);
+      tl.fromTo("#b-nums", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 131.2);
+      tl.fromTo("#b-n2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 134.8);
+      // 7. What is mocked, line by line on «requester's», «Testnet», «cash-out».
+      tl.fromTo("#o-head", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 139.1);
+      tl.fromTo("#o-1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 140.9);
+      tl.fromTo("#o-2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 143.7);
+      tl.fromTo("#o-3", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 146.1);
       // 8. End card.
-      tl.fromTo("#t-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 91.4);
-      tl.fromTo("#t-line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 92.5);
-      tl.fromTo("#t-phone", { y: 900 }, { y: 0, duration: 0.9, ease: E }, 91.8);
-      tl.fromTo("#t-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 95.8);
-      tl.fromTo("#t-small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 96.2);
-      tl.set("#net", { opacity: 0 }, 91.2);
-      // 9. What is mocked, line by line on «requester's», «Testnet», «cash-out».
-      tl.fromTo("#o-head", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 99.8);
-      tl.fromTo("#o-1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 101.3);
-      tl.fromTo("#o-2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 104.4);
-      tl.fromTo("#o-3", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, 106.8);
+      tl.fromTo("#t-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 149.3);
+      tl.fromTo("#t-line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 150.5);
+      tl.fromTo("#t-phone", { y: 900 }, { y: 0, duration: 0.9, ease: E }, 149.5);
+      tl.fromTo("#t-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 152.4);
+      tl.fromTo("#t-small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 153.2);
+      tl.set("#net", { opacity: 0 }, 149.2);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
