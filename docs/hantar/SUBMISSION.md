@@ -225,7 +225,7 @@ Three things I learned on Fiber that may save the next team time:
 
 | Real on testnet | Simulated or not built |
 |---|---|
-| The platform Fiber node, a Fiber node in each worker's browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
+| The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
 | Starting balance sent on chain; withdrawal by closing the channel | No conversion to ringgit or rupiah; no on-ramp or off-ramp |
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
 | Trials with outside users: none yet | Testnet coins have no value; testers are not paid real money |
