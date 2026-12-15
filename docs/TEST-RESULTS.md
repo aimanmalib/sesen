@@ -710,3 +710,17 @@ Depot Sandbox, clean `git archive` copies.
 | WebKit `/live` floor test with the fix | same run, `--repeat-each=40` | 40 of 40 pass |
 | Live and floor specs with the fix | same run, `e2e/live.spec.ts e2e/floor.spec.ts`, both browsers | 40 of 40 pass |
 | Browser test count | `npx playwright test --list` | 96 tests in 8 files, 48 per browser; replaces the 94 above (README and submission texts quote 96) |
+
+## Landing page: measured row, film, requester price, questions (2026-12-15)
+
+PH6, ADR 0020. Local production build (`npm run build`, the real API on an in-memory database, Fiber replaced by the
+stand-in node), Playwright 1.65.2, Node 22.23.5, on the build host, before commit.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Figures match their source | `tests/home-figures.test.ts`: each figure in `apps/web/src/content/measured.json` quotes a line of this file that holds it | 116, 116, 1003, 115, 10 and 110 found in their lines |
+| Price from config | same file: example batch from `config/sesen.json` against the sum in `docs/MARKET.md` | 2,000 × 3 ÷ 5 = 1,200 tasks, RM 360 + RM 36 = RM 396 |
+| New browser spec fails without the questions | `e2e/home.spec.ts` with `<HomeFaq />` taken out of `Home.tsx` (Chromium 1440) | 1 failed: `locator('#faq details')` count 0, expected 5 |
+| New browser spec and floor checks | `e2e/home.spec.ts` + `e2e/floor.spec.ts` `/`, `/work`, language switch, Chromium 1440 and WebKit iPhone 13 | 10 of 10 pass (Chromium 1440 and WebKit iPhone 13: landing sections with every question opened and checked again at 320 px, judge hint on /work, floor on / and /work in both languages, language switch) |
+| Looked at | screenshots of the hero row, film, requester section and questions: Chromium 1440 and WebKit iPhone 13, dark and light, and 320 px | figures on one line each, no clipped text; the batch total in the display face; questions open and close with a drawn plus and minus |
+| Suite size | `npx vitest run`; `npx playwright test --list` | 248 tests in 26 files, all passed; 100 browser tests in 9 files, 50 per browser (replaces 244 and 96 above; README and submission texts quote the new counts) |

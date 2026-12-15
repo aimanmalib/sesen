@@ -1763,6 +1763,48 @@ Depot Sandbox, clean <code>git archive</code> copies.</p>
 <td>96 tests in 8 files, 48 per browser; replaces the 94 above (README and submission texts quote 96)</td>
 </tr>
 </tbody></table></div>
+<h2 id="landing-page-measured-row-film-requester-price-questions-2026-12-15">Landing page: measured row, film, requester price, questions (2026-12-15)</h2>
+<p>PH6, ADR 0020. Local production build (<code>npm run build</code>, the real API on an in-memory database, Fiber replaced by the
+stand-in node), Playwright 1.65.2, Node 22.23.5, on the build host, before commit.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Figures match their source</td>
+<td><code>tests/home-figures.test.ts</code>: each figure in <code>apps/web/src/content/measured.json</code> quotes a line of this file that holds it</td>
+<td>116, 116, 1003, 115, 10 and 110 found in their lines</td>
+</tr>
+<tr>
+<td>Price from config</td>
+<td>same file: example batch from <code>config/sesen.json</code> against the sum in <code>docs/MARKET.md</code></td>
+<td>2,000 × 3 ÷ 5 = 1,200 tasks, RM 360 + RM 36 = RM 396</td>
+</tr>
+<tr>
+<td>New browser spec fails without the questions</td>
+<td><code>e2e/home.spec.ts</code> with <code>&lt;HomeFaq /&gt;</code> taken out of <code>Home.tsx</code> (Chromium 1440)</td>
+<td>1 failed: <code>locator(&#39;#faq details&#39;)</code> count 0, expected 5</td>
+</tr>
+<tr>
+<td>New browser spec and floor checks</td>
+<td><code>e2e/home.spec.ts</code> + <code>e2e/floor.spec.ts</code> <code>/</code>, <code>/work</code>, language switch, Chromium 1440 and WebKit iPhone 13</td>
+<td>10 of 10 pass (Chromium 1440 and WebKit iPhone 13: landing sections with every question opened and checked again at 320 px, judge hint on /work, floor on / and /work in both languages, language switch)</td>
+</tr>
+<tr>
+<td>Looked at</td>
+<td>screenshots of the hero row, film, requester section and questions: Chromium 1440 and WebKit iPhone 13, dark and light, and 320 px</td>
+<td>figures on one line each, no clipped text; the batch total in the display face; questions open and close with a drawn plus and minus</td>
+</tr>
+<tr>
+<td>Suite size</td>
+<td><code>npx vitest run</code>; <code>npx playwright test --list</code></td>
+<td>248 tests in 26 files, all passed; 100 browser tests in 9 files, 50 per browser (replaces 244 and 96 above; README and submission texts quote the new counts)</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

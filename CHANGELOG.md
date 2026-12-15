@@ -11,6 +11,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 - Evidence pages for judges at `/evidence/`: the nine judging criteria mapped to exact pages, and the test results,
   market, architecture, real and simulated split, go-to-market, regulation and pilot documents as web pages, plus the
   deck and the film. Generated from the documents by `scripts/build-evidence.mjs`; the README has the same table.
+- Landing page: a row of measured results in the hero (116 of 116 paid, median 1003 ms, median 115 s to the first
+  paid task), the film embedded from the evidence pages, a section for requesters with one evaluation batch priced
+  from config (the mainnet working price, marked as an assumption), and five questions workers ask, in both
+  languages. The invite screen says where a judge finds the judge code.
 
 ### Changed
 
