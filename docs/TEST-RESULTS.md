@@ -665,6 +665,28 @@ WebKit: 6 of 6 passed; each also ended its «show me a failed check» with nothi
 `/api/live` at 01:57 UTC. With the 2026-12-14 runs, WebKit from outside the host stands at 10 of 11, and the one
 failure has no named cause.
 
+## Task supply: second T2 batch (2026-12-15)
+
+Measured at 06:12 UTC on the live service: the team's first T2 batch (`t2-rojak`, the kind `/work` offers first)
+had 40 open judgments left (100 items, 3 judgments each), about 10 tasks; the T1 and T3 batches had 300 each. When
+the T2 judgments run out, a worker who keeps the default kind sees «no task available».
+
+- **What was added:** 102 new Malay-English sentences written by the team (`data/t2-rojak-batch-2.txt`, source
+  `sesen-team-2026` in `docs/DATA-SOURCES.md`; none repeats a sentence of `config/tugasan/t2-rojak.json`). Loaded
+  through the live requester endpoints as a new workspace «Sesen team (T2 batch 2)»: `POST /api/requester/preview`
+  (102 items, 5 judgments each, 2 CKB per task, 128 tasks, 281.6 CKB with the fee, 0 row problems), then
+  `POST /api/requester/batches` (batch 8, 102 items plus the template's 12 hidden gold items), team money with
+  `batch-cli.js fund 8 290` (ledger `funding:team`, as for the first batch) and `.../batches/8/status` launch.
+  No code change and no deploy.
+- **Open T2 judgments after loading (read-only query on the live database, 07:13 UTC):** batch 1: 40, batch 8: 510;
+  550 in all.
+- **Paid run afterwards:** `node scripts/asap-hidup.mjs --url https://sesen.sasateguh.com --browser chromium` from a
+  clean `git archive` copy at `49cf498` on a Depot Sandbox job (`berat-20261215-071719-7264`), with a new smoke code
+  (label `smoke-ph1d`), not the judge code. Result PASS at 07:22:44 UTC: ready 87.1 s, paid 109.2 s, settle 658 ms,
+  paid task hash `0x6a84d58fa6d7…` on `/api/live`; the «failed check» task ended with nothing moved. The task came
+  from batch 1 (the lowest open batch id is picked first), so batch 1 now has 36 open judgments and batch 8 starts
+  when fewer than four remain for a worker. Open T2 judgments after the run: 546.
+
 ## Evidence pages (2026-12-14)
 
 Static pages under `/evidence/` generated from the documents by `scripts/build-evidence.mjs` (`marked` 18.4.1);

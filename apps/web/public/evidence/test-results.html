@@ -1693,6 +1693,27 @@ the 2026-12-14 runs.</p>
 <p>WebKit: 6 of 6 passed; each also ended its «show me a failed check» with nothing moved. All six paid hashes were on
 <code>/api/live</code> at 01:57 UTC. With the 2026-12-14 runs, WebKit from outside the host stands at 10 of 11, and the one
 failure has no named cause.</p>
+<h2 id="task-supply-second-t2-batch-2026-12-15">Task supply: second T2 batch (2026-12-15)</h2>
+<p>Measured at 06:12 UTC on the live service: the team&#39;s first T2 batch (<code>t2-rojak</code>, the kind <code>/work</code> offers first)
+had 40 open judgments left (100 items, 3 judgments each), about 10 tasks; the T1 and T3 batches had 300 each. When
+the T2 judgments run out, a worker who keeps the default kind sees «no task available».</p>
+<ul>
+<li><strong>What was added:</strong> 102 new Malay-English sentences written by the team (<code>data/t2-rojak-batch-2.txt</code>, source
+<code>sesen-team-2026</code> in <code>docs/DATA-SOURCES.md</code>; none repeats a sentence of <code>config/tugasan/t2-rojak.json</code>). Loaded
+through the live requester endpoints as a new workspace «Sesen team (T2 batch 2)»: <code>POST /api/requester/preview</code>
+(102 items, 5 judgments each, 2 CKB per task, 128 tasks, 281.6 CKB with the fee, 0 row problems), then
+<code>POST /api/requester/batches</code> (batch 8, 102 items plus the template&#39;s 12 hidden gold items), team money with
+<code>batch-cli.js fund 8 290</code> (ledger <code>funding:team</code>, as for the first batch) and <code>.../batches/8/status</code> launch.
+No code change and no deploy.</li>
+<li><strong>Open T2 judgments after loading (read-only query on the live database, 07:13 UTC):</strong> batch 1: 40, batch 8: 510;
+550 in all.</li>
+<li><strong>Paid run afterwards:</strong> <code>node scripts/asap-hidup.mjs --url https://sesen.sasateguh.com --browser chromium</code> from a
+clean <code>git archive</code> copy at <code>49cf498</code> on a Depot Sandbox job (<code>berat-20261215-071719-7264</code>), with a new smoke code
+(label <code>smoke-ph1d</code>), not the judge code. Result PASS at 07:22:44 UTC: ready 87.1 s, paid 109.2 s, settle 658 ms,
+paid task hash <code>0x6a84d58fa6d7…</code> on <code>/api/live</code>; the «failed check» task ended with nothing moved. The task came
+from batch 1 (the lowest open batch id is picked first), so batch 1 now has 36 open judgments and batch 8 starts
+when fewer than four remain for a worker. Open T2 judgments after the run: 546.</li>
+</ul>
 <h2 id="evidence-pages-2026-12-14">Evidence pages (2026-12-14)</h2>
 <p>Static pages under <code>/evidence/</code> generated from the documents by <code>scripts/build-evidence.mjs</code> (<code>marked</code> 18.4.1);
 decision 0019.</p>
