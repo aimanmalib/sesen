@@ -2,7 +2,7 @@
 // the name of every test and the latest decision titles. Names and counts only, never source text.
 // scripts/build-evidence.mjs writes the result to apps/web/public/evidence/code.html.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { lstatSync, mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
 import ts from "typescript";
@@ -44,7 +44,8 @@ export function trackedFiles(root) {
       rmSync(empty, { recursive: true, force: true });
     }
   }
-  return out.split("\0").filter((f) => f && existsSync(join(root, f))).sort(byName);
+  // Plain files only: a deleted file is gone, and a linked node_modules folder is not a file of the repository.
+  return out.split("\0").filter((f) => f && lstatSync(join(root, f), { throwIfNoEntry: false })?.isFile()).sort(byName);
 }
 
 export function lineCount(text) {

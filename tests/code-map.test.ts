@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
@@ -49,6 +49,12 @@ describe("tracked files", () => {
     git(dir, "add", "-A");
     writeFileSync(join(dir, "draft.txt"), "not added");
     expect(trackedFiles(dir)).toEqual(LISTED);
+  });
+
+  it("leave out a linked node_modules folder, which the pattern `node_modules/` does not match", () => {
+    const dir = treeOf({ ".gitignore": "node_modules/\n", "a.txt": "a" });
+    symlinkSync(tmpdir(), join(dir, "node_modules"));
+    expect(trackedFiles(dir)).toEqual([".gitignore", "a.txt"]);
   });
 
   it("ignore the git variables a hook sets for another repository", () => {

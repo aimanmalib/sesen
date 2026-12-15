@@ -15,7 +15,7 @@
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
 <li><a href="#modules">Modules</a>: 126 source modules, 13,242 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 246 tests in 40 files; a test written for a list of cases counts once</li>
+<li><a href="#tests">Tests</a>: 247 tests in 40 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
 <li><a href="#files">Files</a>: 395 tracked files</li>
 </ul>
@@ -536,10 +536,11 @@
 <ul>
 <li>… does not claim a run on every push <span class="quiet">(once per case)</span></li>
 </ul></div></details>
-<details class="fold"><summary><code>tests/code-map.test.ts</code><span>6 tests</span></summary>
+<details class="fold"><summary><code>tests/code-map.test.ts</code><span>7 tests</span></summary>
 <div><p><strong>tracked files</strong></p>
 <ul>
 <li>are the same list in a checkout and in a copy without .git</li>
+<li>leave out a linked node_modules folder, which the pattern `node_modules/` does not match</li>
 <li>ignore the git variables a hook sets for another repository</li>
 </ul>
 <p><strong>test names</strong></p>
