@@ -19,6 +19,16 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   fails when the expected document does not come back. The app answers 200 for unknown paths, so a status code alone is
   not accepted. Rules in `config/links.json`.
 
+- Daily check `scripts/daily-check.mjs`: balances, seeds used and one live smoke, exit 1 with a sentence per problem.
+
+### Fixed
+
+- A task whose worker closed the tab kept the requester's money locked in the ledger for good, because only the worker's
+  page asked the node about the payment. The server now asks by itself until the node has an answer, and the proof wall
+  no longer counts a lock as cancelled before the refund ([ADR 0022](docs/decisions/0022-locks-left-behind.md)).
+- The stated time limit of a lock left behind (at least 16 hours) was wrong; the texts now give the measured range.
+- The setup screen says why setup can stall: a slow public CKB testnet server.
+
 ### Changed
 
 - README, contributing guide and deck say how the test gate really runs: on a remote machine, started by hand. They

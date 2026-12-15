@@ -216,8 +216,8 @@ Details: [architecture](https://sesen.sasateguh.com/evidence/architecture.html).
 
 Stack: React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server. CKB
 and Fiber tools: `fnn` 0.10.1 (platform node), `@nervosnetwork/fiber-js` 0.10.1 (worker node, WASM in the browser),
-CKB testnet RPC and explorer. Tests: 285 unit tests and 100 browser tests (Chromium and WebKit), counted on
-2026-12-15. Twenty-one decision records say why each choice was made.
+CKB testnet RPC and explorer. Tests: 297 unit tests and 100 browser tests (Chromium and WebKit), counted on
+2026-12-15. Twenty-two decision records say why each choice was made.
 
 How a worker gets a channel: fiber-js builds the funding transaction with `openChannelWithExternalFunding`, the server
 signs only the seed wallet's inputs, and the browser node broadcasts it. One transaction seeds the worker and opens
@@ -292,7 +292,8 @@ daily testnet funding before you arrive.
 4. Requester side: «I need data» on the landing page. Open a workspace, add testnet credit, paste a few Malay
    sentences, see the cost, press «Launch», then download the results.
 
-If setup stalls, reload the page. The browser node needs WASM and cross-origin
+If setup stalls, reload the page; finished steps are kept. Opening a channel depends on a public CKB testnet server and
+fails when that server is slow. The browser node needs WASM and cross-origin
 isolation; it was tested in Chromium and in WebKit on an iPhone 13 profile, not on every phone.
 
 Evidence (test results with transaction hashes, market notes, real versus simulated):

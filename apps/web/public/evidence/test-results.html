@@ -1611,7 +1611,8 @@ found. The script now adds the page&#39;s console errors and failed requests to 
 names it. It did not come back in six more WebKit runs on 2026-12-15 (below), so it stays
 recorded as one unexplained failure in 11 WebKit runs from outside the host.</li>
 <li><strong>Repeat in one WebKit profile (AWS, from 20:01):</strong> 8 paid tasks in a row, platform-side settle 1073 to 1111 ms;
-the sandbox ended the job while the ninth was locked, and that lock was cancelled (<code>not_paid</code> on <code>/live</code>).</li>
+the sandbox ended the job while the ninth was locked. This line first said that lock was cancelled; it was not. The
+platform node still held it on 2026-12-15 («Lock left behind by a closed browser», below).</li>
 <li><strong>Script fix found by these runs:</strong> the invite field renders after <code>/api/config</code> loads. From Miami the «Start
 setup» button came first, the code was never typed and the browser refused the form; the script waited 15 minutes.
 It now waits for the field before typing the code. People see the same order, but the field appears within the
@@ -2099,6 +2100,74 @@ app really has, or a committed transaction according to a public CKB testnet nod
 </tbody></table></div>
 <p>The four links that refuse scripts are two PayPal fee pages and two Bank Negara Malaysia statements (status 403). The
 script counts them apart and never as passed; all four were read through a browser-based page reader the same day.</p>
+<h2 id="lock-left-behind-by-a-closed-browser-2026-12-15">Lock left behind by a closed browser (2026-12-15)</h2>
+<p><code>bash scripts/pilot-metrics.sh --json</code> reported <code>stillLocked: 1</code> in the automated cohort. <code>bash scripts/payment-reconcile.sh</code> at 20:42 UTC, live <code>sesen@c06e2cc0d6fa</code>, fnn 0.10.1, compared 212 decided tasks:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Passed</th>
+<th>Paid, node <code>Success</code></th>
+<th>Not passed</th>
+<th>Lock returned</th>
+<th>Mismatches</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>automated</td>
+<td>158</td>
+<td>158</td>
+<td>50</td>
+<td>49</td>
+<td>task 169 (<code>0x8a050096…</code>)</td>
+</tr>
+<tr>
+<td>pilot</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<p><strong>Cause.</strong> Task 169 was the ninth task of the «repeat in one WebKit profile» run on 2026-12-14. The task was locked at
+20:06:45 UTC and the test machine was shut down before it ended, so no browser was left to settle or cancel. The
+server marked the task expired at 20:12:44. The platform node&#39;s <code>get_payment</code> still says <code>Inflight</code>, and its
+<code>list_channels</code> shows the 2 CKB as one committed outgoing lock that expires on 2026-12-18 at 02:46:45 UTC. It is a lock left
+behind, not an active task. What the node does at that time has not been seen yet, so it is not claimed here.</p>
+<p><strong>How long such a lock can last.</strong> The last lock in each of 37 channels, from the task&#39;s lock time to the expiry the
+node gives: shortest 10.7 h, longest 314.7 h (13.1 days). Task 169 has 78.7 h. The invoices ask for 2 h 40 min
+(<code>final_htlc_minimum_expiry_delta</code> 9,600,000 ms, read back from five of them), and every one of the 37 is that plus a
+whole multiple of 4 hours added by the paying node. The documents said «at least 16 hours»; they were corrected.</p>
+<p><strong>Faults found and fixed</strong> (ADR 0022 (<code>docs/decisions/0022-locks-left-behind.md</code>)): the server never asked the node again
+once the worker&#39;s page was gone, and <code>/live</code> counted the lock as cancelled. <code>apps/api/test/lock-sweep.test.ts</code> (3 tests)
+covers both with the stand-in node. The fix is in the repository and reaches the live site with the next deploy.</p>
+<h2 id="daily-check-2026-12-15">Daily check (2026-12-15)</h2>
+<p><code>scripts/daily-check.mjs</code>, Node 22.23.1, started the way cron starts it (<code>env -i</code> with only <code>HOME</code> and
+<code>PATH=/usr/bin:/bin</code>), Chromium on the hosting server, live <code>sesen@c06e2cc0d6fa</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Seed wallet (CKB)</th>
+<th>Treasury (CKB)</th>
+<th>Seeds in 24 h</th>
+<th>Live smoke</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20:49:10</td>
+<td>37,554</td>
+<td>222,513</td>
+<td>20 of 120</td>
+<td>pass on the first try, paid after 143.1 s, settle 509 ms, <code>0x0bf02dd59803…</code></td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p><code>tests/daily-check.test.ts</code> (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
+seeds, a failed smoke and each unreadable value produce one <code>ALERT:</code> line, and the command exits 1. Suite size after these
+changes: <code>npx vitest run</code>, 297 unit tests in 30 files, all passed (replaces 285 above).</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

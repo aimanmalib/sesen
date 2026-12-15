@@ -128,8 +128,9 @@ platform's own records, refreshed every `dinding.semak_ms`.
 - A requester's money is held by the platform while a batch runs. Pay a worker has received sits in the worker's own
   channel.
 - Known limits: a lock left behind when a tab closes stays until the worker comes back or the payment's time limit
-  ends (the invoice's `final_expiry_delta` is at least 16 hours in fnn 0.10.1); after that the node can close the
-  channel on its own. Each worker has at most one task locked, which caps that exposure at one task's pay. Losing
+  ends (10.7 to 314.7 hours in 37 measured locks, [TEST-RESULTS.md](TEST-RESULTS.md)); after that the node can close the
+  channel on its own. The server keeps asking the node and returns the requester's money when the payment has failed
+  ([ADR 0022](decisions/0022-locks-left-behind.md)). Each worker has at most one task locked, which caps that exposure at one task's pay. Losing
   browser data without the recovery file means the channel balance cannot be claimed.
 
 ## Ledger

@@ -638,7 +638,8 @@ Every pass also ended its «show me a failed check» with nothing moved. Chromiu
   names it. It did not come back in six more WebKit runs on 2026-12-15 (below), so it stays
   recorded as one unexplained failure in 11 WebKit runs from outside the host.
 - **Repeat in one WebKit profile (AWS, from 20:01):** 8 paid tasks in a row, platform-side settle 1073 to 1111 ms;
-  the sandbox ended the job while the ninth was locked, and that lock was cancelled (`not_paid` on `/live`).
+  the sandbox ended the job while the ninth was locked. This line first said that lock was cancelled; it was not. The
+  platform node still held it on 2026-12-15 («Lock left behind by a closed browser», below).
 - **Script fix found by these runs:** the invite field renders after `/api/config` loads. From Miami the «Start
   setup» button came first, the code was never typed and the browser refused the form; the script waited 15 minutes.
   It now waits for the field before typing the code. People see the same order, but the field appears within the
@@ -837,3 +838,41 @@ app really has, or a committed transaction according to a public CKB testnet nod
 
 The four links that refuse scripts are two PayPal fee pages and two Bank Negara Malaysia statements (status 403). The
 script counts them apart and never as passed; all four were read through a browser-based page reader the same day.
+
+## Lock left behind by a closed browser (2026-12-15)
+
+`bash scripts/pilot-metrics.sh --json` reported `stillLocked: 1` in the automated cohort. `bash
+scripts/payment-reconcile.sh` at 20:42 UTC, live `sesen@c06e2cc0d6fa`, fnn 0.10.1, compared 212 decided tasks:
+
+| Cohort | Passed | Paid, node `Success` | Not passed | Lock returned | Mismatches |
+|---|---|---|---|---|---|
+| automated | 158 | 158 | 50 | 49 | task 169 (`0x8a050096…`) |
+| pilot | 2 | 2 | 2 | 2 | none |
+
+**Cause.** Task 169 was the ninth task of the «repeat in one WebKit profile» run on 2026-12-14. The task was locked at
+20:06:45 UTC and the test machine was shut down before it ended, so no browser was left to settle or cancel. The
+server marked the task expired at 20:12:44. The platform node's `get_payment` still says `Inflight`, and its
+`list_channels` shows the 2 CKB as one committed outgoing lock that expires on 2026-12-18 at 02:46:45 UTC. It is a lock left
+behind, not an active task. What the node does at that time has not been seen yet, so it is not claimed here.
+
+**How long such a lock can last.** The last lock in each of 37 channels, from the task's lock time to the expiry the
+node gives: shortest 10.7 h, longest 314.7 h (13.1 days). Task 169 has 78.7 h. The invoices ask for 2 h 40 min
+(`final_htlc_minimum_expiry_delta` 9,600,000 ms, read back from five of them), and every one of the 37 is that plus a
+whole multiple of 4 hours added by the paying node. The documents said «at least 16 hours»; they were corrected.
+
+**Faults found and fixed** ([ADR 0022](decisions/0022-locks-left-behind.md)): the server never asked the node again
+once the worker's page was gone, and `/live` counted the lock as cancelled. `apps/api/test/lock-sweep.test.ts` (3 tests)
+covers both with the stand-in node. The fix is in the repository and reaches the live site with the next deploy.
+
+## Daily check (2026-12-15)
+
+`scripts/daily-check.mjs`, Node 22.23.1, started the way cron starts it (`env -i` with only `HOME` and
+`PATH=/usr/bin:/bin`), Chromium on the hosting server, live `sesen@c06e2cc0d6fa`:
+
+| UTC | Seed wallet (CKB) | Treasury (CKB) | Seeds in 24 h | Live smoke | Exit |
+|---|---|---|---|---|---|
+| 20:49:10 | 37,554 | 222,513 | 20 of 120 | pass on the first try, paid after 143.1 s, settle 509 ms, `0x0bf02dd59803…` | 0 |
+
+`tests/daily-check.test.ts` (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
+seeds, a failed smoke and each unreadable value produce one `ALERT:` line, and the command exits 1. Suite size after these
+changes: `npx vitest run`, 297 unit tests in 30 files, all passed (replaces 285 above).

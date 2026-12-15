@@ -106,6 +106,17 @@ hashes. It uses one seed from the per-network daily limit.
 | Roll back | `bash deploy/deploy.sh --rollback` (steps the schema down when needed) |
 | Pilot numbers | `bash scripts/pilot-metrics.sh` |
 | Treasury and seed balances | `node scripts/treasury.mjs show`, `node scripts/seed-wallet.mjs show` |
+| Daily check while people depend on the site | `SESEN_INVITE_FILE=<file> node scripts/daily-check.mjs` (below) |
+| A task shown as still locked | Wait: `bash scripts/payment-reconcile.sh` names it, and the server returns the money once the node reports the payment failed ([ADR 0022](decisions/0022-locks-left-behind.md)) |
+
+`scripts/daily-check.mjs` reads both balances and the seeds sent in the last 24 hours, then runs one full live smoke. It
+prints `OK` and exits 0, or prints one `ALERT:` line per problem and exits 1; the limits are `pantau` in
+`config/sesen.json`. Keep a separate invite code for it in a file with mode 0600 (`invite-cli.js create <uses>
+<label>`). From cron, give the full path of Node 22, a lock so two runs never overlap, and your own alert command:
+
+```cron
+37 22 * * * cd /srv/sesen && SESEN_INVITE_FILE=state/smoke.code flock -n state/daily-check.lock /opt/node22/bin/node scripts/daily-check.mjs >> state/daily-check.log 2>&1 || <your alert command>
+```
 
 ## 4. Back up and restore
 
