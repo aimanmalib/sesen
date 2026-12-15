@@ -30,11 +30,9 @@ test("the judge guide opens by itself on the first visit, hides for good, and th
   await page.goto("/");
   const guide = page.getByRole("complementary", { name: en.guide.title });
   await expect(guide).toBeVisible();
-  // A phone starts with one row; its title opens the list.
-  if ((page.viewportSize()?.width ?? 0) < 700) {
-    await expect(guide.getByRole("link", { name: en.guide.start })).toBeVisible();
-    await guide.getByRole("button", { name: en.guide.title }).click();
-  }
+  // It starts as one row; its title opens the list.
+  await expect(guide.getByRole("link", { name: en.guide.start })).toBeVisible();
+  await guide.getByRole("button", { name: en.guide.title }).click();
   for (const s of ["work", "task", "wallet", "live"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
   await expectFloor(page);
   await page.setViewportSize(NARROW);
@@ -96,9 +94,8 @@ test("judge path: guide, paid task, wallet, then the payment on the proof wall, 
   // A worker whose node is ready (onboarding has its own spec); the judge then arrives at the start page.
   const seen = await stubWorker(page, { practised: ["T2", "T3"] });
   await page.goto("/");
-  // Step 1: a list link on a laptop, the row's start button on a phone.
-  const stepOne = new RegExp(`^(${en.guide.steps.work.title}|${en.guide.start})$`);
-  await page.getByRole("complementary", { name: en.guide.title }).getByRole("link", { name: stepOne }).click();
+  // Step 1: the row's start button.
+  await page.getByRole("complementary", { name: en.guide.title }).getByRole("link", { name: en.guide.start }).click();
   await expect(page).toHaveURL(/\/work$/);
   // Off the start page the guide is one row naming the step; it opens to the full list.
   const guide = page.getByRole("complementary", { name: en.guide.title });

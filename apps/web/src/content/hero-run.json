@@ -1,5 +1,6 @@
 {
-  "$comment": "Timing of the example run the landing page plays once. Presentation only: no product value lives here.",
+  "$comment": "Timing of the one run the landing page card plays: the latest paid task, or the example when /api/live gives none within liveWaitMs. Presentation only: no product value lives here.",
+  "liveWaitMs": 4000,
   "lockedMs": 1500,
   "judgmentMs": 700,
   "englishWordIndexes": [2, 8],

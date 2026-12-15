@@ -90,7 +90,10 @@
   justify-items: center;
   gap: calc(var(--u) * 1.5);
 }
+/* Two lines kept from the start: the caption arrives with the payment and must not push the buttons down. */
 .device figcaption {
+  max-width: 340px;
+  min-height: 3.2em;
   background: var(--bg);
   padding-inline: var(--u);
   text-align: center;
@@ -203,6 +206,9 @@
 
 @media (min-width: 720px) {
   .phone {
+    /* Above the caption, whose own background would cut the frame's shadow. */
+    position: relative;
+    z-index: 1;
     max-width: 340px;
     padding: var(--bezel);
     border-radius: var(--radius-frame);
@@ -225,10 +231,7 @@
     grid-template-areas: "text device" "act device";
     align-items: start;
     column-gap: calc(var(--u) * 8);
-    padding-block: calc(var(--u) * 10);
-  }
-  .hero-device {
-    align-self: center;
+    padding-block: calc(var(--u) * 6) calc(var(--u) * 10);
   }
 }
 

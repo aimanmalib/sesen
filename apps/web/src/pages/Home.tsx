@@ -8,6 +8,7 @@ import { PhoneDemo } from "../components/PhoneDemo";
 import { PixelField } from "../components/PixelField";
 import { RealTable } from "../components/RealTable";
 import { useT } from "../lib/i18n";
+import { useLive } from "../lib/live";
 import { Link } from "../lib/route";
 
 const STEPS = ["lock", "work", "settle"] as const;
@@ -30,6 +31,8 @@ function Kinetic({ text }: { text: string }) {
 
 export function Home() {
   const { t } = useT();
+  // One poll of /api/live feeds both the hero card and the proof section.
+  const live = useLive();
   return (
     <>
       <section className="hero">
@@ -40,7 +43,7 @@ export function Home() {
             <p className="lead">{t("hero.lead")}</p>
           </div>
           <div className="hero-device">
-            <PhoneDemo />
+            <PhoneDemo live={live} />
           </div>
           <div className="hero-act">
             <div className="actions">
@@ -80,7 +83,7 @@ export function Home() {
 
       <HomeFilm />
 
-      <HomeProof />
+      <HomeProof live={live} />
 
       <HomeRequesters />
 

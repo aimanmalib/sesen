@@ -909,3 +909,23 @@ Commit `4e7b8ac`, on the remote machine with Node 22.24.0, Vitest 5.1.2 and Play
   100 of 100 passed; the direct-funding one 100 of 100; the same tap with fonts and config delayed 120 of 120; that test
   under 6 workers 80 of 80. Nothing in the product was changed for it. The gate lost the page snapshot with the
   machine; it now prints it when a browser test fails.
+
+## First screen on a laptop (2026-12-15)
+
+[ADR 0024](decisions/0024-first-screen-on-laptops.md), Node 22, Playwright 1.65.2, production build on a local server, first
+visit with the judge guide showing. Pixels from the top of the page to the bottom of each part, English:
+
+| Viewport | Headline | Lead | Main button | Phone frame | Sideways scroll |
+|---|---|---|---|---|---|
+| Chromium 1440 x 900 | 546 | 664 | 748 | 750 | none |
+| Chromium 1366 x 768 | 546 | 663 | 747 | 750 | none |
+| Chromium 1024 x 768 | 506 | 620 | 704 | 750 | none |
+| WebKit iPhone 13 (390 x 664) | 351 | 460 | 926 | 800 (card) | none |
+| WebKit at 320 px wide | 403 | 541 | 1047 | 921 (card) | none |
+
+- Before the change, commit `547eae1` at 1440 x 900: the lead ended at 943 px, with the main button below it.
+- For these readings the card was given the live site's own `/api/live` answer. It showed payment `0x84792d0dc6…60fbc279`,
+  2 CKB, 1219 ms, a scripted run, as the proof wall does. The main button did not move when the payment arrived.
+- `e2e/hero.spec.ts` (4 tests in 2 browsers): the first screen in both languages, the card with a stubbed payment, a payment
+  that was not scripted, and `/api/live` failing or silent. Against commit `547eae1` in Chromium the first three fail; the
+  fourth passes, because that version always played the example.

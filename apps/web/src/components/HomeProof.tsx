@@ -3,7 +3,7 @@ import { LiveShown } from "./LiveShown";
 import { formatCkb } from "../lib/config";
 import { shortHash } from "../lib/hash";
 import { useT } from "../lib/i18n";
-import { useLive } from "../lib/live";
+import type { LiveState } from "../lib/live";
 import { Link } from "../lib/route";
 
 const SHANNONS = 100_000_000;
@@ -12,9 +12,9 @@ const SHANNONS = 100_000_000;
  * The landing page's proof: the proof wall's field of real payments (one cell per locked task), the latest paid task
  * with its hash and settle time, and how many paid tasks were scripted. Reads the same /api/live the wall reads.
  */
-export function HomeProof() {
+export function HomeProof({ live }: { live: LiveState }) {
   const { t, lang } = useT();
-  const { view, offline } = useLive();
+  const { view, offline } = live;
   const num = (n: number) => new Intl.NumberFormat(lang === "ms" ? "ms-MY" : "en-GB").format(n);
   const latest = view?.payments.find((p) => p.result === "paid");
 

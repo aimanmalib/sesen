@@ -27,7 +27,11 @@
     "hash": "Payment hash",
     "task": "Tap every English word",
     "sentence": "Esok kita meeting pukul tiga, jangan lupa bawa laptop.",
-    "example": "Example only. Live payments open with the pilot."
+    "labelLive": "Latest paid task in the worker app",
+    "settled": "Paid {ms} ms after the check passed",
+    "live": "The latest paid task on CKB testnet, replayed. The question is a sample.",
+    "liveScripted": "The latest paid task on CKB testnet, replayed: a scripted test run. The question is a sample.",
+    "example": "Example only. No live payment to show right now."
   },
   "steps": {
     "title": "How a task gets paid",

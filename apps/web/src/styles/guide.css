@@ -56,7 +56,7 @@
   color: var(--ink);
   cursor: pointer;
 }
-/* Phone first visit: one row, with step 1 as an outlined button (the hero keeps the one accent button). */
+/* First visit: one row, with step 1 as an outlined button (the hero keeps the one accent button). */
 .guide-start {
   flex: none;
   display: inline-flex;
@@ -74,6 +74,12 @@
 }
 .guide[data-compact] .guide-where {
   flex: 1 1 0;
+}
+/* No room for it beside the start button on a phone. */
+@media (max-width: 699px) {
+  .guide[data-compact] .guide-short {
+    display: none;
+  }
 }
 .guide-body {
   display: grid;

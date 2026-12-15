@@ -12,11 +12,14 @@ Dark is the default theme (product decision K-14), light is one tap away and rem
 
 1. The promise, as one sentence the worker cares about (`hero.title`).
 2. Who it is for and what it costs them (`hero.lead`).
-3. The product itself: the worker's task card running one example task (locked, five judgments, paid). On a
-   laptop it sits in a drawn phone; on a phone the card stands alone above the button. It is labelled as an
-   example until real payments exist.
+3. The product itself: the worker's task card replaying the latest paid task (locked, five judgments, paid) with its
+   real amount, payment hash and settle time from `/api/live`. The caption says when that task was a scripted run and
+   that the question is a sample. With no answer or no paid task the card plays an example and says so. On a laptop it
+   sits in a drawn phone; on a phone the card stands alone above the button.
 4. One accent button that starts the worker app, one outlined button for "how it works".
 5. The mechanism in one sentence (`hero.how`) and the network note (CKB testnet).
+
+At 1440 x 900 items 1 to 4 are on the first screen on a first visit, in both languages (`e2e/hero.spec.ts`).
 
 Behind the hero runs the world of the product: a field of one-sen cells. A cell is outlined when pay is locked
 and filled when it settles, then fades. It is drawn on a canvas with opacity only, and pauses when off screen,
@@ -77,11 +80,10 @@ figure in display type, on the soft accent.
 ## Judge guide (every page but /admin)
 
 A band in the page flow under the header, on the soft accent, never an overlay. It opens by itself on the first
-visit: the title as a toggle, one line of lead, then the four steps of the judge path as a real ordered list, each
-a link with an outlined cell (filled accent for the step whose page is open, with a "You are here" pill). On a
-laptop the steps sit in four columns with their text. On a phone the first visit opens as one row (title toggle,
-an outlined "Start step 1" button, close) so the hero's phone frame stays on the first screen; the title opens the
-list, which shows titles only, plus the text of the current step.
+visit as one row (title toggle, an outlined "Start step 1" button, close), so the hero stays on the first screen. The
+title opens one line of lead and the four steps of the judge path as a real ordered list, each a link with an outlined
+cell (filled accent for the step whose page is open, with a "You are here" pill). On a laptop the steps sit in four
+columns with their text; on a phone the list shows titles only, plus the text of the current step.
 Picking a step folds the band to one row ("Step n of 4"); the cross button hides it for good; the footer opens it
 again.
 

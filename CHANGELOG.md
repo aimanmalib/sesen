@@ -22,7 +22,14 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 - Code map at `/evidence/code.html`: the tracked files, the lines of every module, every test by name and the latest
   decisions, without source code, for a reader who has no repository access (ADR 0023).
 - Roadmap: one pass condition for each of the first three steps, in the roadmap document and the submission text.
+- Landing page: the card in the hero replays the latest paid task from `/api/live` (amount, payment hash, settle time) and
+  says when it was a scripted run. The labelled example is kept for when there is no payment to show (ADR 0024).
 - Daily check `scripts/daily-check.mjs`: balances, seeds used and one live smoke, exit 1 with a sentence per problem.
+
+### Changed
+
+- The judge guide starts as one row on laptops too, so the headline, main button and product card are on the first screen
+  at 1440 x 900 (ADR 0024).
 
 ### Fixed
 

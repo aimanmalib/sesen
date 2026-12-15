@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useGuideMode, usePhoneWidth } from "../lib/guide";
+import { useGuideMode } from "../lib/guide";
 import { useT } from "../lib/i18n";
 import { Link } from "../lib/route";
 
@@ -13,19 +13,18 @@ const STEPS = [
 
 /**
  * Judge guide: a band under the header, in the page flow (no overlay), so it never covers the controls it points to.
- * Open by itself on the first visit; picking a step folds it to one row naming the step, which opens again on tap.
- * On phones the first visit opens as one row with a button to step 1, so the hero and its phone frame stay on the
- * first screen; the title opens the list, which shows step titles and the text of the step whose page is open.
+ * There by itself on the first visit as one row with a button to step 1, so the hero's headline, buttons and product
+ * card stay on the first screen (ADR 0013, 0024). The title opens the list of steps; picking one folds the band to a
+ * row naming the step. On phones the list shows step titles and only the text of the step whose page is open.
  */
 export function Guide({ path }: { path: string }) {
   const { t } = useT();
   const [mode, setMode] = useGuideMode();
-  const phone = usePhoneWidth();
   const [listed, setListed] = useState(false);
   if (mode === "hidden" || path.startsWith("/admin")) return null;
   const index = STEPS.findIndex((s) => s.href === path);
   const here = index >= 0 ? STEPS[index]?.id : undefined;
-  const compact = mode === "open" && phone && !listed;
+  const compact = mode === "open" && !listed;
   const full = mode === "open" && !compact;
   const toggle = () => {
     if (full) return setMode("row");
@@ -52,7 +51,9 @@ export function Guide({ path }: { path: string }) {
               </svg>
             </button>
           </h2>
-          <p className="small guide-where">{index >= 0 ? t("guide.step", { n: index + 1, total: STEPS.length }) : full || compact ? "" : t("guide.short")}</p>
+          <p className="small guide-where">
+            {index >= 0 ? t("guide.step", { n: index + 1, total: STEPS.length }) : !full && <span className="guide-short">{t("guide.short")}</span>}
+          </p>
           {compact && index < 0 && (
             <Link href={STEPS[0].href} className="guide-start" onClick={() => setMode("row")}>
               {t("guide.start")}

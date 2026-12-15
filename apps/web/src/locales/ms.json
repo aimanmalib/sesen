@@ -27,7 +27,11 @@
     "hash": "Hash bayaran",
     "task": "Ketik setiap perkataan Inggeris",
     "sentence": "Esok kita meeting pukul tiga, jangan lupa bawa laptop.",
-    "example": "Contoh sahaja. Bayaran sebenar dibuka bersama pilot."
+    "labelLive": "Tugasan berbayar terkini dalam aplikasi pekerja",
+    "settled": "Dibayar {ms} ms selepas semakan lulus",
+    "live": "Tugasan berbayar terkini di CKB testnet, dimainkan semula. Soalannya contoh.",
+    "liveScripted": "Tugasan berbayar terkini di CKB testnet, dimainkan semula: larian ujian berskrip. Soalannya contoh.",
+    "example": "Contoh sahaja. Tiada bayaran sebenar untuk dipaparkan sekarang."
   },
   "steps": {
     "title": "Bagaimana satu tugasan dibayar",

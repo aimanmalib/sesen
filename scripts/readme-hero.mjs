@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A recording of the live landing page for the README animation: Chromium at 1440 x 900, dark theme, read only (no form is
-// sent, no seed or invite is spent). The hero phone plays its one example run (content/hero-run.json) and stops on
+// sent, no seed or invite is spent). The hero phone replays the latest paid task once (content/hero-run.json) and stops on
 // «paid»; the recording covers that run. Turn it into a GIF with ffmpeg (see docs/images/README.md).
 //   node scripts/readme-hero.mjs [--url https://sesen.sasateguh.com] [--out <folder>] [--ms 7500]
 import { mkdirSync } from "node:fs";
