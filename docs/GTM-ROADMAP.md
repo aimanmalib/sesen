@@ -57,6 +57,20 @@ Ordered by what unblocks the next step. Each one is conditional on the one befor
 | 7 | Cash out without crypto: worker balances to a local e-wallet or bank through a licensed partner | A licensed partner; see [REGULATION.md](REGULATION.md) |
 | 8 | Audio tasks (listen and judge) | Steps 1–2 show the text tasks work |
 
+### What passes each of the first three steps
+
+A step is done when its result below is on record, not when the code for it exists. There are no dates: each step waits
+for the one before it. None of the three has passed yet.
+
+| Step | Passes when | Checked with |
+|---|---|---|
+| 1. Pilot | ≥ 10 people outside the team each finish at least one paid task, with ≥ 300 judgments and ≥ 5 short interviews in all | `scripts/pilot-metrics.sh`, with accounts from one network address counted once; interviews counted by hand. Same targets as the [pilot page](research/PILOT.md#target-and-result), where the current count is |
+| 2. Outside requester | One batch is funded by a team outside Sesen that agrees to 33 sen a task (30 to the worker, 3 to Sesen) | The batch on the requester board, and the team's written yes to the price. Testnet coins have no value, so funding a batch here does not test the price by itself |
+| 3. Stable asset | The scripted live run ends with exit code 0 while task pay is switched from CKB to SUSD, a test stable asset on CKB testnet that stands in for RUSD | `scripts/asap-hidup.mjs` on the live site: one task paid, one failed check with nothing moved. The switch is not built; today the run pays in CKB |
+
+33 sen is the working price in [MARKET.md](MARKET.md), not a price anyone has paid. The pilot page also has smaller
+targets for the days before the submission closes; passing those does not pass step 1.
+
 Cross-chain payments (paying a requester's invoice from another network through a Fiber cross-chain hub) would let
 requesters fund batches from where their money already is; it follows step 4.
 

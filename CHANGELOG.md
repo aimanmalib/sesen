@@ -21,6 +21,7 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 - Code map at `/evidence/code.html`: the tracked files, the lines of every module, every test by name and the latest
   decisions, without source code, for a reader who has no repository access (ADR 0023).
+- Roadmap: one pass condition for each of the first three steps, in the roadmap document and the submission text.
 - Daily check `scripts/daily-check.mjs`: balances, seeds used and one live smoke, exit 1 with a sentence per problem.
 
 ### Fixed

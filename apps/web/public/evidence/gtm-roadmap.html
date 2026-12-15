@@ -122,6 +122,35 @@ result.</p>
 <td>Steps 1–2 show the text tasks work</td>
 </tr>
 </tbody></table></div>
+<h3 id="what-passes-each-of-the-first-three-steps">What passes each of the first three steps</h3>
+<p>A step is done when its result below is on record, not when the code for it exists. There are no dates: each step waits
+for the one before it. None of the three has passed yet.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Passes when</th>
+<th>Checked with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Pilot</td>
+<td>≥ 10 people outside the team each finish at least one paid task, with ≥ 300 judgments and ≥ 5 short interviews in all</td>
+<td><code>scripts/pilot-metrics.sh</code>, with accounts from one network address counted once; interviews counted by hand. Same targets as the <a href="pilot.html#target-and-result">pilot page</a>, where the current count is</td>
+</tr>
+<tr>
+<td>2. Outside requester</td>
+<td>One batch is funded by a team outside Sesen that agrees to 33 sen a task (30 to the worker, 3 to Sesen)</td>
+<td>The batch on the requester board, and the team&#39;s written yes to the price. Testnet coins have no value, so funding a batch here does not test the price by itself</td>
+</tr>
+<tr>
+<td>3. Stable asset</td>
+<td>The scripted live run ends with exit code 0 while task pay is switched from CKB to SUSD, a test stable asset on CKB testnet that stands in for RUSD</td>
+<td><code>scripts/asap-hidup.mjs</code> on the live site: one task paid, one failed check with nothing moved. The switch is not built; today the run pays in CKB</td>
+</tr>
+</tbody></table></div>
+<p>33 sen is the working price in <a href="market.html">MARKET.md</a>, not a price anyone has paid. The pilot page also has smaller
+targets for the days before the submission closes; passing those does not pass step 1.</p>
 <p>Cross-chain payments (paying a requester&#39;s invoice from another network through a Fiber cross-chain hub) would let
 requesters fund batches from where their money already is; it follows step 4.</p>
 <h2 id="what-would-stop-it">What would stop it</h2>

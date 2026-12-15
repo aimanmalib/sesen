@@ -233,8 +233,13 @@ Three things I learned on Fiber that may save the next team time:
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
 | Pilot with outside testers: started 15 Dec 2026, counts on the pilot page | Testnet coins have no value; testers are not paid real money |
 
-Next, in order: a pilot with 10 to 15 students; one outside requester batch; pay in a stable asset over a UDT channel;
-mainnet with «first earnings become the reserve»; receiving while offline through a Fiber liquidity service;
+Next, in order, with the result that passes each of the first three. None has passed yet.
+
+1. Student pilot: at least 10 people outside the team each finish a paid task, with 300 judgments and 5 short interviews in all.
+2. Outside requester: one batch funded by a team outside Sesen that agrees in writing to 33 sen a task.
+3. Stable asset over a UDT channel: the scripted live run passes with task pay in SUSD, a test asset on CKB testnet.
+
+Then mainnet with «first earnings become the reserve»; receiving while offline through a Fiber liquidity service;
 Indonesian tasks; cash-out through a licensed partner. Each step depends on the one before.
 
 ## Security, regulation and key risks
