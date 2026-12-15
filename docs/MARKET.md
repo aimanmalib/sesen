@@ -2,7 +2,7 @@
 
 Who Sesen is for, what they use today, and what that costs them. Every number has a source URL; pages were
 opened on **2026-12-11** (UTC), and the sources in «Sizing the reachable market» on **2026-12-14**. Quotes are verbatim. Where a fact could not be checked it is not here. Pilot results
-with real users: [research/PILOT.md](research/PILOT.md) (none yet). Plan built on this:
+with real users: [research/PILOT.md](research/PILOT.md) (started 2026-12-15, one outside tester so far). Plan built on this:
 [GTM-ROADMAP.md](GTM-ROADMAP.md).
 
 ## The problem in numbers
@@ -114,7 +114,7 @@ outside requesters so far: **none**.
 | Claim | Evidence today |
 |---|---|
 | Per-task payment works end to end on Fiber | Yes, on testnet: [TEST-RESULTS.md](TEST-RESULTS.md) (H1–H3, payment hashes) |
-| Students will do the tasks | Not yet tested with outside users ([research/PILOT.md](research/PILOT.md)) |
+| Students will do the tasks | Barely tested: the pilot opened on 2026-12-15; by 18:15 UTC that day 1 outside tester had finished a paid task ([research/PILOT.md](research/PILOT.md)) |
 | Requesters will pay for Malay judgements | No outside requester yet |
 
 ## Acquisition

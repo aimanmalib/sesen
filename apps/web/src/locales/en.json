@@ -616,7 +616,7 @@
         "sim": "Requester money is held by the platform, and the platform is the only judge"
       },
       "people": {
-        "real": "Trials with outside users: none yet",
+        "real": "Pilot with outside testers: started 15 Dec 2026, counts on the pilot page",
         "sim": "Testnet coins have no value; testers are not paid real money"
       }
     }

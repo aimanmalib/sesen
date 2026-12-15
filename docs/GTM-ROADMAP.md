@@ -37,8 +37,9 @@ roadmap below reduces.
 3. **Datasets as the calling card.** Team batches, once people have worked them, would be published as open Malay
    datasets that say how they were made and link back. None is published yet.
 
-Pilot status today: no outside participants yet ([research/PILOT.md](research/PILOT.md)). Until there are, the
-steps above are a plan, not a result.
+Pilot status on 2026-12-15: 1 person outside the team has finished a paid task, against a target of 10
+([research/PILOT.md](research/PILOT.md)). Until the pilot reaches its targets, the steps above are a plan, not a
+result.
 
 ## Roadmap
 

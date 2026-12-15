@@ -104,7 +104,7 @@ node in each browser) and what was measured to choose it: [ADR 0002](docs/decisi
 | The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
 | Starting balance sent on chain; withdrawal by closing the channel | No conversion to ringgit or rupiah; no on-ramp or off-ramp |
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
-| Trials with outside users: none yet | Testnet coins have no value; testers are not paid real money |
+| Pilot with outside testers: started 15 Dec 2026, counts on the pilot page | Testnet coins have no value; testers are not paid real money |
 
 The same table is on the site at [/real](https://sesen.sasateguh.com/real), with the state of each part in the
 deployed build. A test keeps the three copies word for word ([real and simulated](docs/REAL-VS-SIMULATED.md)).
@@ -147,8 +147,8 @@ All of these runs are scripted and labelled «automated»; none is a person.
 ## Limits
 
 - **Testnet only.** Testnet CKB has no value, and there is no conversion to ringgit or rupiah.
-- **No outside users yet.** Every measured task above came from scripted runs. Pilot status:
-  [pilot notes](docs/research/PILOT.md).
+- **Few outside users so far.** Every measured task above came from scripted runs. The pilot opened to outside
+  testers on 2026-12-15; the count is in the [pilot notes](docs/research/PILOT.md).
 - **The platform is the judge.** Sesen holds the preimage, so Sesen decides pass or fail. The rules are automatic and
   published and every failure shows its reason, but this is not trustless escrow. Requester money is held by the platform.
 - **The platform pays to start each worker.** The Sesen wallet funds each worker’s channel and locks capacity on its

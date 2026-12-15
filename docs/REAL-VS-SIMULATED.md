@@ -11,7 +11,7 @@ this file and the site's text (`apps/web/src/locales/en.json`, `realPage` and `r
 | The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
 | Starting balance sent on chain; withdrawal by closing the channel | No conversion to ringgit or rupiah; no on-ramp or off-ramp |
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
-| Trials with outside users: none yet | Testnet coins have no value; testers are not paid real money |
+| Pilot with outside testers: started 15 Dec 2026, counts on the pilot page | Testnet coins have no value; testers are not paid real money |
 
 ## State of the deployed build
 
