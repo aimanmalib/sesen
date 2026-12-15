@@ -41,6 +41,16 @@ describe("languages", () => {
     }
   });
 
+  it("every state of the task card has a title in both languages", () => {
+    const src = readFileSync(join(SRC, "components", "TaskPanel.tsx"), "utf8");
+    const states = [...(/type Phase = ([^;]+);/.exec(src)?.[1] ?? "").matchAll(/"(\w+)"/g)].map((x) => x[1]);
+    expect(states).toContain("practice");
+    for (const s of states) {
+      expect(e.has(`task.state.${s}`), `en.json missing task.state.${s}`).toBe(true);
+      expect(m.has(`task.state.${s}`), `ms.json missing task.state.${s}`).toBe(true);
+    }
+  });
+
   it("every pilot survey question in config has words in both languages", () => {
     const pilot = (JSON.parse(readFileSync(new URL("../config/sesen.json", import.meta.url), "utf8")) as { pilot: { soalan_skala: string[]; soalan_terbuka: string[] } }).pilot;
     for (const id of [...pilot.soalan_skala, ...pilot.soalan_terbuka]) {

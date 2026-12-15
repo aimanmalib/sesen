@@ -63,7 +63,7 @@
   },
   "film": {
     "title": "Watch one task get paid",
-    "lead": "{s} seconds: a wallet set up in the browser, one task locked, paid and then failed, a requester launching a batch, and the proof wall. English captions.",
+    "lead": "{s} seconds: one recorded run with the clock on screen, from the first tap to the first payment, then a failed check, a requester's batch, and the proof wall. English captions.",
     "label": "Sesen demo film, with English captions",
     "download": "Download the film (MP4)",
     "evidence": "Evidence: measurements, sources and limits"
@@ -244,6 +244,7 @@
     "state": {
       "idle": "Ready for a paid task",
       "locking": "Locking the pay for you…",
+      "practice": "Practice: unpaid",
       "answering": "LOCKED FOR YOU: {amount}",
       "checking": "Checking your answers…",
       "paid": "Settled on your node: {amount}",

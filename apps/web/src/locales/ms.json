@@ -63,7 +63,7 @@
   },
   "film": {
     "title": "Tonton satu tugasan dibayar",
-    "lead": "{s} saat: dompet disediakan dalam pelayar, satu tugasan dikunci, dibayar dan kemudian gagal, peminta melancarkan kelompok, dan dinding bukti. Kapsyen bahasa Inggeris.",
+    "lead": "{s} saat: satu larian yang dirakam dengan jam di skrin, dari ketikan pertama hingga bayaran pertama, kemudian semakan yang gagal, kelompok peminta, dan dinding bukti. Kapsyen bahasa Inggeris.",
     "label": "Filem demo Sesen, dengan kapsyen bahasa Inggeris",
     "download": "Muat turun filem (MP4)",
     "evidence": "Bukti: ukuran, sumber dan had"
@@ -244,6 +244,7 @@
     "state": {
       "idle": "Sedia untuk tugasan berbayar",
       "locking": "Mengunci bayaran untuk anda…",
+      "practice": "Latihan: tanpa bayaran",
       "answering": "DIKUNCI UNTUK ANDA: {amount}",
       "checking": "Menyemak jawapan anda…",
       "paid": "Diselesaikan pada nod anda: {amount}",

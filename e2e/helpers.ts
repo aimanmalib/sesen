@@ -41,16 +41,23 @@ export async function settleFonts(page: Page) {
   });
 }
 
-/** Visual floor: nothing wider than the viewport, nothing tappable under 44 px. Names the offending elements. */
+/** Visual floor: nothing wider than the viewport, nothing tappable under 44 px, no control in the browser's own
+ *  font (WebKit gives <button> the system font unless the style sheet says otherwise). Names the offending elements. */
 export async function expectFloor(page: Page) {
   await settleFonts(page);
   const result = await page.evaluate((min) => {
     const root = document.documentElement;
     const small: string[] = [];
+    const systemFont: string[] = [];
+    const ours = new Set(["--font-display", "--font-body", "--font-mono"].map((v) => getComputedStyle(root).getPropertyValue(v).split(",")[0]?.trim().replace(/"/g, "")));
     document.querySelectorAll("a, button, input:not([type=hidden]), select, textarea, summary").forEach((el) => {
       const box = el.getBoundingClientRect();
       const style = getComputedStyle(el);
       if (!box.width || !box.height || style.visibility === "hidden") return;
+      const face = style.fontFamily.split(",")[0]?.trim().replace(/"/g, "");
+      if (el.matches("button, select, textarea, input:not([type=radio], [type=checkbox], [type=file])") && !ours.has(face) && (!el.matches("button") || el.textContent?.trim())) {
+        systemFont.push(`${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 30)}" ${face}`);
+      }
       if (el.matches("a") && style.display.startsWith("inline") && el.closest("p, li, dd, td")) return;
       // A radio, checkbox or file input inside its label is tapped through the label; the label is the target that must be big.
       const label = el.matches("input[type=radio], input[type=checkbox], input[type=file]") ? el.closest("label") : null;
@@ -67,9 +74,10 @@ export async function expectFloor(page: Page) {
       .filter((x) => x.right > root.clientWidth + 0.5)
       .slice(0, 6)
       .map((x) => `${x.el.tagName.toLowerCase()}.${String(x.el.className)} right=${Math.round(x.right)}`);
-    return { overflow: root.scrollWidth - root.clientWidth, wide, small };
+    return { overflow: root.scrollWidth - root.clientWidth, wide, small, systemFont };
   }, TOUCH_MIN);
   expect(result.wide, `horizontal overflow of ${result.overflow}px`).toEqual([]);
   expect(result.overflow).toBeLessThanOrEqual(0);
   expect(result.small, "touch targets under 44 px").toEqual([]);
+  expect(result.systemFont, "controls in the browser's own font").toEqual([]);
 }

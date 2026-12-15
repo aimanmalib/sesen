@@ -159,7 +159,11 @@ a {
   justify-content: center;
   min-height: calc(var(--touch) + 8px);
   padding: 0 calc(var(--u) * 3);
+  border: 0;
   border-radius: var(--radius-control);
+  /* A <button> takes the system font and a raised border in WebKit unless told otherwise. */
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 600;
   text-decoration: none;
   text-align: center;
