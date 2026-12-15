@@ -64,7 +64,7 @@ one-minute task, 40 tasks an hour, and Sesen's 10 % fee on top (`yuran_platform_
 | Malaysia's minimum wage: RM 1,700 a month, RM 8.72 an hour, for all employers from 1 August 2025 | [Skrine, Minimum Wages Order 2024 gazetted](https://www.skrine.com/insights/alerts/december-2024/minimum-wages-order-2024-gazetted) | «On 1 August 2025, the minimum monthly wages of RM 1,700 will apply to all employers regardless of number of employees.» RM 8.72 is the hourly rate in the same page's table |
 | 1,264,541 students in Malaysian higher education on 31 December 2025 | [Malay Mail, 2026-07-05](https://www.malaymail.com/news/malaysia/2026/07/05/mohe-international-students-form-126pc-of-ipt-enrolment-and-do-not-reduce-opportunities-for-malaysians/226435) | «Data from the MyMoHES system shows total enrolment at 1,264,541 students,» (Ministry of Higher Education) |
 | Prolific: USD 8 an hour minimum participant pay; 42.8 % platform fee | [payment principles](https://researcher-help.prolific.com/en/articles/445230-prolifics-payment-principles); [pricing](https://www.prolific.com/pricing) | «the minimum pay allowed is £6.00 / $8.00 per hour»; «our platform fee is usually 42.8% for corporate customers» |
-| 836 datasets tagged Malay, 2,353 tagged Indonesian | Hugging Face API, `https://huggingface.co/api/datasets?filter=language:ms` and `language:id`, following the `Link` header to the end | counted 2026-12-14T21:11Z |
+| 838 datasets tagged Malay, 2,358 tagged Indonesian | Hugging Face API, `https://huggingface.co/api/datasets?filter=language:ms` and `language:id`, following the `Link` header to the end | counted 2026-12-15T17:24Z (2026-12-14T21:11Z: 836 and 2,353) |
 | USD 1 = RM 4.17 | [Bank Negara Malaysia API](https://api.bnm.gov.my/public/exchange-rate/usd/date/2026-12-11?session=1700&quote=rm) (header `Accept: application/vnd.BNM.API.v1+json`) | 11 December 2026, 17:00 session: buying 4.1660, selling 4.1690, middle 4.1675 |
 
 Arithmetic, with the assumptions named:
@@ -74,9 +74,9 @@ Arithmetic, with the assumptions named:
   The worker's RM 12.00 an hour is above the RM 8.72 minimum wage.
 - **One evaluation batch.** 2,000 items × 3 judgments ÷ 5 judgments per task = 1,200 tasks × RM 0.33 = RM 396
   (RM 360 to workers, RM 36 to Sesen).
-- **SAM, my estimate.** 836 + 2,353 = 3,189 datasets. Many are multilingual or from the same team, so this is a
+- **SAM, my estimate.** 838 + 2,358 = 3,196 datasets. Many are multilingual or from the same team, so this is a
   ceiling on teams working in these languages, not a count of buyers. If one team in ten buys two batches a year:
-  3,189 × 10 % × 2 × RM 396 ≈ RM 252,000 a year. That is small.
+  3,196 × 10 % × 2 × RM 396 ≈ RM 253,000 a year. That is small.
 - **SOM, first 12 months on mainnet.** 5 requester teams × 4 batches = 20 batches × 1,200 = 24,000 paid tasks
   × RM 0.33 ≈ RM 7,900 through the platform.
 - **Acquisition.** If reaching a worker who completes ten paid tasks costs RM 2, the 3 sen fee pays it back after

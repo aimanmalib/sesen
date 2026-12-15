@@ -818,4 +818,6 @@ of `15e6d59`), each in a fresh browser with a new smoke code (label `smoke-ph1b2
 | 16:56:10 | Chromium | pass | 101.4 | 123.4 | 646 | `0x19602d9c996d…` |
 | 16:58:16 | WebKit iPhone 13 | pass | 79.8 | 105.1 | 1118 | `0x17f4a53e1db1…` |
 
-Both also ended «show me a failed check» with nothing moved, and both paid hashes were on `/api/live` at 17:00.
+Both also ended «show me a failed check» with nothing moved, and both paid hashes were on `/api/live` at 17:00. With
+this WebKit run, WebKit from outside the host stands at 11 of 12 (4 of 5 on 2026-12-14, 7 of 7 on 2026-12-15); the
+one failure still has no named cause.
