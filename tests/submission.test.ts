@@ -62,6 +62,10 @@ describe("submission texts", () => {
     expect(n).toBeLessThanOrEqual(150);
   });
 
+  it("keeps the testing instructions within 250 words", () => {
+    expect(words(section("Hosted demo (or interface) and testing instructions"))).toBeLessThanOrEqual(250);
+  });
+
   // The form sets no limit on these six answers; other entries run to 600–970 words. 460 keeps them readable.
   it.each([
     "Team update",

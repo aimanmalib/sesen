@@ -879,4 +879,4 @@ set above the balance ran its alert command.
 
 `tests/daily-check.test.ts` (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
 seeds, a failed smoke and each unreadable value produce one `ALERT:` line, and the command exits 1. Suite size after these
-changes: `npx vitest run`, 297 unit tests in 30 files, all passed (replaces 285 above).
+changes: `npx vitest run`, 298 unit tests in 30 files, all passed (replaces 285 above).
