@@ -1,8 +1,11 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-14: **not yet tested with outside users.** No person outside the team has joined with a pilot code,
-so there are no pilot results, no survey answers, no interviews and no pilot dataset. This page says so plainly
-instead of estimating; it is updated from `scripts/pilot-metrics.sh` when that changes.
+Status on 2026-12-15 18:15 UTC: **the pilot has started, and it is still tiny.** The pilot link was shared on
+2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
+Telegram group. Since then 2 people have joined with a pilot code and given consent; 1 of them finished a paid task
+(5 judgments) and answered the survey. There are no interviews, no written comments and no pilot dataset yet. This
+page reports the script's numbers as they are and is updated from `scripts/pilot-metrics.sh` until the submission
+closes.
 
 ## What the pilot is (PRD 8.1)
 
@@ -18,16 +21,31 @@ instead of estimating; it is updated from `scripts/pilot-metrics.sh` when that c
 
 ## Target and result
 
-| Measure (PRD H4) | Target | Result on 2026-12-14 21:32 UTC |
+| Measure (PRD H4) | Target | Result on 2026-12-15 18:15 UTC |
 |---|---|---|
-| People outside the team who finished at least one paid task | ≥ 10 | 0 |
-| Judgments by pilot workers | ≥ 300 | 0 |
+| People outside the team who finished at least one paid task | ≥ 10 | 1 |
+| Judgments by pilot workers | ≥ 300 | 5 |
 | Short interviews | ≥ 5 | 0 |
-| Agreement between workers on items with 2+ pilot votes | reported | none (no pilot votes) |
+| Agreement between workers on items with 2+ pilot votes | reported | none (no item has two pilot votes) |
 
-Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-14 21:32 UTC (cohort `pilot`: 0
-workers, 0 paid workers, 0 judgments; 2 pilot invite codes, 0 joined, 0 consents, 0 surveys). Every number in this
-table comes from that script, not from notes.
+Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-15 18:15 UTC (cohort `pilot`: 2
+workers, 1 paid worker, 1 paid task released in 549 ms, 0 not passed, 5 judgments; 2 pilot invite codes, 2 joined, 2
+consents, 1 survey). Every number in this table comes from that script, not from notes. Nobody in the team used a
+pilot code; the team's own runs use workers named `smoke-…`, which the script counts as `automated`.
+
+The one survey answer (scale 1 to 5): easy to start 4, understood «locked for you» 3, trusts the payment 4, would use
+it again 4. The open question was left blank. One answer is not a finding; it is listed because it is the only one.
+
+## Pilot targets
+
+What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
+results; the daily count below shows where the pilot stands.
+
+| Target | Measured by | 2026-12-15 18:15 UTC |
+|---|---|---|
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid` | 1 |
+| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 |
+| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 |
 
 ## Daily count
 
@@ -38,6 +56,7 @@ by hand from the interview notes; there are none.
 |---|---|---|---|---|---|---|---|
 | 2026-12-14 02:28 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-14 21:32 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-15 18:15 | 2 | 2 | 2 | 1 | 5 | 1 | 0 |
 
 ## What we know without a pilot, and what it does not tell us
 
@@ -49,12 +68,15 @@ by hand from the interview notes; there are none.
 
 ## Uncomfortable findings so far
 
-- Nobody outside the team has used Sesen yet. Every claim about workers' experience is untested.
-- Recruiting is planned through students the team can reach directly, with a pilot invite code per group; no one
-  has joined with either of the two codes as of 2026-12-14 21:32 UTC.
-- There are no survey answers, so there is nothing from the survey to fix yet.
+- One person outside the team has finished a paid task. Every claim about workers' experience still rests on one
+  answer at most.
+- The first testers came from a test exchange with another hackathon team, not from the students Sesen is for. Their
+  answers say something about the flow, not about Malay-speaking students.
+- One of the two people who joined has not finished a task. Sesen does not keep contact details, so there is no way
+  to ask why; the open survey question is the only channel.
+- No one has left a written comment yet, so there is nothing named to fix.
 
 ## Dataset
 
-None. A dataset in `data/` with a CC BY 4.0 card is published only from pilot answers given with consent; there are
-none.
+None yet. A dataset in `data/` with a CC BY 4.0 card is published only from pilot answers given with consent, once
+items have votes from more than one person; today 1 person has 5 judgments.

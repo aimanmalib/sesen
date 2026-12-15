@@ -12,9 +12,12 @@
 <header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
 <main class="doc"><article class="prose">
 <h1 id="pilot-with-outside-users-h4">Pilot with outside users (H4)</h1>
-<p>Status on 2026-12-14: <strong>not yet tested with outside users.</strong> No person outside the team has joined with a pilot code,
-so there are no pilot results, no survey answers, no interviews and no pilot dataset. This page says so plainly
-instead of estimating; it is updated from <code>scripts/pilot-metrics.sh</code> when that changes.</p>
+<p>Status on 2026-12-15 18:15 UTC: <strong>the pilot has started, and it is still tiny.</strong> The pilot link was shared on
+2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
+Telegram group. Since then 2 people have joined with a pilot code and given consent; 1 of them finished a paid task
+(5 judgments) and answered the survey. There are no interviews, no written comments and no pilot dataset yet. This
+page reports the script&#39;s numbers as they are and is updated from <code>scripts/pilot-metrics.sh</code> until the submission
+closes.</p>
 <h2 id="what-the-pilot-is-prd-81">What the pilot is (PRD 8.1)</h2>
 <ul>
 <li>A pilot invite code (<code>invite-cli.js pilot</code> or the box on <code>/admin</code>) opens <code>/work?pilot=CODE</code>. Before setup the person
@@ -33,18 +36,18 @@ workers have the short name they picked.</li>
 <tr>
 <th>Measure (PRD H4)</th>
 <th>Target</th>
-<th>Result on 2026-12-14 21:32 UTC</th>
+<th>Result on 2026-12-15 18:15 UTC</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>People outside the team who finished at least one paid task</td>
 <td>≥ 10</td>
-<td>0</td>
+<td>1</td>
 </tr>
 <tr>
 <td>Judgments by pilot workers</td>
 <td>≥ 300</td>
-<td>0</td>
+<td>5</td>
 </tr>
 <tr>
 <td>Short interviews</td>
@@ -54,12 +57,42 @@ workers have the short name they picked.</li>
 <tr>
 <td>Agreement between workers on items with 2+ pilot votes</td>
 <td>reported</td>
-<td>none (no pilot votes)</td>
+<td>none (no item has two pilot votes)</td>
 </tr>
 </tbody></table></div>
-<p>Source: <code>bash scripts/pilot-metrics.sh --json</code> on the production database, 2026-12-14 21:32 UTC (cohort <code>pilot</code>: 0
-workers, 0 paid workers, 0 judgments; 2 pilot invite codes, 0 joined, 0 consents, 0 surveys). Every number in this
-table comes from that script, not from notes.</p>
+<p>Source: <code>bash scripts/pilot-metrics.sh --json</code> on the production database, 2026-12-15 18:15 UTC (cohort <code>pilot</code>: 2
+workers, 1 paid worker, 1 paid task released in 549 ms, 0 not passed, 5 judgments; 2 pilot invite codes, 2 joined, 2
+consents, 1 survey). Every number in this table comes from that script, not from notes. Nobody in the team used a
+pilot code; the team&#39;s own runs use workers named <code>smoke-…</code>, which the script counts as <code>automated</code>.</p>
+<p>The one survey answer (scale 1 to 5): easy to start 4, understood «locked for you» 3, trusts the payment 4, would use
+it again 4. The open question was left blank. One answer is not a finding; it is listed because it is the only one.</p>
+<h2 id="pilot-targets">Pilot targets</h2>
+<p>What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
+results; the daily count below shows where the pilot stands.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Measured by</th>
+<th>2026-12-15 18:15 UTC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>≥ 5 people outside the team with at least one paid task</td>
+<td><code>pilot-metrics.sh</code>, cohort <code>pilot</code>, <code>workersPaid</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>≥ 3 survey answers</td>
+<td><code>pilot-metrics.sh</code>, <code>pilot.surveys</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>≥ 1 quote without a name, from the open question or a tester&#39;s message</td>
+<td>consent point 4 on the pilot consent screen</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
 <h2 id="daily-count">Daily count</h2>
 <p>One row each time the script is run on the production database, until the submission closes. Interviews are counted
 by hand from the interview notes; there are none.</p>
@@ -96,6 +129,16 @@ by hand from the interview notes; there are none.</p>
 <td>0</td>
 <td>0</td>
 </tr>
+<tr>
+<td>2026-12-15 18:15</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+</tr>
 </tbody></table></div>
 <h2 id="what-we-know-without-a-pilot-and-what-it-does-not-tell-us">What we know without a pilot, and what it does not tell us</h2>
 <ul>
@@ -107,14 +150,17 @@ from the requester board and the export. They are not data.</li>
 </ul>
 <h2 id="uncomfortable-findings-so-far">Uncomfortable findings so far</h2>
 <ul>
-<li>Nobody outside the team has used Sesen yet. Every claim about workers&#39; experience is untested.</li>
-<li>Recruiting is planned through students the team can reach directly, with a pilot invite code per group; no one
-has joined with either of the two codes as of 2026-12-14 21:32 UTC.</li>
-<li>There are no survey answers, so there is nothing from the survey to fix yet.</li>
+<li>One person outside the team has finished a paid task. Every claim about workers&#39; experience still rests on one
+answer at most.</li>
+<li>The first testers came from a test exchange with another hackathon team, not from the students Sesen is for. Their
+answers say something about the flow, not about Malay-speaking students.</li>
+<li>One of the two people who joined has not finished a task. Sesen does not keep contact details, so there is no way
+to ask why; the open survey question is the only channel.</li>
+<li>No one has left a written comment yet, so there is nothing named to fix.</li>
 </ul>
 <h2 id="dataset">Dataset</h2>
-<p>None. A dataset in <code>data/</code> with a CC BY 4.0 card is published only from pilot answers given with consent; there are
-none.</p>
+<p>None yet. A dataset in <code>data/</code> with a CC BY 4.0 card is published only from pilot answers given with consent, once
+items have votes from more than one person; today 1 person has 5 judgments.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
