@@ -903,3 +903,9 @@ Commit `4e7b8ac`, on the remote machine with Node 22.24.0, Vitest 5.1.2 and Play
   changed to 40 sen in config alone, all 3 fail.
 - Full suite: 309 unit tests in 32 files and 100 browser tests, all passed (replaces 306 above).
 - The roadmap page with its stylesheet: no sideways scroll at 390 and 320 px (WebKit) or 1440 px (Chromium).
+- One full run of commit `b0ec90c` failed and the next run of the same commit passed. The failure was one WebKit test,
+  «a new worker goes from the start form to a ready wallet with both transaction links»: the setup steps never appeared
+  after the tap on «Start setup». Cause: not known. Repeats on a remote machine, all WebKit iPhone 13: that test alone
+  100 of 100 passed; the direct-funding one 100 of 100; the same tap with fonts and config delayed 120 of 120; that test
+  under 6 workers 80 of 80. Nothing in the product was changed for it. The gate lost the page snapshot with the
+  machine; it now prints it when a browser test fails.

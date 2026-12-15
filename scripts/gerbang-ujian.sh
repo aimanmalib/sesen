@@ -62,7 +62,15 @@ if [ -n "${CI:-}" ]; then
 else
   npx playwright install chromium webkit
 fi
-run_tests playwright '[0-9]+ passed' npx playwright test
+# A failed browser test leaves a snapshot of its page. The remote machine is thrown away after the run, so print it.
+show_failed_pages() {
+  local f
+  find test-results -name error-context.md 2>/dev/null | sort | head -5 | while read -r f; do
+    printf '\n-- page at the failure: %s\n' "$f"
+    head -c 6000 "$f"
+  done
+}
+run_tests playwright '[0-9]+ passed' npx playwright test || { rc=$?; show_failed_pages; exit "$rc"; }
 
 echo
 echo "gate: all green"
