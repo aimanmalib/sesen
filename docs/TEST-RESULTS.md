@@ -702,7 +702,8 @@ decision 0019.
   `scrollWidth` equal to `clientWidth` on every page, Figtree loaded, no broken images. Wide tables scroll inside
   their own box.
 - **Server:** `/evidence/`, `/evidence/index.html` and a document page answer 200 with the page, not the app shell;
-  `/evidence` answers 301 to `/evidence/` (`apps/api/test/app.test.ts`). The pages go live with the next deploy.
+  `/evidence` answers 301 to `/evidence/` (`apps/api/test/app.test.ts`). Live since 2026-12-15
+  (see «Deploy with the evidence pages and the judging limits»).
 
 ## Suite size and submission texts (2026-12-14)
 
@@ -793,3 +794,28 @@ the payment run at normal speed. CKB testnet, machines outside the host, 2026-12
 | Found while recording | same takes | the task card showed the raw text `task.state.practice` as its title during practice (half a second of it is visible in the film), and buttons had the system font and a raised border in WebKit. Both fixed here, live with the next release |
 | New checks on the old code | `npx vitest run tests/web.test.ts`; `npx playwright test` | 1 of 11 unit tests fails (`en.json missing task.state.practice`); the floor check names «Start setup», «Withdraw», «Next sentence» and other buttons in both browsers |
 | Suite size | `npx vitest run`; `npx playwright test` | 249 tests in 26 files, all passed; 100 browser tests in 9 files, 50 per browser, all passed in one run (6.9 min) (replaces 248 above) |
+
+## Deploy with the evidence pages and the judging limits (2026-12-15)
+
+Commit `15e6d59` deployed at 16:47 UTC with `bash deploy/deploy.sh` (app image `sesen-app:15e6d59f1095`; the previous
+image `e936a19e7ad4` is held for `--rollback`; the platform node was not restarted). It carries the evidence pages
+(ADR 0019), the landing page sections (ADR 0020), the third cut of the film and the new seed limits (ADR 0021).
+Times UTC.
+
+| Check | How | Result |
+| --- | --- | --- |
+| App and node answer after the swap | deploy script public probe | `https://sesen.sasateguh.com/` 200 and `wss://sesen-node.sasateguh.com/` upgrade 101 on the first try |
+| Limits in the running image | read `config/sesen.json` inside the container | 120 per day, 12 per network, invite codes on |
+| Link preview metadata | the house link-preview checker on `https://sesen.sasateguh.com/` | pass, `og:image` 87 KB |
+| Evidence files, from outside the host | `curl` on a Depot Sandbox | `/evidence/` 200 HTML with «Judging criteria»; `/evidence/deck.pdf` 200 `application/pdf`, 1,517,948 bytes; `/evidence/demo.mp4` 200 `video/mp4`, 14,384,849 bytes; both files have the sha256 of the ones in the repository |
+| Pages in a browser, from outside the host | Playwright on `/`, `/evidence/`, `/evidence/test-results.html`: WebKit iPhone 13, WebKit at 320 px, Chromium 1440 | 9 of 9 loads without sideways scroll or console errors; five questions on the landing page, the first one opened |
+
+Two paid runs on the new build from the same outside machine (job `berat-20261215-164825-bb32`, clean `git archive` copy
+of `15e6d59`), each in a fresh browser with a new smoke code (label `smoke-ph1b2`), not the judge code:
+
+| Finished | Browser | Result | Ready (s) | Paid (s) | Settle (ms) | Paid task hash (on `/live`) |
+|---|---|---|---|---|---|---|
+| 16:56:10 | Chromium | pass | 101.4 | 123.4 | 646 | `0x19602d9c996d…` |
+| 16:58:16 | WebKit iPhone 13 | pass | 79.8 | 105.1 | 1118 | `0x17f4a53e1db1…` |
+
+Both also ended «show me a failed check» with nothing moved, and both paid hashes were on `/api/live` at 17:00.
