@@ -225,8 +225,8 @@ the channel. The worker's keys never leave the device.
 
 Three things I learned on Fiber that may save the next team time:
 
-1. When `fnn` 0.10.1 adds its side of a channel's funding it reads the genesis block (2.3 MB) and gives up after about ten seconds. From my server testnet.ckb.dev took 7 to more than 60 seconds for that block; testnet.ckbapp.dev took 0.8 to 3.6. That one setting was the difference between funding working and failing.
-2. A browser node that only receives over one private channel does not need the network graph. With graph sync on, setup stalled in WebKit. With it off, it passed.
+1. When `fnn` 0.10.1 adds its side of a channel's funding it reads the genesis block (2.3 MB) and gives up after about ten seconds. From my server testnet.ckb.dev took 7 to more than 60 seconds for that block; testnet.ckbapp.dev took 0.8 to 3.6. That one setting decided whether funding worked.
+2. A browser node that only receives over one private channel does not need the network graph. With graph sync on, setup stalled in WebKit; with it off, it passed.
 3. Money should follow the node, not the app. Sesen moves a task's lock only when the platform node reports the payment Success or Failed, and a script compares the ledger with the node.
 
 | Real on testnet | Simulated or not built |
@@ -236,11 +236,11 @@ Three things I learned on Fiber that may save the next team time:
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
 | Pilot with outside testers: started 15 Dec 2026, counts on the pilot page | Testnet coins have no value; testers are not paid real money |
 
-Next, in order, with the result that passes each of the first three. None has passed yet.
+Next, in order. The first three each have a pass condition; none is met yet.
 
-1. Student pilot: at least 10 people outside the team each finish a paid task, with 300 judgments and 5 short interviews in all.
-2. Outside requester: one batch funded by a team outside Sesen that agrees in writing to 33 sen a task.
-3. Stable asset over a UDT channel: the scripted live run passes with task pay in SUSD, a test asset on CKB testnet.
+1. Student pilot: at least 10 people outside the team each finish a paid task, with 300 judgments and 5 short interviews.
+2. Requester: one batch funded by an outside team that agrees in writing to 33 sen a task.
+3. Stable asset over a UDT channel: the scripted live run passes with task pay in SUSD, a testnet asset.
 
 Then mainnet with «first earnings become the reserve»; receiving while offline through a Fiber liquidity service;
 Indonesian tasks; cash-out through a licensed partner. Each step depends on the one before
