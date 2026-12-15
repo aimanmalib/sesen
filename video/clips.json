@@ -1,0 +1,31 @@
+{
+ "_nota": "Edit list for scripts/film-clips.py. Times are seconds on the recording's own clock: for the worker run, since the first tap; for the loop, since the recorder started. speed 1 = normal. hold = seconds the last frame stays. size = output pixels (even).",
+ "clips": [
+  {"name": "run-worker", "source": "worker/phone", "zero": "first_tap", "size": [1040, 1770], "rings": true, "cuts": [
+   {"from": -1.6, "to": 7.4, "speed": 1},
+   {"from": 7.4, "to": 84.6, "speed": 4},
+   {"from": 84.6, "to": 90.4, "speed": 12},
+   {"from": 90.4, "to": 115.4, "speed": 1, "hold": 11}
+  ]},
+  {"name": "run-failed", "source": "worker/phone", "zero": "first_tap", "size": [1040, 1770], "rings": true, "cuts": [
+   {"from": 117.0, "to": 127.4, "speed": 1}
+  ]},
+  {"name": "loop-desktop", "source": "loop/desktop", "zero": null, "size": [1920, 1200], "rings": false, "cuts": [
+   {"from": 11.4, "to": 18.2, "speed": 1},
+   {"from": 19.6, "to": 23.2, "speed": 1},
+   {"from": 23.2, "to": 47.6, "speed": 4},
+   {"from": 49.2, "to": 51.0, "speed": 1},
+   {"from": 51.0, "to": 70.6, "speed": 8},
+   {"from": 71.9, "to": 74.4, "speed": 1}
+  ]},
+  {"name": "loop-phone", "source": "loop/phone-loop", "zero": null, "size": [720, 1226], "rings": false, "cuts": [
+   {"from": 23.2, "to": 47.6, "speed": 4},
+   {"from": 49.2, "to": 51.0, "speed": 1},
+   {"from": 51.0, "to": 70.6, "speed": 8},
+   {"from": 71.9, "to": 74.4, "speed": 1}
+  ]},
+  {"name": "proof-wall", "source": "loop/desktop", "zero": null, "size": [1920, 1200], "rings": false, "cuts": [
+   {"from": 79.2, "to": 83.2, "speed": 1, "hold": 0.6}
+  ]}
+ ]
+}
