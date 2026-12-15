@@ -288,7 +288,7 @@ daily testnet funding before you arrive.
 4. Requester side: «I need data» on the landing page. Open a workspace, add testnet credit, paste a few Malay
    sentences, see the cost, press «Launch», then download the results.
 
-If setup stalls, reload the page: finished steps are kept, and a slow public CKB testnet server can hold it up. The
+If setup stalls, reload the page; a slow public CKB testnet server can hold it up. The
 browser node was tested in Chromium and WebKit (iPhone 13 profile), not on every phone.
 
 Evidence you can check without my server: the channel funding transaction of the filmed run on 15 December 2026 is
