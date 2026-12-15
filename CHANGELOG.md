@@ -18,10 +18,12 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
-- Demo film, second cut (110 s): the paid scene names the filmed run (1750 ms) and the median (1003 ms over 116
-  paid tasks); the requester flow on the live site in full screen (paste, cost, launch, download); a last card says
-  what is mocked. Requester screens come from `scripts/capture-request.mjs`.
-
+- Demo film, third cut (158 s): one recorded run on the live site with the clock on screen, from the first tap to
+  «PAID» (parts shown faster are labelled), the funding transaction on the testnet explorer, the platform node's
+  `get_payment` record for the paid and the cancelled invoice, and a requester's batch from paste to results file.
+  Recorded by `scripts/capture-film.mjs`, cut by `scripts/film-clips.py` from `video/clips.json`.
+- Buttons use the site's font and no raised border in WebKit; the browser floor check now refuses a control in the
+  browser's own font.
 - Start click to first «Paid» in a fresh browser is measured on six more live runs (n = 10, median 115.0 s,
   max 162.4 s; two Chromium runs took longer than 150 s).
 - Pilot page checked again on 2026-12-14: still no outside users.
@@ -32,6 +34,7 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- The task card showed the raw key `task.state.practice` as its title during practice; it now has a title in both languages.
 - Browser floor checks wait until the proof wall's first data has arrived before they measure, so leaving the
   page no longer cancels its data or font requests (one gate failure in WebKit on `/live`).
 - Screenshots of the proof wall in the demo video, the deck and the README images are captured again from the live

@@ -745,3 +745,29 @@ stand-in node), Playwright 1.65.2, Node 22.23.5, on the build host, before commi
 | New browser spec and floor checks | `e2e/home.spec.ts` + `e2e/floor.spec.ts` `/`, `/work`, language switch, Chromium 1440 and WebKit iPhone 13 | 10 of 10 pass (Chromium 1440 and WebKit iPhone 13: landing sections with every question opened and checked again at 320 px, judge hint on /work, floor on / and /work in both languages, language switch) |
 | Looked at | screenshots of the hero row, film, requester section and questions: Chromium 1440 and WebKit iPhone 13, dark and light, and 320 px | figures on one line each, no clipped text; the batch total in the display face; questions open and close with a drawn plus and minus |
 | Suite size | `npx vitest run`; `npx playwright test --list` | 248 tests in 26 files, all passed; 100 browser tests in 9 files, 50 per browser (replaces 244 and 96 above; README and submission texts quote the new counts) |
+
+## Demo video, third cut (2026-12-15)
+
+`video/demo.mp4` replaced by a 158-second cut built on recordings of the live site (`sesen@e936a19e7ad4`) instead of
+stills. `scripts/capture-film.mjs` records time-stamped frames and every tap while a script does the work;
+`scripts/film-clips.py` cuts them from `video/clips.json`. The clock in the film is the recording's own time since the
+first tap. Waits for blocks run at 4x and the practice card at 12x, both labelled; the lock, the five judgments and
+the payment run at normal speed. CKB testnet, machines outside the host, 2026-12-15.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Filmed worker run | `capture-film.mjs worker`, WebKit, iPhone 13 profile, empty browser, 04:54 to 04:57 UTC | seconds after the first tap: node 6.4, funding transaction 21.3, channel ready 79.1, quiz passed 82.7, locked 90.9, PAID 109.6; check to «Paid» 1100 ms; then a failed check, lock cancelled 5.2 s after it was locked |
+| All takes of that run | same command | 1 lost, 3 complete: the first (04:21 UTC) had not opened its channel when its machine disconnected; the others reached PAID at 98.3 s (1115 ms), 90.3 s (1103 ms) and 109.6 s (1100 ms). The last one is in the film because its recording was complete |
+| Paid invoice on the platform node | fnn `get_payment`, hash `0xc1442c4230dc7bd9eb2c5eff863255ec2d1567261bcc41c13ab1f3a5be505093` | `Success`, preimage `0x2832bdd93925357cb781f0e3d55c47cd3bb04b3a94e9c4f452d373b2ee4e06cd`, no error |
+| Failed check on the platform node | fnn `get_payment`, hash `0x718f76184853d2b9518500a487c136c72fde1d60aefadf0cda719ac86ed4a435` | `Failed`, `InvoiceCancelled`, no preimage |
+| Funding transaction | testnet explorer, `0x8195351752777a4bbb4a605b12b06ed443be7295f7341f9b5ca15288f2ee6453` | block 23,391,764, 04:55:37 UTC, output 0 = 701 CKB, fee 0.0000071 CKB |
+| Filmed requester batch | `capture-film.mjs loop`, requester in Chromium 1440 x 900, two scripted workers, 04:58 to 05:00 UTC | eight sentences × 2 workers = 4 tasks, 8.8 CKB; board 0, 8, then 16 of 16; four payments in 1118, 647, 1141 and 649 ms; `sesen-batch-7.jsonl` has 8 lines with empty votes, because answers from scripted workers are left out of exports (ADR 0008); batch ended |
+| Change made on the live site for that take | operator, database | Sesen's own English-words batch was paused for 55 s (04:59:16 to 05:00:12 UTC) so the two workers got the requester's tasks, then set running again |
+| Render | Hyperframes 0.9.52, Node 22, CRF 18, 30 fps, outside the host (`berat-20261215-055953-65ce`, 215 s) | composition check: 0 errors, 2 warnings (one source line on screen 1.5 s; browser address text under 28 px) |
+| Length, loudness, peak | the package's final step (ffprobe + `ebur128`) | 158.0 s video, 157.994 s audio, 1920 x 1080, −16.5 LUFS, −3.4 dBTP; sha256 `a76a5d8a62fc…` = `video/JANA.json` |
+| Captions track | `python3 scripts/video-captions.py --check` | exit 0, 34 cues |
+| Speech-to-text of the audio | faster-whisper 1.1.1 `medium`, int8, outside the host (`berat-20261215-055721-476a`) | every sentence present in order: «2 CKB, 1100 ms after the [check] in this run», «116 paid tasks is 1003 ms», «own record says success», «Scripted answers are left out of the file»; same sounds misspelt as before («Cersen», «sasatego») |
+| Looked at | 24 frames of the final file as one sheet (5 to 156 s), four at 960 px | clock runs 0:04.8 then 0:05.3 half a second later, stops at 1:49.6 with the PAID card; explorer, `get_payment`, failed check, batch, file, proof wall and «What is mocked» are readable |
+| Found while recording | same takes | the task card showed the raw text `task.state.practice` as its title during practice (half a second of it is visible in the film), and buttons had the system font and a raised border in WebKit. Both fixed here, live with the next release |
+| New checks on the old code | `npx vitest run tests/web.test.ts`; `npx playwright test` | 1 of 11 unit tests fails (`en.json missing task.state.practice`); the floor check names «Start setup», «Withdraw», «Next sentence» and other buttons in both browsers |
+| Suite size | `npx vitest run`; `npx playwright test` | 249 tests in 26 files, all passed; 100 browser tests in 9 files, 50 per browser, all passed in one run (6.9 min) (replaces 248 above) |

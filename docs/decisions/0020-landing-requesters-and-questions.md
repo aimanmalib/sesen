@@ -20,7 +20,7 @@ Four parts on the existing home page; no new route, no new API endpoint:
   `tests/home-figures.test.ts` fails when that line changes or no longer holds the figure. The row links to the
   evidence page section that explains the method.
 - **Film.** `video/demo.mp4` is served from `/evidence/demo.mp4` (ADR 0019) and embedded with `preload="none"` and a
-  poster frame (`docs/images/film-poster.jpg`, a still at 50 s, copied to `/evidence/img/` at build time), so the page
+  poster frame (`docs/images/film-poster.jpg`, a still from the film, copied to `/evidence/img/` at build time), so the page
   loads no video until the visitor presses play.
 - **For requesters.** What a data team gets, and one evaluation batch worked out as a sum. The inputs are config:
   `harga_kerja` in `config/sesen.json` (sen per task to the worker, items and judgments in the example batch) plus the

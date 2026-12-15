@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/network-CKB%20testnet-ff2f00" alt="Network: CKB testnet"> <img src="https://img.shields.io/badge/Fiber-fnn%200.10.1%20%2B%20fiber--js%200.10.1-181818" alt="Fiber: fnn 0.10.1 and fiber-js 0.10.1"> <img src="https://img.shields.io/badge/languages-Malay%20%7C%20English-181818" alt="Languages: Malay and English"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-evaluation%20only-181818" alt="Licence: evaluation only"></a></p>
 
 <p align="center"><b>Get paid for every task, the second it’s accepted.</b> · <i>Dibayar setiap tugasan, sebaik ia diterima.</i><br>
-<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 110 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#judging-quick-start">judging quick start</a> · <a href="https://sesen.sasateguh.com/live">proof wall</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 158 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#judging-quick-start">judging quick start</a> · <a href="https://sesen.sasateguh.com/live">proof wall</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 In scripted runs on CKB testnet on 11, 12 and 14 December 2026, 116 of 116 passed tasks were paid; the median time from «pass» to the worker’s invoice «Paid» was 1003 ms ([test results](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11)).
@@ -130,7 +130,7 @@ bash scripts/gerbang-ujian.sh
 
 Runs lint, type checks, unit tests (Vitest) and browser tests (Playwright: Chromium at 1440 px and WebKit on an
 iPhone 13 profile, with Fiber replaced by a stand-in node). The gate fails when a runner reports zero tests or skips
-any. On 2026-12-15 the suite had 248 Vitest tests in 26 files and 100 Playwright tests (50 per browser); the same gate
+any. On 2026-12-15 the suite had 249 Vitest tests in 26 files and 100 Playwright tests (50 per browser); the same gate
 runs in CI on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 Measured on the live site, CKB testnet, in scripted runs on 11, 12 and 14 December 2026 (the live proof wall has grown since; [test results](docs/TEST-RESULTS.md)):
@@ -165,7 +165,7 @@ All of these runs are scripted and labelled «automated»; none is a person.
 | --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Parts, onboarding, one task, trust model, ledger, limits |
 | [Runbook](docs/RUNBOOK.md) | From a clean clone to the full testnet stack; operate, back up, restore |
-| [Demo video](video/demo.mp4) | 110 s, 1080p: the payout problem, worker setup, one task locked, paid (this run and the median) and failed, a requester pasting sentences, launching a batch and downloading the results file, the proof wall, and what is mocked; narrated, English captions burned in and as a [WebVTT track](video/demo.vtt) |
+| [Demo video](video/demo.mp4) | 158 s, 1080p: the payout problem, then one recorded run on the live site with the clock on screen, from the first tap in an empty browser to «PAID» (block waits sped up and labelled), the funding transaction, the node’s `get_payment` record, a failed check, a requester’s batch from paste to results file, the proof wall, and what is mocked; narrated, English captions burned in and as a [WebVTT track](video/demo.vtt) |
 | [Deck (PDF)](docs/deck.pdf) | Twelve slides: cover, the nine judging criteria, go-to-market and links; every number from the documents below |
 | [Test results](docs/TEST-RESULTS.md) | Every measured number, with date, versions, n and method |
 | [Real and simulated](docs/REAL-VS-SIMULATED.md) | What is real on testnet and what is not |
