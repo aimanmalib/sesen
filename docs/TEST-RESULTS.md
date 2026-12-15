@@ -635,7 +635,8 @@ Every pass also ended its «show me a failed check» with nothing moved. Chromiu
   the task stopped. Try again.» The server log shows that browser's `GET /api/tasks/current` answered 200 and no
   `POST /api/tasks` from it afterwards, so the error came before the task request left the page. The cause was not
   found. The script now adds the page's console errors and failed requests to its `failed` line, so the next failure
-  names it.
+  names it. It did not come back in six more WebKit runs on 2026-12-15 (below), so it stays
+  recorded as one unexplained failure in 11 WebKit runs from outside the host.
 - **Repeat in one WebKit profile (AWS, from 20:01):** 8 paid tasks in a row, platform-side settle 1073 to 1111 ms;
   the sandbox ended the job while the ninth was locked, and that lock was cancelled (`not_paid` on `/live`).
 - **Script fix found by these runs:** the invite field renders after `/api/config` loads. From Miami the «Start
@@ -643,6 +644,26 @@ Every pass also ended its «show me a failed check» with nothing moved. Chromiu
   It now waits for the field before typing the code. People see the same order, but the field appears within the
   same second the page loads.
 - The 16454 ms settle is one run; the other WebKit runs settled in about 1.1 s. It is listed, not removed.
+
+### Repeat of the WebKit run (2026-12-15)
+
+The same command with `--browser webkit` (iPhone 13), from a clean `git archive` copy at `cc809fe`, on three Depot
+Sandbox jobs on AWS (a new address per job, two runs per job, each run with an empty browser profile). The codes were
+new smoke codes (label `smoke-ph1c`), not the judge code. The live service was `sesen@e936a19e7ad4`, unchanged since
+the 2026-12-14 runs.
+
+| UTC | Job | Result | Ready (s) | Paid (s) | Settle (ms) | Paid task hash (on `/live`) |
+|---|---|---|---|---|---|---|
+| 01:45:13 | 1 | pass | 50.5 | 75.3 | 1090 | `0x777cfb2d6fd6…` |
+| 01:46:33 | 1 | pass | 50.7 | 75.3 | 1094 | `0xc18b5055223b…` |
+| 01:48:47 | 2 | pass | 73.7 | 99.1 | 1110 | `0xd23221fb9b5a…` |
+| 01:50:31 | 2 | pass | 80.8 | 105.5 | 1110 | `0xd5a2cbc944a0…` |
+| 01:53:25 | 3 | pass | 53.4 | 78.2 | 1090 | `0x2a3fe4649bfe…` |
+| 01:54:48 | 3 | pass | 133.5 | 158.8 | 1107 | `0xda794b7fade8…` |
+
+WebKit: 6 of 6 passed; each also ended its «show me a failed check» with nothing moved. All six paid hashes were on
+`/api/live` at 01:57 UTC. With the 2026-12-14 runs, WebKit from outside the host stands at 10 of 11, and the one
+failure has no named cause.
 
 ## Evidence pages (2026-12-14)
 

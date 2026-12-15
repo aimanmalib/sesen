@@ -1608,7 +1608,8 @@ worker-side time the card shows.</p>
 the task stopped. Try again.» The server log shows that browser&#39;s <code>GET /api/tasks/current</code> answered 200 and no
 <code>POST /api/tasks</code> from it afterwards, so the error came before the task request left the page. The cause was not
 found. The script now adds the page&#39;s console errors and failed requests to its <code>failed</code> line, so the next failure
-names it.</li>
+names it. It did not come back in six more WebKit runs on 2026-12-15 (below), so it stays
+recorded as one unexplained failure in 11 WebKit runs from outside the host.</li>
 <li><strong>Repeat in one WebKit profile (AWS, from 20:01):</strong> 8 paid tasks in a row, platform-side settle 1073 to 1111 ms;
 the sandbox ended the job while the ninth was locked, and that lock was cancelled (<code>not_paid</code> on <code>/live</code>).</li>
 <li><strong>Script fix found by these runs:</strong> the invite field renders after <code>/api/config</code> loads. From Miami the «Start
@@ -1617,6 +1618,81 @@ It now waits for the field before typing the code. People see the same order, bu
 same second the page loads.</li>
 <li>The 16454 ms settle is one run; the other WebKit runs settled in about 1.1 s. It is listed, not removed.</li>
 </ul>
+<h3 id="repeat-of-the-webkit-run-2026-12-15">Repeat of the WebKit run (2026-12-15)</h3>
+<p>The same command with <code>--browser webkit</code> (iPhone 13), from a clean <code>git archive</code> copy at <code>cc809fe</code>, on three Depot
+Sandbox jobs on AWS (a new address per job, two runs per job, each run with an empty browser profile). The codes were
+new smoke codes (label <code>smoke-ph1c</code>), not the judge code. The live service was <code>sesen@e936a19e7ad4</code>, unchanged since
+the 2026-12-14 runs.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Job</th>
+<th>Result</th>
+<th>Ready (s)</th>
+<th>Paid (s)</th>
+<th>Settle (ms)</th>
+<th>Paid task hash (on <code>/live</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01:45:13</td>
+<td>1</td>
+<td>pass</td>
+<td>50.5</td>
+<td>75.3</td>
+<td>1090</td>
+<td><code>0x777cfb2d6fd6…</code></td>
+</tr>
+<tr>
+<td>01:46:33</td>
+<td>1</td>
+<td>pass</td>
+<td>50.7</td>
+<td>75.3</td>
+<td>1094</td>
+<td><code>0xc18b5055223b…</code></td>
+</tr>
+<tr>
+<td>01:48:47</td>
+<td>2</td>
+<td>pass</td>
+<td>73.7</td>
+<td>99.1</td>
+<td>1110</td>
+<td><code>0xd23221fb9b5a…</code></td>
+</tr>
+<tr>
+<td>01:50:31</td>
+<td>2</td>
+<td>pass</td>
+<td>80.8</td>
+<td>105.5</td>
+<td>1110</td>
+<td><code>0xd5a2cbc944a0…</code></td>
+</tr>
+<tr>
+<td>01:53:25</td>
+<td>3</td>
+<td>pass</td>
+<td>53.4</td>
+<td>78.2</td>
+<td>1090</td>
+<td><code>0x2a3fe4649bfe…</code></td>
+</tr>
+<tr>
+<td>01:54:48</td>
+<td>3</td>
+<td>pass</td>
+<td>133.5</td>
+<td>158.8</td>
+<td>1107</td>
+<td><code>0xda794b7fade8…</code></td>
+</tr>
+</tbody></table></div>
+<p>WebKit: 6 of 6 passed; each also ended its «show me a failed check» with nothing moved. All six paid hashes were on
+<code>/api/live</code> at 01:57 UTC. With the 2026-12-14 runs, WebKit from outside the host stands at 10 of 11, and the one
+failure has no named cause.</p>
 <h2 id="evidence-pages-2026-12-14">Evidence pages (2026-12-14)</h2>
 <p>Static pages under <code>/evidence/</code> generated from the documents by <code>scripts/build-evidence.mjs</code> (<code>marked</code> 18.4.1);
 decision 0019.</p>
