@@ -883,10 +883,10 @@ changes: `npx vitest run`, 298 unit tests in 30 files, all passed (replaces 285 
 
 ## Code map page (2026-12-15)
 
-Commit `1578511`, Node 22.23.5, Vitest 5.1.2, Playwright 1.65.2. The page lists 126 source modules, 246 test names in
-40 files and 20 decision titles; how it is made is in `docs/decisions/0023-code-map.md`.
+Commit `1578511`, Node 22.23.5 (22.24.0 on the remote machine), Vitest 5.1.2, Playwright 1.65.2. The page lists 126
+source modules, 247 test names in 40 files and 20 decision titles; how it is made is in `docs/decisions/0023-code-map.md`.
 
-- Test names against the runners' own lists (`vitest list`, `playwright test --list`): 235 plain names, all found. The
+- Test names against the runners' own lists (`vitest list`, `playwright test --list`): 236 plain names, all found. The
   other 11 are written for a list of cases (9) or hold a run-time value (2) and were not compared.
 - A copy made with `git archive HEAD` gives the same page, with `node_modules` copied in and with it linked. The linked
   case listed the folder as a file at first; the test for it failed before the fix and passes after.
