@@ -78,6 +78,9 @@ bash scripts/gerbang-ujian.sh    # lint, type checks, Vitest, Playwright (Chromi
    docker exec sesen-app node apps/api/dist/batch-cli.js fund <requester-id> <ckb>
    ```
    Or open `/request` and create a workspace with demo credit.
+   `load` is idempotent per template, so it never adds items. To add more items of a kind, create a workspace
+   through `/request` (or `POST /api/requesters`), upload the sentences as lines (for example
+   `data/t2-rojak-batch-2.txt`), fund it with `batch-cli.js fund <requester-id> <ckb>` and launch the batch.
 8. **Invite codes** (while `gerbang_jemputan` is `true`):
    `docker exec sesen-app node apps/api/dist/invite-cli.js create <uses> [label]`.
 
