@@ -2068,6 +2068,37 @@ of <code>15e6d59</code>), each in a fresh browser with a new smoke code (label <
 <p>Both also ended «show me a failed check» with nothing moved, and both paid hashes were on <code>/api/live</code> at 17:00. With
 this WebKit run, WebKit from outside the host stands at 11 of 12 (4 of 5 on 2026-12-14, 7 of 7 on 2026-12-15); the
 one failure still has no named cause.</p>
+<h2 id="link-check-for-everything-a-judge-can-open-2026-12-15">Link check for everything a judge can open (2026-12-15)</h2>
+<p><code>node scripts/check-links.mjs</code>, commit <code>cbb573f</code>, Node 22. It opens every <code>https://</code> link in the submission texts, the
+README, the deck and the evidence pages. The app answers 200 with its own shell for any path it does not know, so each
+link must also return its content: the page title or a quoted phrase, the file type, the section after <code>#</code>, a page the
+app really has, or a committed transaction according to a public CKB testnet node (<code>config/links.json</code>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Links as committed</td>
+<td>Depot Sandbox, outside the host, clean <code>git archive</code> copy, job <code>berat-20261215-201437-469d</code>, finished by 20:20 UTC</td>
+<td>exit 0: 100 links, 96 returned their document, 4 refuse scripts, 0 failed; only <code>deck.pdf</code> on the live site was older than the commit (two sentences reworded, not deployed yet)</td>
+</tr>
+<tr>
+<td>One link in the submission texts changed to <code>/evidence/tiada.html</code></td>
+<td>same machine</td>
+<td>exit 1, that link named as the only failure</td>
+</tr>
+<tr>
+<td>Suite size</td>
+<td><code>npx vitest run</code></td>
+<td>285 unit tests in 28 files, all passed (replaces 249 above)</td>
+</tr>
+</tbody></table></div>
+<p>The four links that refuse scripts are two PayPal fee pages and two Bank Negara Malaysia statements (status 403). The
+script counts them apart and never as passed; all four were read through a browser-based page reader the same day.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

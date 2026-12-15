@@ -821,3 +821,19 @@ of `15e6d59`), each in a fresh browser with a new smoke code (label `smoke-ph1b2
 Both also ended «show me a failed check» with nothing moved, and both paid hashes were on `/api/live` at 17:00. With
 this WebKit run, WebKit from outside the host stands at 11 of 12 (4 of 5 on 2026-12-14, 7 of 7 on 2026-12-15); the
 one failure still has no named cause.
+
+## Link check for everything a judge can open (2026-12-15)
+
+`node scripts/check-links.mjs`, commit `cbb573f`, Node 22. It opens every `https://` link in the submission texts, the
+README, the deck and the evidence pages. The app answers 200 with its own shell for any path it does not know, so each
+link must also return its content: the page title or a quoted phrase, the file type, the section after `#`, a page the
+app really has, or a committed transaction according to a public CKB testnet node (`config/links.json`).
+
+| Run | Where | Result |
+| --- | --- | --- |
+| Links as committed | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261215-201437-469d`, finished by 20:20 UTC | exit 0: 100 links, 96 returned their document, 4 refuse scripts, 0 failed; only `deck.pdf` on the live site was older than the commit (two sentences reworded, not deployed yet) |
+| One link in the submission texts changed to `/evidence/tiada.html` | same machine | exit 1, that link named as the only failure |
+| Suite size | `npx vitest run` | 285 unit tests in 28 files, all passed (replaces 249 above) |
+
+The four links that refuse scripts are two PayPal fee pages and two Bank Negara Malaysia statements (status 403). The
+script counts them apart and never as passed; all four were read through a browser-based page reader the same day.
