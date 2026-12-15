@@ -872,6 +872,10 @@ covers both with the stand-in node. The fix is in the repository and reaches the
 | UTC | Seed wallet (CKB) | Treasury (CKB) | Seeds in 24 h | Live smoke | Exit |
 |---|---|---|---|---|---|
 | 20:49:10 | 37,554 | 222,513 | 20 of 120 | pass on the first try, paid after 143.1 s, settle 509 ms, `0x0bf02dd59803…` | 0 |
+| 21:02:12 | 37,453 | 221,913 | 21 of 120 | pass on the first try, paid after 131.5 s, settle 4408 ms, `0xabbf68892840…` | 0 |
+
+Times are the end of each check. The second run was the installed daily cron line itself; the same line with a limit
+set above the balance ran its alert command.
 
 `tests/daily-check.test.ts` (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
 seeds, a failed smoke and each unreadable value produce one `ALERT:` line, and the command exits 1. Suite size after these

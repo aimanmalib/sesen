@@ -2164,7 +2164,17 @@ covers both with the stand-in node. The fix is in the repository and reaches the
 <td>pass on the first try, paid after 143.1 s, settle 509 ms, <code>0x0bf02dd59803…</code></td>
 <td>0</td>
 </tr>
+<tr>
+<td>21:02:12</td>
+<td>37,453</td>
+<td>221,913</td>
+<td>21 of 120</td>
+<td>pass on the first try, paid after 131.5 s, settle 4408 ms, <code>0xabbf68892840…</code></td>
+<td>0</td>
+</tr>
 </tbody></table></div>
+<p>Times are the end of each check. The second run was the installed daily cron line itself; the same line with a limit
+set above the balance ran its alert command.</p>
 <p><code>tests/daily-check.test.ts</code> (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
 seeds, a failed smoke and each unreadable value produce one <code>ALERT:</code> line, and the command exits 1. Suite size after these
 changes: <code>npx vitest run</code>, 297 unit tests in 30 files, all passed (replaces 285 above).</p>
