@@ -1,5 +1,9 @@
 import { Fragment } from "react";
+import { HomeFacts } from "../components/HomeFacts";
+import { HomeFaq } from "../components/HomeFaq";
+import { HomeFilm } from "../components/HomeFilm";
 import { HomeProof } from "../components/HomeProof";
+import { HomeRequesters } from "../components/HomeRequesters";
 import { PhoneDemo } from "../components/PhoneDemo";
 import { PixelField } from "../components/PixelField";
 import { RealTable } from "../components/RealTable";
@@ -56,6 +60,7 @@ export function Home() {
                 {t("hero.data")}
               </Link>
             </p>
+            <HomeFacts />
             <p className="quiet small mono">{t("hero.network")}</p>
           </div>
         </div>
@@ -73,7 +78,13 @@ export function Home() {
         </ol>
       </section>
 
+      <HomeFilm />
+
       <HomeProof />
+
+      <HomeRequesters />
+
+      <HomeFaq />
 
       <section className="wrap section" aria-labelledby="real-title">
         <h2 id="real-title">{t("real.title")}</h2>

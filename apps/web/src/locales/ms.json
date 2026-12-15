@@ -53,6 +53,60 @@
     "scripted": "{n} daripada {total} tugasan dibayar datang dari larian ujian berskrip.",
     "action": "Buka dinding bukti"
   },
+  "facts": {
+    "label": "Diukur di CKB testnet",
+    "paidLabel": "tugasan lulus dibayar pada cubaan pertama",
+    "settleLabel": "median dari semakan lulus hingga bayaran",
+    "firstLabel": "median dari Mula hingga tugasan pertama dibayar, termasuk persediaan dan latihan",
+    "note": "Larian berskrip pada 11, 12 dan 14 Disember 2026: {paid} tugasan dibayar, dan {runs} larian dari pelayar kosong.",
+    "how": "Cara angka ini diukur"
+  },
+  "film": {
+    "title": "Tonton satu tugasan dibayar",
+    "lead": "{s} saat: dompet disediakan dalam pelayar, satu tugasan dikunci, dibayar dan kemudian gagal, peminta melancarkan kelompok, dan dinding bukti. Kapsyen bahasa Inggeris.",
+    "label": "Filem demo Sesen, dengan kapsyen bahasa Inggeris",
+    "download": "Muat turun filem (MP4)",
+    "evidence": "Bukti: ukuran, sumber dan had"
+  },
+  "buy": {
+    "title": "Untuk pasukan yang perlukan data bahasa Melayu",
+    "lead": "Pasukan model bahasa dan penyelidik menampal ayat mereka, menetapkan bayaran setiap tugasan dan bilangan pekerja yang menilai setiap butir, kemudian memuat turun jawapan sebagai JSONL atau CSV. Pekerja dibayar setiap tugasan, sebaik semakan mereka lulus.",
+    "priceTitle": "Kos satu kelompok penilaian",
+    "items": "{items} ayat × {judgments} pertimbangan bagi setiap ayat",
+    "tasks": "÷ {perTask} pertimbangan setiap tugasan",
+    "tasksValue": "{tasks} tugasan",
+    "workers": "× {sen} sen kepada pekerja",
+    "fee": "+ yuran Sesen {fee} %",
+    "total": "Satu kelompok",
+    "assumption": "Harga kerja untuk mainnet, dan ia andaian: belum ada sesiapa membayarnya. Dalam binaan testnet ini setiap jumlah ialah CKB, yang tiada nilai.",
+    "try": "Cuba satu kelompok di testnet",
+    "market": "Sumber pasaran dan harga"
+  },
+  "faq": {
+    "title": "Soalan yang pekerja tanya",
+    "items": {
+      "crypto": {
+        "q": "Perlukah saya kripto atau aplikasi dompet?",
+        "a": "Tidak. Halaman ini membina nod Fiber kecil dan dompetnya dalam pelayar anda, dan Sesen membiayai saluran bayarannya. Anda tidak membeli apa-apa. Dalam binaan testnet ini syiling tiada nilai."
+      },
+      "when": {
+        "q": "Bila saya dibayar?",
+        "a": "Sebelum tugasan bermula, bayarannya dikunci kepada nod anda. Bila semakan automatik lulus, kunci dibuka. Dalam larian berskrip, median dari lulus hingga bayaran ialah {ms} ms."
+      },
+      "fail": {
+        "q": "Bagaimana jika kerja saya gagal semakan?",
+        "a": "Kunci dibatalkan dan bayaran kembali kepada peminta. Baki anda tidak berubah, sebabnya dipapar, dan anda boleh ambil tugasan seterusnya."
+      },
+      "keys": {
+        "q": "Siapa pegang kunci wang saya?",
+        "a": "Anda. Kunci dibuat dalam pelayar anda dan tidak pernah dihantar kepada Sesen. Muat turun fail pemulihan selepas bayaran pertama: tanpanya, mengosongkan pelayar menghilangkan kunci."
+      },
+      "cash": {
+        "q": "Bolehkah saya tunaikan ke ringgit?",
+        "a": "Belum. Keluarkan menutup saluran anda dan menghantar baki ke alamat CKB testnet. Tunai keluar ke bank atau e-dompet memerlukan rakan kongsi berlesen dan ada dalam pelan hala tuju."
+      }
+    }
+  },
   "real": {
     "title": "Apa yang sebenar dalam binaan ini",
     "lead": "Binaan ini sedang dibuat semasa acara. Jadual ini berubah setiap keluaran dan tidak pernah mendakwa lebih daripada apa yang kod lakukan.",
@@ -96,6 +150,7 @@
     "pseudonymHint": "Bukan nama sebenar anda. Ia melabel sejarah kerja anda sendiri; Sesen tidak meminta nama, nombor telefon atau IC.",
     "invite": "Kod jemputan",
     "inviteHint": "Sesen dibuka melalui jemputan semasa ia diuji.",
+    "judgeHint": "Menilai entri ini? Kod juri ada dalam arahan ujian penyerahan.",
     "start": "Mula sediakan",
     "keys": "Penyediaan mengambil beberapa minit di testnet. Biarkan halaman ini terbuka sehingga langkah terakhir menunjukkan Selesai.",
     "back": "Kembali ke permulaan"

@@ -125,6 +125,7 @@ export function Work() {
               <span className="work-field-label">{t("work.invite")}</span>
               <input name="invite" required defaultValue={pilotCode} autoComplete="off" autoCapitalize="none" spellCheck={false} />
               <span className="quiet small">{t("work.inviteHint")}</span>
+              {!pilotCode && <span className="quiet small">{t("work.judgeHint")}</span>}
             </label>
           )}
           {askConsent && <PilotConsent />}

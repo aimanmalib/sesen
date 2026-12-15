@@ -1,0 +1,224 @@
+/* Landing page sections added for judges and requesters (ADR 0020): measured row, film, requesters, questions. */
+
+/* Measured row in the hero: value first to the eye, label after it; one row per figure on a phone. */
+.facts-wrap {
+  display: grid;
+  gap: var(--u);
+}
+.facts {
+  margin: 0;
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+}
+.fact {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  column-gap: calc(var(--u) * 1.5);
+  align-items: baseline;
+  padding-top: calc(var(--u) * 1.5);
+  border-top: 1px solid var(--rule);
+}
+.fact dt {
+  font-size: var(--fs-small);
+  color: var(--ink-quiet);
+}
+.fact-value {
+  order: -1;
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.facts-wrap > p {
+  max-width: 52ch;
+  background: var(--bg);
+}
+.facts-how {
+  justify-self: start;
+  font-size: var(--fs-small);
+}
+@media (min-width: 700px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(var(--u) * 3);
+  }
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--u) * 0.5);
+    align-content: start;
+    border-top: 2px solid var(--ink);
+  }
+  .fact-value {
+    font-size: var(--fs-h2);
+  }
+}
+
+/* Film: the real cut in a dark device frame; on desktop the words sit beside it. */
+.film {
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+.film-text {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  align-content: start;
+}
+.film-text .prose {
+  max-width: 44ch;
+}
+.film-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--u) * 3);
+}
+.film-frame {
+  min-width: 0;
+  padding: var(--u);
+  border-radius: var(--radius-card);
+  background: var(--frame);
+  box-shadow: var(--frame-shadow);
+}
+.film-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-card) - var(--u));
+  background: var(--bg);
+}
+@media (min-width: 1024px) {
+  .film {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: calc(var(--u) * 8);
+    align-items: center;
+  }
+}
+
+/* Requesters: what a team gets, and one batch worked out as a sum. */
+.buy {
+  display: grid;
+  gap: calc(var(--u) * 4);
+  border-top: 1px solid var(--rule);
+}
+.buy-text {
+  display: grid;
+  gap: calc(var(--u) * 2.5);
+  align-content: start;
+  justify-items: start;
+}
+.buy-text .prose {
+  max-width: 52ch;
+}
+.buy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 1.5) calc(var(--u) * 3);
+}
+.price {
+  min-width: 0;
+  display: grid;
+  gap: calc(var(--u) * 2);
+  align-content: start;
+  padding: calc(var(--u) * 3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.price-sum {
+  width: 100%;
+  border-collapse: collapse;
+}
+.price-sum th,
+.price-sum td {
+  padding: calc(var(--u) * 1.25) 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+.price-sum th {
+  font-weight: 400;
+  padding-right: calc(var(--u) * 2);
+}
+.price-sum td {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.price-sum tfoot th,
+.price-sum tfoot td {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  padding-top: calc(var(--u) * 2);
+  font-weight: 800;
+}
+.price-sum .price-total {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--track-display);
+}
+@media (min-width: 1024px) {
+  .buy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--u) * 8);
+  }
+}
+
+/* Questions: native disclosure; the plus is drawn, and turns into a minus when open. */
+.faq {
+  display: grid;
+  gap: calc(var(--u) * 3);
+}
+.faq-list {
+  border-top: 1px solid var(--rule);
+}
+.faq-item {
+  border-bottom: 1px solid var(--rule);
+}
+.faq-item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--touch) + var(--u) * 2);
+  padding: var(--u) calc(var(--u) * 5) var(--u) 0;
+  font-size: calc(var(--fs-body) * 1.1);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::before,
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--u) * 1.5);
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.faq-item summary::after {
+  transform: rotate(90deg);
+}
+.faq-item[open] summary::after {
+  transform: rotate(0deg);
+}
+.faq-item p {
+  max-width: var(--prose);
+  padding-bottom: calc(var(--u) * 2.5);
+  color: var(--ink-quiet);
+}
+@media (min-width: 1024px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: calc(var(--u) * 8);
+    align-items: start;
+  }
+}

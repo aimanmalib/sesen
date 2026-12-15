@@ -18,6 +18,8 @@ import { Marked } from "marked";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "apps/web/public/evidence");
 const SHOT = { source: "docs/images/phone-light-live.png", page: "img/proof-wall-phone.png" };
+// Poster frame for the film on the landing page (a still from video/demo.mp4 at 50 s, ADR 0020).
+const POSTER = { source: "docs/images/film-poster.jpg", page: "img/film-poster.jpg" };
 
 export function loadEvidenceConfig(root = ROOT) {
   return JSON.parse(readFileSync(join(root, "config/evidence.json"), "utf8"));
@@ -183,7 +185,7 @@ export function check(root = ROOT, outDir = join(root, "apps/web/public/evidence
 function copyAssets(root, dir) {
   const cfg = loadEvidenceConfig(root);
   const dest = join(resolve(dir), "evidence");
-  const items = [...cfg.files, SHOT, ...cfg.fonts.map((f) => ({ source: f.source, page: `fonts/${posix.basename(f.source)}` }))];
+  const items = [...cfg.files, SHOT, POSTER, ...cfg.fonts.map((f) => ({ source: f.source, page: `fonts/${posix.basename(f.source)}` }))];
   for (const it of items) {
     const from = join(root, it.source);
     if (!existsSync(from)) throw new Error(`evidence asset missing: ${it.source}`);

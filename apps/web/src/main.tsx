@@ -5,6 +5,7 @@ import "@fontsource/geist-mono/latin-400.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/home.css";
+import "./styles/home-more.css";
 import "./styles/work.css";
 import "./styles/task.css";
 import "./styles/wallet.css";

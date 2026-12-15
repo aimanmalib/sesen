@@ -53,6 +53,60 @@
     "scripted": "{n} of {total} paid tasks came from scripted test runs.",
     "action": "Open the proof wall"
   },
+  "facts": {
+    "label": "Measured on CKB testnet",
+    "paidLabel": "passed tasks paid on the first attempt",
+    "settleLabel": "median from the check passing to the payment",
+    "firstLabel": "median from Start to the first paid task, setup and practice included",
+    "note": "Scripted runs on 11, 12 and 14 December 2026: {paid} paid tasks, and {runs} runs from an empty browser.",
+    "how": "How these were measured"
+  },
+  "film": {
+    "title": "Watch one task get paid",
+    "lead": "{s} seconds: a wallet set up in the browser, one task locked, paid and then failed, a requester launching a batch, and the proof wall. English captions.",
+    "label": "Sesen demo film, with English captions",
+    "download": "Download the film (MP4)",
+    "evidence": "Evidence: measurements, sources and limits"
+  },
+  "buy": {
+    "title": "For teams that need Malay data",
+    "lead": "Language-model teams and researchers paste their sentences, set the pay per task and how many workers judge each item, then download the answers as JSONL or CSV. Workers are paid per task, the moment their check passes.",
+    "priceTitle": "What one evaluation batch would cost",
+    "items": "{items} sentences × {judgments} judgments each",
+    "tasks": "÷ {perTask} judgments per task",
+    "tasksValue": "{tasks} tasks",
+    "workers": "× {sen} sen to the worker",
+    "fee": "+ {fee} % Sesen fee",
+    "total": "One batch",
+    "assumption": "A working price for mainnet, and an assumption: nobody has paid it yet. In this testnet build every amount is CKB, which has no value.",
+    "try": "Try a batch on testnet",
+    "market": "Market and price sources"
+  },
+  "faq": {
+    "title": "Questions workers ask",
+    "items": {
+      "crypto": {
+        "q": "Do I need crypto or a wallet app?",
+        "a": "No. The page makes a small Fiber node and its wallet in your browser, and Sesen funds its payment channel. You buy nothing. In this testnet build the coins have no value."
+      },
+      "when": {
+        "q": "When am I paid?",
+        "a": "Before a task starts, its pay is locked to your node. When the automatic check passes, the lock opens. In scripted runs the median from pass to payment was {ms} ms."
+      },
+      "fail": {
+        "q": "What if my work fails the check?",
+        "a": "The lock is cancelled and the pay goes back to the requester. Your balance does not change, the reason is shown, and you can take the next task."
+      },
+      "keys": {
+        "q": "Who holds the keys to my money?",
+        "a": "You do. The keys are made in your browser and never sent to Sesen. Download the recovery file after your first payment: without it, clearing the browser loses the keys."
+      },
+      "cash": {
+        "q": "Can I cash out to ringgit?",
+        "a": "Not yet. Withdraw closes your channel and sends your balance to a CKB testnet address. Cash-out to a bank or e-wallet needs a licensed partner and is on the roadmap."
+      }
+    }
+  },
   "real": {
     "title": "What is real in this build",
     "lead": "This build is being made during the event. This table changes with every release and never claims more than the code does.",
@@ -96,6 +150,7 @@
     "pseudonymHint": "Not your real name. It labels your own work history; Sesen does not ask for a name, phone number or ID.",
     "invite": "Invite code",
     "inviteHint": "Sesen is open by invitation while it is being tested.",
+    "judgeHint": "Judging this entry? The judge code is in the submission’s testing instructions.",
     "start": "Start setup",
     "keys": "Setup takes a few minutes on testnet. Keep this page open until the last step shows Done.",
     "back": "Back to the start"
