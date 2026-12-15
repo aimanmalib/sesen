@@ -404,8 +404,8 @@ the median is under the 150 s target and under the 120 s aim; two of the ten run
 than 150 s. Where runs differ, the difference is the channel step (seed done → channel open, from the script's step
 times: Chromium 102.7 s, 87.5 s and 67.4 s in runs 5, 7 and 9; WebKit 58.7 s, 52.4 s and 39.6 s in runs 6, 8 and 10);
 the quiz, practice and 15 s minimum task time are the same. The runs are spread over three days because the server
-allows `benih_had_setiap_ip_sehari` = 4 seeds per IP address in any 24 hours (config), and all runs come from the one
-server address.
+allowed `benih_had_setiap_ip_sehari` = 4 seeds per IP address in any 24 hours at the time (config; 12 since
+[ADR 0021](decisions/0021-seed-limits-for-judging.md)), and all runs come from the one server address.
 
 **H2 — release latency, server «pass» to invoice `Paid`** (target: median ≤ 2 s, p95 ≤ 5 s, n ≥ 100). One worker from
 run 1 kept its browser profile and did five more rounds with `--profile <kept> --paid 21 --failed 2` (Chromium,

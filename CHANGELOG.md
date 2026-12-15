@@ -18,6 +18,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
+- Testnet funding limits raised for the judging period: 120 new workers a day (was 40) and 12 per network (was 4).
+  Invite codes stay on; the seed wallet was topped up to match the treasury (ADR 0021).
 - Demo film, third cut (158 s): one recorded run on the live site with the clock on screen, from the first tap to
   «PAID» (parts shown faster are labelled), the funding transaction on the testnet explorer, the platform node's
   `get_payment` record for the paid and the cancelled invoice, and a requester's batch from paste to results file.

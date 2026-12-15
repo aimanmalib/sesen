@@ -19,8 +19,8 @@
     "soalan": 4,
     "ambang_lulus": 3
   },
-  "benih_had_sehari": 40,
-  "benih_had_setiap_ip_sehari": 4,
+  "benih_had_sehari": 120,
+  "benih_had_setiap_ip_sehari": 12,
   "kredit_demo_ckb": 500,
   "kredit_demo_had_sejam": 5,
   "kelompok_butir_maks": 500,
