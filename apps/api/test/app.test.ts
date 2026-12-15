@@ -81,6 +81,9 @@ describe("http surface", () => {
     // The worker's browser node reads the public testnet CKB RPC from here (ADR 0007).
     expect(cfg).toHaveProperty("ckb_rpc_url");
     expect(cfg).toHaveProperty("bayaran_tugasan_ckb");
+    // The landing page prices its example batch from these (ADR 0020).
+    expect(cfg).toHaveProperty("harga_kerja.sen_setiap_tugasan");
+    expect(cfg).toHaveProperty("yuran_platform_peratus");
     await app.close();
   });
 

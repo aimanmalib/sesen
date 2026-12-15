@@ -12,6 +12,9 @@ export interface PublicConfig {
   // Tasks
   bayaran_tugasan_ckb: number;
   pertimbangan_setiap_tugasan: number;
+  yuran_platform_peratus: number;
+  /** Working price for mainnet shown to requesters, an assumption (ADR 0020). */
+  harga_kerja: { sen_setiap_tugasan: number; contoh_butir: number; contoh_pertimbangan: number };
   had_masa_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
   tugasan: { semak_ms: number; sabar_s: number };

@@ -24,6 +24,12 @@
   "kredit_demo_ckb": 500,
   "kredit_demo_had_sejam": 5,
   "kelompok_butir_maks": 500,
+  "harga_kerja": {
+    "$comment": "Working price for mainnet shown to requesters on the landing page: an assumption, not a price anyone has paid (docs/MARKET.md, ADR 0020). Sen to the worker per task, and the example batch: items and judgments per item. The platform fee is yuran_platform_peratus; judgments per task is pertimbangan_setiap_tugasan.",
+    "sen_setiap_tugasan": 30,
+    "contoh_butir": 2000,
+    "contoh_pertimbangan": 3
+  },
   "peminta": {
     "bayaran_min_ckb": 1,
     "bayaran_maks_ckb": 20,

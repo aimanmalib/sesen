@@ -33,6 +33,8 @@ export interface SesenConfig {
   kredit_demo_ckb: number;
   kredit_demo_had_sejam: number;
   kelompok_butir_maks: number;
+  /** Working price for mainnet the landing page shows requesters, an assumption (ADR 0020): sen per task and the example batch. */
+  harga_kerja: { sen_setiap_tugasan: number; contoh_butir: number; contoh_pertimbangan: number };
   /** Requester workspace limits (/request): pay per task, redundancy, item length, and Fiber funding invoices. */
   peminta: {
     bayaran_min_ckb: number;
@@ -136,6 +138,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const din = obj(raw, "dinding");
   const pil = obj(raw, "pilot");
   const dom = obj(raw, "dompet");
+  const hk = obj(raw, "harga_kerja");
   const dl = obj(raw, "dana_luar");
   const cfg: SesenConfig = {
     mod: mod as FiberLevel,
@@ -159,6 +162,11 @@ export function parseConfig(raw: unknown): SesenConfig {
     kredit_demo_ckb: num(raw, "kredit_demo_ckb", ""),
     kredit_demo_had_sejam: num(raw, "kredit_demo_had_sejam", ""),
     kelompok_butir_maks: num(raw, "kelompok_butir_maks", "", 1),
+    harga_kerja: {
+      sen_setiap_tugasan: num(hk, "sen_setiap_tugasan", "harga_kerja.", 1),
+      contoh_butir: num(hk, "contoh_butir", "harga_kerja.", 1),
+      contoh_pertimbangan: num(hk, "contoh_pertimbangan", "harga_kerja.", 1),
+    },
     peminta: {
       bayaran_min_ckb: num(pem, "bayaran_min_ckb", "peminta.", Number.MIN_VALUE),
       bayaran_maks_ckb: num(pem, "bayaran_maks_ckb", "peminta.", Number.MIN_VALUE),
@@ -234,6 +242,8 @@ export function publicConfig(c: SesenConfig) {
     rangkaian: c.rangkaian,
     bayaran_tugasan_ckb: c.bayaran_tugasan_ckb,
     pertimbangan_setiap_tugasan: c.pertimbangan_setiap_tugasan,
+    yuran_platform_peratus: c.yuran_platform_peratus,
+    harga_kerja: c.harga_kerja,
     had_masa_tugasan_s: c.had_masa_tugasan_s,
     kuiz: c.kuiz,
     benih_ckb: c.benih_ckb,
