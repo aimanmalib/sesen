@@ -32,7 +32,7 @@
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nUSER FRIENDLINESS\nBUILT FOR A PHONE, TWO LANGUAGES\nMalay first, English beside it; every screen in both.\nTested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.\nPilot with outside testers started 15 Dec 2026; the pilot page has the daily count.\nLanding page, iPhone 13 profile, dark and light theme",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nUSER FRIENDLINESS\nBUILT FOR A PHONE, TWO LANGUAGES\nMalay first, English beside it; every screen in both.\nThe test gate runs WebKit on an iPhone 13 profile and Chromium at 1440 px.\nPilot with outside testers started 15 Dec 2026; the pilot page has the daily count.\nLanding page, iPhone 13 profile, dark and light theme",
   "links": []
  },
  {
@@ -48,7 +48,7 @@
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nDOCUMENTATION QUALITY AND TEAM\nEVERY NUMBER HAS A SOURCE\nREADME with a three-step judge guide and a link to the line of every Fiber call.\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\nOne test gate runs locally and in CI: lint, types, unit and browser tests.\nTeam: Aiman Malib, Sasa Teguh, Malaysia.\nProof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nDOCUMENTATION QUALITY AND TEAM\nEVERY NUMBER HAS A SOURCE\nREADME with a three-step judge guide and a link to the line of every Fiber call.\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\nOne test gate, run locally and on a clean remote machine: lint, types, unit and browser tests.\nTeam: Aiman Malib, Sasa Teguh, Malaysia.\nProof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched",
   "links": []
  },
  {

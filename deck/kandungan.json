@@ -111,7 +111,7 @@
    "kriteria": "User friendliness",
    "poin": [
     "Malay first, English beside it; every screen in both.",
-    "Tested in WebKit on an iPhone 13 profile and Chromium at 1440 px on every push.",
+    "The test gate runs WebKit on an iPhone 13 profile and Chromium at 1440 px.",
     "Pilot with outside testers started 15 Dec 2026; the pilot page has the daily count."
    ],
    "gambar": "../docs/images/deck-phones-home.png",
@@ -173,7 +173,7 @@
    "poin": [
     "README with a three-step judge guide and a link to the line of every Fiber call.",
     "Architecture, runbook, test results, market, regulation and decision records, each with a way to undo it.",
-    "One test gate runs locally and in CI: lint, types, unit and browser tests.",
+    "One test gate, run locally and on a clean remote machine: lint, types, unit and browser tests.",
     "Team: Aiman Malib, Sasa Teguh, Malaysia."
    ],
    "gambar": "../docs/images/deck-browser-live.png",

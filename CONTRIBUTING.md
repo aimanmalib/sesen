@@ -24,7 +24,8 @@ bash scripts/gerbang-ujian.sh
 ```
 
 The gate runs lint, type checks, Vitest and Playwright (Chromium at 1440 px and WebKit on an iPhone 13 profile) and
-fails when a runner reports zero tests or skips any. CI runs the same gate on every push.
+fails when a runner reports zero tests or skips any. A maintainer runs the same gate on a
+clean remote machine before a change is accepted; nothing runs on push.
 
 ## House rules
 

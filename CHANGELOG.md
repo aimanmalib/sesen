@@ -15,9 +15,14 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   paid task), the film embedded from the evidence pages, a section for requesters with one evaluation batch priced
   from config (the mainnet working price, marked as an assumption), and five questions workers ask, in both
   languages. The invite screen says where a judge finds the judge code.
+- Link check `scripts/check-links.mjs`: opens every link in the submission texts, README, deck and evidence pages and
+  fails when the expected document does not come back. The app answers 200 for unknown paths, so a status code alone is
+  not accepted. Rules in `config/links.json`.
 
 ### Changed
 
+- README, contributing guide and deck say how the test gate really runs: on a remote machine, started by hand. They
+  said «on every push», which stopped being true on 2026-12-14 when the GitHub Actions workflow was switched off.
 - Pilot opened to outside testers on 2026-12-15: the pilot page has the count from `scripts/pilot-metrics.sh` (2 worker
   accounts from one network address, perhaps one person, 2 paid tasks, 1 survey answer at 19:03 UTC), a «Pilot targets» table, and the real/simulated row, README, market and
   roadmap notes, deck and submission texts no longer say there are no outside users.

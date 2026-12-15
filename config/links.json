@@ -1,0 +1,27 @@
+{
+  "$comment": "Rules for scripts/check-links.mjs. `markers`: text the page at that URL must contain (default for an outside page: a real title). `refuses_scripts`: outside pages that turn automated requests away; a refusal there is printed as «skip» and counted apart, never as passed, with the date the page was last read through a browser-based reader. The product's own site is never skipped.",
+  "timeout_ms": 30000,
+  "tries": 3,
+  "retry_wait_ms": 4000,
+  "parallel": 6,
+  "ckb_rpc": "https://testnet.ckb.dev/",
+  "explorer_address_api": "https://testnet-api.explorer.nervos.org/api/v1/addresses/",
+  "app_data": { "/live": { "path": "/api/live", "keys": ["totals", "payments"] } },
+  "markers": {
+    "https://www.mturk.com/help": "permanently closed on September 30, 2026",
+    "https://www.mordorintelligence.com/industry-reports/data-labeling-market": "2.61",
+    "https://www.prolific.com/pricing": "42.8",
+    "https://huggingface.co/api/datasets?filter=language:ms": "\"id\"",
+    "https://sesen.sasateguh.com/api/live": "\"payments\"",
+    "https://api.bnm.gov.my/public/exchange-rate/usd/date/2026-12-11?session=1700&quote=rm": "\"middle_rate\""
+  },
+  "accept": { "https://api.bnm.gov.my/": "application/vnd.BNM.API.v1+json" },
+  "json_rpc": ["https://testnet.ckb.dev/", "https://testnet.ckbapp.dev/"],
+  "websocket": ["https://sesen-node.sasateguh.com/"],
+  "refuses_scripts": {
+    "https://www.paypal.com/my/webapps/mpp/merchant-fees": "2026-12-15",
+    "https://www.paypal.com/us/webapps/mpp/merchant-fees": "2026-12-15",
+    "https://www.bnm.gov.my/en/news-publications/all-news/bnm-and-sc-s-joint-response-on-policy-confusion-over-cryptocurrencies/": "2026-12-15",
+    "https://www.bnm.gov.my/en/news-publications/all-news/joint-statement-on-regulation-of-digital-assets-in-malaysia/": "2026-12-15"
+  }
+}

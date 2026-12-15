@@ -213,7 +213,7 @@ reports the payment `Success` or `Failed`. The node's JSON-RPC is reachable only
 
 Stack: React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server. CKB
 and Fiber tools: `fnn` 0.10.1 (platform node), `@nervosnetwork/fiber-js` 0.10.1 (worker node, WASM in the browser),
-CKB testnet RPC and explorer. Tests: 249 unit tests and 100 browser tests (Chromium and WebKit), counted on
+CKB testnet RPC and explorer. Tests: 285 unit tests and 100 browser tests (Chromium and WebKit), counted on
 2026-12-15. Twenty-one decision records say why each choice was made.
 
 How a worker gets a channel: fiber-js builds the funding transaction with `openChannelWithExternalFunding`, the server

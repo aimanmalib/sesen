@@ -1,5 +1,6 @@
 # The same test gate as scripts/gerbang-ujian.sh: lint, type checks, Vitest, Playwright (Chromium 1440 + WebKit
 # iPhone 13) with Fiber replaced by a stand-in node. No secrets and no network calls to the live site.
+# Switched off in the repository settings since 2026-12-14; the gate that runs is .depot/workflows/gerbang.yml.
 name: ci
 on:
   push:
