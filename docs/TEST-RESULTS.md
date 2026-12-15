@@ -929,3 +929,5 @@ visit with the judge guide showing. Pixels from the top of the page to the botto
 - `e2e/hero.spec.ts` (4 tests in 2 browsers): the first screen in both languages, the card with a stubbed payment, a payment
   that was not scripted, and `/api/live` failing or silent. Against commit `547eae1` in Chromium the first three fail; the
   fourth passes, because that version always played the example.
+- Full suite on the remote machine, commit `c35fcc2`: 309 unit tests in 32 files and 108 browser tests, all passed
+  (replaces 309 and 100 above).
