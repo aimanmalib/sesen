@@ -84,8 +84,8 @@ Research so far is desk research plus the product's own numbers. Sources are in 
 Why now. Amazon Mechanical Turk «permanently closed on September 30, 2026». Prolific does not take participants from
 Malaysia or Indonesia. A team that needs Malay or Indonesian judgments has fewer places to go than a year ago.
 
-Research with users: just started. After the pilot link was shared on 15 December 2026, 2 people joined and 1 answered
-the survey. No requester team has been asked yet.
+Research with users: just started. After the pilot link was shared on 15 December 2026, 2 worker accounts joined from one
+network address, perhaps one person, and 1 answered the survey. No requester team has been asked yet.
 
 TAM: global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
 
@@ -128,8 +128,9 @@ track record on hidden gold items. Today that is a plan, not a moat.
 Shown today: per-task pay works end to end on CKB testnet. In scripted runs on 11, 12 and 14 December 2026, 116 of
 116 passed tasks were paid on the first attempt.
 
-Not shown: whether students will do the tasks and come back. Pilot count on 15 December 2026, 18:15 UTC: 2 people
-joined, 1 finished a paid task. One person is not a pattern.
+Not shown: whether students will do the tasks and come back. Pilot count on 15 December 2026, 19:03 UTC: 2 worker
+accounts joined from one network address and each finished a paid task. They may be one person, and one person is not
+a pattern.
 
 Not shown: that a requester will pay. Price is the first thing to test. My working price for mainnet is 30 sen to the
 worker for a one-minute task. At 40 tasks an hour that is RM12, above Malaysia's minimum wage of RM8.72 an hour. The
@@ -142,11 +143,11 @@ the task pay, so none of that activity is bought.
 ## Validation and traction
 
 The pilot opened to people outside the team on 15 December 2026, when I shared the link in a test exchange with
-another hackathon team. Count from the live database on 15 December 2026, 18:15 UTC: 2 people joined with a pilot
-code, 1 finished a paid task (5 judgments, paid 549 ms after the check), 1 survey answer
-(https://sesen.sasateguh.com/evidence/pilot.html). That one answer scored easy to start, trust in the payment and use
-again 4 of 5, and understanding «locked for you» 3 of 5. One answer is not a finding. No requester team has been
-asked yet.
+another hackathon team. Count from the live database on 15 December 2026, 19:03 UTC: 2 worker accounts joined with a
+pilot code, 2 finished a paid task (10 judgments, median 539 ms from check to paid), 1 survey answer
+(https://sesen.sasateguh.com/evidence/pilot.html). Both accounts came from one network address within 11 minutes, so I
+count them as 1 person. That one answer scored easy to start, trust in the payment and use again 4 of 5, and
+understanding «locked for you» 3 of 5. One answer is not a finding. No requester team has been asked yet.
 
 What I could test alone, I tested. Scripted runs on CKB testnet (11, 12 and 14 December 2026, workers named `smoke-…`,
 counted as automated and never as people): 116 of 116 passed tasks paid on the first attempt; 22 of 22 not-passed
@@ -272,7 +273,8 @@ before work starts; five judgments; the check passes and the invoice settles 110
 scripted tasks on 11, 12 and 14 December: 1003 ms). Our node's get_payment says Success. A failed check cancels the
 lock and nothing moves. A requester pastes eight sentences, launches a batch, two scripted workers finish it, and
 the results file is downloaded. The last card says what is mocked: requester credit is a testnet demo grant;
-testnet CKB has no value; no cash-out to ringgit.
+testnet CKB has no value; no cash-out to ringgit. It was recorded before the pilot link was shared, so one caption
+says «no outside users yet»; the pilot count is under «Validation and traction».
 
 ## Hosted demo (or interface) and testing instructions
 
@@ -320,8 +322,9 @@ This week (12 to 18 December). Evidence pages with the test results and their so
 (https://sesen.sasateguh.com/evidence/). A second batch of 102 mixed Malay-English sentences written for Sesen, not
 scraped, so judges and testers do not run out of tasks. WebKit runs from outside my server, 11 of 12. A new film built
 around one continuous recorded run with the clock on screen. Two interface bugs fixed and live since 15 December: a
-raw text key as the practice card's title, and buttons in the browser's own font in WebKit. Pilot: opened to
-outside testers on 15 December; 2 joined, 1 finished a paid task, no written comments yet.
+raw text key as the practice card's title, and buttons in the browser's own font in WebKit. Pilot: opened to outside
+testers on 15 December; 2 worker accounts from one network address, perhaps one person, each finished a paid task; no
+written comments yet.
 
 What I need next is people, not code. A pilot with 10 to 15 students on one campus. One batch for an outside
 requester, to test the 33 sen price. Then pay in a stable asset over a UDT channel, and mainnet with «first earnings

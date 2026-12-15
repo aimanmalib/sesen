@@ -1,11 +1,12 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-15 18:15 UTC: **the pilot has started, and it is still tiny.** The pilot link was shared on
+Status on 2026-12-15 19:03 UTC: **the pilot has started, and it is still tiny.** The pilot link was shared on
 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
-Telegram group. Since then 2 people have joined with a pilot code and given consent; 1 of them finished a paid task
-(5 judgments) and answered the survey. There are no interviews, no written comments and no pilot dataset yet. This
-page reports the script's numbers as they are and is updated from `scripts/pilot-metrics.sh` until the submission
-closes.
+Telegram group. Since then 2 worker accounts have joined with a pilot code and given consent, and each finished one
+paid task (10 judgments together). Both accounts came from one network address within 11 minutes, so they may be one
+person, and this page counts them as one until something shows a second. One account answered the survey. There are no
+interviews, no written comments and no pilot dataset yet. This page reports the script's numbers as they are and is
+updated from `scripts/pilot-metrics.sh` until the submission closes.
 
 ## What the pilot is (PRD 8.1)
 
@@ -21,17 +22,19 @@ closes.
 
 ## Target and result
 
-| Measure (PRD H4) | Target | Result on 2026-12-15 18:15 UTC |
+| Measure (PRD H4) | Target | Result on 2026-12-15 19:03 UTC |
 |---|---|---|
-| People outside the team who finished at least one paid task | ≥ 10 | 1 |
-| Judgments by pilot workers | ≥ 300 | 5 |
+| People outside the team who finished at least one paid task | ≥ 10 | 1 (2 paid worker accounts from one network address) |
+| Judgments by pilot workers | ≥ 300 | 10 |
 | Short interviews | ≥ 5 | 0 |
 | Agreement between workers on items with 2+ pilot votes | reported | none (no item has two pilot votes) |
 
-Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-15 18:15 UTC (cohort `pilot`: 2
-workers, 1 paid worker, 1 paid task released in 549 ms, 0 not passed, 5 judgments; 2 pilot invite codes, 2 joined, 2
-consents, 1 survey). Every number in this table comes from that script, not from notes. Nobody in the team used a
-pilot code; the team's own runs use workers named `smoke-…`, which the script counts as `automated`.
+Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-15 19:03 UTC (cohort `pilot`: 2
+workers, 2 paid workers, 2 paid tasks with a median release of 539 ms, 2 not passed and refunded, 10 judgments; 2
+pilot invite codes, 2 joined, 2 consents, 1 survey). The script counts worker accounts, not people. That both accounts
+share one network address comes from the funding records in the same database; the address itself is not published.
+Nobody in the team used a pilot code; the team's own runs use workers named `smoke-…`, which the script counts as
+`automated`.
 
 The one survey answer (scale 1 to 5): easy to start 4, understood «locked for you» 3, trusts the payment 4, would use
 it again 4. The open question was left blank. One answer is not a finding; it is listed because it is the only one.
@@ -41,22 +44,24 @@ it again 4. The open question was left blank. One answer is not a finding; it is
 What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
 results; the daily count below shows where the pilot stands.
 
-| Target | Measured by | 2026-12-15 18:15 UTC |
+| Target | Measured by | 2026-12-15 19:03 UTC |
 |---|---|---|
-| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid` | 1 |
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 1 (2 accounts) |
 | ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 |
 | ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 |
 
 ## Daily count
 
 One row each time the script is run on the production database, until the submission closes. Interviews are counted
-by hand from the interview notes; there are none.
+by hand from the interview notes; there are none. «Joined» and «Paid workers» are worker accounts, not people: the two
+on 2026-12-15 came from one network address.
 
 | Run (UTC) | Pilot invite codes | Joined | Consents | Paid workers | Judgments | Survey answers | Interviews |
 |---|---|---|---|---|---|---|---|
 | 2026-12-14 02:28 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-14 21:32 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-15 18:15 | 2 | 2 | 2 | 1 | 5 | 1 | 0 |
+| 2026-12-15 19:03 | 2 | 2 | 2 | 2 | 10 | 1 | 0 |
 
 ## What we know without a pilot, and what it does not tell us
 
@@ -68,15 +73,16 @@ by hand from the interview notes; there are none.
 
 ## Uncomfortable findings so far
 
-- One person outside the team has finished a paid task. Every claim about workers' experience still rests on one
-  answer at most.
+- Two worker accounts outside the team have each finished one paid task, but both came from one network address within
+  11 minutes. They may be one person trying twice, and Sesen has no check that tells a person from a program. Every
+  claim about workers' experience still rests on one survey answer.
 - The first testers came from a test exchange with another hackathon team, not from the students Sesen is for. Their
   answers say something about the flow, not about Malay-speaking students.
-- One of the two people who joined has not finished a task. Sesen does not keep contact details, so there is no way
-  to ask why; the open survey question is the only channel.
+- The second account let its first task run out of time, passed the next and failed the one after. Sesen does not keep
+  contact details, so there is no way to ask why; the open survey question is the only channel.
 - No one has left a written comment yet, so there is nothing named to fix.
 
 ## Dataset
 
 None yet. A dataset in `data/` with a CC BY 4.0 card is published only from pilot answers given with consent, once
-items have votes from more than one person; today 1 person has 5 judgments.
+items have votes from more than one person; today two accounts, perhaps one person, have 10 judgments.

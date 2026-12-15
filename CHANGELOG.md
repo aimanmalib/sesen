@@ -18,8 +18,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
-- Pilot opened to outside testers on 2026-12-15: the pilot page has the count from `scripts/pilot-metrics.sh` (2 joined,
-  1 paid task, 1 survey answer at 18:15 UTC), a «Pilot targets» table, and the real/simulated row, README, market and
+- Pilot opened to outside testers on 2026-12-15: the pilot page has the count from `scripts/pilot-metrics.sh` (2 worker
+  accounts from one network address, perhaps one person, 2 paid tasks, 1 survey answer at 19:03 UTC), a «Pilot targets» table, and the real/simulated row, README, market and
   roadmap notes, deck and submission texts no longer say there are no outside users.
 - Submission texts: six answers rewritten (team, market, competition, validation, technical roadmap, what works
   now) with sources opened again on 2026-12-15 and the pilot count from `scripts/pilot-metrics.sh`; those six are

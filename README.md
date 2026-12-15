@@ -231,7 +231,8 @@ Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 202
 
 Kod juri: `D3AEWM`. Taip kod ini di bawah «Kod jemputan» pada skrin pertama. Kod ini menghalang trafik awam
 menghabiskan pembiayaan testnet harian sebelum anda tiba, kerana pelayan mengehadkan bilangan saluran baharu sehari. Ukuran di testnet (larian berskrip 11, 12 dan 14 Disember 2026): 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms
-([keputusan ujian](docs/TEST-RESULTS.md)). Semua larian itu berskrip; belum ada pengguna luar.
+([keputusan ujian](docs/TEST-RESULTS.md)). Semua larian itu berskrip. Pilot dengan penguji luar bermula
+15 Dis 2026 dan masih kecil; kiraannya ada di [halaman pilot](docs/research/PILOT.md).
 
 **Had:** testnet sahaja (CKB testnet tiada nilai); platform ialah penilai tunggal dan memegang wang peminta; satu nod
 Sesen; bayaran dalam CKB, bukan aset stabil. Jalankan sendiri: `npm ci && npm run build && npm start`.

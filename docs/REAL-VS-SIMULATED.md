@@ -13,6 +13,9 @@ this file and the site's text (`apps/web/src/locales/en.json`, `realPage` and `r
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
 | Pilot with outside testers: started 15 Dec 2026, counts on the pilot page | Testnet coins have no value; testers are not paid real money |
 
+The demo film was recorded on 15 December 2026 before the pilot link was shared, so a caption in it says «no outside
+users yet». The pilot count since then is in [research/PILOT.md](research/PILOT.md).
+
 ## State of the deployed build
 
 This table changes with every release and never claims more than the code does. On the site it is driven by

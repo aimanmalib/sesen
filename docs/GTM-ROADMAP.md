@@ -37,7 +37,8 @@ roadmap below reduces.
 3. **Datasets as the calling card.** Team batches, once people have worked them, would be published as open Malay
    datasets that say how they were made and link back. None is published yet.
 
-Pilot status on 2026-12-15: 1 person outside the team has finished a paid task, against a target of 10
+Pilot status on 2026-12-15: 2 worker accounts outside the team have each finished a paid task. Both came from one
+network address, so they count as 1 person, against a target of 10
 ([research/PILOT.md](research/PILOT.md)). Until the pilot reaches its targets, the steps above are a plan, not a
 result.
 

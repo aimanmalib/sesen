@@ -131,9 +131,9 @@ describe("submission texts without evidence links", () => {
     expect(fallback).not.toMatch(/evidence pages/i);
     expect(fallback).not.toMatch(/market notes|regulation notes|test results say so/i);
     expect(fallback).not.toMatch(/(?:Sources|Details|Plan and conditions): /);
-    // The pilot count stays: it is the field's own claim, not a pointer.
+    // The pilot count (worker accounts, not people) stays: it is the field's own claim, not a pointer.
     // Shape only: the numbers change with every daily count.
-    expect(fallback).toMatch(/Count from the live database on [\s\S]+? UTC: \d+ people joined with a pilot\s+code, \d+ finished a paid task/);
+    expect(fallback).toMatch(/Count from the live database on [\s\S]+? UTC: \d+ worker accounts joined with a\s+pilot code, \d+ finished a paid task/);
   });
 
   it("refuses a text whose pointer sentence was reworded", () => {
