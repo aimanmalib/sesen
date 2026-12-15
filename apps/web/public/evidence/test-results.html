@@ -2178,6 +2178,18 @@ set above the balance ran its alert command.</p>
 <p><code>tests/daily-check.test.ts</code> (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
 seeds, a failed smoke and each unreadable value produce one <code>ALERT:</code> line, and the command exits 1. Suite size after these
 changes: <code>npx vitest run</code>, 298 unit tests in 30 files, all passed (replaces 285 above).</p>
+<h2 id="code-map-page-2026-12-15">Code map page (2026-12-15)</h2>
+<p>Commit <code>1578511</code>, Node 22.23.5, Vitest 5.1.2, Playwright 1.65.2. The page lists 126 source modules, 246 test names in
+40 files and 20 decision titles; how it is made is in <code>docs/decisions/0023-code-map.md</code>.</p>
+<ul>
+<li>Test names against the runners&#39; own lists (<code>vitest list</code>, <code>playwright test --list</code>): 235 plain names, all found. The
+other 11 are written for a list of cases (9) or hold a run-time value (2) and were not compared.</li>
+<li>A copy made with <code>git archive HEAD</code> gives the same page, with <code>node_modules</code> copied in and with it linked. The linked
+case listed the folder as a file at first; the test for it failed before the fix and passes after.</li>
+<li>Layout, production styles, pages served from a local folder: WebKit at 390 px and 320 px, Chromium at 1440 px in
+light and dark. No sideways scroll with every section open, no row under 44 px, no console errors.</li>
+<li>Full suite on the remote machine: 306 unit tests in 31 files and 100 browser tests, all passed (replaces 298 above).</li>
+</ul>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

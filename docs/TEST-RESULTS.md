@@ -880,3 +880,16 @@ set above the balance ran its alert command.
 `tests/daily-check.test.ts` (9 tests) gives it made-up readings: a low seed wallet, a low treasury, 80 % of the daily
 seeds, a failed smoke and each unreadable value produce one `ALERT:` line, and the command exits 1. Suite size after these
 changes: `npx vitest run`, 298 unit tests in 30 files, all passed (replaces 285 above).
+
+## Code map page (2026-12-15)
+
+Commit `1578511`, Node 22.23.5, Vitest 5.1.2, Playwright 1.65.2. The page lists 126 source modules, 246 test names in
+40 files and 20 decision titles; how it is made is in `docs/decisions/0023-code-map.md`.
+
+- Test names against the runners' own lists (`vitest list`, `playwright test --list`): 235 plain names, all found. The
+  other 11 are written for a list of cases (9) or hold a run-time value (2) and were not compared.
+- A copy made with `git archive HEAD` gives the same page, with `node_modules` copied in and with it linked. The linked
+  case listed the folder as a file at first; the test for it failed before the fix and passes after.
+- Layout, production styles, pages served from a local folder: WebKit at 390 px and 320 px, Chromium at 1440 px in
+  light and dark. No sideways scroll with every section open, no row under 44 px, no console errors.
+- Full suite on the remote machine: 306 unit tests in 31 files and 100 browser tests, all passed (replaces 298 above).
