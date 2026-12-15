@@ -3,7 +3,9 @@ import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { openDb } from "./db.js";
 import { FnnAdapter } from "./fnn.js";
+import { startLockSweep } from "./lock-sweep.js";
 import { CccSeeder } from "./seeder.js";
+import { TaskService } from "./tasks.js";
 
 const config = loadConfig();
 const db = openDb();
@@ -15,7 +17,9 @@ const app = await buildApp({ config, db, fiber, seeder, admin: adminCredentialsF
 const port = Number(process.env.PORT ?? 8787);
 const host = process.env.HOST ?? "0.0.0.0";
 
+let stopSweep = () => {};
 const stop = async () => {
+  stopSweep();
   await app.close();
   db.close();
   process.exit(0);
@@ -24,3 +28,4 @@ process.on("SIGTERM", stop);
 process.on("SIGINT", stop);
 
 await app.listen({ port, host });
+if (fiber) stopSweep = startLockSweep(db, new TaskService({ db, config, fiber }), config.tugasan.sapu_kunci_s, (err) => app.log.warn(err));

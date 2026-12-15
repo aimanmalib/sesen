@@ -18,6 +18,7 @@ interface TaskRow {
   locked_at: number;
   decided_at: number | null;
   paid_at: number | null;
+  refunded_at: number | null;
   pseudonym: string;
 }
 
@@ -27,14 +28,15 @@ const NOT_PAID = new Set(["failed", "abandoned", "expired"]);
 function resultOf(r: TaskRow): LiveResult {
   if (r.paid_at !== null) return "paid";
   if (r.status === "passed") return "settling";
-  if (NOT_PAID.has(r.status)) return "not_paid";
+  // A worker who closed the tab leaves the lock on the node after the task ended: it is not cancelled until the refund.
+  if (NOT_PAID.has(r.status) && r.refunded_at !== null) return "not_paid";
   return "locked";
 }
 
 export function liveView(db: Db, config: Pick<SesenConfig, "dinding">): LiveView {
   const rows = db
     .prepare(
-      `select t.payment_hash, b.kind, t.amount, t.status, t.locked_at, t.decided_at, t.paid_at, w.pseudonym
+      `select t.payment_hash, b.kind, t.amount, t.status, t.locked_at, t.decided_at, t.paid_at, t.refunded_at, w.pseudonym
        from tasks t join batches b on b.id = t.batch_id join workers w on w.id = t.worker_id
        where t.locked_at is not null order by t.locked_at desc, t.id desc limit ?`,
     )
@@ -57,7 +59,7 @@ export function liveView(db: Db, config: Pick<SesenConfig, "dinding">): LiveView
          count(*) as locks,
          coalesce(sum(case when t.paid_at is not null then 1 else 0 end), 0) as paid,
          coalesce(sum(case when t.paid_at is not null then t.amount else 0 end), 0) as paidAmount,
-         coalesce(sum(case when t.status in ('failed', 'abandoned', 'expired') then 1 else 0 end), 0) as notPaid,
+         coalesce(sum(case when t.status in ('failed', 'abandoned', 'expired') and t.refunded_at is not null then 1 else 0 end), 0) as notPaid,
          coalesce(sum(case when t.paid_at is not null and w.pseudonym like 'smoke-%' then 1 else 0 end), 0) as automatedPaid
        from tasks t join workers w on w.id = t.worker_id where t.locked_at is not null`,
     )

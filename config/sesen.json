@@ -58,7 +58,8 @@
   },
   "tugasan": {
     "semak_ms": 400,
-    "sabar_s": 120
+    "sabar_s": 120,
+    "sapu_kunci_s": 300
   },
   "dinding": {
     "semak_ms": 5000,
@@ -67,6 +68,14 @@
   },
   "dompet": {
     "bayaran_maks": 50
+  },
+  "pantau": {
+    "$comment": "Daily check (scripts/daily-check.mjs, docs/RUNBOOK.md section 3). It reports a problem when the seed wallet or the treasury falls below these balances, when the seeds sent in 24 hours reach this share of benih_had_sehari, or when the live smoke fails asap_cuba times in a row; asap_had_s is the time limit of one try.",
+    "dompet_benih_min_ckb": 2000,
+    "perbendaharaan_min_ckb": 60000,
+    "benih_amaran_peratus": 80,
+    "asap_had_s": 1200,
+    "asap_cuba": 2
   },
   "pilot": {
     "soalan_skala": ["easyStart", "understandLocked", "trustPayment", "useAgain"],

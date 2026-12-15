@@ -61,11 +61,14 @@ export interface SesenConfig {
    */
   dana_luar: { aktif: boolean; yuran_maks_ckb: number; sabar_s: number };
   /** One task in the browser: how often it polls its invoice and the platform, and how long it waits for a lock or a release. */
-  tugasan: { semak_ms: number; sabar_s: number };
+  /** sapu_kunci_s: how often the server looks again at decided tasks that still hold locked funds (ADR 0022). */
+  tugasan: { semak_ms: number; sabar_s: number; sapu_kunci_s: number };
   /** Public proof wall /live (PRD 3.1 step 5): refresh period and how many rows it lists. */
   dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
   /** Worker wallet: how many of the worker's latest payments its history lists (the count and total cover all of them). */
   dompet: { bayaran_maks: number };
+  /** Daily check (scripts/daily-check.mjs): balances and seed share that raise an alert, and the live smoke's time limit and tries. */
+  pantau: { dompet_benih_min_ckb: number; perbendaharaan_min_ckb: number; benih_amaran_peratus: number; asap_had_s: number; asap_cuba: number };
   /**
    * Pilot survey (PRD 8.1): ids of the 1..skala_maks questions and of the open questions (their text lives in the two
    * language files under survey.q.<id>), the open answer length, and how many paid tasks come before the form.
@@ -138,6 +141,7 @@ export function parseConfig(raw: unknown): SesenConfig {
   const din = obj(raw, "dinding");
   const pil = obj(raw, "pilot");
   const dom = obj(raw, "dompet");
+  const pan = obj(raw, "pantau");
   const hk = obj(raw, "harga_kerja");
   const dl = obj(raw, "dana_luar");
   const cfg: SesenConfig = {
@@ -182,13 +186,20 @@ export function parseConfig(raw: unknown): SesenConfig {
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
     onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
     dana_luar: { aktif: bool(dl, "aktif"), yuran_maks_ckb: num(dl, "yuran_maks_ckb", "dana_luar.", Number.MIN_VALUE), sabar_s: num(dl, "sabar_s", "dana_luar.", 10) },
-    tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10) },
+    tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10), sapu_kunci_s: num(tug, "sapu_kunci_s", "tugasan.", 10) },
     dinding: {
       semak_ms: num(din, "semak_ms", "dinding.", 1000),
       bayaran_maks: num(din, "bayaran_maks", "dinding.", 1),
       saluran_maks: num(din, "saluran_maks", "dinding.", 1),
     },
     dompet: { bayaran_maks: num(dom, "bayaran_maks", "dompet.", 1) },
+    pantau: {
+      dompet_benih_min_ckb: num(pan, "dompet_benih_min_ckb", "pantau."),
+      perbendaharaan_min_ckb: num(pan, "perbendaharaan_min_ckb", "pantau."),
+      benih_amaran_peratus: num(pan, "benih_amaran_peratus", "pantau.", 1),
+      asap_had_s: num(pan, "asap_had_s", "pantau.", 60),
+      asap_cuba: num(pan, "asap_cuba", "pantau.", 1),
+    },
     pilot: {
       soalan_skala: ids(pil, "soalan_skala", "pilot.", 1),
       soalan_terbuka: ids(pil, "soalan_terbuka", "pilot.", 0),
@@ -252,7 +263,7 @@ export function publicConfig(c: SesenConfig) {
     nod: c.nod,
     onboarding: c.onboarding,
     dana_luar: { aktif: c.dana_luar.aktif },
-    tugasan: c.tugasan,
+    tugasan: { semak_ms: c.tugasan.semak_ms, sabar_s: c.tugasan.sabar_s },
     dinding: c.dinding,
     pilot: c.pilot,
     ckb_rpc_url: c.ckb_rpc_url,
