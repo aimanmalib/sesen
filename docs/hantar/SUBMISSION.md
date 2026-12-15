@@ -22,8 +22,13 @@ Where the announcement's list of submission items is answered:
 
 ## Team update
 
-N/A. One-person team: Aiman Malib, Malaysia, founder of Sasa Teguh (https://sasateguh.com) and a student myself. I
-built the product, the Fiber integration and the tests. The gap is real: I still need someone to run the campus pilot.
+N/A. One-person team: Aiman Malib, Malaysia. I am a student myself, the same group Sesen is built for.
+
+Sesen is a new product, built for this hackathon. The first commit is from 7 December 2026. Sasa Teguh
+(https://sasateguh.com) is my company and only lends the domain.
+
+I built the product, the Fiber integration and the tests. The gap is real: I still need someone to run the campus
+pilot and talk to requesters.
 
 ## Team name
 
@@ -73,47 +78,49 @@ workers who need to be paid in ringgit today (Sesen runs on testnet and has no c
 
 ## Market research and size
 
-Research so far is desk research plus the product's own numbers. Every source is in the market notes
-(https://sesen.sasateguh.com/evidence/market.html), opened on 11 and 14 December 2026: payout minimums and fees at Prolific,
-Clickworker and Appen; Prolific's country list (no Malaysia, no Indonesia); teams that build Malay and Indonesian
-models (Mesolitica, Malaya, SEA-LION, Sailor, SEACrowd).
+Research so far is desk research plus the product's own numbers. Sources are in the market notes
+(https://sesen.sasateguh.com/evidence/market.html), opened again on 15 December 2026.
 
-Research with users: none yet. The pilot had 0 participants and 0 survey answers on 14 December 2026, and no requester
-team has been asked.
+Why now. Amazon Mechanical Turk «permanently closed on September 30, 2026». Prolific does not take participants from
+Malaysia or Indonesia. A team that needs Malay or Indonesian judgments has fewer places to go than a year ago.
 
-**TAM:** global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
+Research with users: none yet. On 15 December 2026 the pilot had 0 participants, and no requester team has been asked.
 
-**SAM, my estimate:** Hugging Face lists 836 datasets tagged Malay and 2,353 tagged Indonesian (API count, 14
-December 2026). Many are multilingual, so that is a ceiling on teams working in these languages. If one team in ten
-buys two evaluation batches a year (2,000 items, three judgments each, RM396 a batch at my working price), that is
-about RM250,000 a year. It is small, and I would rather say so.
+TAM: global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
 
-**SOM, first 12 months on mainnet:** 5 requester teams, 4 batches each: 24,000 paid tasks, about RM7,900 through
-the platform.
+SAM, my own estimate for the first two languages: Hugging Face lists 838 datasets tagged Malay and 2,358 tagged
+Indonesian (API count, 15 December 2026). That is a ceiling on teams, because many datasets are multilingual. If one
+team in ten buys two evaluation batches a year (2,000 items, three judgments each, RM396 a batch at my working price),
+that is about RM250,000 a year. It is a small first market. I picked it because I can reach both sides myself: I am a
+student here, and these teams publish their work in the open.
 
-Workers are not the limit: Malaysia had 1,264,541 students in higher education at the end of 2025 (Ministry of
-Higher Education, reported by Malay Mail: https://www.malaymail.com/news/malaysia/2026/07/05/mohe-international-students-form-126pc-of-ipt-enrolment-and-do-not-reduce-opportunities-for-malaysians/226435).
+SOM, first 12 months on mainnet: 5 requester teams, 4 batches each. That is 24,000 paid tasks and about RM7,900
+through the platform.
 
-Price is what moves these numbers. On Prolific a requester pays at least USD 11.42 per participant-hour (USD 8 floor
-plus a 42.8% fee). My working price costs RM13.20, about USD 3.17. Whether teams buy at that gap is the first thing to
-test with an outside requester.
+Workers are not the limit. Malaysia had 1,264,541 students in higher education at the end of 2025 (Ministry of Higher
+Education, reported by Malay Mail).
+
+Price is the lever. On Prolific a requester pays at least USD 11.42 per participant-hour (USD 8 floor plus a 42.8%
+fee). My working price is RM13.20, about USD 3.17, and the worker still earns RM12 an hour against a minimum wage of
+RM8.72. Whether teams buy at that gap is the first thing I will test with an outside requester.
 
 ## Competition and differentiation
 
-Workers today use Prolific (not open to Malaysia), Clickworker and Appen Experts. All three hold small earnings:
-Prolific until £6, Clickworker until €10, Appen until a payment is worth more than its fees. Amazon Mechanical Turk
-«permanently closed on September 30, 2026». Requesters use those platforms or managed vendors with contracts.
+Workers today use Clickworker and Appen Experts. Prolific is not open to Malaysia, and Amazon Mechanical Turk
+«permanently closed on September 30, 2026». The platforms that remain hold small earnings: Clickworker until €10,
+Appen until a payment is worth more than its fees. Requesters use those platforms or managed vendors with contracts.
 
 Sesen differs in two ways a judge can check on the live site. Each task is paid on its own, with no minimum. And the
 pay is locked to the worker before the work starts: the worker's own node creates a hold invoice, the platform pays
 it, and the payment hash shows on the task card and on the proof wall. Paying after approval is a different promise.
-On Sesen the worker sees the money waiting before doing anything.
+On Sesen the worker sees the money waiting before doing anything, and a published automatic check decides, so nobody
+waits on a person.
 
-Why now: Fiber lets a browser run its own node (fiber-js), so a student can hold a channel without installing a
-wallet.
+Why now: Amazon's crowd-work platform has just closed, and Fiber lets a browser run its own node (fiber-js), so a
+student can hold a channel without installing a wallet.
 
-Hard to copy: not yet. The code can be copied. What could build up with use is the dataset history per batch and
-workers with a track record on hidden gold items. Today that is a plan, not a moat.
+Hard to copy: not yet. The code can be copied. What builds up with use is the record per batch and workers with a
+track record on hidden gold items. Today that is a plan, not a moat.
 
 ## Product-market fit
 
@@ -132,14 +139,20 @@ the task pay, so none of that activity is bought.
 
 ## Validation and traction
 
-No outside user has tried it yet, and no requester team has been asked. Pilot count from the live database on 14
-December 2026, 21:32 UTC: 2 pilot invite codes made, 0 people joined, 0 paid tasks, 0 survey answers
-(https://sesen.sasateguh.com/evidence/pilot.html).
+No outside user has finished a task yet, and no requester team has been asked. Count from the live database on 15
+December 2026, 17:24 UTC: 2 pilot invite codes made, 0 people joined, 0 paid tasks, 0 survey answers
+(https://sesen.sasateguh.com/evidence/pilot.html). I would rather show that zero than a number I cannot back.
 
-Scripted runs on CKB testnet (11, 12 and 14 December 2026, workers named `smoke-…`, counted as automated and never as
-people): 116 of 116 passed tasks paid on the first attempt; 22 of 22 not-passed tasks returned their lock; from
-«pass» to «Paid», median 1003 ms and p95 2719 ms (n = 116); from the first click in an empty browser to the first
-paid task, median 115.0 s (n = 10). Raw numbers and transaction hashes: https://sesen.sasateguh.com/evidence/test-results.html.
+What I could test alone, I tested. Scripted runs on CKB testnet (11, 12 and 14 December 2026, workers named `smoke-…`,
+counted as automated and never as people): 116 of 116 passed tasks paid on the first attempt; 22 of 22 not-passed
+tasks returned their lock; from «pass» to «Paid», median 1003 ms and p95 2719 ms (n = 116); from the first click in an
+empty browser to the first paid task, median 115.0 s (n = 10). By 15 December the live count was 158 of 158.
+
+Runs from machines outside my server, WebKit on an iPhone 13 profile: 11 of 12 passed. The one failure has no named
+cause, and the test results say so (https://sesen.sasateguh.com/evidence/test-results.html).
+
+The pilot is built and waiting for people: a consent screen, four 1 to 5 questions after the first paid tasks, one
+open question, and a count of who comes back.
 
 ## User experience, onboarding and go-to-market
 
@@ -195,21 +208,32 @@ Details: [architecture](https://sesen.sasateguh.com/evidence/architecture.html).
 
 ## Technical implementation and roadmap
 
-**Stack:** React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server.
-**CKB and Fiber tools:** `fnn` 0.10.1 (platform node), `@nervosnetwork/fiber-js` 0.10.1 (worker node in the browser),
-CKB testnet RPC and explorer. Tests: 249 unit tests and 100 browser tests (Chromium and WebKit), counted on 2026-12-15.
+Stack: React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server. CKB
+and Fiber tools: `fnn` 0.10.1 (platform node), `@nervosnetwork/fiber-js` 0.10.1 (worker node, WASM in the browser),
+CKB testnet RPC and explorer. Tests: 249 unit tests and 100 browser tests (Chromium and WebKit), counted on
+2026-12-15. Twenty-one decision records say why each choice was made.
+
+How a worker gets a channel: fiber-js builds the funding transaction with `openChannelWithExternalFunding`, the server
+signs only the seed wallet's inputs, and the browser node broadcasts it. One transaction seeds the worker and opens
+the channel. The worker's keys never leave the device.
+
+Three things I learned on Fiber that may save the next team time:
+
+1. When `fnn` 0.10.1 adds its side of a channel's funding it reads the genesis block (2.3 MB) and gives up after about ten seconds. From my server testnet.ckb.dev took 7 to more than 60 seconds for that block; testnet.ckbapp.dev took 0.8 to 3.6. That one setting was the difference between funding working and failing.
+2. A browser node that only receives over one private channel does not need the network graph. With graph sync on, setup stalled in WebKit. With it off, it passed.
+3. Money should follow the node, not the app. Sesen moves a task's lock only when the platform node reports the payment Success or Failed, and a script compares the ledger with the node.
 
 | Real on testnet | Simulated or not built |
 |---|---|
-| The platform Fiber node, a Fiber node in each worker’s browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
+| The platform Fiber node, a Fiber node in each worker's browser, channels, hold invoices locked, settled and cancelled, payment hashes | Requester demo credit: a testnet grant, not a payment |
 | Starting balance sent on chain; withdrawal by closing the channel | No conversion to ringgit or rupiah; no on-ramp or off-ramp |
 | Automatic checks, batches, export | Requester money is held by the platform, and the platform is the only judge |
 | Trials with outside users: none yet | Testnet coins have no value; testers are not paid real money |
 
-**Next, in order:** a pilot with 10 to 15 students; one outside requester batch; pay in a stable asset (RUSD over a
-UDT channel); mainnet with «first earnings become the reserve»; receiving while offline through a Fiber liquidity
-service; Indonesian tasks; cash-out through a licensed partner. Each step depends on the one before
-([roadmap](https://sesen.sasateguh.com/evidence/gtm-roadmap.html)).
+Next, in order: a pilot with 10 to 15 students; one outside requester batch; pay in a stable asset over a UDT channel;
+mainnet with «first earnings become the reserve»; receiving while offline through a Fiber liquidity service;
+Indonesian tasks; cash-out through a licensed partner. Each step depends on the one before
+(https://sesen.sasateguh.com/evidence/gtm-roadmap.html).
 
 ## Security, regulation and key risks
 
@@ -267,26 +291,33 @@ isolation; it was tested in Chromium and in WebKit on an iPhone 13 profile, not 
 Evidence (test results with transaction hashes, market notes, real versus simulated):
 https://sesen.sasateguh.com/evidence/
 
-Code: private repository. Send a GitHub username to my Telegram (the handle in my registration) and I will add you as
-a reader the same day.
+Code: private repository. Send the reviewers' GitHub usernames to my Telegram (the handle in my registration) and I
+will add them as readers the same day.
 
 ## What works now and what comes next
 
-**Works today on CKB testnet.** A worker with no wallet gets a funded channel to a Fiber node in their own browser,
-does tasks whose pay is locked by a hold invoice before the work, sees a failed check cancel the lock, and withdraws
-by closing the channel. A requester funds a workspace with a Fiber invoice or demo credit, launches a batch, watches
-the board, downloads the results and withdraws unused balance over Fiber. The proof wall lists the latest payments
-with their hashes.
+Works today on CKB testnet. A worker with no wallet gets a funded channel to a Fiber node in their own browser, does
+tasks whose pay is locked by a hold invoice before the work, sees a failed check cancel the lock, and withdraws by
+closing the channel. A requester funds a workspace with a Fiber invoice or demo credit, launches a batch, watches the
+board, downloads the results and withdraws unused balance over Fiber. The proof wall lists the latest payments with
+their hashes.
 
-**Numbers.** In scripted runs on 11, 12 and 14 December 2026, 116 of 116 passed tasks paid on the first attempt. From
-«pass» to «Paid», median 1003 ms (n = 116). From the first click in an empty browser to the first «Paid», median
-115.0 s (n = 10).
+Numbers. In scripted runs on 11, 12 and 14 December 2026, 116 of 116 passed tasks paid on the first attempt. From
+«pass» to «Paid», median 1003 ms (n = 116). From the first click in an empty browser to the first «Paid», median 115.0
+s (n = 10).
 
-**Mocked or incomplete.** Demo credit is a testnet grant, not a payment. Pay is in testnet CKB, not a stable asset.
-There is no cash-out to ringgit. The platform is the only judge of a task and holds requester money while a batch
-runs. There is one platform node.
+Mocked or incomplete. Demo credit is a testnet grant, not a payment. Pay is in testnet CKB, not a stable asset. There
+is no cash-out to ringgit. The platform is the only judge of a task and holds requester money while a batch runs.
+There is one platform node. In the film the downloaded results file is empty: the two workers were scripts, and
+scripted answers are kept out of the data on purpose.
 
-**Since Quest 2.** Pilot on 14 December 2026: 0 participants and 0 survey answers, so no findings yet.
+This week (12 to 18 December). Evidence pages with the test results and their sources
+(https://sesen.sasateguh.com/evidence/). A second batch of 102 mixed Malay-English sentences written for Sesen, not
+scraped, so judges and testers do not run out of tasks. WebKit runs from outside my server, 11 of 12. A new film built
+around one continuous recorded run with the clock on screen. Two interface bugs fixed and live since 15 December: a
+raw text key as the practice card's title, and buttons in the browser's own font in WebKit. Pilot: 0 participants on
+15 December, so no findings yet.
 
-**Next, in order.** A pilot with 10 to 15 students on one campus. One batch for an outside requester, to test the 33
-sen price. Pay in a stable asset over a UDT channel. Mainnet with «first earnings become the reserve».
+What I need next is people, not code. A pilot with 10 to 15 students on one campus. One batch for an outside
+requester, to test the 33 sen price. Then pay in a stable asset over a UDT channel, and mainnet with «first earnings
+become the reserve».

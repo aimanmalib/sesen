@@ -11,6 +11,7 @@ const FILES = [
   "apps/web/src/locales/ms.json",
   "README.md",
   "docs/hantar/SUBMISSION.md",
+  "docs/hantar/SUBMISSION-NOLINKS.md",
   "docs/REAL-VS-SIMULATED.md",
   "docs/ARCHITECTURE.md",
   "deck/kandungan.json",
@@ -25,6 +26,7 @@ const TRUE_MATCHES: { file: string; text: string; why: string }[] = [
   { file: "apps/web/src/locales/ms.json", text: "Sehingga {max} butir, {chars} aksara setiap satu.", why: "character limit per item" },
   { file: "README.md", text: "kerana setiap bayaran PayPal atau bank ada kos tetap", why: "fixed cost of each bank or PayPal payout" },
   { file: "docs/hantar/SUBMISSION.md", text: "platform fee on every paid task", why: "the fee applies to every paid task" },
+  { file: "docs/hantar/SUBMISSION-NOLINKS.md", text: "platform fee on every paid task", why: "generated copy of the line above" },
 ];
 
 const strip = (file: string, text: string) =>

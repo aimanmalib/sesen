@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { withoutEvidenceLinks } from "../scripts/submission-nolinks.mjs";
 
 // docs/hantar/SUBMISSION.md holds the text pasted into the submission form, one `## ` section per official field.
 // These checks keep it pasteable: every field present, the summaries inside their word ranges, links that resolve,
@@ -61,10 +62,16 @@ describe("submission texts", () => {
     expect(n).toBeLessThanOrEqual(150);
   });
 
-  // The market answer asks for about 200 words; the form caps «What works now and what comes next» at 250.
-  it("keeps the word-capped answers within their limits", () => {
-    expect(words(section("Market research and size"))).toBeLessThanOrEqual(260);
-    expect(words(section("What works now and what comes next"))).toBeLessThanOrEqual(250);
+  // The form sets no limit on these six answers; other entries run to 600–970 words. 460 keeps them readable.
+  it.each([
+    "Team update",
+    "Market research and size",
+    "Competition and differentiation",
+    "Validation and traction",
+    "Technical implementation and roadmap",
+    "What works now and what comes next",
+  ])("keeps «%s» within 460 words", (field) => {
+    expect(words(section(field))).toBeLessThanOrEqual(460);
   });
 
   it("keeps the project pitch at 2 to 3 sentences, as the form asks", () => {
@@ -101,5 +108,24 @@ describe("submission texts", () => {
     // Slots from the draft texts: «<<…>>», a code still to fill in, a date still to fill in.
     expect(text).not.toMatch(/<<|>>/);
     expect(text).not.toMatch(/\bKOD\b|<tarikh>|<date>/i);
+  });
+});
+
+// The fallback for submission day when an evidence page does not return its document (scripts/submission-nolinks.mjs).
+describe("submission texts without evidence links", () => {
+  const NOLINKS = "docs/hantar/SUBMISSION-NOLINKS.md";
+
+  it("is generated from the submission texts (run node scripts/submission-nolinks.mjs after an edit)", () => {
+    expect(readFileSync(join(ROOT, NOLINKS), "utf8")).toBe(withoutEvidenceLinks(text));
+  });
+
+  it("has no evidence-page link and keeps every field", () => {
+    const fallback = readFileSync(join(ROOT, NOLINKS), "utf8");
+    expect(fallback).not.toMatch(/sesen\.sasateguh\.com\/evidence/);
+    for (const f of FIELDS) expect(fallback).toContain(`\n## ${f}\n`);
+  });
+
+  it("refuses a text whose hosted-demo evidence paragraph is gone", () => {
+    expect(() => withoutEvidenceLinks(text.replace(/Evidence \(/, "Proof ("))).toThrow(/evidence paragraph/);
   });
 });
