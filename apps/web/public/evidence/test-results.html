@@ -2270,6 +2270,50 @@ fourth passes, because that version always played the example.</li>
 <li>Full suite on the remote machine, commit <code>c35fcc2</code>: 309 unit tests in 32 files and 108 browser tests, all passed
 (replaces 309 and 100 above).</li>
 </ul>
+<h2 id="deploy-of-commit-9ea5a83-2026-12-15">Deploy of commit <code>9ea5a83</code> (2026-12-15)</h2>
+<p><code>bash deploy/deploy.sh</code> at about 23:30 UTC: the app image <code>9ea5a8382bf1</code> replaced <code>c06e2cc0d6fa</code>, which stays ready for rollback
+(<code>bash deploy/deploy.sh --rollback</code>). It brings the code map page, the daily check fix for a lock left behind, the roadmap
+text and the first screen described above to the live site.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bash deploy/deploy.sh --status</code></td>
+<td>this host</td>
+<td>app <code>9ea5a8382bf1</code> healthy, node healthy, <code>https://sesen.sasateguh.com/</code> 200</td>
+</tr>
+<tr>
+<td><code>/evidence/code.html</code></td>
+<td><code>curl</code></td>
+<td>200, page titled «Code map»</td>
+</tr>
+<tr>
+<td>Links, with live evidence files compared to the commit (<code>node scripts/check-links.mjs --current</code>)</td>
+<td>Depot Sandbox, outside the host, clean <code>git archive</code> copy, job <code>berat-20261215-233203-b554</code></td>
+<td>exit 0: 106 links, 102 returned their document, 4 refuse scripts (the same four as above), 0 failed</td>
+</tr>
+<tr>
+<td>Landing page, live</td>
+<td>Playwright: Chromium 1440 x 900 dark and light, WebKit iPhone 13, WebKit at 320 px</td>
+<td>no sideways scroll, no page errors; the phone card shows payment <code>0x84792d0dc6…60fbc279</code>, 2 CKB, paid 1,219 ms after the check, which is the latest paid row of <code>/api/live</code> at 23:37 UTC</td>
+</tr>
+<tr>
+<td><code>/api/live</code> totals</td>
+<td><code>curl</code></td>
+<td>217 locks, 163 paid, 53 not paid, 1 still locked</td>
+</tr>
+<tr>
+<td>Page metadata (title, description, preview image)</td>
+<td>host check of the public page</td>
+<td>passed, preview image 87 KB</td>
+</tr>
+</tbody></table></div>
+<p><code>docs/images/hero.gif</code> was recorded again from this deploy (960 x 600, 87 frames, 7.25 s, 1.2 MB; was 1.8 MB).</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

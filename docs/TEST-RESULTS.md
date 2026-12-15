@@ -931,3 +931,20 @@ visit with the judge guide showing. Pixels from the top of the page to the botto
   fourth passes, because that version always played the example.
 - Full suite on the remote machine, commit `c35fcc2`: 309 unit tests in 32 files and 108 browser tests, all passed
   (replaces 309 and 100 above).
+
+## Deploy of commit `9ea5a83` (2026-12-15)
+
+`bash deploy/deploy.sh` at about 23:30 UTC: the app image `9ea5a8382bf1` replaced `c06e2cc0d6fa`, which stays ready for rollback
+(`bash deploy/deploy.sh --rollback`). It brings the code map page, the daily check fix for a lock left behind, the roadmap
+text and the first screen described above to the live site.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| `bash deploy/deploy.sh --status` | this host | app `9ea5a8382bf1` healthy, node healthy, `https://sesen.sasateguh.com/` 200 |
+| `/evidence/code.html` | `curl` | 200, page titled «Code map» |
+| Links, with live evidence files compared to the commit (`node scripts/check-links.mjs --current`) | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261215-233203-b554` | exit 0: 106 links, 102 returned their document, 4 refuse scripts (the same four as above), 0 failed |
+| Landing page, live | Playwright: Chromium 1440 x 900 dark and light, WebKit iPhone 13, WebKit at 320 px | no sideways scroll, no page errors; the phone card shows payment `0x84792d0dc6…60fbc279`, 2 CKB, paid 1,219 ms after the check, which is the latest paid row of `/api/live` at 23:37 UTC |
+| `/api/live` totals | `curl` | 217 locks, 163 paid, 53 not paid, 1 still locked |
+| Page metadata (title, description, preview image) | host check of the public page | passed, preview image 87 KB |
+
+`docs/images/hero.gif` was recorded again from this deploy (960 x 600, 87 frames, 7.25 s, 1.2 MB; was 1.8 MB).

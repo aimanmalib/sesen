@@ -5,7 +5,7 @@ Nothing is drawn or mocked up.
 
 | File | What | How it was made (2026-12-12 unless noted) |
 | --- | --- | --- |
-| `hero.gif` | Landing page, 1440 x 900, dark theme: the headline enters and the phone plays its example run to «Paid» | `node scripts/readme-hero.mjs` (records a video), then the ffmpeg command below |
+| `hero.gif` | Landing page, 1440 x 900, dark theme: the headline enters and the phone plays its example run to «Paid» | `node scripts/readme-hero.mjs` (records a video), then the ffmpeg command below; recorded again on 2026-12-15 from the deploy of commit `9ea5a83`, so the phone replays the latest paid task on CKB testnet instead of the example |
 | `task-states.png` | One task card in three states: locked, paid in 1750 ms, lock cancelled | `node scripts/asap-hidup.mjs --browser webkit --shots <dir>` on 2026-12-09 (WebKit, iPhone 13 profile; hashes in TEST-RESULTS «First paid task»), three card captures placed side by side and scaled to 1200 px |
 | `screenshot-mobile.png`, `phone-light-live.png` | Landing page (dark) and proof wall (light) on an iPhone 13 profile in WebKit | `node scripts/capture-video.mjs`, scaled to 390 px wide |
 | `screenshot-desktop.png`, `desktop-dark-request.png` | Proof wall (light) and requester workspace (dark) in Chromium at 1440 x 900 | `node scripts/capture-video.mjs`, scaled to 1200 px wide |
