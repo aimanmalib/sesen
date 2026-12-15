@@ -2190,6 +2190,15 @@ case listed the folder as a file at first; the test for it failed before the fix
 light and dark. No sideways scroll with every section open, no row under 44 px, no console errors.</li>
 <li>Full suite on the remote machine: 306 unit tests in 31 files and 100 browser tests, all passed (replaces 298 above).</li>
 </ul>
+<h2 id="roadmap-pass-conditions-2026-12-15">Roadmap pass conditions (2026-12-15)</h2>
+<p>Commit <code>4e7b8ac</code>, on the remote machine with Node 22.24.0, Vitest 5.1.2 and Playwright 1.65.2.</p>
+<ul>
+<li><code>tests/roadmap-measures.test.ts</code> (3 tests) compares the roadmap and both submission texts with the pilot page&#39;s targets
+and the price in <code>config/sesen.json</code>. With the judgments target changed to 400 in the pilot page alone, or the pay
+changed to 40 sen in config alone, all 3 fail.</li>
+<li>Full suite: 309 unit tests in 32 files and 100 browser tests, all passed (replaces 306 above).</li>
+<li>The roadmap page with its stylesheet: no sideways scroll at 390 and 320 px (WebKit) or 1440 px (Chromium).</li>
+</ul>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

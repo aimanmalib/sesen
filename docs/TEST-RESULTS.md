@@ -893,3 +893,13 @@ source modules, 247 test names in 40 files and 20 decision titles; how it is mad
 - Layout, production styles, pages served from a local folder: WebKit at 390 px and 320 px, Chromium at 1440 px in
   light and dark. No sideways scroll with every section open, no row under 44 px, no console errors.
 - Full suite on the remote machine: 306 unit tests in 31 files and 100 browser tests, all passed (replaces 298 above).
+
+## Roadmap pass conditions (2026-12-15)
+
+Commit `4e7b8ac`, on the remote machine with Node 22.24.0, Vitest 5.1.2 and Playwright 1.65.2.
+
+- `tests/roadmap-measures.test.ts` (3 tests) compares the roadmap and both submission texts with the pilot page's targets
+  and the price in `config/sesen.json`. With the judgments target changed to 400 in the pilot page alone, or the pay
+  changed to 40 sen in config alone, all 3 fail.
+- Full suite: 309 unit tests in 32 files and 100 browser tests, all passed (replaces 306 above).
+- The roadmap page with its stylesheet: no sideways scroll at 390 and 320 px (WebKit) or 1440 px (Chromium).
