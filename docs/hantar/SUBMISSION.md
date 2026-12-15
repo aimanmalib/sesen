@@ -235,7 +235,7 @@ second after the task passes. Language-model teams get native-speaker judgments 
 
 ## Demo video
 
-The film: https://youtu.be/Ut_2FsznpD0 (Unlisted). The current 158-second cut is at https://sesen.sasateguh.com/evidence/demo.mp4. It shows one
+The film: https://youtu.be/Ld5RXmeIQ_s (Unlisted). It shows one
 recorded run on the live site on CKB testnet (WebKit, iPhone 13 profile, 15 December 2026) with the clock on screen:
 first tap in an empty browser to «PAID» in 1 min 49.6 s; parts shown faster are labelled. The browser starts a
 Fiber node; one transaction funds its channel (testnet explorer shown); a 2 CKB task is locked with a hold invoice
