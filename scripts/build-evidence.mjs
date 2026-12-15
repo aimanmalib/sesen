@@ -9,11 +9,13 @@
 //
 // What goes in comes from config/evidence.json. Links between the listed documents become links between pages;
 // links to anything else in the repository (code, decision records) become plain text with the path, because the
-// repository may be private while the pages are public.
+// repository may be private while the pages are public. The code map (scripts/code-map.mjs) lists the tracked files, so
+// run `git add` on a new file before building.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, normalize, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
+import { codeMapBody, collectCodeMap } from "./code-map.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "apps/web/public/evidence");
@@ -125,8 +127,8 @@ function indexPage(cfg, root) {
         `<li><strong>${esc(c.name)}</strong><ul>${c.look.map((l) => `<li><a href="${esc(l.href)}"><span class="dot" aria-hidden="true"></span>${esc(l.label)}</a></li>`).join("")}</ul></li>`,
     )
     .join("\n");
-  const docs = [...cfg.documents, ...cfg.files]
-    .map((d) => `<li><a href="${esc(d.page)}"><strong>${esc(titleOf(d, root))}</strong></a><p>${esc(d.summary)}</p></li>`)
+  const docs = [...cfg.documents, cfg.codeMap, ...cfg.files]
+    .map((d) => `<li><a href="${esc(d.page)}"><strong>${esc(d.title ?? titleOf(d, root))}</strong></a><p>${esc(d.summary)}</p></li>`)
     .join("\n");
   const body = `<main>
 <section class="top">
@@ -167,6 +169,8 @@ export function generate(root = ROOT) {
     const body = `<main class="doc"><article class="prose">\n${html}<p><a href="./">All evidence</a></p>\n</article></main>`;
     out.set(d.page, shell({ title: `${titleOf(d, root)} · Sesen evidence`, body, root, cfg, here: d.page }));
   }
+  const map = cfg.codeMap;
+  out.set(map.page, shell({ title: `${map.title} · Sesen evidence`, body: codeMapBody(collectCodeMap(root, map), map), root, cfg, here: map.page }));
   return out;
 }
 

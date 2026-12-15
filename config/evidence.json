@@ -12,6 +12,25 @@
     { "source": "docs/REGULATION.md", "page": "regulation.html", "summary": "Malaysian and Indonesian rules that shape the roadmap" },
     { "source": "docs/research/PILOT.md", "page": "pilot.html", "summary": "The pilot with outside users: target, result and findings" }
   ],
+  "codeMap": {
+    "page": "code.html",
+    "title": "Code map",
+    "summary": "Every file, the length of each module, every test by name and the latest decisions, without source code",
+    "lede": "What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.",
+    "tests": "API tests use a stand-in for the Fiber node. Files under e2e/ drive the app in Chromium and in WebKit at iPhone 13 size. Payments on testnet are measured separately, on the test results page.",
+    "decisions": 20,
+    "areas": [
+      { "path": "apps/api/src", "summary": "The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node." },
+      { "path": "apps/web/src", "summary": "The web app's entry point and routes." },
+      { "path": "apps/web/src/pages", "summary": "One module per screen." },
+      { "path": "apps/web/src/components", "summary": "Parts shared by the screens." },
+      { "path": "apps/web/src/lib", "summary": "Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers." },
+      { "path": "apps/web/src/node", "summary": "The worker's Fiber node, which runs in the browser." },
+      { "path": "apps/web/src/content", "summary": "Measured results and the real or simulated table, as the screens quote them." },
+      { "path": "apps/web/src/locales", "summary": "All interface text, in Malay and English, with the same keys." },
+      { "path": "apps/web/src/styles", "summary": "Design tokens and style sheets." }
+    ]
+  },
   "files": [
     { "source": "docs/deck.pdf", "page": "deck.pdf", "summary": "Judge deck (PDF)" },
     { "source": "video/demo.mp4", "page": "demo.mp4", "summary": "Demo film (MP4, English captions burned in)" }
@@ -47,7 +66,8 @@
       "name": "Technical soundness",
       "look": [
         { "label": "Trust model", "href": "architecture.html#trust-model" },
-        { "label": "Measurements with method and sample size", "href": "test-results.html" }
+        { "label": "Measurements with method and sample size", "href": "test-results.html" },
+        { "label": "Code map: modules, tests and decisions", "href": "code.html" }
       ]
     },
     {

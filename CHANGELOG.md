@@ -19,6 +19,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   fails when the expected document does not come back. The app answers 200 for unknown paths, so a status code alone is
   not accepted. Rules in `config/links.json`.
 
+- Code map at `/evidence/code.html`: the tracked files, the lines of every module, every test by name and the latest
+  decisions, without source code, for a reader who has no repository access (ADR 0023).
 - Daily check `scripts/daily-check.mjs`: balances, seeds used and one live smoke, exit 1 with a sentence per problem.
 
 ### Fixed

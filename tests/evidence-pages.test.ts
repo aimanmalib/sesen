@@ -1,9 +1,11 @@
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain ES module script without type declarations
 import { check, generate, loadEvidenceConfig, resolveLink } from "../scripts/build-evidence.mjs";
+// @ts-expect-error plain ES module script without type declarations
+import { trackedFiles } from "../scripts/code-map.mjs";
 
 // The static pages under apps/web/public/evidence are generated from the documents (docs/decisions/0019). These tests
 // keep them in step with the documents, keep every criterion link pointing at something real, and keep the README table.
@@ -33,12 +35,14 @@ const OFFICIAL = [
 const temps: string[] = [];
 afterAll(() => temps.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
-/** A copy of just the inputs the generator reads, plus the committed output. */
+/** A copy of the tracked tree without .git. The generator needs only the names of media files, so those are left empty. */
 function copyInputs(): string {
   const dir = mkdtempSync(join(tmpdir(), "sesen-evidence-"));
   temps.push(dir);
-  for (const p of ["config/evidence.json", "apps/web/src/styles/tokens.css", "brand/sesen-mark.svg", "scripts/evidence-page.css", "apps/web/public/evidence", ...cfg.documents.map((d) => d.source)]) {
-    cpSync(join(ROOT, p), join(dir, p), { recursive: true });
+  for (const p of trackedFiles(ROOT) as string[]) {
+    mkdirSync(dirname(join(dir, p)), { recursive: true });
+    if (/\.(mp4|mp3|wav|png|jpe?g|webp|pdf|woff2?)$/.test(p)) writeFileSync(join(dir, p), "");
+    else cpSync(join(ROOT, p), join(dir, p));
   }
   return dir;
 }
@@ -54,7 +58,8 @@ describe("evidence pages", () => {
     const market = join(dir, "docs/MARKET.md");
     writeFileSync(market, readFileSync(market, "utf8") + "\nOne more line.\n");
     writeFileSync(join(dir, "apps/web/public/evidence/old.html"), "<p>old</p>");
-    expect(check(dir)).toEqual(["market.html", "old.html (not generated)"]);
+    // The stray file is also a new name in the code map.
+    expect(check(dir)).toEqual(["market.html", "code.html", "old.html (not generated)"]);
   });
 
   it("list the nine official criteria, in order, on the index page", () => {

@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Code map · Sesen evidence</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
+<main class="doc"><article class="prose">
+<h1>Code map</h1>
+<p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
+<ul>
+<li><a href="#modules">Modules</a>: 126 source modules, 13,242 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 246 tests in 40 files; a test written for a list of cases counts once</li>
+<li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
+<li><a href="#files">Files</a>: 395 tracked files</li>
+</ul>
+<h2 id="modules">Modules</h2>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,561 lines</span></summary>
+<div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
+<tr><td><code>amount.ts</code></td><td>13</td></tr>
+<tr><td><code>app.ts</code></td><td>108</td></tr>
+<tr><td><code>batch-cli.ts</code></td><td>36</td></tr>
+<tr><td><code>board.ts</code></td><td>146</td></tr>
+<tr><td><code>check.ts</code></td><td>75</td></tr>
+<tr><td><code>config.ts</code></td><td>277</td></tr>
+<tr><td><code>db-cli.ts</code></td><td>26</td></tr>
+<tr><td><code>db.ts</code></td><td>25</td></tr>
+<tr><td><code>direct-funding.ts</code></td><td>116</td></tr>
+<tr><td><code>events.ts</code></td><td>6</td></tr>
+<tr><td><code>fiber.ts</code></td><td>69</td></tr>
+<tr><td><code>fnn.ts</code></td><td>154</td></tr>
+<tr><td><code>funding.ts</code></td><td>92</td></tr>
+<tr><td><code>headers.ts</code></td><td>27</td></tr>
+<tr><td><code>invite-cli.ts</code></td><td>25</td></tr>
+<tr><td><code>invites.ts</code></td><td>25</td></tr>
+<tr><td><code>ledger.ts</code></td><td>69</td></tr>
+<tr><td><code>live-view.ts</code></td><td>33</td></tr>
+<tr><td><code>live.ts</code></td><td>82</td></tr>
+<tr><td><code>lock-sweep.ts</code></td><td>58</td></tr>
+<tr><td><code>metrics-cli.ts</code></td><td>23</td></tr>
+<tr><td><code>metrics-report.ts</code></td><td>25</td></tr>
+<tr><td><code>metrics.ts</code></td><td>151</td></tr>
+<tr><td><code>migrations.ts</code></td><td>239</td></tr>
+<tr><td><code>onboarding.ts</code></td><td>218</td></tr>
+<tr><td><code>pilot.ts</code></td><td>80</td></tr>
+<tr><td><code>practice.ts</code></td><td>50</td></tr>
+<tr><td><code>quiz.ts</code></td><td>52</td></tr>
+<tr><td><code>requesters.ts</code></td><td>183</td></tr>
+<tr><td><code>routes-admin.ts</code></td><td>103</td></tr>
+<tr><td><code>routes-onboarding.ts</code></td><td>137</td></tr>
+<tr><td><code>routes-pilot.ts</code></td><td>45</td></tr>
+<tr><td><code>routes-requester.ts</code></td><td>238</td></tr>
+<tr><td><code>routes-wallet.ts</code></td><td>59</td></tr>
+<tr><td><code>routes.ts</code></td><td>163</td></tr>
+<tr><td><code>rows.ts</code></td><td>111</td></tr>
+<tr><td><code>seeder.ts</code></td><td>156</td></tr>
+<tr><td><code>server.ts</code></td><td>31</td></tr>
+<tr><td><code>settings.ts</code></td><td>26</td></tr>
+<tr><td><code>task-pick.ts</code></td><td>65</td></tr>
+<tr><td><code>task-state.ts</code></td><td>45</td></tr>
+<tr><td><code>tasks.ts</code></td><td>383</td></tr>
+<tr><td><code>team-batch.ts</code></td><td>56</td></tr>
+<tr><td><code>templates.ts</code></td><td>169</td></tr>
+<tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
+<tr><td><code>workers.ts</code></td><td>98</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src</code><span>2 modules, 67 lines</span></summary>
+<div><p>The web app's entry point and routes.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>App.tsx</code></td><td>37</td></tr>
+<tr><td><code>main.tsx</code></td><td>30</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 865 lines</span></summary>
+<div><p>One module per screen.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>Admin.tsx</code></td><td>190</td></tr>
+<tr><td><code>Home.tsx</code></td><td>99</td></tr>
+<tr><td><code>How.tsx</code></td><td>38</td></tr>
+<tr><td><code>Live.tsx</code></td><td>140</td></tr>
+<tr><td><code>Notice.tsx</code></td><td>21</td></tr>
+<tr><td><code>Real.tsx</code></td><td>50</td></tr>
+<tr><td><code>Request.tsx</code></td><td>156</td></tr>
+<tr><td><code>Work.tsx</code></td><td>171</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/components</code><span>29 modules, 2,218 lines</span></summary>
+<div><p>Parts shared by the screens.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>AdminPilot.tsx</code></td><td>29</td></tr>
+<tr><td><code>BatchBoard.tsx</code></td><td>126</td></tr>
+<tr><td><code>BatchForm.tsx</code></td><td>174</td></tr>
+<tr><td><code>EligibilityQuiz.tsx</code></td><td>123</td></tr>
+<tr><td><code>FlowDiagram.tsx</code></td><td>34</td></tr>
+<tr><td><code>Footer.tsx</code></td><td>32</td></tr>
+<tr><td><code>FundPanel.tsx</code></td><td>132</td></tr>
+<tr><td><code>Guide.tsx</code></td><td>85</td></tr>
+<tr><td><code>Header.tsx</code></td><td>52</td></tr>
+<tr><td><code>HomeFacts.tsx</code></td><td>31</td></tr>
+<tr><td><code>HomeFaq.tsx</code></td><td>23</td></tr>
+<tr><td><code>HomeFilm.tsx</code></td><td>26</td></tr>
+<tr><td><code>HomeProof.tsx</code></td><td>56</td></tr>
+<tr><td><code>HomeRequesters.tsx</code></td><td>66</td></tr>
+<tr><td><code>LiveField.tsx</code></td><td>15</td></tr>
+<tr><td><code>LiveShown.tsx</code></td><td>12</td></tr>
+<tr><td><code>Mark.tsx</code></td><td>17</td></tr>
+<tr><td><code>PhoneDemo.tsx</code></td><td>87</td></tr>
+<tr><td><code>PilotConsent.tsx</code></td><td>28</td></tr>
+<tr><td><code>PixelField.tsx</code></td><td>120</td></tr>
+<tr><td><code>PracticePanel.tsx</code></td><td>111</td></tr>
+<tr><td><code>RealTable.tsx</code></td><td>27</td></tr>
+<tr><td><code>RestoreLink.tsx</code></td><td>38</td></tr>
+<tr><td><code>SetupPanel.tsx</code></td><td>56</td></tr>
+<tr><td><code>SurveyPanel.tsx</code></td><td>99</td></tr>
+<tr><td><code>TaskItemView.tsx</code></td><td>99</td></tr>
+<tr><td><code>TaskPanel.tsx</code></td><td>261</td></tr>
+<tr><td><code>WalletPanel.tsx</code></td><td>170</td></tr>
+<tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>19 modules, 1,208 lines</span></summary>
+<div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>admin.ts</code></td><td>37</td></tr>
+<tr><td><code>api.ts</code></td><td>49</td></tr>
+<tr><td><code>ckb-address.ts</code></td><td>67</td></tr>
+<tr><td><code>config.ts</code></td><td>63</td></tr>
+<tr><td><code>direct-funding.ts</code></td><td>38</td></tr>
+<tr><td><code>guide.ts</code></td><td>55</td></tr>
+<tr><td><code>hash.ts</code></td><td>5</td></tr>
+<tr><td><code>i18n.tsx</code></td><td>64</td></tr>
+<tr><td><code>live.ts</code></td><td>49</td></tr>
+<tr><td><code>motion.ts</code></td><td>3</td></tr>
+<tr><td><code>onboard.ts</code></td><td>197</td></tr>
+<tr><td><code>practice.ts</code></td><td>18</td></tr>
+<tr><td><code>pricing.ts</code></td><td>50</td></tr>
+<tr><td><code>recovery.ts</code></td><td>62</td></tr>
+<tr><td><code>requester.ts</code></td><td>152</td></tr>
+<tr><td><code>route.tsx</code></td><td>36</td></tr>
+<tr><td><code>task.ts</code></td><td>171</td></tr>
+<tr><td><code>theme.ts</code></td><td>30</td></tr>
+<tr><td><code>wallet.ts</code></td><td>62</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/node</code><span>4 modules, 276 lines</span></summary>
+<div><p>The worker's Fiber node, which runs in the browser.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>fiber-node.ts</code></td><td>136</td></tr>
+<tr><td><code>keystore.ts</code></td><td>56</td></tr>
+<tr><td><code>load.ts</code></td><td>14</td></tr>
+<tr><td><code>types.ts</code></td><td>70</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/content</code><span>3 modules, 33 lines</span></summary>
+<div><p>Measured results and the real or simulated table, as the screens quote them.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>hero-run.json</code></td><td>15</td></tr>
+<tr><td><code>measured.json</code></td><td>14</td></tr>
+<tr><td><code>real-status.json</code></td><td>4</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,438 lines</span></summary>
+<div><p>All interface text, in Malay and English, with the same keys.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>en.json</code></td><td>719</td></tr>
+<tr><td><code>ms.json</code></td><td>719</td></tr>
+</tbody></table></div></details>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,576 lines</span></summary>
+<div><p>Design tokens and style sheets.</p>
+<table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>admin.css</code></td><td>130</td></tr>
+<tr><td><code>base.css</code></td><td>231</td></tr>
+<tr><td><code>guide.css</code></td><td>184</td></tr>
+<tr><td><code>home-more.css</code></td><td>224</td></tr>
+<tr><td><code>home.css</code></td><td>340</td></tr>
+<tr><td><code>live.css</code></td><td>370</td></tr>
+<tr><td><code>pilot.css</code></td><td>166</td></tr>
+<tr><td><code>request.css</code></td><td>283</td></tr>
+<tr><td><code>task.css</code></td><td>269</td></tr>
+<tr><td><code>tokens.css</code></td><td>54</td></tr>
+<tr><td><code>wallet.css</code></td><td>89</td></tr>
+<tr><td><code>work.css</code></td><td>236</td></tr>
+</tbody></table></div></details>
+<h2 id="tests">Tests</h2>
+<p>API tests use a stand-in for the Fiber node. Files under e2e/ drive the app in Chromium and in WebKit at iPhone 13 size. Payments on testnet are measured separately, on the test results page.</p>
+<details class="fold"><summary><code>apps/api/test/app.test.ts</code><span>7 tests</span></summary>
+<div><p><strong>http surface</strong></p>
+<ul>
+<li>sends cross-origin isolation headers on pages, assets and API (K-12)</li>
+<li>asks search engines to stay away until public launch, and stops asking after</li>
+<li>serves the app shell for client routes but 404s unknown API paths and missing files</li>
+<li>answers HEAD on client routes like GET, so link checkers see the page</li>
+<li>caches hashed assets forever and the shell never</li>
+<li>reports health from the database and exposes only the public config</li>
+<li>serves the static evidence pages, not the app shell, with or without the trailing slash</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/concurrency.test.ts</code><span>5 tests</span></summary>
+<div><p><strong>locking a task while the platform node is slow</strong></p>
+<ul>
+<li>two invoices for the same task at once: one locks, the other is refused, pay + fee is held once</li>
+<li>two workers, funds for one task: one locks, the other gets insufficient_funds, the balance never goes negative</li>
+<li>a requester funded for one task is not handed out to a second worker</li>
+</ul>
+<p><strong>the platform node refuses or errors</strong></p>
+<ul>
+<li>a refused payment returns the reservation and the task can take a new invoice</li>
+<li>a send that throws before the node records anything returns the reservation</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/config.test.ts</code><span>4 tests</span></summary>
+<div><p><strong>config/sesen.json</strong></p>
+<ul>
+<li>loads and carries every key PRD 6.3 names</li>
+<li>rejects … <span class="quiet">(once per case)</span></li>
+<li>names a missing file instead of crashing</li>
+</ul>
+<p><strong>eligibility quiz file</strong></p>
+<ul>
+<li>loads, has as many questions as config says and every answer is an option</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/core.test.ts</code><span>9 tests</span></summary>
+<div><p><strong>schema</strong></p>
+<ul>
+<li>migrates a fresh database, is idempotent, and refuses a newer schema</li>
+</ul>
+<p><strong>ledger</strong></p>
+<ul>
+<li>records balanced transactions and refuses unbalanced or fractional ones</li>
+</ul>
+<p><strong>task state machine</strong></p>
+<ul>
+<li>allows only the documented moves and keeps final states final</li>
+</ul>
+<p><strong>K-8 check: each rule decides on its own</strong></p>
+<ul>
+<li>passes a complete, unhurried task with the gold item right (set order and case ignored)</li>
+<li>fails a missing or blank answer as incomplete</li>
+<li>fails work sent before the minimum time as too_fast</li>
+<li>fails a wrong gold answer as gold_wrong (removing the gold rule turns this red)</li>
+</ul>
+<p><strong>Fiber adapter guard</strong></p>
+<ul>
+<li>a production process refuses the test stand-in, at the guard and at app start</li>
+</ul>
+<p><strong>worker registration (K-16, K-17)</strong></p>
+<ul>
+<li>stores a pseudonym and node key only, and needs a live invite code when the gate is on</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/direct-funding.test.ts</code><span>7 tests</span></summary>
+<div><p><strong>direct channel funding (S2)</strong></p>
+<ul>
+<li>offers the seed wallet's lock, signs once within dana_pekerja_ckb + fee cap and records a channel seed row</li>
+<li>gives the turn to one worker at a time and to nobody while a seed-wallet transaction is unconfirmed</li>
+<li>lets the turn lapse after dana_luar.sabar_s</li>
+<li>refuses a transaction that takes more than the cap, marks it failed and lets the separate seed follow</li>
+<li>marks a signed transaction the chain never saw as failed on abandon, and leaves one the chain knows</li>
+<li>counts a signed transaction the chain does not know after dana_luar.sabar_s as failed</li>
+<li>counts against the seed limits, stops while paused and is off when dana_luar.aktif is false</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/fnn.test.ts</code><span>6 tests</span></summary>
+<div><p><strong>fnn JSON-RPC adapter</strong></p>
+<ul>
+<li>reads amount, hash, payee and currency from parse_invoice</li>
+<li>returns the payment status from send_payment</li>
+<li>treats an unknown payment hash as no payment, not as an error</li>
+<li>finds the channel with a peer and its funding transaction</li>
+<li>raises other RPC errors</li>
+<li>rejects a payment status it does not know</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/live-admin.test.ts</code><span>10 tests</span></summary>
+<div><p><strong>proof wall /api/live</strong></p>
+<ul>
+<li>lists each locked payment with its result and settle time, totals, and never a preimage</li>
+<li>returns only the newest dinding.bayaran_maks payments while totals.locks counts every lock</li>
+<li>marks the scripted live check as automated and lists funding transactions, newest first, up to the config limit</li>
+</ul>
+<p><strong>admin basic auth</strong></p>
+<ul>
+<li>answers 401 with a challenge without or with wrong credentials, on the page and on its API</li>
+<li>is switched off (503) when no credentials are configured</li>
+<li>parses only well-formed Basic headers</li>
+</ul>
+<p><strong>admin screen API</strong></p>
+<ul>
+<li>reports node, seed wallet, channels, seeds, pause, config, workers and invites</li>
+<li>creates invite codes that open worker sign-up while the gate is on</li>
+<li>creates pilot invite codes whose workers show consent in the worker list and the pilot summary</li>
+<li>pause switch stops new seeds and new tasks, shows in /api/config, and lifts again</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/lock-sweep.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>locks left behind by a closed tab</strong></p>
+<ul>
+<li>stay held while the payment is in flight, then go back to the requester without the worker</li>
+<li>count on the proof wall as locked, and as cancelled only after the refund</li>
+<li>are left alone when the node cannot answer, and the timer reports it</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/migrations.test.ts</code><span>4 tests</span></summary>
+<div><p><strong>schema down steps</strong></p>
+<ul>
+<li>undoes migration 6 and keeps the rows that older builds know, then migrates up again</li>
+<li>refuses to step below a migration that has no down step, and changes nothing</li>
+<li>every migration from 6 on has a down step</li>
+<li>an older build still refuses a newer schema</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/onboarding.test.ts</code><span>13 tests</span></summary>
+<div><p><strong>seed (PRD 5.2)</strong></p>
+<ul>
+<li>sends benih_ckb once to the worker's lock and returns the same seed when asked again</li>
+<li>sends one seed when the same worker asks twice at once</li>
+<li>refuses a lock that is not the standard single-key lock</li>
+<li>enforces the per-network limit from config</li>
+<li>enforces the daily limit from config across networks</li>
+<li>marks a failed send so the worker can try again, and a failure does not count against the limits</li>
+<li>stops seeding while paused</li>
+<li>answers 503 without a seed wallet, and 401 without a session</li>
+<li>follows the seed transaction until it is committed</li>
+<li>refuses a stand-in seed wallet in production</li>
+</ul>
+<p><strong>channel check</strong></p>
+<ul>
+<li>asks the platform node, records a ready channel once and shows it on the worker's status</li>
+</ul>
+<p><strong>eligibility quiz</strong></p>
+<ul>
+<li>serves the questions without the answers</li>
+<li>passes at the config threshold and keeps the pass</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/pilot.test.ts</code><span>8 tests</span></summary>
+<div><p><strong>pilot consent</strong></p>
+<ul>
+<li>a pilot code needs the consent screen accepted, and keeps its use until then</li>
+<li>an ordinary code needs no consent and records none</li>
+</ul>
+<p><strong>pilot survey</strong></p>
+<ul>
+<li>opens after the configured paid tasks, is answered once, and stores the trimmed answers</li>
+<li>rejects … <span class="quiet">(once per case)</span></li>
+<li>is not for workers outside the pilot</li>
+</ul>
+<p><strong>H2-H4 metrics</strong></p>
+<ul>
+<li>nearest-rank percentile</li>
+<li>splits pilot, scripted smoke runs and others, and counts release time, payment and refunds per cohort</li>
+<li>flags a not-passed task whose lock was never returned</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/practice.test.ts</code><span>9 tests</span></summary>
+<div><p><strong>T1 and T3 templates</strong></p>
+<ul>
+<li>turn into worker content and gold answers per kind</li>
+<li>refuse a gold pair answered 'same', identical options, and an intent not in niat</li>
+</ul>
+<p><strong>practice quiz per task kind</strong></p>
+<ul>
+<li>shows four items without answers and records a pass at the config pass mark</li>
+<li>refuses a short answer list, an unknown kind, and a request without a session</li>
+<li>gates tasks of an unpractised kind and names the kind; a pass opens them</li>
+<li>asks for practice when the only work left is of a kind the worker has not practised</li>
+</ul>
+<p><strong>worker payment history</strong></p>
+<ul>
+<li>lists passed and paid tasks with their hash, newest first, and never a preimage</li>
+<li>lists only the newest dompet.bayaran_maks payments while count and total cover all of them</li>
+</ul>
+<p><strong>migration 3</strong></p>
+<ul>
+<li>counts a worker already paid for a T2 task as having passed T2 practice</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/preimage.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>no preimage before pass, on every API route</strong></p>
+<ul>
+<li>the route list covers the task API</li>
+<li>a task in state {state} never exposes its preimage, on any route, nor in the audit log</li>
+<li>positive control: once passed, the submit response and the task view carry the preimage</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/requester.test.ts</code><span>11 tests</span></summary>
+<div><p><strong>workspace by secret link</strong></p>
+<ul>
+<li>creates a workspace whose token is the only key; a wrong or missing token is 401</li>
+</ul>
+<p><strong>demo credit</strong></p>
+<ul>
+<li>adds the configured DEMO amount once per workspace per hour, and at most the hourly limit overall</li>
+</ul>
+<p><strong>rows</strong></p>
+<ul>
+<li>reads quoted CSV fields with commas, doubled quotes and line breaks</li>
+<li>reads T1 pairs split on a tab or ' | ', and names the line of each problem</li>
+<li>needs the kind's CSV header, limits length and count</li>
+</ul>
+<p><strong>batches</strong></p>
+<ul>
+<li>previews the cost from config: tasks of (size - 1) items plus one gold, pay + platform fee each</li>
+<li>creates a draft with the requester's items and the template's gold, then launch needs money, pause and end follow</li>
+<li>pays a worker from the requester's balance; the board and the ledger agree after the batch</li>
+</ul>
+<p><strong>export</strong></p>
+<ul>
+<li>counts votes from passed tasks of people only: majority, ties, agreement</li>
+<li>writes JSONL and CSV the requester can download; CSV never starts a cell with a formula</li>
+</ul>
+<p><strong>Fiber funding invoice</strong></p>
+<ul>
+<li>credits the workspace once when the platform node reports the invoice paid</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/tasks.test.ts</code><span>10 tests</span></summary>
+<div><p><strong>one task, end to end over the stand-in Fiber node</strong></p>
+<ul>
+<li>pass: locks pay + fee, reveals the preimage, and after settlement pays the worker and the fee</li>
+<li>fail: wrong gold answer gives a reason, no preimage, and after the cancel nothing moved</li>
+<li>too fast: answers sent before the minimum time fail with too_fast</li>
+<li>expiry: a locked task past its deadline expires, refuses answers, and refunds once the invoice is cancelled</li>
+<li>abandon: leaving a locked task frees the slot; a cancel the server has not seen yet is picked up on confirm</li>
+</ul>
+<p><strong>rules around a task</strong></p>
+<ul>
+<li>one active task per worker: a second request is refused until the first is decided</li>
+<li>refuses an invoice with the wrong amount, hash or payee, and locks nothing</li>
+<li>pause switch stops new tasks; no funds or no items means no task</li>
+<li>each task carries exactly one gold item and never repeats an ordinary item for the same worker</li>
+<li>rejects unknown workers and answers naming items outside the task</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/team-batch.test.ts</code><span>7 tests</span></summary>
+<div><p><strong>task templates in config/tugasan</strong></p>
+<ul>
+<li>cover all three task kinds (PRD 7)</li>
+<li>load, and each has its quiz, at least one gold item and items enough for a task</li>
+</ul>
+<p><strong>template checks</strong></p>
+<ul>
+<li>marks every position of a repeated English word in the gold answer</li>
+<li>refuses a gold word missing from its sentence, a short quiz, and a repeated sentence</li>
+</ul>
+<p><strong>team batch</strong></p>
+<ul>
+<li>loads once per template; a second load changes nothing</li>
+<li>a worker who has not passed the quiz cannot start a paid task</li>
+<li>pass over a team batch: the gold item is checked by word position, and `current` follows the task until paid</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/withdrawals.test.ts</code><span>6 tests</span></summary>
+<div><p><strong>requester withdrawal through a Fiber invoice</strong></p>
+<ul>
+<li>locks the amount, pays it out once the node reports Success, and keeps the ledger balanced</li>
+<li>gives the money back when the payment fails</li>
+<li>refuses more than the Fiber money in, demo-only workspaces, foreign currencies, the platform's own invoices and tiny amounts</li>
+<li>caps withdrawals at the balance after money is spent on tasks</li>
+<li>asks the node after a send_payment error, and fails a payment the node never saw only after the wait</li>
+<li>refuses an empty invoice without touching the ledger</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/floor.spec.ts</code><span>5 tests</span></summary>
+<div><ul>
+<li>floor {path}: no overflow, 44 px targets, clean console, in both languages and at 320 px</li>
+<li>the page is cross-origin isolated, which the in-browser Fiber node needs</li>
+<li>language switch changes every visible string and is remembered</li>
+<li>the example run plays once and ends paid, with the task pay read from config</li>
+<li>the primary button opens the worker page; theme switch is remembered</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/fonts.spec.ts</code><span>2 tests</span></summary>
+<div><ul>
+<li>the floor check waits for slow web fonts, so leaving the page cancels no font request</li>
+<li>the floor check waits for a slow first answer from the proof wall, so leaving it cancels nothing</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/home.spec.ts</code><span>2 tests</span></summary>
+<div><ul>
+<li>the landing page shows the measured row, the film, the requester price and five questions</li>
+<li>the invite screen tells a judge where the judge code is</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/live.spec.ts</code><span>9 tests</span></summary>
+<div><ul>
+<li>the judge guide opens by itself on the first visit, hides for good, and the footer opens it again</li>
+<li>on a phone the open guide leaves the headline and the top of the phone frame on the first screen</li>
+<li>judge path: guide, paid task, wallet, then the payment on the proof wall, within five minutes</li>
+<li>the proof wall marks scripted runs, refreshes by itself, and fits 320 px in Malay</li>
+<li>the landing page shows the payment field, the latest paid task and the scripted count, and fits 320 px</li>
+<li>when the API returns fewer payments than were locked, the landing page and the wall say how many they show</li>
+<li>the proof wall on the real API starts empty and points to the worker app</li>
+<li>how it works and real-vs-simulated read in both languages</li>
+<li>admin: 401 without a login; with it, pause stops new tasks and invite codes are made</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/onboarding.spec.ts</code><span>8 tests</span></summary>
+<div><ul>
+<li>a new worker goes from the start form to a ready wallet with both transaction links</li>
+<li>with direct funding one transaction is both the starting balance and the channel, and no separate seed is asked for</li>
+<li>the quiz shows Malay with an English gloss, refuses below the pass mark and passes at it</li>
+<li>on a phone the quiz stays put while the setup steps finish</li>
+<li>a wrong invite code returns to the form with the reason</li>
+<li>a returning worker resumes setup after a reload without the form</li>
+<li>setup and quiz fit a 320 px screen in Malay</li>
+<li>the start form shows its labels and inputs inside the form column, on top of the page</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/pilot.spec.ts</code><span>6 tests</span></summary>
+<div><ul>
+<li>a pilot link shows the consent screen first and cannot start setup until it is accepted</li>
+<li>a pilot code typed by hand brings the consent screen back with the reason</li>
+<li>a pilot worker answers the five questions once, under the task card</li>
+<li>workers outside the pilot see no survey</li>
+<li>consent and survey fit a 320 px screen in Malay</li>
+<li>admin makes a pilot code with its link, and the pilot block shows the counts</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/request.spec.ts</code><span>3 tests</span></summary>
+<div><ul>
+<li>a requester opens a workspace, adds demo credit, creates, launches and exports a batch</li>
+<li>problems name their line, a Fiber invoice credits the workspace when paid, and the page fits 320 px in Malay</li>
+<li>a requester takes unused Fiber money back by pasting an invoice from their own node</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/task.spec.ts</code><span>4 tests</span></summary>
+<div><ul>
+<li>a paid task: locked for you with the hash, five judgments, then PAID with the settle time</li>
+<li>show me a failed check: the real check refuses, the lock is cancelled and nothing moved</li>
+<li>a task left open by a closed tab is cancelled on the next visit</li>
+<li>the task card fits a 320 px screen in Malay</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/wallet.spec.ts</code><span>5 tests</span></summary>
+<div><ul>
+<li>first T1 task: practice comes first, then a paid task with A/B choices, and the wallet shows the payment</li>
+<li>T3 shows the customer message and the five intents</li>
+<li>withdraw: a wrong address is named, a testnet address closes the channel to its lock script</li>
+<li>recovery file: downloaded keys restore on a fresh browser and download again unchanged</li>
+<li>the wallet fits a 320 px screen in Malay</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/check-links.test.ts</code><span>9 tests</span></summary>
+<div><p><strong>finding links</strong></p>
+<ul>
+<li>takes URLs out of Markdown, HTML and prose without the punctuation around them</li>
+<li>resolves relative links of an evidence page and the bare site name in the deck</li>
+<li>reads all four sources</li>
+</ul>
+<p><strong>judging an answer</strong></p>
+<ul>
+<li>does not accept the app shell, whatever the status</li>
+<li>wants the committed page's title, and the section the link names</li>
+<li>fails an evidence address that the repository does not have</li>
+<li>checks files by content type and outside pages by quoted words or a real title</li>
+<li>knows an app page only when the bundle has it in its page table</li>
+</ul>
+<p><strong>what the documents say about the gate</strong></p>
+<ul>
+<li>… does not claim a run on every push <span class="quiet">(once per case)</span></li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/code-map.test.ts</code><span>6 tests</span></summary>
+<div><p><strong>tracked files</strong></p>
+<ul>
+<li>are the same list in a checkout and in a copy without .git</li>
+<li>ignore the git variables a hook sets for another repository</li>
+</ul>
+<p><strong>test names</strong></p>
+<ul>
+<li>come from it, test and describe calls, with run-time values shown as names</li>
+</ul>
+<p><strong>the code map page</strong></p>
+<ul>
+<li>counts lines the way wc does, and a last line without a newline</li>
+<li>lists modules, tests, the latest decisions and files, and no source text</li>
+<li>refuses a source folder that config/evidence.json does not describe</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/daily-check.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>daily check</strong></p>
+<ul>
+<li>says nothing at the limits themselves</li>
+<li>reports: … <span class="quiet">(once per case)</span></li>
+<li>exits 1 with an ALERT line on a low balance and 0 when all is well</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/direct-funding.test.ts</code><span>5 tests</span></summary>
+<div><p><strong>direct channel funding in the browser (S2)</strong></p>
+<ul>
+<li>opens the channel from the seed wallet's lock, submits the signed transaction and shows one transaction for both steps</li>
+<li>uses the separate seed when the platform gives the turn to someone else</li>
+<li>falls back to the separate seed after the node fails to open, dropping the half-open channel</li>
+<li>gives a signed transaction back when the node cannot broadcast it, then uses the separate seed</li>
+<li>shows a pause instead of falling back, and never asks when dana_luar is off</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/evidence-pages.test.ts</code><span>7 tests</span></summary>
+<div><p><strong>evidence pages</strong></p>
+<ul>
+<li>are up to date with the documents (run `node scripts/build-evidence.mjs` after editing one)</li>
+<li>turn stale when a document changes without a rebuild, and when a stray file sits in the folder</li>
+<li>list the nine official criteria, in order, on the index page</li>
+<li>point every criterion at a generated page and heading, a copied file, or an app route</li>
+<li>copy the deck and the film from tracked files</li>
+<li>never link into the repository: documents become pages, everything else plain text</li>
+<li>are also in the README as a table with the absolute page addresses</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/home-figures.test.ts</code><span>4 tests</span></summary>
+<div><p><strong>landing page figures</strong></p>
+<ul>
+<li>every measured figure quotes a line that is still in docs/TEST-RESULTS.md and holds the figure</li>
+<li>links point at evidence pages or files that exist in the build</li>
+</ul>
+<p><strong>requester price example</strong></p>
+<ul>
+<li>works the example batch out from config, the same sum docs/MARKET.md writes</li>
+<li>rounds the platform fee to the sen and changes with config</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/pilot-claims.test.ts</code><span>2 tests</span></summary>
+<div><p><strong>pilot claims</strong></p>
+<ul>
+<li>… does not deny the pilot or count accounts as people <span class="quiet">(once per case)</span></li>
+<li>explains the film's older caption for as long as the film carries it</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/proof-wall-claims.test.ts</code><span>2 tests</span></summary>
+<div><p><strong>proof wall and wallet claims</strong></p>
+<ul>
+<li>… does not say a list shows every payment <span class="quiet">(once per case)</span></li>
+<li>every allowed match still exists, so the list stays honest</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/readme-code-links.test.ts</code><span>4 tests</span></summary>
+<div><p><strong>README code links</strong></p>
+<ul>
+<li>has the «Where we use Fiber» links</li>
+<li>$path line $line contains $symbol <span class="quiet">(once per case)</span></li>
+</ul>
+<p><strong>README relative links and images</strong></p>
+<ul>
+<li>finds relative targets</li>
+<li>… exists <span class="quiet">(once per case)</span></li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/real-vs-simulated.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>real and simulated tables</strong></p>
+<ul>
+<li>docs/REAL-VS-SIMULATED.md matches the site: declared split and deployed state</li>
+<li>README carries the declared split</li>
+<li>the submission texts carry the declared split</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/submission.test.ts</code><span>13 tests</span></summary>
+<div><p><strong>submission texts</strong></p>
+<ul>
+<li>has one section per official field, in the announcement's order</li>
+<li>keeps the project overview (the announcement's project summary) at 120 to 150 words</li>
+<li>keeps the testing instructions within 250 words</li>
+<li>keeps «…» within 460 words <span class="quiet">(once per case)</span></li>
+<li>keeps the project pitch at 2 to 3 sentences, as the form asks</li>
+<li>links only with absolute https URLs</li>
+<li>points only at evidence pages that exist</li>
+<li>leaves no placeholder</li>
+</ul>
+<p><strong>submission texts without evidence links</strong></p>
+<ul>
+<li>is generated from the submission texts (run node scripts/submission-nolinks.mjs after an edit)</li>
+<li>has no evidence-page link and keeps every field</li>
+<li>keeps no sentence that points at an evidence page or a document behind one</li>
+<li>refuses a text whose pointer sentence was reworded</li>
+<li>refuses a text whose hosted-demo evidence paragraph is gone</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/task-flow.test.ts</code><span>6 tests</span></summary>
+<div><p><strong>releasing a decided task on the worker's node</strong></p>
+<ul>
+<li>a pass settles with the preimage, then confirms until the platform shows it paid</li>
+<li>a failure cancels the invoice and never settles</li>
+<li>a pass view that carries no preimage is never settled; the invoice is cancelled</li>
+</ul>
+<p><strong>leaving and coming back</strong></p>
+<ul>
+<li>leaving a locked task tells the platform, cancels, and confirms the refund</li>
+<li>a reloaded page with nothing open does nothing</li>
+<li>a reloaded page finishes a pass the tab closed before settling</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/wallet.test.ts</code><span>5 tests</span></summary>
+<div><p><strong>CKB address to lock script</strong></p>
+<ul>
+<li>matches CCC for full-format testnet addresses of every hash type and args length</li>
+<li>names what is wrong: a typo, the other network, a short-format address</li>
+</ul>
+<p><strong>recovery file</strong></p>
+<ul>
+<li>reads back the same keys and session it wrote</li>
+<li>refuses other JSON, another network and damaged keys</li>
+</ul>
+<p><strong>when an item counts as answered</strong></p>
+<ul>
+<li>lets a T2 sentence hold no English word but asks T1 and T3 for a choice</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/web.test.ts</code><span>11 tests</span></summary>
+<div><p><strong>languages</strong></p>
+<ul>
+<li>Malay and English carry the same keys, none empty</li>
+<li>every key the code asks for exists in both languages</li>
+<li>every state of the task card has a title in both languages</li>
+<li>every pilot survey question in config has words in both languages</li>
+<li>placeholders match between languages</li>
+<li>picks Malay only for browsers that ask for it first, and a saved choice wins</li>
+<li>fills placeholders and shows the key when one is missing</li>
+</ul>
+<p><strong>design tokens</strong></p>
+<ul>
+<li>components and page styles hold no colour literals: colours live in styles/tokens.css</li>
+<li>no animated blur or backdrop filter anywhere (crashes WebKit)</li>
+</ul>
+<p><strong>what-is-real table data</strong></p>
+<ul>
+<li>every row is a boolean and has part and state text in both languages</li>
+<li>a row is marked working in the data exactly when its state text says it works, in both languages</li>
+</ul></div></details>
+<h2 id="decisions">Decisions</h2>
+<ul class="rows records">
+<li><strong>A code map page for readers without repository access</strong><p><code>docs/decisions/0023-code-map.md</code> <time>2026-12-15</time></p></li>
+<li><strong>Locks left behind by a closed tab</strong><p><code>docs/decisions/0022-locks-left-behind.md</code> <time>2026-12-15</time></p></li>
+<li><strong>Seed limits for the judging period</strong><p><code>docs/decisions/0021-seed-limits-for-judging.md</code> <time>2026-12-15</time></p></li>
+<li><strong>Landing page: measured row, film, requester price and five questions</strong><p><code>docs/decisions/0020-landing-requesters-and-questions.md</code> <time>2026-12-15</time></p></li>
+<li><strong>Evidence pages as static files under /evidence/</strong><p><code>docs/decisions/0019-evidence-pages.md</code> <time>2026-12-14</time></p></li>
+<li><strong>The proof wall says how many of all locks it lists</strong><p><code>docs/decisions/0018-proof-wall-shown-count.md</code> <time>2026-12-12</time></p></li>
+<li><strong>The landing page shows the proof wall's payment field</strong><p><code>docs/decisions/0017-landing-proof-section.md</code> <time>2026-12-12</time></p></li>
+<li><strong>Requester withdrawal: the platform node pays an invoice from the requester's own Fiber node (stretch S3)</strong><p><code>docs/decisions/0016-requester-withdrawal.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Direct channel funding: the seed wallet funds the worker's channel in one transaction (stretch S2)</strong><p><code>docs/decisions/0015-direct-channel-funding.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Pilot mode: consent, five-question survey, numbers from the database</strong><p><code>docs/decisions/0014-pilot-mode.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Compact judge guide on phones</strong><p><code>docs/decisions/0013-compact-guide-on-phones.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Quiz above the setup steps on phones</strong><p><code>docs/decisions/0012-quiz-above-setup-on-phones.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Proof wall, judge guide and admin screen</strong><p><code>docs/decisions/0011-proof-wall-guide-admin.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Requester workspace: secret link, two ways to add money, batches from a template, board and export</strong><p><code>docs/decisions/0010-requester-workspace.md</code> <time>2026-12-09</time></p></li>
+<li><strong>Worker wallet, recovery file, and the T1/T3 task kinds with a practice quiz per kind</strong><p><code>docs/decisions/0009-wallet-and-task-kinds.md</code> <time>2026-12-08</time></p></li>
+<li><strong>First paid task: team batch from config, browser releases, per-network seed limit raised</strong><p><code>docs/decisions/0008-first-paid-task.md</code> <time>2026-12-08</time></p></li>
+<li><strong>Worker onboarding: a separate seed wallet, the browser drives, the platform node confirms</strong><p><code>docs/decisions/0007-worker-onboarding.md</code> <time>2026-12-08</time></p></li>
+<li><strong>Reserve the requester's funds and claim the task before paying the hold invoice</strong><p><code>docs/decisions/0006-reserve-before-pay.md</code> <time>2026-12-08</time></p></li>
+<li><strong>API core: schema, ledger, task states, check and the Fiber adapter seam</strong><p><code>docs/decisions/0005-api-core.md</code> <time>2026-12-08</time></p></li>
+<li><strong>Channel funding in WebKit: faster CKB RPC, no network graph in the worker's node</strong><p><code>docs/decisions/0004-webkit-funding.md</code> <time>2026-12-08</time></p></li>
+</ul>
+<h2 id="files">Files</h2>
+<details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
+<div><div class="tree"><ul>
+<li>workflows/
+<ul>
+<li>gerbang.yml</li>
+</ul></li>
+</ul></div></div></details>
+<details class="fold"><summary><code>.github/</code><span>5 files</span></summary>
+<div><div class="tree"><ul>
+<li>ISSUE_TEMPLATE/
+<ul>
+<li>bug_report.yml</li>
+<li>config.yml</li>
+<li>feature_request.yml</li>
+</ul></li>
+<li>workflows/
+<ul>
+<li>ci.yml</li>
+</ul></li>
+<li>PULL_REQUEST_TEMPLATE.md</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>.pagar/</code><span>2 files</span></summary>
+<div><div class="tree"><ul>
+<li>baseline.json</li>
+<li>config.json</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>apps/</code><span>164 files</span></summary>
+<div><div class="tree"><ul>
+<li>api/
+<ul>
+<li>src/
+<ul>
+<li>admin-auth.ts</li>
+<li>amount.ts</li>
+<li>app.ts</li>
+<li>batch-cli.ts</li>
+<li>board.ts</li>
+<li>check.ts</li>
+<li>config.ts</li>
+<li>db-cli.ts</li>
+<li>db.ts</li>
+<li>direct-funding.ts</li>
+<li>events.ts</li>
+<li>fiber.ts</li>
+<li>fnn.ts</li>
+<li>funding.ts</li>
+<li>headers.ts</li>
+<li>invite-cli.ts</li>
+<li>invites.ts</li>
+<li>ledger.ts</li>
+<li>live-view.ts</li>
+<li>live.ts</li>
+<li>lock-sweep.ts</li>
+<li>metrics-cli.ts</li>
+<li>metrics-report.ts</li>
+<li>metrics.ts</li>
+<li>migrations.ts</li>
+<li>onboarding.ts</li>
+<li>pilot.ts</li>
+<li>practice.ts</li>
+<li>quiz.ts</li>
+<li>requesters.ts</li>
+<li>routes-admin.ts</li>
+<li>routes-onboarding.ts</li>
+<li>routes-pilot.ts</li>
+<li>routes-requester.ts</li>
+<li>routes-wallet.ts</li>
+<li>routes.ts</li>
+<li>rows.ts</li>
+<li>seeder.ts</li>
+<li>server.ts</li>
+<li>settings.ts</li>
+<li>task-pick.ts</li>
+<li>task-state.ts</li>
+<li>tasks.ts</li>
+<li>team-batch.ts</li>
+<li>templates.ts</li>
+<li>withdrawals.ts</li>
+<li>workers.ts</li>
+</ul></li>
+<li>test/
+<ul>
+<li>support/
+<ul>
+<li>fake-seeder.ts</li>
+<li>fixture.ts</li>
+<li>mock-fiber.ts</li>
+</ul></li>
+<li>app.test.ts</li>
+<li>concurrency.test.ts</li>
+<li>config.test.ts</li>
+<li>core.test.ts</li>
+<li>direct-funding.test.ts</li>
+<li>fnn.test.ts</li>
+<li>live-admin.test.ts</li>
+<li>lock-sweep.test.ts</li>
+<li>migrations.test.ts</li>
+<li>onboarding.test.ts</li>
+<li>pilot.test.ts</li>
+<li>practice.test.ts</li>
+<li>preimage.test.ts</li>
+<li>requester.test.ts</li>
+<li>tasks.test.ts</li>
+<li>team-batch.test.ts</li>
+<li>withdrawals.test.ts</li>
+</ul></li>
+<li>package.json</li>
+<li>tsconfig.json</li>
+</ul></li>
+<li>web/
+<ul>
+<li>public/
+<ul>
+<li>evidence/
+<ul>
+<li>architecture.html</li>
+<li>code.html</li>
+<li>gtm-roadmap.html</li>
+<li>index.html</li>
+<li>market.html</li>
+<li>pilot.html</li>
+<li>real-vs-simulated.html</li>
+<li>regulation.html</li>
+<li>test-results.html</li>
+</ul></li>
+<li>favicon.svg</li>
+<li>og.png</li>
+<li>robots.txt</li>
+</ul></li>
+<li>src/
+<ul>
+<li>components/
+<ul>
+<li>AdminPilot.tsx</li>
+<li>BatchBoard.tsx</li>
+<li>BatchForm.tsx</li>
+<li>EligibilityQuiz.tsx</li>
+<li>FlowDiagram.tsx</li>
+<li>Footer.tsx</li>
+<li>FundPanel.tsx</li>
+<li>Guide.tsx</li>
+<li>Header.tsx</li>
+<li>HomeFacts.tsx</li>
+<li>HomeFaq.tsx</li>
+<li>HomeFilm.tsx</li>
+<li>HomeProof.tsx</li>
+<li>HomeRequesters.tsx</li>
+<li>LiveField.tsx</li>
+<li>LiveShown.tsx</li>
+<li>Mark.tsx</li>
+<li>PhoneDemo.tsx</li>
+<li>PilotConsent.tsx</li>
+<li>PixelField.tsx</li>
+<li>PracticePanel.tsx</li>
+<li>RealTable.tsx</li>
+<li>RestoreLink.tsx</li>
+<li>SetupPanel.tsx</li>
+<li>SurveyPanel.tsx</li>
+<li>TaskItemView.tsx</li>
+<li>TaskPanel.tsx</li>
+<li>WalletPanel.tsx</li>
+<li>WithdrawPanel.tsx</li>
+</ul></li>
+<li>content/
+<ul>
+<li>hero-run.json</li>
+<li>measured.json</li>
+<li>real-status.json</li>
+</ul></li>
+<li>lib/
+<ul>
+<li>admin.ts</li>
+<li>api.ts</li>
+<li>ckb-address.ts</li>
+<li>config.ts</li>
+<li>direct-funding.ts</li>
+<li>guide.ts</li>
+<li>hash.ts</li>
+<li>i18n.tsx</li>
+<li>live.ts</li>
+<li>motion.ts</li>
+<li>onboard.ts</li>
+<li>practice.ts</li>
+<li>pricing.ts</li>
+<li>recovery.ts</li>
+<li>requester.ts</li>
+<li>route.tsx</li>
+<li>task.ts</li>
+<li>theme.ts</li>
+<li>wallet.ts</li>
+</ul></li>
+<li>locales/
+<ul>
+<li>en.json</li>
+<li>ms.json</li>
+</ul></li>
+<li>node/
+<ul>
+<li>fiber-node.ts</li>
+<li>keystore.ts</li>
+<li>load.ts</li>
+<li>types.ts</li>
+</ul></li>
+<li>pages/
+<ul>
+<li>Admin.tsx</li>
+<li>Home.tsx</li>
+<li>How.tsx</li>
+<li>Live.tsx</li>
+<li>Notice.tsx</li>
+<li>Real.tsx</li>
+<li>Request.tsx</li>
+<li>Work.tsx</li>
+</ul></li>
+<li>styles/
+<ul>
+<li>admin.css</li>
+<li>base.css</li>
+<li>guide.css</li>
+<li>home-more.css</li>
+<li>home.css</li>
+<li>live.css</li>
+<li>pilot.css</li>
+<li>request.css</li>
+<li>task.css</li>
+<li>tokens.css</li>
+<li>wallet.css</li>
+<li>work.css</li>
+</ul></li>
+<li>App.tsx</li>
+<li>main.tsx</li>
+</ul></li>
+<li>index.html</li>
+<li>package.json</li>
+<li>tsconfig.json</li>
+<li>vite.config.ts</li>
+</ul></li>
+</ul></div></div></details>
+<details class="fold"><summary><code>brand/</code><span>4 files</span></summary>
+<div><div class="tree"><ul>
+<li>logo-512.png</li>
+<li>logo-64.png</li>
+<li>logo.svg</li>
+<li>sesen-mark.svg</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>config/</code><span>7 files</span></summary>
+<div><div class="tree"><ul>
+<li>tugasan/
+<ul>
+<li>t1-terjemahan.json</li>
+<li>t2-rojak.json</li>
+<li>t3-niat.json</li>
+</ul></li>
+<li>evidence.json</li>
+<li>kuiz-kelayakan.json</li>
+<li>links.json</li>
+<li>sesen.json</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>data/</code><span>1 file</span></summary>
+<div><div class="tree"><ul>
+<li>t2-rojak-batch-2.txt</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>deck/</code><span>5 files</span></summary>
+<div><div class="tree"><ul>
+<li>JANA.json</li>
+<li>index.html</li>
+<li>kandungan.json</li>
+<li>meta.json</li>
+<li>tema.css</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>deploy/</code><span>5 files</span></summary>
+<div><div class="tree"><ul>
+<li>CURRENT_TAG</li>
+<li>PREVIOUS_TAG</li>
+<li>deploy.sh</li>
+<li>sesen.traefik.yaml</li>
+<li>site.env</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>docs/</code><span>52 files</span></summary>
+<div><div class="tree"><ul>
+<li>decisions/
+<ul>
+<li>0000-record-format.md</li>
+<li>0001-starter-kit.md</li>
+<li>0002-fiber-level.md</li>
+<li>0003-hosting.md</li>
+<li>0004-webkit-funding.md</li>
+<li>0005-api-core.md</li>
+<li>0006-reserve-before-pay.md</li>
+<li>0007-worker-onboarding.md</li>
+<li>0008-first-paid-task.md</li>
+<li>0009-wallet-and-task-kinds.md</li>
+<li>0010-requester-workspace.md</li>
+<li>0011-proof-wall-guide-admin.md</li>
+<li>0012-quiz-above-setup-on-phones.md</li>
+<li>0013-compact-guide-on-phones.md</li>
+<li>0014-pilot-mode.md</li>
+<li>0015-direct-channel-funding.md</li>
+<li>0016-requester-withdrawal.md</li>
+<li>0017-landing-proof-section.md</li>
+<li>0018-proof-wall-shown-count.md</li>
+<li>0019-evidence-pages.md</li>
+<li>0020-landing-requesters-and-questions.md</li>
+<li>0021-seed-limits-for-judging.md</li>
+<li>0022-locks-left-behind.md</li>
+<li>0023-code-map.md</li>
+</ul></li>
+<li>hantar/
+<ul>
+<li>SUBMISSION-NOLINKS.md</li>
+<li>SUBMISSION.md</li>
+</ul></li>
+<li>images/
+<ul>
+<li>README.md</li>
+<li>deck-browser-live.png</li>
+<li>deck-browser-real.png</li>
+<li>deck-browser-request.png</li>
+<li>deck-cover.png</li>
+<li>deck-phones-home.png</li>
+<li>deck-phones-work.png</li>
+<li>desktop-dark-request.png</li>
+<li>film-poster.jpg</li>
+<li>hero.gif</li>
+<li>phone-light-live.png</li>
+<li>screenshot-desktop.png</li>
+<li>screenshot-mobile.png</li>
+<li>task-states.png</li>
+</ul></li>
+<li>research/
+<ul>
+<li>PILOT.md</li>
+<li>panduan-temu-bual.md</li>
+</ul></li>
+<li>ARCHITECTURE.md</li>
+<li>DATA-SOURCES.md</li>
+<li>DESIGN.md</li>
+<li>GTM-ROADMAP.md</li>
+<li>MARKET.md</li>
+<li>REAL-VS-SIMULATED.md</li>
+<li>REGULATION.md</li>
+<li>RUNBOOK.md</li>
+<li>TEST-RESULTS.md</li>
+<li>deck.pdf</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>e2e/</code><span>14 files</span></summary>
+<div><div class="tree"><ul>
+<li>fakes/
+<ul>
+<li>worker-node.ts</li>
+</ul></li>
+<li>admin-login.ts</li>
+<li>floor.spec.ts</li>
+<li>fonts.spec.ts</li>
+<li>helpers.ts</li>
+<li>home.spec.ts</li>
+<li>live.spec.ts</li>
+<li>onboarding.spec.ts</li>
+<li>pilot.spec.ts</li>
+<li>request.spec.ts</li>
+<li>stub-worker.ts</li>
+<li>task.spec.ts</li>
+<li>tsconfig.json</li>
+<li>wallet.spec.ts</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>infra/</code><span>4 files</span></summary>
+<div><div class="tree"><ul>
+<li>Dockerfile</li>
+<li>Dockerfile.fnn</li>
+<li>compose.yml</li>
+<li>fnn-entrypoint.sh</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>scripts/</code><span>25 files</span></summary>
+<div><div class="tree"><ul>
+<li>asap-hidup.mjs</li>
+<li>build-evidence.mjs</li>
+<li>capture-film.mjs</li>
+<li>capture-request.mjs</li>
+<li>capture-video.mjs</li>
+<li>check-bash32.sh</li>
+<li>check-doc-links.sh</li>
+<li>check-links.mjs</li>
+<li>code-map.mjs</li>
+<li>daily-check.mjs</li>
+<li>deck-images.py</li>
+<li>evidence-page.css</li>
+<li>film-clips.py</li>
+<li>gerbang-ujian.sh</li>
+<li>og-image.mjs</li>
+<li>payment-reconcile.mjs</li>
+<li>payment-reconcile.sh</li>
+<li>pilot-metrics.sh</li>
+<li>readme-hero.mjs</li>
+<li>requester-funding.mjs</li>
+<li>seed-wallet.mjs</li>
+<li>submission-nolinks.mjs</li>
+<li>treasury.mjs</li>
+<li>video-captions.py</li>
+<li>withdraw-live.mjs</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>spike/</code><span>14 files</span></summary>
+<div><div class="tree"><ul>
+<li>p0/
+<ul>
+<li>results/
+<ul>
+<li>2026-12-08T00-49-26-627Z.json</li>
+<li>2026-12-08T00-52-32-756Z.json</li>
+<li>2026-12-08T01-34-47-159Z.json</li>
+<li>2026-12-08T02-23-46-683Z.json</li>
+<li>2026-12-08T02-25-33-848Z.json</li>
+<li>2026-12-08T02-27-43-594Z.json</li>
+<li>s2-2026-12-09T09-49-08-497Z.json</li>
+<li>s2-2026-12-09T09-50-22-609Z.json</li>
+</ul></li>
+<li>harness.mjs</li>
+<li>index.html</li>
+<li>node.ts</li>
+<li>rpc.mjs</li>
+<li>run.mjs</li>
+<li>s2.mjs</li>
+</ul></li>
+</ul></div></div></details>
+<details class="fold"><summary><code>tests/</code><span>14 files</span></summary>
+<div><div class="tree"><ul>
+<li>check-links.test.ts</li>
+<li>code-map.test.ts</li>
+<li>daily-check.test.ts</li>
+<li>direct-funding.test.ts</li>
+<li>evidence-pages.test.ts</li>
+<li>home-figures.test.ts</li>
+<li>pilot-claims.test.ts</li>
+<li>proof-wall-claims.test.ts</li>
+<li>readme-code-links.test.ts</li>
+<li>real-vs-simulated.test.ts</li>
+<li>submission.test.ts</li>
+<li>task-flow.test.ts</li>
+<li>wallet.test.ts</li>
+<li>web.test.ts</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>video/</code><span>59 files</span></summary>
+<div><div class="tree"><ul>
+<li>assets/
+<ul>
+<li>music/
+<ul>
+<li>bed.mp3</li>
+</ul></li>
+<li>run/
+<ul>
+<li>loop-desktop.mp4</li>
+<li>loop-phone.mp4</li>
+<li>proof-wall.mp4</li>
+<li>run-failed.mp4</li>
+<li>run-worker.mp4</li>
+</ul></li>
+<li>sfx/
+<ul>
+<li>cancel.mp3</li>
+<li>paid.mp3</li>
+</ul></li>
+<li>ui/
+<ul>
+<li>card-locked.png</li>
+<li>card-not-paid.png</li>
+<li>card-paid.png</li>
+<li>desktop-dark-live.png</li>
+<li>desktop-dark-request-board.png</li>
+<li>desktop-dark-request-cost.png</li>
+<li>desktop-dark-request.png</li>
+<li>explorer-funding.png</li>
+<li>phone-dark-home.png</li>
+<li>phone-light-home.png</li>
+<li>phone-light-live.png</li>
+<li>phone-light-work.png</li>
+<li>request-export.jsonl</li>
+</ul></li>
+<li>README.md</li>
+</ul></li>
+<li>work/
+<ul>
+<li>suara/
+<ul>
+<li>bayar.json</li>
+<li>bayar.mp3</li>
+<li>buka.json</li>
+<li>buka.mp3</li>
+<li>bukti.json</li>
+<li>bukti.mp3</li>
+<li>dana.json</li>
+<li>dana.mp3</li>
+<li>gagal.json</li>
+<li>gagal.mp3</li>
+<li>gelung.json</li>
+<li>gelung.mp3</li>
+<li>jawab.json</li>
+<li>jawab.mp3</li>
+<li>kunci.json</li>
+<li>kunci.mp3</li>
+<li>masalah.json</li>
+<li>masalah.mp3</li>
+<li>nod.json</li>
+<li>nod.mp3</li>
+<li>olok.json</li>
+<li>olok.mp3</li>
+<li>peminta.json</li>
+<li>peminta.mp3</li>
+<li>sesen.json</li>
+<li>sesen.mp3</li>
+<li>tutup.json</li>
+<li>tutup.mp3</li>
+</ul></li>
+</ul></li>
+<li>JANA.json</li>
+<li>clips.json</li>
+<li>demo.mp4</li>
+<li>demo.vtt</li>
+<li>filem.json</li>
+<li>hyperframes.json</li>
+<li>index.html</li>
+<li>index.tmpl</li>
+<li>skrip.json</li>
+</ul></div></div></details>
+<details class="fold"><summary><code>Top level</code><span>19 files</span></summary>
+<div><div class="tree"><ul>
+<li>.dockerignore</li>
+<li>.editorconfig</li>
+<li>.env.example</li>
+<li>.gitignore</li>
+<li>.npmrc</li>
+<li>.nvmrc</li>
+<li>CHANGELOG.md</li>
+<li>CODE_OF_CONDUCT.md</li>
+<li>CONTRIBUTING.md</li>
+<li>LICENSE</li>
+<li>README.md</li>
+<li>SECURITY.md</li>
+<li>THIRD_PARTY.md</li>
+<li>eslint.config.js</li>
+<li>package-lock.json</li>
+<li>package.json</li>
+<li>playwright.config.ts</li>
+<li>tsconfig.base.json</li>
+<li>vitest.config.ts</li>
+</ul></div></div></details>
+<p><a href="./">All evidence</a></p>
+</article></main>
+<footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
+</body>
+</html>

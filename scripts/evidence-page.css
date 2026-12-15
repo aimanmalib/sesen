@@ -76,3 +76,25 @@ th { background: var(--surface); font-weight: 700; }
 .diagram { margin: 0 0 calc(var(--u) * 3); border: 1px solid var(--rule); border-radius: var(--radius-control); }
 .diagram summary { cursor: pointer; min-height: var(--touch); display: flex; align-items: center; padding-inline: calc(var(--u) * 2); color: var(--ink-quiet); font-size: var(--fs-small); }
 .diagram pre { margin: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0 0 var(--radius-control) var(--radius-control); }
+
+/* Code map: folded lists of modules, tests and files. */
+.fold { border-top: 1px solid var(--rule); }
+.fold:last-of-type { border-bottom: 1px solid var(--rule); margin-bottom: calc(var(--u) * 3); }
+.fold summary { cursor: pointer; min-height: var(--touch); display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(var(--u) * 2); padding-block: var(--u); }
+.fold summary::before { content: ""; flex: none; width: var(--u); height: var(--u); border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.fold[open] > summary::before { transform: rotate(45deg); }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary code { background: none; border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+.fold summary span { margin-left: auto; color: var(--ink-quiet); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.fold > div { padding: 0 0 calc(var(--u) * 2) calc(var(--u) * 3); }
+.fold li { overflow-wrap: anywhere; }
+.fold .count { margin-bottom: 0; }
+.count td:last-child, .count th:last-child { text-align: right; }
+.tree { font-family: var(--font-mono); font-size: var(--fs-small); }
+.tree ul { list-style: none; margin: 0; padding-left: calc(var(--u) * 2); }
+.tree > ul { padding-left: 0; }
+.quiet { color: var(--ink-quiet); }
+.records > li { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 0.5); }
+.records strong { font-size: inherit; }
+.records p { font-size: var(--fs-small); }
+.records time { white-space: nowrap; }
