@@ -82,13 +82,13 @@ pointing at the named code.
 | Start a Fiber node in the browser (fiber-js WASM, keys made and kept on the device) | worker | [`createWorkerNode`](apps/web/src/node/fiber-node.ts#L49) |
 | Dial the Sesen node over WebSocket (`wss://sesen-node.sasateguh.com`) | worker | [`fiber.connectPeer`](apps/web/src/node/fiber-node.ts#L89) |
 | Open the worker’s channel, funded by the Sesen wallet in one transaction | worker | [`fiber.openChannelWithExternalFunding`](apps/web/src/node/fiber-node.ts#L106) |
-| Make a fresh 32-byte preimage per task and keep it on the server | Sesen | [`const preimage = this.random32()`](apps/api/src/tasks.ts#L137) |
+| Make a fresh 32-byte preimage per task and keep it on the server | Sesen | [`const preimage = this.random32()`](apps/api/src/tasks.ts#L141) |
 | Issue a hold invoice for the preimage’s hash | worker | [`async holdInvoice`](apps/web/src/node/fiber-node.ts#L123) |
-| Pay the hold invoice from the Sesen node, so the pay is locked to the worker | Sesen | [`this.fiber.sendPayment(invoice)`](apps/api/src/tasks.ts#L176) |
-| Check the answers; hand out the preimage only on a pass | Sesen | [`submit(workerId: number, taskId: number`](apps/api/src/tasks.ts#L203) |
+| Pay the hold invoice from the Sesen node, so the pay is locked to the worker | Sesen | [`this.fiber.sendPayment(invoice)`](apps/api/src/tasks.ts#L180) |
+| Check the answers; hand out the preimage only on a pass | Sesen | [`submit(workerId: number, taskId: number`](apps/api/src/tasks.ts#L212) |
 | Settle with the preimage («Paid») | worker | [`settle_invoice`](apps/web/src/node/fiber-node.ts#L145) |
 | Cancel on a failed check («Nothing moved») | worker | [`fiber.cancelInvoice`](apps/web/src/node/fiber-node.ts#L148) |
-| Match every decided task against the node’s own payment record | Sesen | [`async reconcile`](apps/api/src/tasks.ts#L260) |
+| Match every decided task against the node’s own payment record | Sesen | [`async reconcile`](apps/api/src/tasks.ts#L269) |
 | Withdraw: close the channel to a testnet address | worker | [`fiber.shutdownChannel`](apps/web/src/node/fiber-node.ts#L163) |
 | Fund a requester workspace with a Fiber invoice | requester | [`async issueInvoice`](apps/api/src/fnn.ts#L116) |
 | Give unspent requester money back by paying the requester’s invoice | Sesen | [`fiber.sendPayment(text)`](apps/api/src/withdrawals.ts#L99) |

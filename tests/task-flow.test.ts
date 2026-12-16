@@ -112,4 +112,24 @@ describe("the link to Sesen's node before a task (ADR 0028)", () => {
     await expect(beginTask(n, { ...C, patienceMs: 5, peer: { pubkey: "02aa", address: "/dns4/x" } }, signal)).rejects.toThrow("peer_timeout");
     expect(api).toEqual([]);
   });
+
+  it("dials again and sends the same invoice when Sesen finds no route, though the node still lists the peer", async () => {
+    const order: string[] = [];
+    const n = {
+      hasPeer: async () => true,
+      connect: async () => void order.push("connect"),
+      holdInvoice: async () => "fibt1",
+      invoiceStatus: async () => "Received",
+    } as unknown as WorkerNode;
+    let invoices = 0;
+    vi.stubGlobal("fetch", async (path: string, init: { method: string }) => {
+      api.push({ method: init.method, path });
+      if (path.endsWith("/invoice") && ++invoices === 1) return { ok: false, status: 503, json: async () => ({ error: "worker_unreachable" }) };
+      return { ok: true, status: 200, json: async () => view({ status: path.endsWith("/invoice") ? "locked" : "requested" }) };
+    });
+    const v = await beginTask(n, { ...C, peer: { pubkey: "02aa", address: "/dns4/x" } }, signal);
+    expect(v.status).toBe("locked");
+    expect(order).toEqual(["connect"]);
+    expect(api.filter((a) => a.path.endsWith("/invoice"))).toHaveLength(2);
+  });
 });

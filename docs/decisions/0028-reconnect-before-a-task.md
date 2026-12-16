@@ -17,6 +17,12 @@ the same error, so a missing link is enough to explain it.
   to `tugasan.sabar_s`. If it cannot, no task is requested and the card says `peer_timeout`.
 - Before sending answers it tries the same, so the settle after a pass can cross; a failure there does not stop the
   answers from being sent.
+- The browser can still list the peer while the link is dead (a phone that slept). So when Sesen's node finds no route
+  (fnn: «Failed to build route» / «outbound liquidity»), the API gives the reservation back, keeps the task requested
+  and answers `worker_unreachable`; the browser dials again and sends the same invoice, up to 3 more times, about 2 s
+  apart. These tries are fixed in code: they are a recovery rule, not a value an operator tunes.
+- The fix could not be reproduced end to end: when Sesen's node dropped a test browser's link, the browser node
+  connected again by itself within 3 s. The tests cover the decision; the live smoke covers the normal path.
 - Code: `reconnect` in `apps/web/src/lib/task.ts`. Tests: `tests/task-flow.test.ts`.
 
 ## How to undo

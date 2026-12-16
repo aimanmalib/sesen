@@ -14,13 +14,13 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 129 source modules, 13,728 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 276 tests in 47 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 129 source modules, 13,761 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 278 tests in 47 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
 <li><a href="#files">Files</a>: 410 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,588 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,598 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
@@ -58,14 +58,14 @@
 <tr><td><code>routes-pilot.ts</code></td><td>45</td></tr>
 <tr><td><code>routes-requester.ts</code></td><td>238</td></tr>
 <tr><td><code>routes-wallet.ts</code></td><td>59</td></tr>
-<tr><td><code>routes.ts</code></td><td>163</td></tr>
+<tr><td><code>routes.ts</code></td><td>164</td></tr>
 <tr><td><code>rows.ts</code></td><td>111</td></tr>
 <tr><td><code>seeder.ts</code></td><td>156</td></tr>
 <tr><td><code>server.ts</code></td><td>31</td></tr>
 <tr><td><code>settings.ts</code></td><td>26</td></tr>
 <tr><td><code>task-pick.ts</code></td><td>65</td></tr>
 <tr><td><code>task-state.ts</code></td><td>45</td></tr>
-<tr><td><code>tasks.ts</code></td><td>383</td></tr>
+<tr><td><code>tasks.ts</code></td><td>392</td></tr>
 <tr><td><code>team-batch.ts</code></td><td>56</td></tr>
 <tr><td><code>templates.ts</code></td><td>169</td></tr>
 <tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
@@ -123,7 +123,7 @@
 <tr><td><code>WalletPanel.tsx</code></td><td>170</td></tr>
 <tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/lib</code><span>21 modules, 1,422 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>21 modules, 1,443 lines</span></summary>
 <div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.ts</code></td><td>37</td></tr>
@@ -143,7 +143,7 @@
 <tr><td><code>requester.ts</code></td><td>152</td></tr>
 <tr><td><code>route.tsx</code></td><td>36</td></tr>
 <tr><td><code>setup-time.ts</code></td><td>56</td></tr>
-<tr><td><code>task.ts</code></td><td>185</td></tr>
+<tr><td><code>task.ts</code></td><td>206</td></tr>
 <tr><td><code>theme.ts</code></td><td>30</td></tr>
 <tr><td><code>use-setup-retry.ts</code></td><td>84</td></tr>
 <tr><td><code>wallet.ts</code></td><td>62</td></tr>
@@ -163,11 +163,11 @@
 <tr><td><code>measured.json</code></td><td>14</td></tr>
 <tr><td><code>real-status.json</code></td><td>4</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,488 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,490 lines</span></summary>
 <div><p>All interface text, in Malay and English, with the same keys.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
-<tr><td><code>en.json</code></td><td>744</td></tr>
-<tr><td><code>ms.json</code></td><td>744</td></tr>
+<tr><td><code>en.json</code></td><td>745</td></tr>
+<tr><td><code>ms.json</code></td><td>745</td></tr>
 </tbody></table></div></details>
 <details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,628 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
@@ -405,7 +405,7 @@
 <ul>
 <li>credits the workspace once when the platform node reports the invoice paid</li>
 </ul></div></details>
-<details class="fold"><summary><code>apps/api/test/tasks.test.ts</code><span>10 tests</span></summary>
+<details class="fold"><summary><code>apps/api/test/tasks.test.ts</code><span>11 tests</span></summary>
 <div><p><strong>one task, end to end over the stand-in Fiber node</strong></p>
 <ul>
 <li>pass: locks pay + fee, reveals the preimage, and after settlement pays the worker and the fee</li>
@@ -421,6 +421,10 @@
 <li>pause switch stops new tasks; no funds or no items means no task</li>
 <li>each task carries exactly one gold item and never repeats an ordinary item for the same worker</li>
 <li>rejects unknown workers and answers naming items outside the task</li>
+</ul>
+<p><strong>no route to the worker's node (ADR 0028)</strong></p>
+<ul>
+<li>answers worker_unreachable, gives the money back, and takes the same invoice once the link is back</li>
 </ul></div></details>
 <details class="fold"><summary><code>apps/api/test/team-batch.test.ts</code><span>7 tests</span></summary>
 <div><p><strong>task templates in config/tugasan</strong></p>
@@ -699,7 +703,7 @@
 <li>refuses a text whose pointer sentence was reworded</li>
 <li>refuses a text whose hosted-demo evidence paragraph is gone</li>
 </ul></div></details>
-<details class="fold"><summary><code>tests/task-flow.test.ts</code><span>8 tests</span></summary>
+<details class="fold"><summary><code>tests/task-flow.test.ts</code><span>9 tests</span></summary>
 <div><p><strong>releasing a decided task on the worker's node</strong></p>
 <ul>
 <li>a pass settles with the preimage, then confirms until the platform shows it paid</li>
@@ -716,6 +720,7 @@
 <ul>
 <li>connects again when the link dropped, before asking for a task</li>
 <li>asks for no task when the link cannot come back</li>
+<li>dials again and sends the same invoice when Sesen finds no route, though the node still lists the peer</li>
 </ul></div></details>
 <details class="fold"><summary><code>tests/wallet.test.ts</code><span>5 tests</span></summary>
 <div><p><strong>CKB address to lock script</strong></p>

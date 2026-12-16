@@ -1,6 +1,6 @@
 import type { WorkerNode } from "../node/types";
 import { api, ApiError, session } from "./api";
-import { until } from "./onboard";
+import { pause, until } from "./onboard";
 
 /**
  * One paid task in the browser (PRD 5.3). The platform hands over a payment hash; this device's node makes a hold
@@ -58,9 +58,9 @@ export interface TaskConfig {
 }
 
 /** Connects this node to Sesen's node again when the link dropped, before anything needs a payment to cross it. */
-export async function reconnect(node: WorkerNode, c: TaskConfig, signal: AbortSignal): Promise<void> {
+export async function reconnect(node: WorkerNode, c: TaskConfig, signal: AbortSignal, force = false): Promise<void> {
   const peer = c.peer;
-  if (!peer || (await node.hasPeer(peer.pubkey))) return;
+  if (!peer || (!force && (await node.hasPeer(peer.pubkey)))) return;
   await node.connect(peer.address);
   await until(async () => ((await node.hasPeer(peer.pubkey)) ? true : null), c, signal, "peer_timeout");
 }
@@ -80,6 +80,7 @@ export const TASK_ERRORS = [
   "lock_timeout",
   "release_timeout",
   "peer_timeout",
+  "worker_unreachable",
   "unknown",
 ] as const;
 export const taskErrorKey = (code: string): string => ((TASK_ERRORS as readonly string[]).includes(code) ? code : "unknown");
@@ -93,7 +94,7 @@ export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSi
   const t = await api<TaskView>("POST", "/api/tasks", kind ? { kind } : undefined);
   try {
     const invoice = await node.holdInvoice(t.paymentHash, BigInt(t.amount), c.expirySeconds, `Sesen task ${t.id}`);
-    const locked = await api<TaskView>("POST", `/api/tasks/${t.id}/invoice`, { invoice });
+    const locked = await lock(node, c, signal, t.id, invoice);
     await until(
       async () => {
         const s = await node.invoiceStatus(t.paymentHash);
@@ -109,6 +110,26 @@ export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSi
     // Leave nothing half-open: the task is given back and any payment that did arrive is released.
     if (!signal.aborted) await leaveTask(node, c, t, signal).catch(() => undefined);
     throw e;
+  }
+}
+
+/** How many times the same invoice is sent again after Sesen found no route to this node, and the wait between. */
+const RELINK_TRIES = 3;
+const RELINK_WAIT_POLLS = 5;
+
+/**
+ * Asks Sesen to pay (lock) the invoice. When Sesen finds no route to this node, the link can be dead even though this
+ * node still lists the peer (a phone that slept), so it dials again and sends the same invoice (ADR 0028).
+ */
+async function lock(node: WorkerNode, c: TaskConfig, signal: AbortSignal, id: number, invoice: string): Promise<TaskView> {
+  for (let i = 0; ; i++) {
+    try {
+      return await api<TaskView>("POST", `/api/tasks/${id}/invoice`, { invoice });
+    } catch (e) {
+      if (codeOf(e) !== "worker_unreachable" || !c.peer || i >= RELINK_TRIES) throw e;
+      await reconnect(node, c, signal, true);
+      await pause(c.pollMs * RELINK_WAIT_POLLS, signal);
+    }
   }
 }
 

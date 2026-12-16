@@ -18,6 +18,7 @@ const TASK_STATUS: Record<TaskErrorCode, number> = {
   invoice_mismatch: 422,
   insufficient_funds: 409,
   payment_not_accepted: 502,
+  worker_unreachable: 503,
   bad_answers: 422,
   practice_required: 403,
 };

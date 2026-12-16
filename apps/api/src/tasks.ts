@@ -23,8 +23,12 @@ export type TaskErrorCode =
   | "invoice_mismatch"
   | "insufficient_funds"
   | "payment_not_accepted"
+  | "worker_unreachable"
   | "bad_answers"
   | "practice_required";
+
+/** fnn's words when it has no channel it can pay the worker over (fiber 0.x send_payment). */
+const NO_ROUTE = /Failed to build route|outbound liquidity/i;
 
 export class TaskError extends Error {
   override name = "TaskError";
@@ -177,7 +181,12 @@ export class TaskService {
     } catch (err) {
       // The node may or may not have taken the payment; release only when it says it has none (or it failed).
       const known = await this.fiber.getPayment(t.payment_hash).catch(() => undefined);
-      if (known === null || known?.status === "Failed") this.release(t, requesterId, "send_error");
+      if (known === null || known?.status === "Failed") {
+        this.release(t, requesterId, "send_error");
+        // No route to the worker: fnn sees no usable channel, which is what a dropped link looks like (ADR 0028).
+        // The task stays requested, so the browser can connect again and send the same invoice.
+        if (NO_ROUTE.test(String((err as Error)?.message))) throw new TaskError("worker_unreachable", "no route to the worker's node");
+      }
       throw err;
     }
     // fnn reports "Created" while it starts routing (measured on testnet, spike/p0/results), then Inflight/Success.

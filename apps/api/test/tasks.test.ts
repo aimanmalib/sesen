@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FnnRpcError } from "../src/fnn.js";
 import { account, balance, ledgerTotal, unbalancedTransactions } from "../src/ledger.js";
 import { answersFor, FEE, harness, lockedTask, newWorker, PAY, type Harness, type TaskJson } from "./support/fixture.js";
 
@@ -178,5 +179,26 @@ describe("rules around a task", () => {
     expect(res.json()).toMatchObject({ error: "bad_answers" });
     const other = await newWorker(h.app);
     expect((await h.app.inject({ url: `/api/tasks/${t.id}`, headers: other.auth })).statusCode).toBe(404);
+  });
+});
+
+describe("no route to the worker's node (ADR 0028)", () => {
+  it("answers worker_unreachable, gives the money back, and takes the same invoice once the link is back", async () => {
+    const h = await harness();
+    const w = await newWorker(h.app);
+    const start = balance(h.db, account.requester(h.requesterId));
+    const t = (await post(h, "/api/tasks", w.auth)).json() as TaskJson;
+    const invoice = h.fiber.newInvoice({ amount: t.amount, paymentHash: t.paymentHash, payeePubkey: w.pubkey });
+    const real = h.fiber.sendPayment.bind(h.fiber);
+    h.fiber.sendPayment = async () => {
+      throw new FnnRpcError("send_payment", -32000, "Send payment error: Failed to build route, Insufficient balance: max outbound liquidity 0 is insufficient, required amount: 200000000");
+    };
+    const refused = await post(h, `/api/tasks/${t.id}/invoice`, w.auth, { invoice });
+    expect([refused.statusCode, (refused.json() as { error: string }).error]).toEqual([503, "worker_unreachable"]);
+    expect(balance(h.db, account.requester(h.requesterId))).toBe(start);
+    h.fiber.sendPayment = real;
+    const locked = await post(h, `/api/tasks/${t.id}/invoice`, w.auth, { invoice });
+    expect((locked.json() as TaskJson).status).toBe("locked");
+    expectHealthyLedger(h);
   });
 });
