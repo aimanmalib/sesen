@@ -1210,3 +1210,18 @@ before registering.
 | Start form, Chromium 1440 and WebKit iPhone 13 | `e2e/setup-room.spec.ts` with `onboarding`, `pilot` and `first-screen` specs, Depot Sandbox from a `git archive` copy | 44 passed; a busy network shows the sentence before anything is typed and registers no worker; a usable code goes on; a full day disables Start setup (Malay, 320 px) |
 | Live after deploy `6908c5bd6b00` | `curl https://sesen.sasateguh.com/api/setup/room`; WebKit iPhone 13 on `/` and `/work`, Depot Sandbox | `{"open":true,"reason":null,"invite":"none"}`; landing page shows RM 495 (no RM 396); start form open, no notice |
 | Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code) | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261216-212903-e143` | exit 0: wallet ready at 89.6 s; first paid task at 114.9 s, settled in 1,107 ms, payment `0x5085ca9a7feca00679d3e34f995e90117f413d8edf267dd121cbb50c0e0a7d6b`; failed check cancelled |
+
+## 2026-12-16: a task whose time ran out (tester finding)
+
+An outside tester's first task (task 210, 2026-12-15 18:15 UTC) was given back by the browser's timer 823 ms after its
+five-minute deadline and recorded `abandoned/left`, so the screen said «you left the task». `abandon()` now records
+`expired/timeout` when `expires_at` has passed; the task card warns when `amaran_masa_tugasan_s` (60) seconds are left.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Server: late = timeout, early = left | `apps/api/test/tasks.test.ts` «time out», «leave early» | both pass; the late task refunds the requester after the invoice is cancelled, ledger balanced |
+| New check fails on the old code | same tests against `apps/api/src/tasks.ts` at `4959863` | «time out» fails (`abandoned/left`), «leave early» passes |
+| Browser cancels the invoice either way | `tests/task-flow.test.ts` (expired reply from `/abandon`) | invoice cancelled, then confirmed; result `expired/timeout` |
+| Warning, then «the time for the task ran out», Chromium 1440 and WebKit iPhone 13 | `e2e/task.spec.ts` (limit 6 s, warning at 3 s in the stub) with `e2e/floor.spec.ts`, `--repeat-each=3`, Depot Sandbox from a `git archive` copy (`berat-20261216-223843-5cf5`) | 96 passed |
+| Live after deploy `3183cc2c983a` | `curl https://sesen.sasateguh.com/api/config` | `had_masa_tugasan_s` 300, `amaran_masa_tugasan_s` 60 |
+| Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code) | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261216-230350-6762` | exit 0: wallet ready at 99.9 s; paid task settled in 1,112 ms, payment `0x3ee07fcd70bfa736e9bd3a8c278eb0f85b0151dbe3b786cdfbf10304e87cb991`; failed check cancelled (`0x11ae20c966972554cf4e35e05b1a4ca7b8648bf43b758fb5e075a2f527e40d72`) |

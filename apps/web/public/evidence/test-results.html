@@ -3015,6 +3015,49 @@ before registering.</p>
 <td>exit 0: wallet ready at 89.6 s; first paid task at 114.9 s, settled in 1,107 ms, payment <code>0x5085ca9a7feca00679d3e34f995e90117f413d8edf267dd121cbb50c0e0a7d6b</code>; failed check cancelled</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-16-a-task-whose-time-ran-out-tester-finding">2026-12-16: a task whose time ran out (tester finding)</h2>
+<p>An outside tester&#39;s first task (task 210, 2026-12-15 18:15 UTC) was given back by the browser&#39;s timer 823 ms after its
+five-minute deadline and recorded <code>abandoned/left</code>, so the screen said «you left the task». <code>abandon()</code> now records
+<code>expired/timeout</code> when <code>expires_at</code> has passed; the task card warns when <code>amaran_masa_tugasan_s</code> (60) seconds are left.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Server: late = timeout, early = left</td>
+<td><code>apps/api/test/tasks.test.ts</code> «time out», «leave early»</td>
+<td>both pass; the late task refunds the requester after the invoice is cancelled, ledger balanced</td>
+</tr>
+<tr>
+<td>New check fails on the old code</td>
+<td>same tests against <code>apps/api/src/tasks.ts</code> at <code>4959863</code></td>
+<td>«time out» fails (<code>abandoned/left</code>), «leave early» passes</td>
+</tr>
+<tr>
+<td>Browser cancels the invoice either way</td>
+<td><code>tests/task-flow.test.ts</code> (expired reply from <code>/abandon</code>)</td>
+<td>invoice cancelled, then confirmed; result <code>expired/timeout</code></td>
+</tr>
+<tr>
+<td>Warning, then «the time for the task ran out», Chromium 1440 and WebKit iPhone 13</td>
+<td><code>e2e/task.spec.ts</code> (limit 6 s, warning at 3 s in the stub) with <code>e2e/floor.spec.ts</code>, <code>--repeat-each=3</code>, Depot Sandbox from a <code>git archive</code> copy (<code>berat-20261216-223843-5cf5</code>)</td>
+<td>96 passed</td>
+</tr>
+<tr>
+<td>Live after deploy <code>3183cc2c983a</code></td>
+<td><code>curl https://sesen.sasateguh.com/api/config</code></td>
+<td><code>had_masa_tugasan_s</code> 300, <code>amaran_masa_tugasan_s</code> 60</td>
+</tr>
+<tr>
+<td>Live smoke, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, fresh smoke invite code)</td>
+<td>Depot Sandbox, outside the host, clean <code>git archive</code> copy, job <code>berat-20261216-230350-6762</code></td>
+<td>exit 0: wallet ready at 99.9 s; paid task settled in 1,112 ms, payment <code>0x3ee07fcd70bfa736e9bd3a8c278eb0f85b0151dbe3b786cdfbf10304e87cb991</code>; failed check cancelled (<code>0x11ae20c966972554cf4e35e05b1a4ca7b8648bf43b758fb5e075a2f527e40d72</code>)</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
