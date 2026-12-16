@@ -1137,3 +1137,15 @@ then compares each status code with the one expected; every one matched.
 
 An earlier run the same day (commit `6f7a596`, 09:41 UTC) ran the three steps one at a time with
 `npm ci --no-audit --no-fund`; it also passed, but it was not the README line as written, so this run replaces it.
+
+## 2026-12-16: when the in-browser node does not start (ADR 0027)
+
+| Check | Where | Result |
+|---|---|---|
+| Node refused all shared memory (`RangeError`), before the change | live site, WebKit iPhone 13 | every step stayed on «Waiting», no error |
+| Same, after | the built app served locally, WebKit iPhone 13 | the panel says the node could not start, with the browser's reason |
+| Node refused buffers over 40 MB, after | the built app served locally, WebKit iPhone 13 and Chromium Pixel 7 | node started on the smaller buffers, 2 runs each |
+| Full gate on `e95cd55` | this host | 322 unit tests, 126 browser tests passed |
+| Live smoke on `e95cd5575014`, fresh WebKit iPhone 13 profile | live site, testnet | PASS: node 5.6 s, ready 62.4 s, task paid at 83.7 s |
+
+The memory limits are simulated in the browser; no phone that fails this way was available to test.
