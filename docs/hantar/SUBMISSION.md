@@ -142,23 +142,26 @@ the task pay, so none of that activity is bought.
 
 ## Validation and traction
 
-The pilot opened to people outside the team on 15 December 2026, when I shared the link in a test exchange with
-another hackathon team. Count from the live database on 16 December 2026, 06:13 UTC: 4 worker accounts joined with a
-pilot code, 3 finished a paid task (15 judgments, median 529 ms from check to paid), 1 survey answer
-(https://sesen.sasateguh.com/evidence/pilot.html). Two of the paid accounts came from one network address within 11
-minutes, so I count 2 people. That one answer scored easy to start, trust in the payment and use again 4 of 5, and
-understanding «locked for you» 3 of 5. One answer is not a finding. No requester team has been asked yet.
+Outside use so far is small, and I count it strictly: worker accounts from one network address count as one person.
 
-What I could test alone, I tested. Scripted runs on CKB testnet (11, 12 and 14 December 2026, workers named `smoke-…`,
-counted as automated and never as people): 116 of 116 passed tasks paid on the first attempt; 22 of 22 not-passed
-tasks returned their lock; from «pass» to «Paid», median 1003 ms and p95 2719 ms (n = 116); from the first click in an
-empty browser to the first paid task, median 115.0 s (n = 10). By 15 December the live count was 158 of 158.
+Workers. On 15 December 2026 I shared the pilot link in a test exchange with another hackathon team. Count from the
+live database on 16 December 2026 at 09:12 UTC: 15 worker accounts joined with a pilot code from 4 network addresses
+(11 of those accounts came from one address within an hour, and none of them was paid). 3 accounts from 2 addresses
+finished a paid task, so I count 2 people: 3 paid tasks, median 529 ms from check to «Paid»
+(https://sesen.sasateguh.com/evidence/pilot.html). The one survey answer scored easy to start 4 of 5, trust in the
+payment 4, use again 4 and understanding «locked for you» 3. One answer is not a finding.
 
-Runs from machines outside my server, WebKit on an iPhone 13 profile: 11 of 12 passed. The one failure has no named
-cause, and the test results say so (https://sesen.sasateguh.com/evidence/test-results.html).
+Requesters. No language-model team has been asked yet. The first thing to test with them is the price: 33 sen for a
+one-minute task.
 
-The pilot is built and waiting for people: a consent screen, four 1 to 5 questions after the first paid tasks, one
-open question, and a count of who comes back.
+What I could test alone, I tested on CKB testnet. Scripted workers are named `smoke-…` and are never counted as people.
+116 of 116 passed tasks were paid on the first try. 22 of 22 failed tasks returned their lock. From «pass» to «Paid»
+the median was 1003 ms and p95 2719 ms (n = 116, runs on 11, 12 and 14 December 2026). From an empty browser to the
+first paid task the median was 115.0 s (n = 10). WebKit on an iPhone 13 profile, run from machines outside my server:
+11 of 12 runs passed, and the one failure has no named cause yet. Live count on 16 December 2026 at 09:11 UTC: 169
+paid tasks, 166 of them scripted.
+
+Runs, dates and transaction hashes: https://sesen.sasateguh.com/evidence/test-results.html
 
 ## User experience, onboarding and go-to-market
 
@@ -266,7 +269,8 @@ key per worker, not a name, phone number or ID number.
 
 Sesen pays students in Malaysia for one-minute Malay-language data tasks, one task at a time, over Fiber. The pay is
 locked to the worker with a hold invoice before the task starts and settles in their own browser channel about a
-second after the task passes. Language-model teams get native-speaker judgments without a vendor contract.
+second after the task passes, with no wallet to install and no payout minimum. Language-model teams get native-speaker
+judgments without a vendor contract.
 
 ## Demo video
 
@@ -274,7 +278,7 @@ The film: https://youtu.be/Ld5RXmeIQ_s (Unlisted). It shows one
 recorded run on the live site on CKB testnet (WebKit, iPhone 13 profile, 15 December 2026) with the clock on screen:
 first tap in an empty browser to «PAID» in 1 min 49.6 s; parts shown faster are labelled. The browser starts a
 Fiber node; one transaction funds its channel (testnet explorer shown); a 2 CKB task is locked with a hold invoice
-before work starts; five judgments; the check passes and the invoice settles 1100 ms later (median over 116
+before work starts; five judgments; the check passes and the invoice settles 1100 ms later in this run (median over 116
 scripted tasks on 11, 12 and 14 December: 1003 ms). Our node's get_payment says Success. A failed check cancels the
 lock and nothing moves. A requester pastes eight sentences, launches a batch, two scripted workers finish it, and
 the results file is downloaded. The last card says what is mocked: requester credit is a testnet demo grant;
@@ -303,8 +307,8 @@ browser node was tested in Chromium and WebKit (iPhone 13 profile), not on every
 Evidence (test results with transaction hashes, market notes, real versus simulated):
 https://sesen.sasateguh.com/evidence/
 
-Code: private repository. Send the reviewers' GitHub usernames to my Telegram (the handle in my registration) and I
-will add them as readers the same day.
+Code: private repository aimanmalib/sesen. Send your GitHub username to my Telegram (handle in my registration); I add
+you within a day. Judge code D3AEWM works through judging.
 
 ## What works now and what comes next
 

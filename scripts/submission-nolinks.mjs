@@ -2,7 +2,7 @@
 // Writes docs/hantar/SUBMISSION-NOLINKS.md: the submission texts with every evidence-page link taken out.
 // It is the fallback for submission day if a page under https://sesen.sasateguh.com/evidence/ does not return its
 // document: links that were not seen working are not sent. The evidence paragraph of the hosted-demo field becomes
-// one sentence that judges can check on the testnet explorer and the live proof wall instead.
+// one line that judges can check on the testnet explorer instead.
 //
 //   node scripts/submission-nolinks.mjs           write the file
 //   node scripts/submission-nolinks.mjs --check   exit 1 if the file differs from what this script would write
@@ -17,11 +17,10 @@ const EVIDENCE = String.raw`https://sesen\.sasateguh\.com/evidence/[^)\s]*`;
 // The filmed run's funding transaction (docs/TEST-RESULTS.md, «Demo video, third cut»), committed in block 23,391,764.
 const FUNDING_TX = "0x8195351752777a4bbb4a605b12b06ed443be7295f7341f9b5ca15288f2ee6453";
 const EVIDENCE_PARAGRAPH = new RegExp(String.raw`Evidence \([^)]*\):\s*${EVIDENCE}\n`);
+// One line: the hosted-demo field has a 250-word limit, and the proof wall is already step 3 of the same field.
 const REPLACEMENT =
-  "Evidence you can check without my server: the channel funding transaction of the filmed run on 15 December 2026 is\n" +
-  `${FUNDING_TX} on the CKB testnet explorer\n` +
-  `(https://testnet.explorer.nervos.org/transaction/${FUNDING_TX}), and the latest paid tasks are listed with their\n` +
-  "payment hashes on https://sesen.sasateguh.com/live.\n";
+  "The filmed run's channel funding transaction, on the testnet explorer:\n" +
+  `https://testnet.explorer.nervos.org/transaction/${FUNDING_TX}\n`;
 
 // Sentences whose job is to point at an evidence page go with the link, so the fallback never sends a judge to a
 // document that was not seen working (decision recorded with the submission texts). Each must be found: a reworded
@@ -31,7 +30,7 @@ const POINTERS = [
   // Header of the file: numbers are traced to files in the repository instead.
   [String.raw`Every number comes from ${LINK}, a sourced document on the\n${LINK}, or`, "Every number comes from `docs/TEST-RESULTS.md`, a sourced document under\n`docs/`, or"],
   [String.raw` Sources are in the market notes\n${LINK}, opened again on 15 December 2026\.`, ""],
-  [String.raw`, and the test results say so ${LINK}\.`, "."],
+  [String.raw`\nRuns, dates and transaction hashes: ${LINK}\n`, ""],
   [String.raw`\(sourced in ${LINK}; not reviewed by a lawyer\)`, "(not reviewed by a lawyer)"],
   [String.raw` Evidence pages with the test results and their sources\n${LINK}\.`, ""],
 ];
