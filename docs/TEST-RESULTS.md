@@ -1161,3 +1161,15 @@ The memory limits are simulated in the browser; no phone that fails this way was
 | Live smoke on `ad99053b9906`, fresh WebKit iPhone 13 profile | live site, testnet | PASS |
 
 Two deploy commits name the wrong source commit: `2d30c18` says «77b6» (image `a2b62ef8ebee` is from `a2b62ef`) and `ec897ec` says «1f6c…» (image `ad99053b9906` is from `ad99053`).
+
+## 2026-12-16: Sesen's node out of memory, no peers (14:03–14:10 UTC)
+
+| Check | Result |
+|---|---|
+| `docker stats sesen-fnn` after 8 days up | 1016 MiB of its 1 GiB limit, 608 GB read from disk; the container still reported healthy |
+| `list_peers` on Sesen's node | empty: a pilot tester's new browser node stayed at «Starting balance arrives» because it could not connect |
+| A paid task's lock (`/api/tasks/247/invoice`) | no answer from the node; the task expired and its lock was given back |
+| Limit raised to 2 GiB (`infra/compose.yml`) and the node restarted | 5 peers back within 10 s, 31 MiB used |
+
+The health check only asks whether the node answers RPC, so it missed this. Not fixed yet: an alert on the node's memory
+and peer count.

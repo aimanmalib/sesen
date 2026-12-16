@@ -2892,6 +2892,33 @@ then compares each status code with the one expected; every one matched.</p>
 </tr>
 </tbody></table></div>
 <p>Two deploy commits name the wrong source commit: <code>2d30c18</code> says «77b6» (image <code>a2b62ef8ebee</code> is from <code>a2b62ef</code>) and <code>ec897ec</code> says «1f6c…» (image <code>ad99053b9906</code> is from <code>ad99053</code>).</p>
+<h2 id="2026-12-16-sesens-node-out-of-memory-no-peers-14031410-utc">2026-12-16: Sesen&#39;s node out of memory, no peers (14:03–14:10 UTC)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker stats sesen-fnn</code> after 8 days up</td>
+<td>1016 MiB of its 1 GiB limit, 608 GB read from disk; the container still reported healthy</td>
+</tr>
+<tr>
+<td><code>list_peers</code> on Sesen&#39;s node</td>
+<td>empty: a pilot tester&#39;s new browser node stayed at «Starting balance arrives» because it could not connect</td>
+</tr>
+<tr>
+<td>A paid task&#39;s lock (<code>/api/tasks/247/invoice</code>)</td>
+<td>no answer from the node; the task expired and its lock was given back</td>
+</tr>
+<tr>
+<td>Limit raised to 2 GiB (<code>infra/compose.yml</code>) and the node restarted</td>
+<td>5 peers back within 10 s, 31 MiB used</td>
+</tr>
+</tbody></table></div>
+<p>The health check only asks whether the node answers RPC, so it missed this. Not fixed yet: an alert on the node&#39;s memory
+and peer count.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
