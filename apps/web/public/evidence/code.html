@@ -15,9 +15,9 @@
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
 <li><a href="#modules">Modules</a>: 129 source modules, 13,761 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 278 tests in 47 files; a test written for a list of cases counts once</li>
+<li><a href="#tests">Tests</a>: 284 tests in 48 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 410 tracked files</li>
+<li><a href="#files">Files</a>: 412 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,598 lines</span></summary>
@@ -625,6 +625,16 @@
 <li>shows step 1 as working while the node downloads, then the browser's reason</li>
 <li>reports a start that fails the same way, and passes the time limit to the node</li>
 </ul></div></details>
+<details class="fold"><summary><code>tests/node-watch.test.ts</code><span>6 tests</span></summary>
+<div><p><strong>node watch (config pantau.nod_*)</strong></p>
+<ul>
+<li>says OK under the alert level</li>
+<li>alerts between the alert and restart levels, without a restart</li>
+<li>restarts when memory reaches the restart level</li>
+<li>restarts when the node does not answer, whatever its memory</li>
+<li>alerts when memory cannot be read</li>
+<li>restarts after no peers in two checks in a row, not after one</li>
+</ul></div></details>
 <details class="fold"><summary><code>tests/pilot-claims.test.ts</code><span>2 tests</span></summary>
 <div><p><strong>pilot claims</strong></p>
 <ul>
@@ -1165,7 +1175,7 @@
 <li>compose.yml</li>
 <li>fnn-entrypoint.sh</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>scripts/</code><span>25 files</span></summary>
+<details class="fold"><summary><code>scripts/</code><span>26 files</span></summary>
 <div><div class="tree"><ul>
 <li>asap-hidup.mjs</li>
 <li>build-evidence.mjs</li>
@@ -1181,6 +1191,7 @@
 <li>evidence-page.css</li>
 <li>film-clips.py</li>
 <li>gerbang-ujian.sh</li>
+<li>node-watch.sh</li>
 <li>og-image.mjs</li>
 <li>payment-reconcile.mjs</li>
 <li>payment-reconcile.sh</li>
@@ -1216,7 +1227,7 @@
 <li>s2.mjs</li>
 </ul></li>
 </ul></div></div></details>
-<details class="fold"><summary><code>tests/</code><span>18 files</span></summary>
+<details class="fold"><summary><code>tests/</code><span>19 files</span></summary>
 <div><div class="tree"><ul>
 <li>check-links.test.ts</li>
 <li>code-map.test.ts</li>
@@ -1225,6 +1236,7 @@
 <li>evidence-pages.test.ts</li>
 <li>home-figures.test.ts</li>
 <li>node-start.test.ts</li>
+<li>node-watch.test.ts</li>
 <li>pilot-claims.test.ts</li>
 <li>proof-wall-claims.test.ts</li>
 <li>readme-code-links.test.ts</li>
