@@ -76,6 +76,15 @@ describe("leaving and coming back", () => {
     expect(calls).toEqual(["cancel"]);
   });
 
+  it("a task whose time ran out is given back the same way: the platform records the timeout, the invoice is cancelled", async () => {
+    const { n, calls } = node("Received");
+    reply = (p) => (p.endsWith("/abandon") ? view({ status: "expired", reason: "timeout" }) : view({ status: "expired", reason: "timeout", held: false }));
+    const out = await leaveTask(n, C, view({}), signal);
+    expect(api.map((a) => a.path)).toEqual(["/api/tasks/7/abandon", "/api/tasks/7/confirm"]);
+    expect(calls).toEqual(["cancel"]);
+    expect([out.status, out.reason]).toEqual(["expired", "timeout"]);
+  });
+
   it("a reloaded page with nothing open does nothing", async () => {
     const { n, calls } = node(null);
     reply = () => ({ task: null });

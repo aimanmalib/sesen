@@ -147,6 +147,15 @@
 .job-reason {
   overflow-wrap: anywhere;
 }
+/* Time running out: one quiet line, marked by the accent rule, not a second banner. */
+.job-warn {
+  margin: 0;
+  padding: var(--u) calc(var(--u) * 1.5);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  overflow-wrap: anywhere;
+}
 @keyframes stamp-in {
   from {
     opacity: 0;

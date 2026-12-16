@@ -288,6 +288,7 @@
     "practiceFirst": "Your first “{kind}” task starts with unpaid practice items. Get {need} right and the paid task opens.",
     "count": "Judgment {n} of {total}",
     "left": "{m}:{s} left",
+    "timeWarn": "{n} seconds or less to go. Send your answers before the time runs out, or the task is not paid.",
     "ask": "Ketik setiap perkataan Inggeris.",
     "askGloss": "Tap every English word.",
     "noneHint": "No English word in the sentence? Tap nothing and go on.",

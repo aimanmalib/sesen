@@ -16,7 +16,8 @@ const evidence = async (page: Page, name: string) => {
   if (dir) await page.screenshot({ path: `${dir}/task-${test.info().project.name}-${name}.png`, fullPage: false });
 };
 
-async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: boolean }) {
+/** `limitS`/`warnS` stand in for had_masa_tugasan_s/amaran_masa_tugasan_s so the clock runs out within the test. */
+async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: boolean; limitS?: number; warnS?: number }) {
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   const seen: { submitted?: { answers: { itemId: number; value: number[] }[] }; abandoned?: boolean } = {};
   let task: Record<string, unknown> | null = null;
@@ -26,7 +27,7 @@ async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: 
     kind: "T2",
     paymentHash: HASH,
     amount: 200_000_000,
-    expiresAt: Date.now() + 300_000,
+    expiresAt: Date.now() + (opts.limitS ?? 300) * 1000,
     lockedAt: null,
     decidedAt: null,
     paidAt: null,
@@ -38,7 +39,8 @@ async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: 
   if (opts.leftOver) task = { ...base(), status: "locked", held: true, lockedAt: 1 };
   await page.route("**/api/config", async (route) => {
     const c = await (await route.fetch()).json();
-    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
+    const time = opts.limitS ? { had_masa_tugasan_s: opts.limitS, amaran_masa_tugasan_s: opts.warnS } : {};
+    await json(route, 200, { ...c, ...time, gerbang_jemputan: true, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
   });
   await page.route("**/api/workers/me", (route) =>
     json(route, 200, { pseudonym: "x", quizPassed: true, seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }),
@@ -62,7 +64,9 @@ async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: 
     }
     if (url.endsWith("/abandon")) {
       seen.abandoned = true;
-      return json(route, 200, (task = { ...task, status: "abandoned", reason: "left" }));
+      // As the server does: a task given back after its deadline expired, before it the worker left.
+      const late = Date.now() >= (task as { expiresAt: number }).expiresAt;
+      return json(route, 200, (task = { ...task, status: late ? "expired" : "abandoned", reason: late ? "timeout" : "left" }));
     }
     if (url.endsWith("/confirm")) {
       const t = task as { status: string; decidedAt: number };
@@ -113,6 +117,19 @@ test("a task left open by a closed tab is cancelled on the next visit", async ({
   const seen = await stubReadyWorker(page, { outcome: "pass", leftOver: true });
   await expect(page.locator(".job-stamp")).toHaveText("Nothing moved");
   await expect(page.getByText(/you left the task/)).toBeVisible();
+  expect(seen.abandoned).toBe(true);
+});
+
+test("time running out: a warning before the end, then the time ran out (not left) and nothing moved", async ({ page }) => {
+  const seen = await stubReadyWorker(page, { outcome: "pass", limitS: 6, warnS: 3 });
+  await page.getByRole("button", { name: /start a paid task/i }).click();
+  await expect(page.getByRole("status").filter({ hasText: /LOCKED FOR YOU/ })).toBeVisible();
+  await expect(page.locator(".job-warn")).toHaveCount(0);
+  await expect(page.getByRole("alert").filter({ hasText: /3 seconds or less to go/ })).toBeVisible({ timeout: 6_000 });
+  await evidence(page, "time-warning");
+  await expect(page.locator(".job-stamp")).toHaveText("Nothing moved", { timeout: 10_000 });
+  await expect(page.getByText(/the time for the task ran out/)).toBeVisible();
+  await expect(page.getByText(/you left the task/)).toHaveCount(0);
   expect(seen.abandoned).toBe(true);
 });
 

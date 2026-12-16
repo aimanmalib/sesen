@@ -239,13 +239,13 @@ export class TaskService {
     })();
   }
 
-  /** The worker left (timer, page hidden, or chose to): the browser cancels its invoice; nothing is paid. */
+  /** The worker left (page hidden, or chose to) or its time ran out: the browser cancels its invoice; nothing is paid. */
   abandon(workerId: number, taskId: number): TaskView {
     const at = this.now();
     return this.db.transaction(() => {
       const t = this.row(taskId, workerId);
       if (t.status !== "requested" && t.status !== "locked") throw new TaskError("wrong_state", `task is ${t.status}`);
-      this.move(t, "abandoned", at, "left");
+      this.move(t, t.expires_at <= at ? "expired" : "abandoned", at, t.expires_at <= at ? "timeout" : "left");
       return this.view(this.row(taskId, workerId));
     })();
   }

@@ -25,6 +25,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   lebihan_lalai: 3,
   pertimbangan_setiap_tugasan: 5,
   had_masa_tugasan_s: 300,
+  amaran_masa_tugasan_s: 60,
   masa_minimum_tugasan_s: 15,
   kuiz: { soalan: 4, ambang_lulus: 3 },
   benih_had_sehari: 40,

@@ -8,6 +8,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- A task whose five minutes ran out is no longer reported as «you left the task»: the server records a task given back
+  after its deadline as expired (timeout), the screen says the time ran out, and the task card warns when
+  `amaran_masa_tugasan_s` (60) seconds are left. The invoice is still cancelled in the browser (an outside tester's
+  finding, [PILOT.md](docs/research/PILOT.md#tester-findings)).
+
 - Worker setup no longer refuses judges or a pilot group on one shared network after they typed everything: a worker
   with an invite code is not held to the per-network limit (the daily limit and the code's uses still are), and the
   first screen of `/work` says before the name and the quiz when setup is paused, the day is full, or the network is

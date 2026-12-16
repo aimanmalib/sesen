@@ -101,6 +101,14 @@ are changed in the worker app and covered by `e2e/tester-findings.spec.ts` (Chro
 | «Start a paid task» led first to four unpaid practice items, with no warning. | Before the tap, the task card now says that the first task of the chosen kind starts with unpaid practice items and how many must be right. The note goes away for kinds already practised. |
 | After a paid task, the only way to see a failed check was to start another task and look for it there. | The paid screen now has «Show me a failed check» next to «Do another task»: one tap locks a new task, sends no answers, and the real check cancels the lock. |
 
+The same tester's first paid task ran out of its five minutes (task 210, 2026-12-15 18:15 UTC: the browser gave it
+back 823 ms after the deadline), and the screen said «you left the task». The server had recorded `abandoned/left`
+because the browser's timer used the same call as «Leave this task». Now the server records a task given back after its
+deadline as `expired/timeout`, the screen says «the time for the task ran out», and the card warns when
+`amaran_masa_tugasan_s` (60) seconds are left. The invoice is cancelled in the browser either way. Covered by
+`apps/api/test/tasks.test.ts` («time out», «leave early»), `tests/task-flow.test.ts` and `e2e/task.spec.ts` («time
+running out»).
+
 The tester is not named here; the comment is paraphrased, not quoted.
 
 ## Dataset

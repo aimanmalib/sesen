@@ -26,6 +26,8 @@ export interface SesenConfig {
   lebihan_lalai: number;
   pertimbangan_setiap_tugasan: number;
   had_masa_tugasan_s: number;
+  /** Seconds left on a task when the worker is warned that its time is running out. */
+  amaran_masa_tugasan_s: number;
   masa_minimum_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
   benih_had_sehari: number;
@@ -186,6 +188,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     lebihan_lalai: num(raw, "lebihan_lalai", "", 1),
     pertimbangan_setiap_tugasan: num(raw, "pertimbangan_setiap_tugasan", "", 1),
     had_masa_tugasan_s: num(raw, "had_masa_tugasan_s", "", 1),
+    amaran_masa_tugasan_s: num(raw, "amaran_masa_tugasan_s", "", 1),
     masa_minimum_tugasan_s: num(raw, "masa_minimum_tugasan_s", ""),
     kuiz: { soalan: num(kuiz, "soalan", "kuiz.", 1), ambang_lulus: num(kuiz, "ambang_lulus", "kuiz.", 1) },
     benih_had_sehari: num(raw, "benih_had_sehari", ""),
@@ -244,6 +247,9 @@ export function parseConfig(raw: unknown): SesenConfig {
   if (cfg.pilot.soalan_skala.some((id) => cfg.pilot.soalan_terbuka.includes(id))) throw new ConfigError("pilot question ids must be unique across soalan_skala and soalan_terbuka");
   if (cfg.kuiz.ambang_lulus > cfg.kuiz.soalan) throw new ConfigError("kuiz.ambang_lulus cannot exceed kuiz.soalan");
   if (cfg.yuran_platform_peratus > 100) throw new ConfigError("yuran_platform_peratus must be 100 or less");
+  if (cfg.amaran_masa_tugasan_s >= cfg.had_masa_tugasan_s) {
+    throw new ConfigError("amaran_masa_tugasan_s must be below had_masa_tugasan_s");
+  }
   if (cfg.masa_minimum_tugasan_s >= cfg.had_masa_tugasan_s) {
     throw new ConfigError("masa_minimum_tugasan_s must be below had_masa_tugasan_s");
   }
@@ -284,6 +290,7 @@ export function publicConfig(c: SesenConfig) {
     harga_kerja: c.harga_kerja,
     kelompok_butir_maks: c.kelompok_butir_maks,
     had_masa_tugasan_s: c.had_masa_tugasan_s,
+    amaran_masa_tugasan_s: c.amaran_masa_tugasan_s,
     kuiz: c.kuiz,
     benih_ckb: c.benih_ckb,
     dana_pekerja_ckb: c.dana_pekerja_ckb,

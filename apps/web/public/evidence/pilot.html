@@ -214,6 +214,13 @@ are changed in the worker app and covered by <code>e2e/tester-findings.spec.ts</
 <td>The paid screen now has «Show me a failed check» next to «Do another task»: one tap locks a new task, sends no answers, and the real check cancels the lock.</td>
 </tr>
 </tbody></table></div>
+<p>The same tester&#39;s first paid task ran out of its five minutes (task 210, 2026-12-15 18:15 UTC: the browser gave it
+back 823 ms after the deadline), and the screen said «you left the task». The server had recorded <code>abandoned/left</code>
+because the browser&#39;s timer used the same call as «Leave this task». Now the server records a task given back after its
+deadline as <code>expired/timeout</code>, the screen says «the time for the task ran out», and the card warns when
+<code>amaran_masa_tugasan_s</code> (60) seconds are left. The invoice is cancelled in the browser either way. Covered by
+<code>apps/api/test/tasks.test.ts</code> («time out», «leave early»), <code>tests/task-flow.test.ts</code> and <code>e2e/task.spec.ts</code> («time
+running out»).</p>
 <p>The tester is not named here; the comment is paraphrased, not quoted.</p>
 <h2 id="dataset">Dataset</h2>
 <p>None yet. A dataset in <code>data/</code> with a CC BY 4.0 card is published only from pilot answers given with consent, once

@@ -288,6 +288,7 @@
     "practiceFirst": "Tugasan «{kind}» pertama anda bermula dengan soalan latihan tanpa bayaran. Jawab {need} dengan betul dan tugasan berbayar dibuka.",
     "count": "Pertimbangan {n} daripada {total}",
     "left": "Tinggal {m}:{s}",
+    "timeWarn": "Tinggal {n} saat atau kurang. Hantar jawapan sebelum masa tamat, jika tidak tugasan ini tidak dibayar.",
     "ask": "Ketik setiap perkataan Inggeris.",
     "askGloss": "Tap every English word.",
     "noneHint": "Tiada perkataan Inggeris dalam ayat? Jangan ketik apa-apa dan teruskan.",

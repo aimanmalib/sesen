@@ -18,6 +18,8 @@ export interface PublicConfig {
   /** Most items one batch may hold. */
   kelompok_butir_maks: number;
   had_masa_tugasan_s: number;
+  /** Seconds left when the task card warns that the time is running out. */
+  amaran_masa_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
   tugasan: { semak_ms: number; sabar_s: number };
   dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };

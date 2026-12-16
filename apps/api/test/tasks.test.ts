@@ -83,6 +83,29 @@ describe("one task, end to end over the stand-in Fiber node", () => {
     expectHealthyLedger(h);
   });
 
+  it("time out: a locked task left after its deadline is recorded as expired/timeout, not left, and refunds on cancel", async () => {
+    const h = await harness();
+    const w = await newWorker(h.app);
+    const start = balance(h.db, account.requester(h.requesterId));
+    const t = await lockedTask(h, w);
+    h.clock.advance(h.config.had_masa_tugasan_s);
+    const out = (await post(h, `/api/tasks/${t.id}/abandon`, w.auth)).json() as TaskJson;
+    expect([out.status, out.reason]).toEqual(["expired", "timeout"]);
+    h.fiber.cancel(t.paymentHash);
+    await post(h, `/api/tasks/${t.id}/confirm`, w.auth);
+    expect(balance(h.db, account.requester(h.requesterId))).toBe(start);
+    expectHealthyLedger(h);
+  });
+
+  it("leave early: a locked task left one second before its deadline is abandoned/left", async () => {
+    const h = await harness();
+    const w = await newWorker(h.app);
+    const t = await lockedTask(h, w);
+    h.clock.advance(h.config.had_masa_tugasan_s - 1);
+    const out = (await post(h, `/api/tasks/${t.id}/abandon`, w.auth)).json() as TaskJson;
+    expect([out.status, out.reason]).toEqual(["abandoned", "left"]);
+  });
+
   it("abandon: leaving a locked task frees the slot; a cancel the server has not seen yet is picked up on confirm", async () => {
     const h = await harness();
     const w = await newWorker(h.app);

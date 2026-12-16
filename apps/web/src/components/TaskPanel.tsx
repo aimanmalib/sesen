@@ -216,6 +216,11 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
             <span>{t("task.count", { n: at + 1, total })}</span>
             <span className="mono quiet">{t("task.left", { m: Math.floor(left / 60), s: String(left % 60).padStart(2, "0") })}</span>
           </div>
+          {left <= config.amaran_masa_tugasan_s && (
+            <p className="job-warn small" role="alert">
+              {t("task.timeWarn", { n: config.amaran_masa_tugasan_s })}
+            </p>
+          )}
           <TaskItemView kind={task.kind} content={item.content} value={value} onChange={change} />
           <div className="job-actions">
             {at < total - 1 ? (

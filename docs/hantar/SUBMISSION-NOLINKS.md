@@ -348,7 +348,9 @@ had no connections for seven minutes. Hana was testing at that moment: setup got
 its pay could be locked. The node now has twice the memory, and a script checks it every ten minutes and restarts it
 when it is close to its limit. Setup now names each step with the time left and starts again by itself when a step
 stalls. A comment from an outside tester led to two more changes: the card says before the tap that the first task of
-each kind starts with unpaid practice, and the paid screen offers the failed check directly.
+each kind starts with unpaid practice, and the paid screen offers the failed check directly. The same tester ran out
+of the five minutes on a first try and was told «you left the task», which was wrong. The app now says that the time
+ran out, and warns when one minute is left.
 
 Next I need people more than code. A pilot with 10 to 15 students on one campus. One batch for an outside requester,
 to test the 33 sen price. Then pay in a stable asset over a UDT channel, and mainnet with «first earnings become the
