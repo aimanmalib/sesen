@@ -1,10 +1,12 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-16 06:13 UTC: **the pilot has started, and it is still tiny.** The pilot link was shared on
+Status on 2026-12-16 15:05 UTC: **the pilot has started, and it is still small.** The pilot link was shared on
 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
-Telegram group. Since then 4 worker accounts have joined with a pilot code and given consent, from 3 network
-addresses. 3 of them finished a paid task (15 judgments together); two of those 3 came from one network address within
-11 minutes, so this page counts them as one person, which makes 2 people with a paid task. One account answered the survey. There is one
+Telegram group, and on 2026-12-16 with one student contact of the team. Since then 19 worker accounts have joined with
+a pilot code, from 5 network addresses (2 accounts never reached the seed step, so their address is not recorded).
+4 accounts finished a paid task; counting accounts from one network address once, that is 3 people with a paid task.
+11 of the accounts came from one address, about 5 minutes apart, and none was paid, which looks like a script rather
+than 11 people. 2 accounts answered the survey. There is one
 written comment from a tester (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
 updated from `scripts/pilot-metrics.sh` until the submission closes.
 
@@ -45,11 +47,11 @@ it again 4. The open question was left blank. One answer is not a finding; it is
 What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
 results; the daily count below shows where the pilot stands.
 
-| Target | Measured by | 2026-12-16 06:13 UTC |
-|---|---|---|
-| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) |
-| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 |
-| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 |
+| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:05 UTC |
+|---|---|---|---|
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 3 (4 accounts) |
+| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 2 |
+| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 0 |
 
 ## Daily count
 
