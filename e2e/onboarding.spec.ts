@@ -19,13 +19,13 @@ const QUIZ = {
 const FUNDING_TX = "0x" + "fd".repeat(32);
 
 /** `direct`: the platform offers direct channel funding (S2); otherwise it sends the worker to the separate seed. */
-async function stubApi(page: Page, opts: { invite?: "ok" | "bad"; direct?: boolean } = {}) {
+async function stubApi(page: Page, opts: { invite?: "ok" | "bad"; direct?: boolean; onboarding?: Record<string, number> } = {}) {
   let seedPolls = 0;
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   await page.route("**/api/config", async (route) => {
     const res = await route.fetch();
     const c = await res.json();
-    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { semak_ms: 100, sabar_s: 30 } });
+    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30, ...opts.onboarding } });
   });
   await page.route("**/api/quiz", (route) => json(route, 200, QUIZ));
   await page.route("**/api/workers", (route) =>
@@ -204,4 +204,84 @@ test("the start form shows its labels and inputs inside the form column, on top 
   const label = (await form.locator("label span").first().boundingBox())!;
   const button = (await page.getByRole("button", { name: /start setup/i }).boundingBox())!;
   expect(label.y + label.height).toBeLessThanOrEqual(button.y);
+});
+
+// The setup clock and the automatic retries (ADR 0023); retry gaps and the stall limit are shortened through config.
+test("while setup runs the panel names the step and the time left, and the line goes once the wallet is ready", async ({ page }) => {
+  await stubApi(page);
+  let release!: () => void;
+  const held = new Promise<void>((r) => (release = r));
+  await page.route("**/api/workers/me/seed", async (route) => {
+    if (route.request().method() === "POST") await held;
+    await route.fallback();
+  });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  await expect(page.locator(".setup-eta")).toContainText(/Step 2 of 4: about (\d+\smin\s)?\d+\ss left/);
+  await expect(page.getByText(/reload/i)).toHaveCount(0);
+  await expectFloor(page);
+  release();
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  await expect(page.locator(".setup-eta")).toHaveCount(0);
+});
+
+test("a failed step starts setup again by itself, shows the count, and finishes", async ({ page }) => {
+  await stubApi(page, { onboarding: { cuba_semula_s: 1, cuba_semula_maks: 3 } });
+  let posts = 0;
+  await page.route("**/api/workers/me/seed", async (route) => {
+    if (route.request().method() === "POST") posts += 1;
+    // The first seed fails on the server; the one after the automatic retry goes through.
+    if (route.request().method() === "GET" && posts < 2) {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ status: "failed", txHash: null }) });
+    }
+    await route.fallback();
+  });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  await expect(page.getByRole("status").filter({ hasText: /try 1 of 3/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /try now/i })).toBeVisible();
+  await expectFloor(page);
+  await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  expect(posts).toBe(2);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+test("a stalled step is started again by itself; when the retries run out the panel says the step is slow", async ({ page }) => {
+  await stubApi(page, { onboarding: { macet_s: 1, cuba_semula_s: 1, cuba_semula_maks: 1 } });
+  let posts = 0;
+  // The seed never answers: the step stalls on every run.
+  await page.route("**/api/workers/me/seed", async (route) => {
+    if (route.request().method() === "POST") posts += 1;
+    await new Promise(() => undefined);
+  });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  await expect(page.getByRole("status").filter({ hasText: /much longer than usual.*try 1 of 1/ })).toBeVisible();
+  await expect.poll(() => posts, { timeout: 10_000 }).toBe(2);
+  await expect(page.locator(".setup-eta")).toContainText(/Step 2 of 4: taking longer than usual/, { timeout: 15_000 });
+  await expect(page.getByRole("status").filter({ hasText: /try/ })).toHaveCount(0);
+});
+
+test("after the automatic retries run out, the error shows the count and the worker's own retry button", async ({ page }) => {
+  await stubApi(page, { onboarding: { cuba_semula_s: 1, cuba_semula_maks: 1 } });
+  await page.route("**/api/workers/me/seed", async (route) => {
+    if (route.request().method() === "GET") {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ status: "failed", txHash: null }) });
+    }
+    await route.fallback();
+  });
+  await page.goto("/work");
+  await page.getByLabel(/short name/i).fill("Kancil");
+  await page.getByLabel(/invite code/i).fill("PILOT-1");
+  await page.getByRole("button", { name: /start setup/i }).click();
+  const alert = page.getByRole("alert");
+  await expect(alert).toContainText(/Automatic tries used: 1 of 1/, { timeout: 15_000 });
+  await expect(alert.getByRole("button", { name: /try again/i })).toBeVisible();
+  await expectFloor(page);
 });

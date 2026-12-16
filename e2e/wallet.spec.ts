@@ -108,7 +108,7 @@ test("recovery file: downloaded keys restore on a fresh browser and download aga
   const origin = new URL(page.url()).origin;
   await other.route("**/api/config", async (route) => {
     const c = await (await route.fetch()).json();
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...c, onboarding: { semak_ms: 100, sabar_s: 30 } }) });
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...c, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30 } }) });
   });
   await other.route("**/api/workers/me/payments", (route) => route.fulfill({ status: 200, contentType: "application/json", body: '{"payments":[],"count":0,"totalShannons":0}' }));
   await other.route("**/api/workers/me", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ pseudonym: "x", nodePubkey: PUBKEY, quizPassed: true, skills: ["T2"], seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }) }));

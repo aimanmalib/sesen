@@ -33,7 +33,10 @@ lists the four real steps as a column of sen cells, the hero's motif: outlined w
 (opacity only) while working, filled with the accent when done, joined by a rule that turns accent as steps finish.
 The seed and channel steps link their transaction hashes (mono, shortened) to the testnet explorer. Quiz questions
 are Malay first with the English gloss quiet underneath; each option is a full-width row of at least 44 px.
-Errors say what happened and offer one retry; finished steps are kept.
+Under the title one line says which step runs and about how long is left (typical step times from config, ADR 0025);
+past a step's typical time it says «taking longer than usual» in the quiet ink. A failure or a stalled step starts
+setup again by itself after a short wait, shown in plain text with its count and an outlined «Try now» button; no box
+inside the panel. After the automatic retries, errors say what happened and offer one retry; finished steps are kept.
 
 ## Paid task (`/work`, after setup)
 

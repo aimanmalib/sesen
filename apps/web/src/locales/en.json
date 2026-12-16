@@ -195,7 +195,23 @@
       "done": "Done"
     },
     "tx": "Transaction on the CKB testnet explorer:",
-    "keepOpen": "Testnet blocks come every few seconds, and the channel waits for a few of them. Keep this page open. If setup stalls, it may not be your device: opening a channel depends on a public CKB testnet server, and it fails when that server is slow. Reload the page to continue; finished steps are kept.",
+    "keepOpen": "Testnet blocks come every few seconds, and the channel waits for a few of them. Keep this page open. If a step stalls or fails, Sesen starts setup again by itself and shows each try here; finished steps are kept.",
+    "eta": {
+      "step": "Step {n} of {of}:",
+      "left": "about {s} left",
+      "late": "taking longer than usual, {s} so far"
+    },
+    "time": {
+      "sec": "{s} s",
+      "min": "{m} min {s} s"
+    },
+    "auto": {
+      "stalled": "This step is taking much longer than usual. Setup depends on a public CKB testnet server, which is sometimes slow.",
+      "count": "Sesen starts setup again by itself (try {n} of {max})",
+      "in": "in {s}.",
+      "now": "Try now",
+      "spent": "Automatic tries used: {n} of {max}."
+    },
     "errors": {
       "no_session": "Enter a short name to start.",
       "node_unsupported": "This browser cannot run the Fiber node. Use a recent Chrome, Edge, Firefox or Safari.",

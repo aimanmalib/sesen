@@ -2,6 +2,8 @@ import { shortHash } from "../lib/hash";
 import { useT } from "../lib/i18n";
 import { formatCkb, type PublicConfig } from "../lib/config";
 import { errorKey, STEP_IDS, type Progress, type StepId } from "../lib/onboard";
+import { SetupClock } from "./SetupClock";
+import { useSetupRetry } from "../lib/use-setup-retry";
 
 /**
  * "Your wallet, on this device": the four real onboarding steps as a column of sen cells (the hero's motif).
@@ -9,11 +11,13 @@ import { errorKey, STEP_IDS, type Progress, type StepId } from "../lib/onboard";
  */
 export function SetupPanel({ progress, config, onRetry }: { progress: Progress; config: PublicConfig; onRetry: () => void }) {
   const { t, lang } = useT();
+  const watch = useSetupRetry(progress, config.onboarding, onRetry);
   const txFor: Partial<Record<StepId, string | null>> = { seed: progress.seedTx, channel: progress.fundingTx };
   const vars = { seed: formatCkb(config.benih_ckb, lang), channel: formatCkb(config.dana_pekerja_ckb, lang) };
   return (
     <section className="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">{t("setup.title")}</h2>
+      <SetupClock progress={progress} typical={config.onboarding.langkah_s} watch={watch} />
       <ol className="setup-steps">
         {STEP_IDS.map((id) => {
           const state = progress.steps[id];
@@ -41,10 +45,11 @@ export function SetupPanel({ progress, config, onRetry }: { progress: Progress; 
           );
         })}
       </ol>
-      {progress.error ? (
+      {progress.error && watch.retryIn === null ? (
         <div className="setup-error" role="alert">
           <p>{t(`setup.errors.${errorKey(progress.error)}`)}</p>
-          <button type="button" className="btn btn-secondary" onClick={onRetry}>
+          {watch.attempt > 0 && <p className="quiet small">{t("setup.auto.spent", { n: watch.attempt, max: watch.max })}</p>}
+          <button type="button" className="btn btn-secondary" onClick={watch.retryByHand}>
             {t("setup.retry")}
           </button>
         </div>

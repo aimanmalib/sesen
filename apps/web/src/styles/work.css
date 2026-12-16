@@ -90,6 +90,29 @@
   font-size: var(--fs-h3);
   margin-bottom: calc(var(--u) * 3);
 }
+/* The clock under the title: the running step and the time left (measured step times), then any automatic retry. */
+.setup-clock {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  margin: calc(var(--u) * -1.5) 0 calc(var(--u) * 3);
+}
+.setup-clock:empty {
+  display: none;
+}
+.setup-eta {
+  font-weight: 600;
+}
+.setup-eta-time {
+  font-variant-numeric: tabular-nums;
+}
+.setup-eta[data-late="true"] .setup-eta-time {
+  color: var(--ink-quiet);
+}
+.setup-auto {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  justify-items: start;
+}
 .setup-steps {
   list-style: none;
   margin: 0 0 calc(var(--u) * 2);

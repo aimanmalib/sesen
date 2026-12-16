@@ -38,7 +38,7 @@ async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: 
   if (opts.leftOver) task = { ...base(), status: "locked", held: true, lockedAt: 1 };
   await page.route("**/api/config", async (route) => {
     const c = await (await route.fetch()).json();
-    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
+    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
   });
   await page.route("**/api/workers/me", (route) =>
     json(route, 200, { pseudonym: "x", quizPassed: true, seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }),

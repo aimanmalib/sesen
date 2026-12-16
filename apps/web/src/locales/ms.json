@@ -195,7 +195,23 @@
       "done": "Selesai"
     },
     "tx": "Transaksi di penjelajah CKB testnet:",
-    "keepOpen": "Blok testnet tiba setiap beberapa saat, dan saluran menunggu beberapa blok. Biarkan halaman ini terbuka. Jika penyediaan tersekat, puncanya mungkin bukan peranti anda: pembukaan saluran bergantung pada pelayan awam CKB testnet, dan ia gagal apabila pelayan itu perlahan. Muat semula halaman untuk meneruskan; langkah yang siap disimpan.",
+    "keepOpen": "Blok testnet tiba setiap beberapa saat, dan saluran menunggu beberapa blok. Biarkan halaman ini terbuka. Jika satu langkah tersekat atau gagal, Sesen memulakan penyediaan semula sendiri dan memaparkan setiap cubaan di sini; langkah yang siap disimpan.",
+    "eta": {
+      "step": "Langkah {n} daripada {of}:",
+      "left": "lebih kurang {s} lagi",
+      "late": "lebih lama daripada biasa, {s} setakat ini"
+    },
+    "time": {
+      "sec": "{s} saat",
+      "min": "{m} min {s} saat"
+    },
+    "auto": {
+      "stalled": "Langkah ini mengambil masa jauh lebih lama daripada biasa. Penyediaan bergantung pada pelayan awam CKB testnet, yang kadangkala perlahan.",
+      "count": "Sesen memulakan penyediaan semula sendiri (cubaan {n} daripada {max})",
+      "in": "dalam {s}.",
+      "now": "Cuba sekarang",
+      "spent": "Cubaan automatik digunakan: {n} daripada {max}."
+    },
     "errors": {
       "no_session": "Masukkan nama pendek untuk bermula.",
       "node_unsupported": "Pelayar ini tidak dapat menjalankan nod Fiber. Guna Chrome, Edge, Firefox atau Safari terkini.",

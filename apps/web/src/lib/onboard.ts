@@ -41,6 +41,8 @@ export interface Progress {
   fundingTx: string | null;
   /** An error code for the failing step, shown with a retry button. */
   error: string | null;
+  /** When the running step started, or when the error came (ms since epoch): time left and automatic retries (ADR 0023). */
+  stepAt: number | null;
 }
 
 export interface OnboardConfig {
@@ -61,6 +63,7 @@ export const initialProgress = (): Progress => ({
   seedTx: null,
   fundingTx: null,
   error: null,
+  stepAt: null,
 });
 
 export const pause = (ms: number, signal: AbortSignal) =>
@@ -117,6 +120,7 @@ export async function runOnboarding(
   const set = (patch: Partial<Progress>, steps: Partial<Record<StepId, StepState>> = {}) => {
     Object.assign(p, patch);
     Object.assign(p.steps, steps);
+    if (Object.values(steps).includes("working")) p.stepAt = Date.now();
     onUpdate({ ...p, steps: { ...p.steps } });
   };
   let current: StepId = "node";
@@ -192,6 +196,6 @@ export async function runOnboarding(
   } catch (e) {
     if ((e as Error).name === "AbortError") return;
     const code = e instanceof ApiError ? e.code : (e as Error).message || "unknown";
-    set({ error: code }, { [current]: "waiting" });
+    set({ error: code, stepAt: Date.now() }, { [current]: "waiting" });
   }
 }

@@ -49,7 +49,16 @@
   },
   "onboarding": {
     "semak_ms": 3000,
-    "sabar_s": 900
+    "sabar_s": 900,
+    "langkah_s": {
+      "node": 9,
+      "seed": 10,
+      "channel": 63,
+      "ready": 1
+    },
+    "macet_s": 300,
+    "cuba_semula_maks": 3,
+    "cuba_semula_s": 5
   },
   "dana_luar": {
     "aktif": true,

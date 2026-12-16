@@ -52,7 +52,18 @@ export interface SesenConfig {
   pengeluaran_kadar_yuran: number;
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   /** Onboarding in the browser: how often it polls and how long it waits for the seed and the channel. */
-  onboarding: { semak_ms: number; sabar_s: number };
+  /**
+   * `langkah_s`: typical seconds per setup step (measured, ADR 0023), for the remaining-time estimate; `macet_s`: a step
+   * running longer than this starts setup again by itself, at most `cuba_semula_maks` times, `cuba_semula_s` apart.
+   */
+  onboarding: {
+    semak_ms: number;
+    sabar_s: number;
+    langkah_s: { node: number; seed: number; channel: number; ready: number };
+    macet_s: number;
+    cuba_semula_maks: number;
+    cuba_semula_s: number;
+  };
   /**
    * Direct channel funding (PRD 3.4 S2): the worker's node funds its channel straight from the seed wallet, so seed and
    * channel open are one transaction. `aktif` switches it on; `yuran_maks_ckb` caps the fee the seed wallet pays on top
@@ -104,6 +115,19 @@ function str(o: Obj, key: string, where = ""): string {
   if (typeof o[key] !== "string") throw new ConfigError(`${where}${key} must be a string`);
   return o[key] as string;
 }
+function onboardingConfig(onb: Obj): SesenConfig["onboarding"] {
+  const st = obj(onb, "langkah_s");
+  const step = (k: string) => num(st, k, "onboarding.langkah_s.");
+  return {
+    semak_ms: num(onb, "semak_ms", "onboarding.", 250),
+    sabar_s: num(onb, "sabar_s", "onboarding.", 30),
+    langkah_s: { node: step("node"), seed: step("seed"), channel: step("channel"), ready: step("ready") },
+    macet_s: num(onb, "macet_s", "onboarding.", 30),
+    cuba_semula_maks: num(onb, "cuba_semula_maks", "onboarding."),
+    cuba_semula_s: num(onb, "cuba_semula_s", "onboarding.", 1),
+  };
+}
+
 function obj(o: Obj, key: string): Obj {
   const v = o[key];
   if (!isObj(v)) throw new ConfigError(`${key} must be an object`);
@@ -184,7 +208,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     },
     pengeluaran_kadar_yuran: num(raw, "pengeluaran_kadar_yuran", "", 1000),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },
-    onboarding: { semak_ms: num(onb, "semak_ms", "onboarding.", 250), sabar_s: num(onb, "sabar_s", "onboarding.", 30) },
+    onboarding: onboardingConfig(onb),
     dana_luar: { aktif: bool(dl, "aktif"), yuran_maks_ckb: num(dl, "yuran_maks_ckb", "dana_luar.", Number.MIN_VALUE), sabar_s: num(dl, "sabar_s", "dana_luar.", 10) },
     tugasan: { semak_ms: num(tug, "semak_ms", "tugasan.", 100), sabar_s: num(tug, "sabar_s", "tugasan.", 10), sapu_kunci_s: num(tug, "sapu_kunci_s", "tugasan.", 10) },
     dinding: {
