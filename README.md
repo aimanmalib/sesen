@@ -130,10 +130,10 @@ bash scripts/gerbang-ujian.sh
 
 Runs lint, type checks, unit tests (Vitest) and browser tests (Playwright: Chromium at 1440 px and WebKit on an
 iPhone 13 profile, with Fiber replaced by a stand-in node). The gate fails when a runner reports zero tests or skips
-any. On 2026-12-15 the suite had 309 Vitest tests in 32 files and 108 Playwright tests (54 per browser). The same
+any. On 2026-12-16 the suite had 316 Vitest tests in 33 files and 116 Playwright tests (58 per browser). The same
 gate runs on a clean remote machine, started by hand for each finished piece of work, not by a push
-([`.depot/workflows/gerbang.yml`](.depot/workflows/gerbang.yml)); last passing run noted here: 2026-12-15, commit
-`4e7b8ac`. The GitHub Actions copy ([`ci.yml`](.github/workflows/ci.yml)) has been switched off since 2026-12-14.
+([`.depot/workflows/gerbang.yml`](.depot/workflows/gerbang.yml)); last passing run noted here: 2026-12-16, commit
+`73a91ec`. The GitHub Actions copy ([`ci.yml`](.github/workflows/ci.yml)) has been switched off since 2026-12-14.
 
 `node scripts/check-links.mjs` opens every link in this README, the submission texts, the deck and the evidence pages
 and checks that the expected document comes back, not only a 200.

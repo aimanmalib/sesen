@@ -978,3 +978,6 @@ test, repeated on Depot Sandbox machines from clean copies (`--repeat-each=20`, 
 |---|---|---|
 | Before, commit `a30771f` | `berat-20261216-020658-3953` | 0 of 40 passed |
 | After, clock wakes when the line is due | `berat-20261216-020658-0f1e` | 40 of 40 passed |
+
+Full suite on the remote machine, commit `73a91ec`: 316 unit tests in 33 files and 116 browser tests, all passed (replaces
+309 and 108 above).
