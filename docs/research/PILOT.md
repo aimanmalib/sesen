@@ -1,10 +1,12 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-16 15:05 UTC: **the pilot has started, and it is still small.** The pilot link was shared on
+Status on 2026-12-16 15:15 UTC: **the pilot has started, and it is still small.** The pilot link was shared on
 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
-Telegram group, and on 2026-12-16 with one student contact of the team. Since then 19 worker accounts have joined with
+Telegram group, and on 2026-12-16 with student contacts of the team. Since then 20 worker accounts have joined with
 a pilot code, from 5 network addresses (2 accounts never reached the seed step, so their address is not recorded).
-4 accounts finished a paid task; counting accounts from one network address once, that is 3 people with a paid task.
+5 accounts finished a paid task. Counting accounts from one network address once, that is 3 people; the team knows
+that two of the testers on one address are different people (two student contacts on one network, neither of them
+in the team), which makes 4 people with a paid task.
 11 of the accounts came from one address, about 5 minutes apart, and none was paid, which looks like a script rather
 than 11 people. 2 accounts answered the survey. There is one
 written comment from a tester (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
@@ -47,9 +49,9 @@ it again 4. The open question was left blank. One answer is not a finding; it is
 What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
 results; the daily count below shows where the pilot stands.
 
-| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:05 UTC |
+| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:15 UTC |
 |---|---|---|---|
-| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 3 (4 accounts) |
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 4 (5 accounts; 3 by address, see above) |
 | ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 2 |
 | ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 0 |
 
