@@ -53,7 +53,7 @@ export interface SesenConfig {
   nod: { pubkey: string; alamat_wss: string; alamat_ckb: string };
   /** Onboarding in the browser: how often it polls and how long it waits for the seed and the channel. */
   /**
-   * `langkah_s`: typical seconds per setup step (measured, ADR 0023), for the remaining-time estimate; `macet_s`: a step
+   * `langkah_s`: typical seconds per setup step (measured, ADR 0025), for the remaining-time estimate; `macet_s`: a step
    * running longer than this starts setup again by itself, at most `cuba_semula_maks` times, `cuba_semula_s` apart.
    */
   onboarding: {

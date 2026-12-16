@@ -26,7 +26,7 @@ export interface PublicConfig {
   dana_pekerja_ckb: number;
   /** Withdraw (channel close) fee rate, shannons per 1000 bytes. */
   pengeluaran_kadar_yuran: number;
-  /** Typical seconds per setup step, the stall limit and the automatic retries (config onboarding, ADR 0023). */
+  /** Typical seconds per setup step, the stall limit and the automatic retries (config onboarding, ADR 0025). */
   onboarding: {
     semak_ms: number;
     sabar_s: number;

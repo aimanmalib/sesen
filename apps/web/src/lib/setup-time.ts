@@ -1,7 +1,7 @@
 import { errorKey, STEP_IDS, type Progress, type StepId } from "./onboard";
 
 /**
- * Setup timing for the worker (ADR 0023): which step runs, roughly how long is left, and which failures Sesen
+ * Setup timing for the worker (ADR 0025): which step runs, roughly how long is left, and which failures Sesen
  * retries by itself. Typical step times come from config `onboarding.langkah_s` (measured on testnet), not an animation.
  */
 export type StepSeconds = Record<StepId, number>;

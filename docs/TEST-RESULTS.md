@@ -968,3 +968,13 @@ funding» (node, seed and ready steps) and the H1 table (the median of the six r
 Screens checked (WebKit iPhone 13 at 390 px dark and 320 px light, Chromium likewise, both states): no horizontal
 overflow, the time unit stays on the number's line. No tester finding about the worker flow had come in when this was
 built (`docs/research/PILOT.md`, «Uncomfortable findings so far»: no written comment yet).
+
+The first full-suite run on the remote machine failed the stall test on both browsers, and it found a real fault: the
+line «taking much longer than usual … try 1 of 1» waited for the clock's next one-second tick, so part of the wait
+before a retry passed with nothing on screen. The clock now also wakes at the moment the line is due. The unchanged
+test, repeated on Depot Sandbox machines from clean copies (`--repeat-each=20`, Chromium 1440 and WebKit iPhone 13):
+
+| Code | Job | Result |
+|---|---|---|
+| Before, commit `a30771f` | `berat-20261216-020658-3953` | 0 of 40 passed |
+| After, clock wakes when the line is due | `berat-20261216-020658-0f1e` | 40 of 40 passed |

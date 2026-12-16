@@ -2361,6 +2361,29 @@ funding» (node, seed and ready steps) and the H1 table (the median of the six r
 <p>Screens checked (WebKit iPhone 13 at 390 px dark and 320 px light, Chromium likewise, both states): no horizontal
 overflow, the time unit stays on the number&#39;s line. No tester finding about the worker flow had come in when this was
 built (<code>docs/research/PILOT.md</code>, «Uncomfortable findings so far»: no written comment yet).</p>
+<p>The first full-suite run on the remote machine failed the stall test on both browsers, and it found a real fault: the
+line «taking much longer than usual … try 1 of 1» waited for the clock&#39;s next one-second tick, so part of the wait
+before a retry passed with nothing on screen. The clock now also wakes at the moment the line is due. The unchanged
+test, repeated on Depot Sandbox machines from clean copies (<code>--repeat-each=20</code>, Chromium 1440 and WebKit iPhone 13):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Job</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before, commit <code>a30771f</code></td>
+<td><code>berat-20261216-020658-3953</code></td>
+<td>0 of 40 passed</td>
+</tr>
+<tr>
+<td>After, clock wakes when the line is due</td>
+<td><code>berat-20261216-020658-0f1e</code></td>
+<td>40 of 40 passed</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

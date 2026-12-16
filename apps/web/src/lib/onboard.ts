@@ -41,7 +41,7 @@ export interface Progress {
   fundingTx: string | null;
   /** An error code for the failing step, shown with a retry button. */
   error: string | null;
-  /** When the running step started, or when the error came (ms since epoch): time left and automatic retries (ADR 0023). */
+  /** When the running step started, or when the error came (ms since epoch): time left and automatic retries (ADR 0025). */
   stepAt: number | null;
 }
 

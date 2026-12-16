@@ -4,7 +4,7 @@ import { duration, estimate, type StepSeconds } from "../lib/setup-time";
 import type { SetupWatch } from "../lib/use-setup-retry";
 
 /**
- * The line under the setup title (ADR 0023): which step runs and about how long is left, from measured step times in
+ * The line under the setup title (ADR 0025): which step runs and about how long is left, from measured step times in
  * config; past a step's typical time it says so; when Sesen is about to start setup again it shows the count and a
  * button to do it now. Nothing shows once setup is ready.
  */

@@ -206,7 +206,7 @@ test("the start form shows its labels and inputs inside the form column, on top 
   expect(label.y + label.height).toBeLessThanOrEqual(button.y);
 });
 
-// The setup clock and the automatic retries (ADR 0023); retry gaps and the stall limit are shortened through config.
+// The setup clock and the automatic retries (ADR 0025); retry gaps and the stall limit are shortened through config.
 test("while setup runs the panel names the step and the time left, and the line goes once the wallet is ready", async ({ page }) => {
   await stubApi(page);
   let release!: () => void;

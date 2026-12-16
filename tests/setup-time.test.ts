@@ -4,7 +4,7 @@ import { parseConfig } from "../apps/api/src/config";
 import { initialProgress, type Progress } from "../apps/web/src/lib/onboard";
 import { duration, estimate, retryable } from "../apps/web/src/lib/setup-time";
 
-// The setup clock (ADR 0023): which step runs, the time left from typical step times, and which failures are retried
+// The setup clock (ADR 0025): which step runs, the time left from typical step times, and which failures are retried
 // by themselves. Step times here are a frozen fixture, not the values in config/sesen.json.
 const TYPICAL = { node: 10, seed: 20, channel: 60, ready: 2 };
 const T0 = 1_000_000;

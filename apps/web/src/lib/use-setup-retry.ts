@@ -19,7 +19,7 @@ export interface SetupWatch {
 }
 
 /**
- * Watches setup and starts it again by itself (ADR 0023) instead of asking the worker to reload: after a failure a
+ * Watches setup and starts it again by itself (ADR 0025) instead of asking the worker to reload: after a failure a
  * fresh run can get past, or when one step runs longer than `macet_s`. Every retry is shown with its count.
  */
 export function useSetupRetry(progress: Progress, c: PublicConfig["onboarding"], restart: () => void): SetupWatch {
@@ -44,6 +44,15 @@ export function useSetupRetry(progress: Progress, c: PublicConfig["onboarding"],
     else if (!progress.error && workingStep(progress) && stallMs !== null) plan = { at: at + stallMs + gapMs, shownFrom: at + stallMs, reason: "stalled" };
   }
   const planAt = plan?.at ?? null;
+
+  // The one-second ticks fall anywhere within the second, so a stalled step also wakes the clock at the moment its line
+  // is due: the worker sees the count and the button for the whole gap, not what is left of it after the next tick.
+  const shownFrom = plan?.shownFrom ?? null;
+  useEffect(() => {
+    if (shownFrom === null) return;
+    const t = setTimeout(() => setNow(Math.max(Date.now(), shownFrom)), Math.max(0, shownFrom - Date.now()));
+    return () => clearTimeout(t);
+  }, [shownFrom]);
 
   const retryNow = useCallback(() => {
     setAttempt((a) => a + 1);
