@@ -8,6 +8,7 @@ http:
       entryPoints: [https]
       service: sesen-app-svc
       rule: Host(`sesen.sasateguh.com`)
+      middlewares: [sesen-compress]
       tls:
         certResolver: letsencrypt
       priority: 100
@@ -31,6 +32,10 @@ http:
       middlewares: [sesen-https]
       priority: 100
   middlewares:
+    # The in-browser node is one 16.7 MB file; uncompressed it stalls setup on mobile data.
+    sesen-compress:
+      compress:
+        excludedContentTypes: [text/event-stream]
     sesen-https:
       redirectScheme:
         scheme: https
