@@ -2633,6 +2633,148 @@ with <code>npx playwright test e2e/tester-findings.spec.ts</code> (Playwright 1.
 <td>the English note text is in the served script</td>
 </tr>
 </tbody></table></div>
+<h2 id="deploy-of-commit-882063d-2026-12-16">Deploy of commit <code>882063d</code> (2026-12-16)</h2>
+<p><code>MIN_FREE_GB=17 bash deploy/deploy.sh</code> at about 08:25 UTC (20 GB free): the app image <code>882063d12fc1</code> replaced
+<code>94c956d00d94</code>, which stays ready for rollback (<code>bash deploy/deploy.sh --rollback</code>). It brings the phone first screen
+described in «First screen on a phone» to the live site.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bash deploy/deploy.sh --status</code></td>
+<td>this host</td>
+<td>app <code>882063d12fc1</code> healthy, node healthy, <code>https://sesen.sasateguh.com/</code> 200, <code>wss://sesen-node.sasateguh.com/</code> upgrade 101</td>
+</tr>
+<tr>
+<td>Page meta (<code>meta-awam</code>)</td>
+<td>this host</td>
+<td>pass, og:image 87 KB</td>
+</tr>
+<tr>
+<td>Live smoke, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, fresh smoke invite code)</td>
+<td>Depot Sandbox, outside the host, clean <code>git archive</code> copy, job <code>berat-20261216-084146-8b6e</code></td>
+<td>exit 0: wallet ready at 74.8 s; first paid task at 99.5 s, settled in 1,097 ms, payment <code>0x875616ed76f50125017033e2b10634bfcd195fb4ae5279547f6ea562dc4ba581</code> (listed by <code>/api/live</code>); failed check cancelled</td>
+</tr>
+<tr>
+<td><code>/api/live</code> totals at 08:54 UTC</td>
+<td><code>curl</code></td>
+<td>232 locks, 169 paid, 61 not paid</td>
+</tr>
+</tbody></table></div>
+<h3 id="first-screen-phone-live-2026-12-16">First screen (phone), live (2026-12-16)</h3>
+<p>Measured on the live site from the same Depot Sandbox job (Playwright, element positions in CSS pixels from the top of
+the page, English, dark theme):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Viewport</th>
+<th>Guide row</th>
+<th>Main button (top–bottom)</th>
+<th>«I need data» link</th>
+<th>Product card top</th>
+<th>Sideways scroll</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WebKit iPhone 13 (390 x 664)</td>
+<td>44</td>
+<td>476–528</td>
+<td>600–644</td>
+<td>668</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Chromium 1440 x 900</td>
+<td>44</td>
+<td>684–736</td>
+<td>744–788</td>
+<td>158</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Chromium 1024 x 768</td>
+<td>44</td>
+<td>640–692</td>
+<td>700–744</td>
+<td>158</td>
+<td>none</td>
+</tr>
+<tr>
+<td>WebKit at 320 x 640</td>
+<td>44</td>
+<td>557–609</td>
+<td>681–725</td>
+<td>793</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<p>The live numbers match the local build above. Malay, iPhone 13: main button 452–504, requester link 576–620.</p>
+<p>Design rubric (nine criteria, each scored 0 to 5 by one reviewer from WebKit iPhone 13 and Chromium 1440 screenshots,
+next to the strongest landing page among other entries in the same category, both taken the same hour):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Brand</th>
+<th>Hero</th>
+<th>Real product</th>
+<th>Type</th>
+<th>Sections</th>
+<th>Phone</th>
+<th>No template look</th>
+<th>Finish</th>
+<th>House style</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sesen, before (2026-12-16 05:10 UTC)</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>40 of 45</td>
+</tr>
+<tr>
+<td>Sesen, after this deploy</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>41 of 45</td>
+</tr>
+<tr>
+<td>Strongest other page, same hour</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>42 of 45</td>
+</tr>
+</tbody></table></div>
+<p>The phone score rose because both ways in now sit on the first screen. The gap that is left is brand and hero: the other
+page has a drawn world of its own (characters and a pattern) around its product, where Sesen has a mark, one accent and
+the product card.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

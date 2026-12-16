@@ -1074,3 +1074,43 @@ The Malay card at 320 px has no sideways scroll (`expectFloor`), and the existin
 | Page meta (`meta-awam`) | this host | pass, og:image 87 KB |
 | Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code) | Depot Sandbox, outside the host, job `berat-20261216-054931-76dd` | exit 0: wallet ready at 107.2 s; first paid task at 132.0 s, settled in 1,099 ms, payment `0xd7dac7c7ff990394dc1e960a90771f990851ea73e87bf271983d86968721bdd4` (listed by `/api/live`); failed check cancelled |
 | New practice note in the live bundle | this host, `curl` of `/work` and its scripts | the English note text is in the served script |
+
+## Deploy of commit `882063d` (2026-12-16)
+
+`MIN_FREE_GB=17 bash deploy/deploy.sh` at about 08:25 UTC (20 GB free): the app image `882063d12fc1` replaced
+`94c956d00d94`, which stays ready for rollback (`bash deploy/deploy.sh --rollback`). It brings the phone first screen
+described in «First screen on a phone» to the live site.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| `bash deploy/deploy.sh --status` | this host | app `882063d12fc1` healthy, node healthy, `https://sesen.sasateguh.com/` 200, `wss://sesen-node.sasateguh.com/` upgrade 101 |
+| Page meta (`meta-awam`) | this host | pass, og:image 87 KB |
+| Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code) | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261216-084146-8b6e` | exit 0: wallet ready at 74.8 s; first paid task at 99.5 s, settled in 1,097 ms, payment `0x875616ed76f50125017033e2b10634bfcd195fb4ae5279547f6ea562dc4ba581` (listed by `/api/live`); failed check cancelled |
+| `/api/live` totals at 08:54 UTC | `curl` | 232 locks, 169 paid, 61 not paid |
+
+### First screen (phone), live (2026-12-16)
+
+Measured on the live site from the same Depot Sandbox job (Playwright, element positions in CSS pixels from the top of
+the page, English, dark theme):
+
+| Viewport | Guide row | Main button (top–bottom) | «I need data» link | Product card top | Sideways scroll |
+|---|---|---|---|---|---|
+| WebKit iPhone 13 (390 x 664) | 44 | 476–528 | 600–644 | 668 | none |
+| Chromium 1440 x 900 | 44 | 684–736 | 744–788 | 158 | none |
+| Chromium 1024 x 768 | 44 | 640–692 | 700–744 | 158 | none |
+| WebKit at 320 x 640 | 44 | 557–609 | 681–725 | 793 | none |
+
+The live numbers match the local build above. Malay, iPhone 13: main button 452–504, requester link 576–620.
+
+Design rubric (nine criteria, each scored 0 to 5 by one reviewer from WebKit iPhone 13 and Chromium 1440 screenshots,
+next to the strongest landing page among other entries in the same category, both taken the same hour):
+
+| | Brand | Hero | Real product | Type | Sections | Phone | No template look | Finish | House style | Total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sesen, before (2026-12-16 05:10 UTC) | 4 | 4 | 5 | 5 | 5 | 4 | 5 | 4 | 4 | 40 of 45 |
+| Sesen, after this deploy | 4 | 4 | 5 | 5 | 5 | 5 | 5 | 4 | 4 | 41 of 45 |
+| Strongest other page, same hour | 5 | 5 | 4 | 5 | 5 | 5 | 4 | 5 | 4 | 42 of 45 |
+
+The phone score rose because both ways in now sit on the first screen. The gap that is left is brand and hero: the other
+page has a drawn world of its own (characters and a pattern) around its product, where Sesen has a mark, one accent and
+the product card.
