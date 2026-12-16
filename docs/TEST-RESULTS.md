@@ -952,6 +952,9 @@ site at commit `94c956d`, «after» this change:
 - Malay, iPhone 13 after: main button 452–504, requester link 576–620.
 - `e2e/first-screen.spec.ts` (2 tests in 2 browsers): both links fully in the first viewport, above the card on phones,
   guide row at most 44 px, the card's sentence about «Locked for you», a clean console. 4 of 4 pass on this host.
+- The same spec on the remote machine: against commit `c824c1a` (before) 4 of 4 fail (Depot Sandbox job
+  `berat-20261216-074455-c7a4`: «I need data» 70 % in view and guide row 56 px at 1440; main button not in view on the
+  iPhone 13). Full gate at commit `26b778b` (Depot CI run `044vv9h4vc`): 320 unit tests and 126 browser tests, all passed.
 
 ## Deploy of commit `9ea5a83` (2026-12-15)
 
