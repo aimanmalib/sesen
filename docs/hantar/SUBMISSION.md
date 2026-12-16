@@ -31,7 +31,7 @@ Two people, Malaysia:
 Sesen is a new product, built for this hackathon. The first commit is from 7 December 2026. Sasa Teguh
 (https://sasateguh.com) is my company and only lends the domain.
 
-The gap is real: we still need testers outside our own circle, and we have not talked to requesters yet.
+The gap is real: we still need testers outside our own circle, and no requester has replied yet.
 
 ## Team name
 
@@ -87,8 +87,8 @@ Research so far is desk research plus the product's own numbers. Sources are in 
 Why now. Amazon Mechanical Turk «permanently closed on September 30, 2026». Prolific does not take participants from
 Malaysia or Indonesia. A team that needs Malay or Indonesian judgments has fewer places to go than a year ago.
 
-Research with users: just started. After the pilot link was shared on 15 December 2026, 4 worker accounts joined from 3
-network addresses, and 1 answered the survey. No requester team has been asked yet.
+Research with users: just started. The pilot link was first shared on 15 December 2026; the counts are under Validation
+and traction. On 16 December 2026 I emailed the first four requester teams. None has replied yet.
 
 TAM: global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
 
@@ -157,8 +157,9 @@ was paid; they look like a script, not people. 3 survey answers: one scored easy
 4, use again 4 and understanding «locked for you» 3; the two family answers are all 5 of 5. Family answers are not a
 finding. What we learned from Hana: the 4 setup questions were not clear to her at first.
 
-Requesters. No language-model team has been asked yet. The first thing to test with them is the price: 33 sen for a
-one-minute task.
+Requesters. On 16 December 2026 I emailed four teams that build Malay language models or collect Southeast Asian
+language data (Mesolitica, YTL AI Labs, AI Singapore's SEA-LION team and SEACrowd) and offered each one free batch of
+about 50 items. None has replied yet. The first thing to test with them is the price: 33 sen for a one-minute task.
 
 What I could test alone, I tested on CKB testnet. Scripted workers are named `smoke-…` and are never counted as people.
 116 of 116 passed tasks were paid on the first try. 22 of 22 failed tasks returned their lock. From «pass» to «Paid»
