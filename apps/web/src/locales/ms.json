@@ -21,6 +21,7 @@
   "phone": {
     "label": "Contoh tugasan dalam aplikasi pekerja",
     "locked": "Dikunci untuk anda",
+    "lockedNote": "Bayaran anda ditahan untuk anda sebelum anda mula, dan dilepaskan apabila semakan lulus.",
     "answering": "Pertimbangan {done} daripada {total}",
     "paid": "Dibayar",
     "failed": "Tiada apa bergerak",

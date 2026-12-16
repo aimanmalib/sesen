@@ -48,10 +48,10 @@ test("the judge guide opens by itself on the first visit, hides for good, and th
   log.expectClean();
 });
 
-test("on a phone the open guide leaves the headline and the top of the phone frame on the first screen", async ({ page }) => {
-  // The iPhone 13 viewport (390 x 664: the screen less the status and Safari bars), in both projects. The 346 px
-  // frame cannot fit under a four-line headline at the token size, so the promise (ADR 0013) is the frame's top:
-  // state, amount, lock bar and payment hash are visible above the fold, with the guide open, in both languages.
+test("on a phone the guide row leaves the headline and the main button on the first screen", async ({ page }) => {
+  // The iPhone 13 viewport (390 x 664: the screen less the status and Safari bars), in both projects. Under the
+  // guide row the first screen holds the headline and the main button; the product card follows the buttons
+  // (ADR 0026, which replaced the frame-top promise of ADR 0013; e2e/first-screen.spec.ts checks the rest).
   const phone = devices["iPhone 13"].viewport;
   await page.setViewportSize(phone);
   const guide = page.getByRole("complementary", { name: en.guide.title });
@@ -67,8 +67,7 @@ test("on a phone the open guide leaves the headline and the top of the phone fra
     await expect(row.getByRole("button", { name: copy.guide.title })).toHaveAttribute("aria-expanded", "false");
     await expect(row.getByRole("link", { name: copy.guide.start })).toBeVisible();
     expect(await bottom(".hero-title")).toBeLessThanOrEqual(phone.height);
-    expect(await bottom("figure.device .task-head")).toBeLessThanOrEqual(phone.height);
-    expect(await bottom("figure.device .task-hash")).toBeLessThanOrEqual(phone.height);
+    expect(await bottom(".hero .btn-primary")).toBeLessThanOrEqual(phone.height);
     await evidence(page, `guide-phone-fold-${lang}`);
   }
   // The full list is one tap away, and the compact row fits a 320 px phone.

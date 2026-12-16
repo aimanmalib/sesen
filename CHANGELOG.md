@@ -36,6 +36,9 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
+- On phones the landing page shows «Try as a worker» and «I need data» before the product card, the judge guide row is
+  44 px high, and the card says in one sentence what «Locked for you» means ([ADR 0026](docs/decisions/0026-first-screen-on-phones.md)).
+
 - Pilot count of 2026-12-16 06:13 UTC: 4 worker accounts joined from 3 network addresses, 3 finished a paid task (2
   people when accounts from one address are counted once), 15 judgments, 1 survey answer
   ([PILOT.md](docs/research/PILOT.md#daily-count)).

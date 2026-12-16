@@ -81,6 +81,7 @@ export function PhoneDemo({ live }: { live: LiveState }) {
             <div className="lock-bar" aria-hidden="true">
               <span style={{ transform: `scaleX(${done / total})` }} />
             </div>
+            <p className="task-note small">{t("phone.lockedNote")}</p>
             <p className="task-hash mono">
               <span className="quiet">{t("phone.hash")}</span> {short(hash)}
             </p>

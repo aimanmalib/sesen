@@ -14,10 +14,10 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 129 source modules, 13,627 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 271 tests in 45 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 129 source modules, 13,643 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 272 tests in 46 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 405 tracked files</li>
+<li><a href="#files">Files</a>: 407 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,585 lines</span></summary>
@@ -77,11 +77,11 @@
 <tr><td><code>App.tsx</code></td><td>37</td></tr>
 <tr><td><code>main.tsx</code></td><td>30</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 870 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 872 lines</span></summary>
 <div><p>One module per screen.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>Admin.tsx</code></td><td>190</td></tr>
-<tr><td><code>Home.tsx</code></td><td>102</td></tr>
+<tr><td><code>Home.tsx</code></td><td>104</td></tr>
 <tr><td><code>How.tsx</code></td><td>38</td></tr>
 <tr><td><code>Live.tsx</code></td><td>140</td></tr>
 <tr><td><code>Notice.tsx</code></td><td>21</td></tr>
@@ -89,7 +89,7 @@
 <tr><td><code>Request.tsx</code></td><td>156</td></tr>
 <tr><td><code>Work.tsx</code></td><td>173</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/components</code><span>30 modules, 2,312 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/components</code><span>30 modules, 2,313 lines</span></summary>
 <div><p>Parts shared by the screens.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>AdminPilot.tsx</code></td><td>29</td></tr>
@@ -109,7 +109,7 @@
 <tr><td><code>LiveField.tsx</code></td><td>15</td></tr>
 <tr><td><code>LiveShown.tsx</code></td><td>12</td></tr>
 <tr><td><code>Mark.tsx</code></td><td>17</td></tr>
-<tr><td><code>PhoneDemo.tsx</code></td><td>107</td></tr>
+<tr><td><code>PhoneDemo.tsx</code></td><td>108</td></tr>
 <tr><td><code>PilotConsent.tsx</code></td><td>28</td></tr>
 <tr><td><code>PixelField.tsx</code></td><td>120</td></tr>
 <tr><td><code>PracticePanel.tsx</code></td><td>111</td></tr>
@@ -163,20 +163,20 @@
 <tr><td><code>measured.json</code></td><td>14</td></tr>
 <tr><td><code>real-status.json</code></td><td>4</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,480 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,482 lines</span></summary>
 <div><p>All interface text, in Malay and English, with the same keys.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
-<tr><td><code>en.json</code></td><td>740</td></tr>
-<tr><td><code>ms.json</code></td><td>740</td></tr>
+<tr><td><code>en.json</code></td><td>741</td></tr>
+<tr><td><code>ms.json</code></td><td>741</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,617 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,628 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
 <tr><td><code>base.css</code></td><td>231</td></tr>
 <tr><td><code>guide.css</code></td><td>190</td></tr>
 <tr><td><code>home-more.css</code></td><td>224</td></tr>
-<tr><td><code>home.css</code></td><td>343</td></tr>
+<tr><td><code>home.css</code></td><td>354</td></tr>
 <tr><td><code>live.css</code></td><td>370</td></tr>
 <tr><td><code>pilot.css</code></td><td>166</td></tr>
 <tr><td><code>request.css</code></td><td>283</td></tr>
@@ -449,6 +449,10 @@
 <li>asks the node after a send_payment error, and fails a payment the node never saw only after the wait</li>
 <li>refuses an empty invoice without touching the ledger</li>
 </ul></div></details>
+<details class="fold"><summary><code>e2e/first-screen.spec.ts</code><span>1 test</span></summary>
+<div><ul>
+<li>first visit ({lang}): both ways in are on the first screen, above the product card, under a one-row guide</li>
+</ul></div></details>
 <details class="fold"><summary><code>e2e/floor.spec.ts</code><span>5 tests</span></summary>
 <div><ul>
 <li>floor {path}: no overflow, 44 px targets, clean console, in both languages and at 320 px</li>
@@ -477,7 +481,7 @@
 <details class="fold"><summary><code>e2e/live.spec.ts</code><span>9 tests</span></summary>
 <div><ul>
 <li>the judge guide opens by itself on the first visit, hides for good, and the footer opens it again</li>
-<li>on a phone the open guide leaves the headline and the top of the phone frame on the first screen</li>
+<li>on a phone the guide row leaves the headline and the main button on the first screen</li>
 <li>judge path: guide, paid task, wallet, then the payment on the proof wall, within five minutes</li>
 <li>the proof wall marks scripted runs, refreshes by itself, and fits 320 px in Malay</li>
 <li>the landing page shows the payment field, the latest paid task and the scripted count, and fits 320 px</li>
@@ -740,6 +744,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>The first screen on phones: both ways in before the product card</strong><p><code>docs/decisions/0026-first-screen-on-phones.md</code> <time>2026-12-16</time></p></li>
 <li><strong>Setup clock and automatic retries</strong><p><code>docs/decisions/0025-setup-clock-and-retries.md</code> <time>2026-12-16</time></p></li>
 <li><strong>The first screen on laptops, and a product card with a real payment</strong><p><code>docs/decisions/0024-first-screen-on-laptops.md</code> <time>2026-12-15</time></p></li>
 <li><strong>A code map page for readers without repository access</strong><p><code>docs/decisions/0023-code-map.md</code> <time>2026-12-15</time></p></li>
@@ -759,7 +764,6 @@
 <li><strong>Worker wallet, recovery file, and the T1/T3 task kinds with a practice quiz per kind</strong><p><code>docs/decisions/0009-wallet-and-task-kinds.md</code> <time>2026-12-08</time></p></li>
 <li><strong>First paid task: team batch from config, browser releases, per-network seed limit raised</strong><p><code>docs/decisions/0008-first-paid-task.md</code> <time>2026-12-08</time></p></li>
 <li><strong>Worker onboarding: a separate seed wallet, the browser drives, the platform node confirms</strong><p><code>docs/decisions/0007-worker-onboarding.md</code> <time>2026-12-08</time></p></li>
-<li><strong>Reserve the requester's funds and claim the task before paying the hold invoice</strong><p><code>docs/decisions/0006-reserve-before-pay.md</code> <time>2026-12-08</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -1043,7 +1047,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>54 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>55 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1073,6 +1077,7 @@
 <li>0023-code-map.md</li>
 <li>0024-first-screen-on-laptops.md</li>
 <li>0025-setup-clock-and-retries.md</li>
+<li>0026-first-screen-on-phones.md</li>
 </ul></li>
 <li>hantar/
 <ul>
@@ -1112,13 +1117,14 @@
 <li>TEST-RESULTS.md</li>
 <li>deck.pdf</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>e2e/</code><span>16 files</span></summary>
+<details class="fold"><summary><code>e2e/</code><span>17 files</span></summary>
 <div><div class="tree"><ul>
 <li>fakes/
 <ul>
 <li>worker-node.ts</li>
 </ul></li>
 <li>admin-login.ts</li>
+<li>first-screen.spec.ts</li>
 <li>floor.spec.ts</li>
 <li>fonts.spec.ts</li>
 <li>helpers.ts</li>

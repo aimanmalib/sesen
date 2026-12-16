@@ -21,6 +21,7 @@
   "phone": {
     "label": "Example task in the worker app",
     "locked": "Locked for you",
+    "lockedNote": "Your pay is held for you before you start and released when the check passes.",
     "answering": "Judgment {done} of {total}",
     "paid": "Paid",
     "failed": "Nothing moved",

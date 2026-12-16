@@ -932,6 +932,27 @@ visit with the judge guide showing. Pixels from the top of the page to the botto
 - Full suite on the remote machine, commit `c35fcc2`: 309 unit tests in 32 files and 108 browser tests, all passed
   (replaces 309 and 100 above).
 
+## First screen on a phone (2026-12-16)
+
+[ADR 0026](decisions/0026-first-screen-on-phones.md), Node 22, Playwright 1.65.2, production build on a local server
+(stand-in Fiber node), first visit with the judge guide row. Pixels from the top of the page, English; «before» is the live
+site at commit `94c956d`, «after» this change:
+
+| Viewport | Guide row | Main button (top–bottom) | «I need data» link | Product card top | Sideways scroll |
+|---|---|---|---|---|---|
+| WebKit iPhone 13 (390 x 664), before | 52 | 874–926 | 1130–1174 | 484 | none |
+| WebKit iPhone 13 (390 x 664), after | 44 | 476–528 | 600–644 | 668 | none |
+| Chromium 1440 x 900, before | 56 | 696–748 | 869–913 | 170 | none |
+| Chromium 1440 x 900, after | 44 | 684–736 | 744–788 | 158 | none |
+| Chromium 1024 x 768, after | 44 | 640–692 | 700–744 | 158 | none |
+| WebKit at 320 x 640, after | 44 | 557–609 | 681–725 | 793 | none |
+
+- On the iPhone 13 both links are now on the first screen; the card starts right under them. At 320 x 640 the main button
+  is on the first screen and the requester link is 85 px below it.
+- Malay, iPhone 13 after: main button 452–504, requester link 576–620.
+- `e2e/first-screen.spec.ts` (2 tests in 2 browsers): both links fully in the first viewport, above the card on phones,
+  guide row at most 44 px, the card's sentence about «Locked for you», a clean console. 4 of 4 pass on this host.
+
 ## Deploy of commit `9ea5a83` (2026-12-15)
 
 `bash deploy/deploy.sh` at about 23:30 UTC: the app image `9ea5a8382bf1` replaced `c06e2cc0d6fa`, which stays ready for rollback

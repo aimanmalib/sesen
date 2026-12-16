@@ -2270,6 +2270,77 @@ fourth passes, because that version always played the example.</li>
 <li>Full suite on the remote machine, commit <code>c35fcc2</code>: 309 unit tests in 32 files and 108 browser tests, all passed
 (replaces 309 and 100 above).</li>
 </ul>
+<h2 id="first-screen-on-a-phone-2026-12-16">First screen on a phone (2026-12-16)</h2>
+<p>ADR 0026 (<code>docs/decisions/0026-first-screen-on-phones.md</code>), Node 22, Playwright 1.65.2, production build on a local server
+(stand-in Fiber node), first visit with the judge guide row. Pixels from the top of the page, English; «before» is the live
+site at commit <code>94c956d</code>, «after» this change:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Viewport</th>
+<th>Guide row</th>
+<th>Main button (top–bottom)</th>
+<th>«I need data» link</th>
+<th>Product card top</th>
+<th>Sideways scroll</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WebKit iPhone 13 (390 x 664), before</td>
+<td>52</td>
+<td>874–926</td>
+<td>1130–1174</td>
+<td>484</td>
+<td>none</td>
+</tr>
+<tr>
+<td>WebKit iPhone 13 (390 x 664), after</td>
+<td>44</td>
+<td>476–528</td>
+<td>600–644</td>
+<td>668</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Chromium 1440 x 900, before</td>
+<td>56</td>
+<td>696–748</td>
+<td>869–913</td>
+<td>170</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Chromium 1440 x 900, after</td>
+<td>44</td>
+<td>684–736</td>
+<td>744–788</td>
+<td>158</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Chromium 1024 x 768, after</td>
+<td>44</td>
+<td>640–692</td>
+<td>700–744</td>
+<td>158</td>
+<td>none</td>
+</tr>
+<tr>
+<td>WebKit at 320 x 640, after</td>
+<td>44</td>
+<td>557–609</td>
+<td>681–725</td>
+<td>793</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>On the iPhone 13 both links are now on the first screen; the card starts right under them. At 320 x 640 the main button
+is on the first screen and the requester link is 85 px below it.</li>
+<li>Malay, iPhone 13 after: main button 452–504, requester link 576–620.</li>
+<li><code>e2e/first-screen.spec.ts</code> (2 tests in 2 browsers): both links fully in the first viewport, above the card on phones,
+guide row at most 44 px, the card&#39;s sentence about «Locked for you», a clean console. 4 of 4 pass on this host.</li>
+</ul>
 <h2 id="deploy-of-commit-9ea5a83-2026-12-15">Deploy of commit <code>9ea5a83</code> (2026-12-15)</h2>
 <p><code>bash deploy/deploy.sh</code> at about 23:30 UTC: the app image <code>9ea5a8382bf1</code> replaced <code>c06e2cc0d6fa</code>, which stays ready for rollback
 (<code>bash deploy/deploy.sh --rollback</code>). It brings the code map page, the daily check fix for a lock left behind, the roadmap

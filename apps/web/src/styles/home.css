@@ -1,4 +1,4 @@
-/* Hero: headline and product side by side on desktop; on a phone the product sits above the button. */
+/* Hero: headline and product side by side on desktop; on a phone the buttons come before the product (ADR 0026). */
 .hero {
   position: relative;
   isolation: isolate;
@@ -23,11 +23,11 @@
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "text" "device" "act";
+  grid-template-areas: "text" "act" "device" "more";
   gap: calc(var(--u) * 4);
   padding-block: calc(var(--u) * 5) var(--section);
 }
-/* Phones: a tighter top so the headline and the phone frame share the first screen, even under the open guide. */
+/* Phones: a tighter top so the headline, both ways in and the top of the product card share the first screen. */
 @media (max-width: 699px) {
   .hero-grid {
     gap: calc(var(--u) * 3);
@@ -44,6 +44,12 @@
 }
 .hero-act {
   grid-area: act;
+  min-width: 0;
+  display: grid;
+  gap: var(--u);
+}
+.hero-more {
+  grid-area: more;
   min-width: 0;
   display: grid;
   gap: calc(var(--u) * 2.5);
@@ -153,6 +159,11 @@
   transform-origin: left;
   transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* One sentence for what «Locked for you» means: the pilot survey rated it 3 of 5 (docs/research/PILOT.md). */
+.task-note {
+  max-width: 34ch;
+  color: var(--ink-quiet);
+}
 .task-hash {
   font-size: var(--fs-data);
   overflow-wrap: anywhere;
@@ -228,7 +239,7 @@
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas: "text device" "act device";
+    grid-template-areas: "text device" "act device" "more device";
     align-items: start;
     column-gap: calc(var(--u) * 8);
     padding-block: calc(var(--u) * 6) calc(var(--u) * 10);

@@ -42,9 +42,6 @@ export function Home() {
             <Kinetic text={t("hero.title")} />
             <p className="lead">{t("hero.lead")}</p>
           </div>
-          <div className="hero-device">
-            <PhoneDemo live={live} />
-          </div>
           <div className="hero-act">
             <div className="actions">
               <Link href="/work" className="btn btn-primary">
@@ -54,15 +51,20 @@ export function Home() {
                 {t("hero.secondary")}
               </a>
             </div>
-            <p className="how">{t("hero.how")}</p>
             <p className="small hero-links">
-              <Link href="/live" className="hero-data">
-                {t("hero.live")}
-              </Link>
               <Link href="/request" className="hero-data">
                 {t("hero.data")}
               </Link>
+              <Link href="/live" className="hero-data">
+                {t("hero.live")}
+              </Link>
             </p>
+          </div>
+          <div className="hero-device">
+            <PhoneDemo live={live} />
+          </div>
+          <div className="hero-more">
+            <p className="how">{t("hero.how")}</p>
             <HomeFacts />
             <p className="quiet small mono">{t("hero.network")}</p>
           </div>
