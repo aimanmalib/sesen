@@ -1114,3 +1114,21 @@ next to the strongest landing page among other entries in the same category, bot
 The phone score rose because both ways in now sit on the first screen. The gap that is left is brand and hero: the other
 page has a drawn world of its own (characters and a pattern) around its product, where Sesen has a mark, one accent and
 the product card.
+
+## Fresh clone check (2026-12-16)
+
+The «Run it» command in the README, run word for word from a copy of commit `6f7a596` made with `git archive` (no
+untracked files, no deployment settings), on a fresh Depot Sandbox machine: Linux x86_64, Node v22.23.5, npm 10.9.9,
+no package cache. One run, 2026-12-16 09:41 UTC.
+
+| Step | Result | Time |
+|---|---|---|
+| `npm ci` | exit 0 | 4 s |
+| `npm run build` | exit 0 | 7 s |
+| `npm start`, then `GET /api/health` until 200 | 200, `{"ok":true,"mod":"L1","rangkaian":"testnet"}` | 1 s |
+| `GET /`, `/live`, `/request` | 200, the app page with its root element | |
+| `GET /api/config`, `/api/live` | 200; the proof wall is empty on a new database | |
+| Register a worker with a new invite code (`invite-cli.js create 1`), `POST /api/workers` | 201 | |
+| `POST /api/tasks` as that worker | 503 `fiber_unavailable`, as the README says for endpoints that need a Fiber node | |
+
+The check stops if install or build fails, then compares each status code with the one expected; every one matched.
