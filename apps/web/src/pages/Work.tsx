@@ -47,6 +47,7 @@ export function Work() {
   const [formError, setFormError] = useState<string | null>(null);
   const [quizPassed, setQuizPassed] = useState<boolean | null>(hasSession() ? null : false);
   const [settled, setSettled] = useState(0);
+  const [skills, setSkills] = useState<string[]>([]);
   const who = useRef<Registration | null>(null);
   const [pilotCode] = useState(pilotCodeFromUrl);
   const askConsent = pilotCode !== "" || formError === "consent_required";
@@ -80,9 +81,10 @@ export function Work() {
   // A returning worker (session saved in this browser) resumes where setup stopped.
   useEffect(() => {
     if (!config || !hasSession()) return;
-    api<{ quizPassed: boolean }>("GET", "/api/workers/me")
+    api<{ quizPassed: boolean; skills?: string[] }>("GET", "/api/workers/me")
       .then((me) => {
         setQuizPassed(me.quizPassed);
+        setSkills(me.skills ?? []);
         void start();
       })
       .catch((e: unknown) => {
@@ -159,7 +161,7 @@ export function Work() {
           {progress.steps.ready === "done" && (
             <section className="ready" aria-labelledby="ready-title">
               <h2 id="ready-title">{t("ready.title")}</h2>
-              {quizPassed ? <TaskPanel config={config} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
+              {quizPassed ? <TaskPanel config={config} practised={skills} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
               {quizPassed && <SurveyPanel config={config} refresh={settled} />}
               <WalletPanel config={config} refresh={settled} />
             </section>

@@ -275,6 +275,7 @@
     "progress": "{done} of {total} judgments done",
     "intro": "One task is {total} short judgments and pays {amount}. The pay is locked to your wallet before you start, and you have {min} minutes.",
     "start": "Start a paid task",
+    "practiceFirst": "Your first “{kind}” task starts with unpaid practice items. Get {need} right and the paid task opens.",
     "count": "Judgment {n} of {total}",
     "left": "{m}:{s} left",
     "ask": "Ketik setiap perkataan Inggeris.",

@@ -275,6 +275,7 @@
     "progress": "{done} daripada {total} pertimbangan siap",
     "intro": "Satu tugasan ialah {total} pertimbangan pendek dan dibayar {amount}. Bayaran dikunci ke dompet anda sebelum anda mula, dan anda ada {min} minit.",
     "start": "Mulakan tugasan berbayar",
+    "practiceFirst": "Tugasan «{kind}» pertama anda bermula dengan soalan latihan tanpa bayaran. Jawab {need} dengan betul dan tugasan berbayar dibuka.",
     "count": "Pertimbangan {n} daripada {total}",
     "left": "Tinggal {m}:{s}",
     "ask": "Ketik setiap perkataan Inggeris.",

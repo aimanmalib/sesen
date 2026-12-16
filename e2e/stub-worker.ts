@@ -59,9 +59,12 @@ export async function stubWorker(page: Page, opts: { practised: string[]; ownPil
     if (url.endsWith("/invoice")) return json(route, 200, (task = { ...task, status: "locked", held: true, lockedAt: Date.now() }));
     if (url.endsWith("/submit")) {
       seen.submitted = (route.request().postDataJSON() as { answers: { itemId: number; value: unknown }[] }).answers;
+      // No answers at all ("Show me a failed check" before the first one): the check refuses, as the real one does.
+      if (seen.submitted.length === 0) return json(route, 200, (task = { ...task, status: "failed", decidedAt: Date.now(), reason: "incomplete" }));
       return json(route, 200, (task = { ...task, status: "passed", decidedAt: Date.now(), preimage: PREIMAGE }));
     }
     if (url.endsWith("/confirm")) {
+      if ((task as { status: string }).status === "failed") return json(route, 200, (task = { ...task, held: false, refundedAt: Date.now() }));
       const t = task as { decidedAt: number; kind: string };
       task = { ...t, held: false, paidAt: t.decidedAt + 640 };
       paid.unshift({ taskId: 9, kind: t.kind, amount: 2e8, paymentHash: HASH, lockedAt: 1, decidedAt: t.decidedAt, paidAt: t.decidedAt + 640 });

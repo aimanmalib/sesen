@@ -267,3 +267,12 @@
   border-color: var(--ink-quiet);
   background: linear-gradient(to top right, transparent 46%, var(--ink-quiet) 46% 54%, transparent 54%);
 }
+
+/* Said before the tap, not after it: a worker's first task of a kind opens with unpaid practice. */
+.job-practice-note {
+  max-width: 60ch;
+  margin: 0;
+  padding-inline-start: calc(var(--u) * 1.5);
+  border-inline-start: 3px solid var(--rule);
+  color: var(--ink);
+}

@@ -22,7 +22,7 @@ function taskConfig(c: PublicConfig): TaskConfig {
  * the settle time in ms, or not paid with the reason and nothing moved. "Show me a failed check" sends the answers
  * as they stand, so the real automatic check refuses them.
  */
-export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettled?: (t: TaskView) => void }) {
+export function TaskPanel({ config, practised = [], onSettled }: { config: PublicConfig; practised?: readonly string[]; onSettled?: (t: TaskView) => void }) {
   const { t, lang } = useT();
   const [phase, setPhase] = useState<Phase>("idle");
   const [task, setTask] = useState<TaskView | null>(null);
@@ -31,6 +31,9 @@ export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettl
   const [values, setValues] = useState<ItemAnswer[]>([]);
   const [kind, setKind] = useState<Kind>("T2");
   const [left, setLeft] = useState(config.had_masa_tugasan_s);
+  /** Kinds whose practice this worker passed in this visit; with `practised` from the server they need no practice. */
+  const [passedHere, setPassedHere] = useState<Kind[]>([]);
+  const needsPractice = !practised.includes(kind) && !passedHere.includes(kind);
   const startedAt = useRef(0);
   const itemShown = useRef(0);
   const times = useRef<number[]>([]);
@@ -87,12 +90,19 @@ export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettl
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-arm per task
   }, [phase, task]);
 
-  const start = async (want: Kind = kind) => {
+  /** `failAtOnce`: lock a new task and send no answers, so the real check refuses it (the paid screen's shortcut). */
+  const start = async (want: Kind = kind, failAtOnce = false) => {
     setError(null);
     setPhase("locking");
     try {
-      const v = await beginTask(await loadWorkerNode(), cfg, abort.current.signal, want);
+      const node = await loadWorkerNode();
+      const v = await beginTask(node, cfg, abort.current.signal, want);
       setTask(v);
+      if (failAtOnce) {
+        setPhase("checking");
+        show(await submitTask(node, cfg, v, [], abort.current.signal));
+        return;
+      }
       setValues(v.items.map(() => emptyAnswer(v.kind)));
       setAt(0);
       times.current = v.items.map(() => 0);
@@ -135,15 +145,22 @@ export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettl
   const value = values[at] ?? null;
   const canGo = task ? answered(task.kind, value) : false;
 
-  /** Which kind the next task is; shown wherever a new task can start. */
+  /** Which kind the next task is; shown wherever a new task can start, with a warning when its practice comes first. */
   const chooser = (
-    <div className="job-kinds" role="radiogroup" aria-label={t("task.kindLabel")}>
-      {KINDS.map((k) => (
-        <button key={k} type="button" role="radio" className="job-kind" aria-checked={kind === k} onClick={() => setKind(k)}>
-          {t(`task.kinds.${k}`)}
-        </button>
-      ))}
-    </div>
+    <>
+      <div className="job-kinds" role="radiogroup" aria-label={t("task.kindLabel")}>
+        {KINDS.map((k) => (
+          <button key={k} type="button" role="radio" className="job-kind" aria-checked={kind === k} onClick={() => setKind(k)}>
+            {t(`task.kinds.${k}`)}
+          </button>
+        ))}
+      </div>
+      {needsPractice && (
+        <p className="job-practice-note small" data-testid="practice-note">
+          {t("task.practiceFirst", { kind: t(`task.kinds.${kind}`), need: config.kuiz.ambang_lulus })}
+        </p>
+      )}
+    </>
   );
 
   const total = task?.items.length ?? config.pertimbangan_setiap_tugasan;
@@ -187,7 +204,10 @@ export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettl
       )}
 
       {phase === "practice" && (
-        <PracticePanel kind={kind} need={config.kuiz.ambang_lulus} onPassed={() => void start(kind)} onClose={() => setPhase("idle")} />
+        <PracticePanel kind={kind} need={config.kuiz.ambang_lulus} onPassed={() => {
+            setPassedHere((all) => [...all, kind]);
+            void start(kind);
+          }} onClose={() => setPhase("idle")} />
       )}
 
       {phase === "answering" && item && task && (
@@ -224,10 +244,15 @@ export function TaskPanel({ config, onSettled }: { config: PublicConfig; onSettl
           </p>
           <p>{ms === null ? t("task.paidBody", { amount }) : t("task.paidMs", { amount, ms })}</p>
           {chooser}
-          {/* The stamp is this state's accent; the next step stays outlined. */}
-          <button type="button" className="btn btn-secondary" onClick={() => void start()}>
-            {t("task.again")}
-          </button>
+          {/* The stamp is this state's accent; the next steps stay outlined. A tester asked for the failed check here. */}
+          <div className="job-actions">
+            <button type="button" className="btn btn-secondary" onClick={() => void start()}>
+              {t("task.again")}
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => void start(kind, true)}>
+              {t("task.showFail")}
+            </button>
+          </div>
         </div>
       )}
 
