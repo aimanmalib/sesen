@@ -48,6 +48,7 @@ export function SetupPanel({ progress, config, onRetry }: { progress: Progress; 
       {progress.error && watch.retryIn === null ? (
         <div className="setup-error" role="alert">
           <p>{t(`setup.errors.${errorKey(progress.error)}`)}</p>
+          {progress.detail && <p className="quiet small">{t("setup.detail", { detail: progress.detail })}</p>}
           {watch.attempt > 0 && <p className="quiet small">{t("setup.auto.spent", { n: watch.attempt, max: watch.max })}</p>}
           <button type="button" className="btn btn-secondary" onClick={watch.retryByHand}>
             {t("setup.retry")}

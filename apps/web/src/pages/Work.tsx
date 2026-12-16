@@ -33,6 +33,7 @@ function onboardConfig(c: PublicConfig) {
     channelShannons: BigInt(Math.round(c.dana_pekerja_ckb * 1e8)),
     pollMs: c.onboarding.semak_ms,
     patienceMs: c.onboarding.sabar_s * 1000,
+    nodePatienceMs: (c.onboarding.nod_sabar_s ?? c.onboarding.sabar_s) * 1000,
     direct: c.dana_luar?.aktif === true,
   };
 }
@@ -66,7 +67,6 @@ export function Work() {
       setProgress({ ...initialProgress(), error: "node_unsupported" });
       return;
     }
-    const node = await loadWorkerNode();
     const onUpdate = (p: Progress) => {
       setProgress(p);
       // Nothing was set up yet: back to the form with the reason.
@@ -75,7 +75,7 @@ export function Work() {
         setRunning(false);
       }
     };
-    await runOnboarding(node, onboardConfig(config), who.current, onUpdate, ctl.signal);
+    await runOnboarding(loadWorkerNode, onboardConfig(config), who.current, onUpdate, ctl.signal);
   }, [config]);
 
   // A returning worker (session saved in this browser) resumes where setup stopped.

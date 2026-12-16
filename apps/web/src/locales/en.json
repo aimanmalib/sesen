@@ -213,9 +213,11 @@
       "now": "Try now",
       "spent": "Automatic tries used: {n} of {max}."
     },
+    "detail": "Reason from the browser: {detail}",
     "errors": {
       "no_session": "Enter a short name to start.",
       "node_unsupported": "This browser cannot run the Fiber node. Use a recent Chrome, Edge, Firefox or Safari.",
+      "node_failed": "The node could not start on this device. Close other tabs and apps and try again, or open this link in Chrome or Safari on a newer phone or a computer.",
       "invite_required": "Enter your invite code.",
       "invite_invalid": "That invite code is not valid or has been used up. Check it and try again.",
       "pubkey_taken": "This browser's node is already registered. Reload the page to continue.",

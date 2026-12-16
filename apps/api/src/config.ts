@@ -61,6 +61,8 @@ export interface SesenConfig {
     sabar_s: number;
     langkah_s: { node: number; seed: number; channel: number; ready: number };
     macet_s: number;
+    /** How long the in-browser node may take to start before setup says so and tries a new one (ADR 0027). */
+    nod_sabar_s: number;
     cuba_semula_maks: number;
     cuba_semula_s: number;
   };
@@ -123,6 +125,7 @@ function onboardingConfig(onb: Obj): SesenConfig["onboarding"] {
     sabar_s: num(onb, "sabar_s", "onboarding.", 30),
     langkah_s: { node: step("node"), seed: step("seed"), channel: step("channel"), ready: step("ready") },
     macet_s: num(onb, "macet_s", "onboarding.", 30),
+    nod_sabar_s: num(onb, "nod_sabar_s", "onboarding.", 10),
     cuba_semula_maks: num(onb, "cuba_semula_maks", "onboarding."),
     cuba_semula_s: num(onb, "cuba_semula_s", "onboarding.", 1),
   };

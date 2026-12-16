@@ -17,9 +17,37 @@ interface RawChannel {
   received_tlc_balance?: string;
 }
 
+/** Rejects with `node_timeout` when the node's workers give no answer in `ms`. */
+function inTime<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("node_timeout")), ms);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
+/** Sizes of the two buffers the node shares with its store: fiber-js's own 50 MB, then smaller for phones short of memory. */
+const BUFFER_BYTES = [50 << 20, 16 << 20];
+
+/** A Fiber instance with the largest buffers this device can give; a phone that refuses them all gets the last error. */
+function newFiber(): Fiber {
+  let refused: unknown;
+  for (const size of BUFFER_BYTES) {
+    try {
+      // Asked for first on their own: fiber-js starts its two workers before its buffers, and would leave them running.
+      void new SharedArrayBuffer(2 * size);
+      return new Fiber(size, size);
+    } catch (e) {
+      if (!(e instanceof RangeError)) throw e;
+      refused = e;
+    }
+  }
+  throw refused;
+}
+
 /** The real node: fiber-js 0.10.1 (WASM) with the same settings the P0 spike measured on testnet (ADR 0002, 0004). */
 export function createWorkerNode(): WorkerNode {
-  const fiber = new Fiber();
+  let fiber = newFiber();
   let started: Promise<{ pubkey: string; fundingLock: FundingLock }> | null = null;
   let ownLock: { code_hash: string; hash_type: string; args: string } | null = null;
   const boot = async (ckbRpcUrl: string) => {
@@ -47,10 +75,12 @@ export function createWorkerNode(): WorkerNode {
     );
   const channel = async (pubkey: string) => channels(pubkey).then((l) => l.find((x) => x.state.state_name === "ChannelReady") ?? l[0]);
   return {
-    /** Starts once per page; a retry after a failed start tries again. */
-    start(ckbRpcUrl) {
-      started ??= boot(ckbRpcUrl).catch((e: unknown) => {
+    /** Starts once per page. fiber-js refuses a second start on one instance, so a failed or silent start gets a new one. */
+    start(ckbRpcUrl, patienceMs) {
+      started ??= inTime(boot(ckbRpcUrl), patienceMs).catch((e: unknown) => {
         started = null;
+        void fiber.stop().catch(() => undefined); // frees the workers of the failed instance
+        fiber = newFiber();
         throw e;
       });
       return started;

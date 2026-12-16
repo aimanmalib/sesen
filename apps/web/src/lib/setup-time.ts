@@ -8,6 +8,7 @@ export type StepSeconds = Record<StepId, number>;
 
 /** Failures that a fresh run of the same setup can get past; finished steps are kept by the node and the server. */
 export const RETRYABLE: ReadonlySet<string> = new Set([
+  "node_failed",
   "seed_failed",
   "seed_wallet_unavailable",
   "fiber_unavailable",

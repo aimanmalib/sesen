@@ -4,7 +4,13 @@ let node: Promise<WorkerNode> | null = null;
 
 /** The node code (WASM, several MB) loads only on the worker page, and one node runs per page. */
 export function loadWorkerNode(): Promise<WorkerNode> {
-  node ??= import("@sesen/worker-node").then((m) => m.createWorkerNode());
+  // A failed load is forgotten, so "Try again" loads the node again instead of getting the old failure back.
+  node ??= import("@sesen/worker-node")
+    .then((m) => m.createWorkerNode())
+    .catch((e: unknown) => {
+      node = null;
+      throw e;
+    });
   return node;
 }
 

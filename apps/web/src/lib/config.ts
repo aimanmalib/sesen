@@ -32,6 +32,8 @@ export interface PublicConfig {
     sabar_s: number;
     langkah_s?: Record<"node" | "seed" | "channel" | "ready", number>;
     macet_s?: number;
+    /** How long the node may take to start on the device (s). */
+    nod_sabar_s?: number;
     cuba_semula_maks?: number;
     cuba_semula_s?: number;
   };

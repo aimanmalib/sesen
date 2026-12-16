@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+### Fixed
+
+- Worker setup no longer sits on «Waiting» without a word when the in-browser node cannot load or start: the panel says
+  so with the browser's own reason, retries with a new node, and asks for smaller buffers on phones short of memory
+  ([ADR 0027](docs/decisions/0027-node-start-failures.md)). The node file is sent compressed (16.7 MB → about 6–8 MB).
+
 ### Added
 
 - Two changes from a pilot tester's comment: the task card says before «Start a paid task» that the first task of a

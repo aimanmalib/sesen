@@ -13,6 +13,7 @@ export const STEP_IDS: readonly StepId[] = ["node", "seed", "channel", "ready"];
 export const ERROR_CODES = [
   "no_session",
   "node_unsupported",
+  "node_failed",
   "invite_required",
   "invite_invalid",
   "consent_required",
@@ -41,6 +42,8 @@ export interface Progress {
   fundingTx: string | null;
   /** An error code for the failing step, shown with a retry button. */
   error: string | null;
+  /** What the browser said when the node did not start, shown small so a worker can pass it on. */
+  detail?: string | null;
   /** When the running step started, or when the error came (ms since epoch): time left and automatic retries (ADR 0025). */
   stepAt: number | null;
 }
@@ -53,6 +56,8 @@ export interface OnboardConfig {
   pollMs: number;
   /** How long to wait for the seed and for the channel before giving up with a retry (ms). */
   patienceMs: number;
+  /** How long the node may take to start before setup says so and tries a new instance (ms). */
+  nodePatienceMs: number;
   /** Ask for direct channel funding first (config dana_luar.aktif, PRD 3.4 S2). */
   direct: boolean;
 }
@@ -125,8 +130,24 @@ export function hasSession(): boolean {
   return session() !== null;
 }
 
+class NodeFailure extends Error {
+  constructor(readonly detail: string) {
+    super("node_failed");
+  }
+}
+
+/** Downloads and starts the node; whatever goes wrong there (memory, a broken download, silence) ends as `node_failed`. */
+async function startNode(load: WorkerNode | (() => Promise<WorkerNode>), c: OnboardConfig) {
+  try {
+    const node = typeof load === "function" ? await load() : load;
+    return { node, ...(await node.start(c.ckbRpcUrl, c.nodePatienceMs)) };
+  } catch (e) {
+    throw new NodeFailure((e instanceof Error ? `${e.name}: ${e.message}` : String(e)).slice(0, 160));
+  }
+}
+
 export async function runOnboarding(
-  node: WorkerNode,
+  load: WorkerNode | (() => Promise<WorkerNode>),
   c: OnboardConfig,
   who: Registration | null,
   onUpdate: (p: Progress) => void,
@@ -143,7 +164,7 @@ export async function runOnboarding(
   let current: StepId = "node";
   try {
     set({}, { node: "working" });
-    const { pubkey, fundingLock } = await node.start(c.ckbRpcUrl);
+    const { node, pubkey, fundingLock } = await startNode(load, c);
     stopIfReplaced(signal);
     if (!session()) {
       if (!who) throw new Error("no_session");
@@ -219,6 +240,7 @@ export async function runOnboarding(
   } catch (e) {
     if (signal.aborted || (e as Error).name === "AbortError") return;
     const code = e instanceof ApiError ? e.code : (e as Error).message || "unknown";
-    set({ error: code, stepAt: Date.now() }, { [current]: "waiting" });
+    const detail = e instanceof NodeFailure ? e.detail : null;
+    set({ error: code, detail, stepAt: Date.now() }, { [current]: "waiting" });
   }
 }

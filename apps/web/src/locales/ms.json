@@ -213,9 +213,11 @@
       "now": "Cuba sekarang",
       "spent": "Cubaan automatik digunakan: {n} daripada {max}."
     },
+    "detail": "Sebab daripada pelayar: {detail}",
     "errors": {
       "no_session": "Masukkan nama pendek untuk bermula.",
       "node_unsupported": "Pelayar ini tidak dapat menjalankan nod Fiber. Guna Chrome, Edge, Firefox atau Safari terkini.",
+      "node_failed": "Nod tidak dapat bermula pada peranti ini. Tutup tab dan aplikasi lain, kemudian cuba lagi, atau buka pautan ini dalam Chrome atau Safari pada telefon yang lebih baharu atau komputer.",
       "invite_required": "Masukkan kod jemputan anda.",
       "invite_invalid": "Kod jemputan itu tidak sah atau sudah habis digunakan. Semak dan cuba lagi.",
       "pubkey_taken": "Nod pelayar ini sudah didaftarkan. Muat semula halaman untuk meneruskan.",

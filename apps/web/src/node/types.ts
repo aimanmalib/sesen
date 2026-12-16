@@ -38,7 +38,7 @@ export interface CloseScript {
 
 export interface WorkerNode {
   /** Starts the node with the keys kept on this device (made on the first visit). */
-  start(ckbRpcUrl: string): Promise<{ pubkey: string; fundingLock: FundingLock }>;
+  start(ckbRpcUrl: string, patienceMs: number): Promise<{ pubkey: string; fundingLock: FundingLock }>;
   connect(address: string): Promise<void>;
   hasPeer(pubkey: string): Promise<boolean>;
   channelWith(pubkey: string): Promise<NodeChannel | null>;

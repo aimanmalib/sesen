@@ -8,7 +8,7 @@ import type { NodeChannel, WorkerNode } from "../apps/web/src/node/types";
 // server's funding turn or the setup panel. Stand-in node and stubbed fetch, as in direct-funding.test.ts.
 const FUNDING_TX = "0x" + "fd".repeat(32);
 const LOCK = { code_hash: "0x" + "9b".repeat(32), hash_type: "type", args: "0x" + "5e".repeat(20) };
-const C: OnboardConfig = { ckbRpcUrl: "https://x", nodePubkey: "02aa", nodeAddress: "/dns4/x", channelShannons: 101n * 10n ** 8n, pollMs: 1, patienceMs: 500, direct: true };
+const C: OnboardConfig = { ckbRpcUrl: "https://x", nodePubkey: "02aa", nodeAddress: "/dns4/x", channelShannons: 101n * 10n ** 8n, pollMs: 1, patienceMs: 500, nodePatienceMs: 500, direct: true };
 
 /** The first openFunded hangs until the second run hands its own transaction to the node, then ends as `late`. */
 function sharedNode(late: "fails" | "succeeds") {
