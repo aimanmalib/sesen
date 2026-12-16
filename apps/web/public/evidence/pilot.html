@@ -16,8 +16,8 @@
 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
 Telegram group. Since then 2 worker accounts have joined with a pilot code and given consent, and each finished one
 paid task (10 judgments together). Both accounts came from one network address within 11 minutes, so they may be one
-person, and this page counts them as one until something shows a second. One account answered the survey. There are no
-interviews, no written comments and no pilot dataset yet. This page reports the script&#39;s numbers as they are and is
+person, and this page counts them as one until something shows a second. One account answered the survey. There is one
+written comment from a tester (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script&#39;s numbers as they are and is
 updated from <code>scripts/pilot-metrics.sh</code> until the submission closes.</p>
 <h2 id="what-the-pilot-is-prd-81">What the pilot is (PRD 8.1)</h2>
 <ul>
@@ -171,8 +171,29 @@ claim about workers&#39; experience still rests on one survey answer.</li>
 answers say something about the flow, not about Malay-speaking students.</li>
 <li>The second account let its first task run out of time, passed the next and failed the one after. Sesen does not keep
 contact details, so there is no way to ask why; the open survey question is the only channel.</li>
-<li>No one has left a written comment yet, so there is nothing named to fix.</li>
+<li>The one written comment so far came from a builder on another hackathon team, not from a student.</li>
 </ul>
+<h2 id="tester-findings">Tester findings</h2>
+<p>One tester from the test exchange wrote back in the «Build on CKB» group on 2026-12-15 at 18:21 UTC, after one paid
+task, checking its payment hash on <code>/live</code> and trying the failed check. They named two things in the worker flow; both
+are changed in the worker app and covered by <code>e2e/tester-findings.spec.ts</code> (Chromium 1440 and WebKit iPhone 13):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«Start a paid task» led first to four unpaid practice items, with no warning.</td>
+<td>Before the tap, the task card now says that the first task of the chosen kind starts with unpaid practice items and how many must be right. The note goes away for kinds already practised.</td>
+</tr>
+<tr>
+<td>After a paid task, the only way to see a failed check was to start another task and look for it there.</td>
+<td>The paid screen now has «Show me a failed check» next to «Do another task»: one tap locks a new task, sends no answers, and the real check cancels the lock.</td>
+</tr>
+</tbody></table></div>
+<p>The tester is not named here; the comment is paraphrased, not quoted.</p>
 <h2 id="dataset">Dataset</h2>
 <p>None yet. A dataset in <code>data/</code> with a CC BY 4.0 card is published only from pilot answers given with consent, once
 items have votes from more than one person; today two accounts, perhaps one person, have 10 judgments.</p>

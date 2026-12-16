@@ -8,6 +8,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Added
 
+- Two changes from a pilot tester's comment: the task card says before «Start a paid task» that the first task of a
+  kind starts with unpaid practice items, and the paid screen offers «Show me a failed check» directly
+  ([PILOT.md](docs/research/PILOT.md#tester-findings)).
+
 - Worker setup says which step runs and about how long is left, from typical step times measured on testnet
   (`onboarding.langkah_s`). A failed or stalled step starts setup again by itself, with the count shown and a
   «Try now» button, instead of asking the worker to reload the page ([ADR 0025](docs/decisions/0025-setup-clock-and-retries.md)).
