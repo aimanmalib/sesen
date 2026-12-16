@@ -79,7 +79,7 @@
     "priceTitle": "What one evaluation batch would cost",
     "items": "{items} sentences × {judgments} judgments each",
     "tasks": "÷ {perTask} paid judgments per task",
-    "batchMax": "Each task holds {items} items and one of the {items} is a hidden check, so it pays for {perTask}. Batches of up to {max} items.",
+    "priceBatchMax": "Each task holds {items} items and one of the {items} is a hidden check, so it pays for {perTask}. Batches of up to {max} items.",
     "tasksValue": "{tasks} tasks",
     "workers": "× {sen} sen to the worker",
     "fee": "+ {fee} % Sesen fee",

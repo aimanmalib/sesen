@@ -79,7 +79,7 @@
     "priceTitle": "Kos satu kelompok penilaian",
     "items": "{items} ayat × {judgments} pertimbangan bagi setiap ayat",
     "tasks": "÷ {perTask} pertimbangan berbayar setiap tugasan",
-    "batchMax": "Setiap tugasan memuatkan {items} butir dan satu daripada {items} itu ialah semakan tersembunyi, jadi ia membayar {perTask}. Satu kelompok memuatkan sehingga {max} butir.",
+    "priceBatchMax": "Setiap tugasan memuatkan {items} butir dan satu daripada {items} itu ialah semakan tersembunyi, jadi ia membayar {perTask}. Satu kelompok memuatkan sehingga {max} butir.",
     "tasksValue": "{tasks} tugasan",
     "workers": "× {sen} sen kepada pekerja",
     "fee": "+ yuran Sesen {fee} %",
