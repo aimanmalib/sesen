@@ -17,7 +17,7 @@
 <li><a href="#modules">Modules</a>: 129 source modules, 13,728 lines, comments and blank lines included</li>
 <li><a href="#tests">Tests</a>: 276 tests in 47 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 409 tracked files</li>
+<li><a href="#files">Files</a>: 410 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,588 lines</span></summary>
@@ -755,6 +755,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>Reconnect to Sesen's node before a task</strong><p><code>docs/decisions/0028-reconnect-before-a-task.md</code> <time>2026-12-16</time></p></li>
 <li><strong>When the in-browser node does not start</strong><p><code>docs/decisions/0027-node-start-failures.md</code> <time>2026-12-16</time></p></li>
 <li><strong>The first screen on phones: both ways in before the product card</strong><p><code>docs/decisions/0026-first-screen-on-phones.md</code> <time>2026-12-16</time></p></li>
 <li><strong>Setup clock and automatic retries</strong><p><code>docs/decisions/0025-setup-clock-and-retries.md</code> <time>2026-12-16</time></p></li>
@@ -774,7 +775,6 @@
 <li><strong>Proof wall, judge guide and admin screen</strong><p><code>docs/decisions/0011-proof-wall-guide-admin.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Requester workspace: secret link, two ways to add money, batches from a template, board and export</strong><p><code>docs/decisions/0010-requester-workspace.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Worker wallet, recovery file, and the T1/T3 task kinds with a practice quiz per kind</strong><p><code>docs/decisions/0009-wallet-and-task-kinds.md</code> <time>2026-12-08</time></p></li>
-<li><strong>First paid task: team batch from config, browser releases, per-network seed limit raised</strong><p><code>docs/decisions/0008-first-paid-task.md</code> <time>2026-12-08</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -1058,7 +1058,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>56 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>57 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1090,6 +1090,7 @@
 <li>0025-setup-clock-and-retries.md</li>
 <li>0026-first-screen-on-phones.md</li>
 <li>0027-node-start-failures.md</li>
+<li>0028-reconnect-before-a-task.md</li>
 </ul></li>
 <li>hantar/
 <ul>
