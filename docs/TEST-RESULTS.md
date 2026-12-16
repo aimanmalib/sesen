@@ -1149,3 +1149,15 @@ An earlier run the same day (commit `6f7a596`, 09:41 UTC) ran the three steps on
 | Live smoke on `e95cd5575014`, fresh WebKit iPhone 13 profile | live site, testnet | PASS: node 5.6 s, ready 62.4 s, task paid at 83.7 s |
 
 The memory limits are simulated in the browser; no phone that fails this way was available to test.
+
+## 2026-12-16: paid task after the link to Sesen's node dropped (ADR 0028)
+
+| Check | Where | Result |
+|---|---|---|
+| Pilot tester's two tasks (13:19–13:20 UTC), before the change | live log | `send_payment`: «max outbound liquidity 0» with 500 CKB on Sesen's side; her node not in `list_peers` |
+| Dry-run payment to a worker whose browser was closed | Sesen's node | the same error: a missing link is enough to cause it |
+| Sesen's node dropped a test browser's link before its paid task | live site, WebKit iPhone 13 | the browser node was back within 3 s by itself; task paid. The tester's case was not reproduced end to end |
+| Full gate on `4526636` and on the `worker_unreachable` change | Depot CI | 322 then 326 unit tests, 126 browser tests each, all passed |
+| Live smoke on `ad99053b9906`, fresh WebKit iPhone 13 profile | live site, testnet | PASS |
+
+The deploy commit `2d30c18` names the commit as «77b6»; the image `a2b62ef8ebee` is built from commit `a2b62ef`.

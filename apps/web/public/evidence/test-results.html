@@ -2856,6 +2856,42 @@ then compares each status code with the one expected; every one matched.</p>
 </tr>
 </tbody></table></div>
 <p>The memory limits are simulated in the browser; no phone that fails this way was available to test.</p>
+<h2 id="2026-12-16-paid-task-after-the-link-to-sesens-node-dropped-adr-0028">2026-12-16: paid task after the link to Sesen&#39;s node dropped (ADR 0028)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pilot tester&#39;s two tasks (13:19–13:20 UTC), before the change</td>
+<td>live log</td>
+<td><code>send_payment</code>: «max outbound liquidity 0» with 500 CKB on Sesen&#39;s side; her node not in <code>list_peers</code></td>
+</tr>
+<tr>
+<td>Dry-run payment to a worker whose browser was closed</td>
+<td>Sesen&#39;s node</td>
+<td>the same error: a missing link is enough to cause it</td>
+</tr>
+<tr>
+<td>Sesen&#39;s node dropped a test browser&#39;s link before its paid task</td>
+<td>live site, WebKit iPhone 13</td>
+<td>the browser node was back within 3 s by itself; task paid. The tester&#39;s case was not reproduced end to end</td>
+</tr>
+<tr>
+<td>Full gate on <code>4526636</code> and on the <code>worker_unreachable</code> change</td>
+<td>Depot CI</td>
+<td>322 then 326 unit tests, 126 browser tests each, all passed</td>
+</tr>
+<tr>
+<td>Live smoke on <code>ad99053b9906</code>, fresh WebKit iPhone 13 profile</td>
+<td>live site, testnet</td>
+<td>PASS</td>
+</tr>
+</tbody></table></div>
+<p>The deploy commit <code>2d30c18</code> names the commit as «77b6»; the image <code>a2b62ef8ebee</code> is built from commit <code>a2b62ef</code>.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
