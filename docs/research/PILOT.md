@@ -1,14 +1,16 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-16 15:15 UTC: **the pilot has started, and it is still small.** The pilot link was shared on
-2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
-Telegram group, and on 2026-12-16 with student contacts of the team. Since then 20 worker accounts have joined with
-a pilot code, from 5 network addresses (2 accounts never reached the seed step, so their address is not recorded).
-5 accounts finished a paid task. Counting accounts from one network address once, that is 3 people; the team knows
-that two of the testers on one address are different people (two student contacts on one network, neither of them
-in the team), which makes 4 people with a paid task.
+Status on 2026-12-16 15:20 UTC: **the pilot has started; most testers so far are people the team knows.** The pilot
+link was shared on 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public
+«Build on CKB» Telegram group, and on 2026-12-16 with people the team knows. Since then 22 worker accounts have joined
+with a pilot code, from 5 network addresses (2 accounts never reached the seed step, so their address is not recorded).
+7 accounts finished a paid task. Counting accounts from one network address once, that is 3 people. The team says that
+the 4 testers on one address between 15:06 and 15:16 UTC on 2026-12-16 are 4 different people it knows, none of them
+in the team, which makes 6 people with a paid task. Read those 4 as friends-and-family testing: one place, one
+quarter of an hour, and every one of their survey answers is 5 of 5.
 11 of the accounts came from one address, about 5 minutes apart, and none was paid, which looks like a script rather
-than 11 people. 2 accounts answered the survey. There is one
+than 11 people. 4 accounts answered the survey; 2 wrote in the open question («All clear.», «Impressive👍🏻»), which
+is praise, not a finding. There is one
 written comment from a tester (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
 updated from `scripts/pilot-metrics.sh` until the submission closes.
 
@@ -49,11 +51,11 @@ it again 4. The open question was left blank. One answer is not a finding; it is
 What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
 results; the daily count below shows where the pilot stands.
 
-| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:15 UTC |
+| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:20 UTC |
 |---|---|---|---|
-| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 4 (5 accounts; 3 by address, see above) |
-| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 2 |
-| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 0 |
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 6 (7 accounts; 3 by address, see above) |
+| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 4 |
+| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 2 short ones (praise, see above) |
 
 ## Daily count
 
