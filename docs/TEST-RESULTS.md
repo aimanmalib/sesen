@@ -1160,4 +1160,4 @@ The memory limits are simulated in the browser; no phone that fails this way was
 | Full gate on `4526636` and on the `worker_unreachable` change | Depot CI | 322 then 326 unit tests, 126 browser tests each, all passed |
 | Live smoke on `ad99053b9906`, fresh WebKit iPhone 13 profile | live site, testnet | PASS |
 
-The deploy commit `2d30c18` names the commit as «77b6»; the image `a2b62ef8ebee` is built from commit `a2b62ef`.
+Two deploy commits name the wrong source commit: `2d30c18` says «77b6» (image `a2b62ef8ebee` is from `a2b62ef`) and `ec897ec` says «1f6c…» (image `ad99053b9906` is from `ad99053`).
