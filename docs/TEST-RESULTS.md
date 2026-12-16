@@ -764,7 +764,7 @@ stand-in node), Playwright 1.65.2, Node 22.23.5, on the build host, before commi
 | Check | How | Result |
 | --- | --- | --- |
 | Figures match their source | `tests/home-figures.test.ts`: each figure in `apps/web/src/content/measured.json` quotes a line of this file that holds it | 116, 116, 1003, 115, 10 and 110 found in their lines |
-| Price from config | same file: example batch from `config/sesen.json` against the sum in `docs/MARKET.md` | 2,000 × 3 ÷ 5 = 1,200 tasks, RM 360 + RM 36 = RM 396 |
+| Price from config | same file: example batch from `config/sesen.json` against the sum in `docs/MARKET.md` | 2,000 × 3 ÷ 4 paid judgments per task = 1,500 tasks, RM 450 + RM 45 = RM 495 (corrected 16 December 2026: this row first divided by all five items of a task, the hidden check included; see «Example batch price matches the server») |
 | New browser spec fails without the questions | `e2e/home.spec.ts` with `<HomeFaq />` taken out of `Home.tsx` (Chromium 1440) | 1 failed: `locator('#faq details')` count 0, expected 5 |
 | New browser spec and floor checks | `e2e/home.spec.ts` + `e2e/floor.spec.ts` `/`, `/work`, language switch, Chromium 1440 and WebKit iPhone 13 | 10 of 10 pass (Chromium 1440 and WebKit iPhone 13: landing sections with every question opened and checked again at 320 px, judge hint on /work, floor on / and /work in both languages, language switch) |
 | Looked at | screenshots of the hero row, film, requester section and questions: Chromium 1440 and WebKit iPhone 13, dark and light, and 320 px | figures on one line each, no clipped text; the batch total in the display face; questions open and close with a drawn plus and minus |
@@ -1181,3 +1181,15 @@ The health check only asks whether the node answers RPC, so it missed this. Afte
 | `scripts/node-watch.sh` (6 tests, readings given) and once on the live node in dry mode, under cron's bare environment | OK, memory 5 % of limit, 5 peers |
 
 The watch's real restart was not run from the script; the same `docker restart` command was run by hand above.
+
+## 2026-12-16: example batch price matches the server
+
+The landing page's example batch divided by all five items of a task, but one of the five is Sesen's hidden check,
+which nobody is paid for. The server's cost preview (`costPreview`, `apps/api/src/requesters.ts`) already divided by
+four. The landing page now uses the same sum.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Page and server agree | `tests/home-figures.test.ts`: `exampleBatch` against `costPreview` for the example batch in `config/sesen.json`, and fixed inputs (2,000 items × 3, five items per task, 30 sen, 10 %) | 1,500 tasks both; RM 450 + RM 45 = RM 495 |
+| New check fails on the old sum | same file against the previous `apps/web/src/lib/pricing.ts` | fails: 1,200 tasks against the server's 1,500 |
+

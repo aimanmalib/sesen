@@ -57,6 +57,9 @@ export function HomeRequesters() {
                 </tr>
               </tfoot>
             </table>
+            <p className="small quiet">
+              {t("buy.batchMax", { items: num(b.itemsPerTask), perTask: num(b.perTask), max: num(config?.kelompok_butir_maks ?? 0) })}
+            </p>
             <p className="small quiet">{t("buy.assumption")}</p>
           </>
         )}

@@ -32,11 +32,14 @@ test("the landing page shows the measured row, the film, the requester price and
 
   // The batch total is worked out from the served config, not written into the page.
   const h = config.harga_kerja;
-  const tasks = Math.ceil((h.contoh_butir * h.contoh_pertimbangan) / config.pertimbangan_setiap_tugasan);
+  // One item of each task is the hidden check, so a task carries one fewer paid judgment (ADR 0020 amendment).
+  const tasks = Math.ceil((h.contoh_butir * h.contoh_pertimbangan) / Math.max(1, config.pertimbangan_setiap_tugasan - 1));
   const workers = tasks * h.sen_setiap_tugasan;
   const total = workers + Math.round((workers * config.yuran_platform_peratus) / 100);
   await expect(page.locator(".price-total")).toHaveText(new RegExp(`^RM ${(total / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })}$`));
   await expect(page.getByText(en.buy.assumption)).toBeVisible();
+  await expect(page.locator(".price")).toContainText(`hidden check`);
+  await expect(page.locator(".price")).toContainText(`up to ${config.kelompok_butir_maks} items`);
   await expect(page.getByRole("link", { name: en.buy.try })).toHaveAttribute("href", "/request");
 
   const faq = page.locator("#faq details");

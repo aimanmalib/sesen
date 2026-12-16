@@ -44,3 +44,12 @@ Remove `HomeFacts`, `HomeFilm`, `HomeRequesters` and `HomeFaq` from `apps/web/sr
 `styles/home-more.css`, `lib/pricing.ts`, `content/measured.json`), the `facts`, `film`, `buy`, `faq` and
 `work.judgeHint` keys from both language files, `harga_kerja` from `config/sesen.json` and `apps/api/src/config.ts`,
 the poster entry in `scripts/build-evidence.mjs`, `tests/home-figures.test.ts` and `e2e/home.spec.ts`.
+
+## Amendment (2026-12-16)
+
+The example batch above divided by five, all the items in a task. One of the five is Sesen's hidden check and is not
+paid, so a task carries four paid judgments, the same sum the server's cost preview already used. With the current
+values: 2,000 items × 3 judgments ÷ 4 = 1,500 tasks × 30 sen = RM 450, + 10 % = RM 495. `apps/web/src/lib/pricing.ts`
+now divides by `pertimbangan_setiap_tugasan - 1`, the calculator says that one item of each task is a hidden check and
+that a batch holds up to `kelompok_butir_maks` items (served in `/api/config`), and `tests/home-figures.test.ts` holds
+the page's sum equal to `costPreview`. Undo: revert the commit that added this section.

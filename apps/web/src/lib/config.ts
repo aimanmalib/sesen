@@ -15,6 +15,8 @@ export interface PublicConfig {
   yuran_platform_peratus: number;
   /** Working price for mainnet shown to requesters, an assumption (ADR 0020). */
   harga_kerja: { sen_setiap_tugasan: number; contoh_butir: number; contoh_pertimbangan: number };
+  /** Most items one batch may hold. */
+  kelompok_butir_maks: number;
   had_masa_tugasan_s: number;
   kuiz: { soalan: number; ambang_lulus: number };
   tugasan: { semak_ms: number; sabar_s: number };

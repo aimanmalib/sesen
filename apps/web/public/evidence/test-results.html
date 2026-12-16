@@ -1881,7 +1881,7 @@ stand-in node), Playwright 1.65.2, Node 22.23.5, on the build host, before commi
 <tr>
 <td>Price from config</td>
 <td>same file: example batch from <code>config/sesen.json</code> against the sum in <code>docs/MARKET.md</code></td>
-<td>2,000 × 3 ÷ 5 = 1,200 tasks, RM 360 + RM 36 = RM 396</td>
+<td>2,000 × 3 ÷ 4 paid judgments per task = 1,500 tasks, RM 450 + RM 45 = RM 495 (corrected 16 December 2026: this row first divided by all five items of a task, the hidden check included; see «Example batch price matches the server»)</td>
 </tr>
 <tr>
 <td>New browser spec fails without the questions</td>
@@ -2943,6 +2943,29 @@ then compares each status code with the one expected; every one matched.</p>
 </tr>
 </tbody></table></div>
 <p>The watch&#39;s real restart was not run from the script; the same <code>docker restart</code> command was run by hand above.</p>
+<h2 id="2026-12-16-example-batch-price-matches-the-server">2026-12-16: example batch price matches the server</h2>
+<p>The landing page&#39;s example batch divided by all five items of a task, but one of the five is Sesen&#39;s hidden check,
+which nobody is paid for. The server&#39;s cost preview (<code>costPreview</code>, <code>apps/api/src/requesters.ts</code>) already divided by
+four. The landing page now uses the same sum.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page and server agree</td>
+<td><code>tests/home-figures.test.ts</code>: <code>exampleBatch</code> against <code>costPreview</code> for the example batch in <code>config/sesen.json</code>, and fixed inputs (2,000 items × 3, five items per task, 30 sen, 10 %)</td>
+<td>1,500 tasks both; RM 450 + RM 45 = RM 495</td>
+</tr>
+<tr>
+<td>New check fails on the old sum</td>
+<td>same file against the previous <code>apps/web/src/lib/pricing.ts</code></td>
+<td>fails: 1,200 tasks against the server&#39;s 1,500</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

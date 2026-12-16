@@ -282,6 +282,7 @@ export function publicConfig(c: SesenConfig) {
     pertimbangan_setiap_tugasan: c.pertimbangan_setiap_tugasan,
     yuran_platform_peratus: c.yuran_platform_peratus,
     harga_kerja: c.harga_kerja,
+    kelompok_butir_maks: c.kelompok_butir_maks,
     had_masa_tugasan_s: c.had_masa_tugasan_s,
     kuiz: c.kuiz,
     benih_ckb: c.benih_ckb,
