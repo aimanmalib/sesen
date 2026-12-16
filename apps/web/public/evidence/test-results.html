@@ -3004,6 +3004,16 @@ before registering.</p>
 <td><code>e2e/setup-room.spec.ts</code> with <code>onboarding</code>, <code>pilot</code> and <code>first-screen</code> specs, Depot Sandbox from a <code>git archive</code> copy</td>
 <td>44 passed; a busy network shows the sentence before anything is typed and registers no worker; a usable code goes on; a full day disables Start setup (Malay, 320 px)</td>
 </tr>
+<tr>
+<td>Live after deploy <code>6908c5bd6b00</code></td>
+<td><code>curl https://sesen.sasateguh.com/api/setup/room</code>; WebKit iPhone 13 on <code>/</code> and <code>/work</code>, Depot Sandbox</td>
+<td><code>{&quot;open&quot;:true,&quot;reason&quot;:null,&quot;invite&quot;:&quot;none&quot;}</code>; landing page shows RM 495 (no RM 396); start form open, no notice</td>
+</tr>
+<tr>
+<td>Live smoke, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, fresh smoke invite code)</td>
+<td>Depot Sandbox, outside the host, clean <code>git archive</code> copy, job <code>berat-20261216-212903-e143</code></td>
+<td>exit 0: wallet ready at 89.6 s; first paid task at 114.9 s, settled in 1,107 ms, payment <code>0x5085ca9a7feca00679d3e34f995e90117f413d8edf267dd121cbb50c0e0a7d6b</code>; failed check cancelled</td>
+</tr>
 </tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
