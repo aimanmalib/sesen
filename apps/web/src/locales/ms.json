@@ -159,7 +159,13 @@
     "judgeHint": "Menilai entri ini? Kod juri ada dalam arahan ujian penyerahan.",
     "start": "Mula sediakan",
     "keys": "Penyediaan mengambil beberapa minit di testnet. Biarkan halaman ini terbuka sehingga langkah terakhir menunjukkan Selesai.",
-    "back": "Kembali ke permulaan"
+    "back": "Kembali ke permulaan",
+    "room": {
+      "paused": "Penyediaan baharu dijeda buat masa ini. Datang semula nanti hari ini.",
+      "day": "Semua penyediaan baharu hari ini sudah digunakan. Datang semula esok.",
+      "ip": "Banyak penyediaan datang dari rangkaian ini hari ini. Masukkan kod jemputan untuk teruskan, atau datang semula esok.",
+      "ipCode": "Kod jemputan ini tidak sah atau sudah habis, dan rangkaian ini sudah banyak penyediaan hari ini. Semak kod itu, atau datang semula esok."
+    }
   },
   "setup": {
     "title": "Dompet anda, pada peranti ini",

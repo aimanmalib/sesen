@@ -159,7 +159,13 @@
     "judgeHint": "Judging this entry? The judge code is in the submission’s testing instructions.",
     "start": "Start setup",
     "keys": "Setup takes a few minutes on testnet. Keep this page open until the last step shows Done.",
-    "back": "Back to the start"
+    "back": "Back to the start",
+    "room": {
+      "paused": "New setups are paused for now. Come back later today.",
+      "day": "Today's new setups are all used. Come back tomorrow.",
+      "ip": "Many setups came from this network today. Enter an invite code to go on, or come back tomorrow.",
+      "ipCode": "This invite code is not valid or has no uses left, and this network has had many setups today. Check the code, or come back tomorrow."
+    }
   },
   "setup": {
     "title": "Your wallet, on this device",

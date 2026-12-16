@@ -10,6 +10,7 @@ import { api, ApiError, clearSession } from "../lib/api";
 import { usePublicConfig, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
 import { errorKey, hasSession, initialProgress, runOnboarding, type Progress, type Registration } from "../lib/onboard";
+import { askRoom, roomKey, type Room } from "../lib/room";
 import { loadWorkerNode, nodeSupported } from "../node/load";
 
 const PSEUDONYM_MAX = 40;
@@ -53,8 +54,16 @@ export function Work() {
   const [pilotCode] = useState(pilotCodeFromUrl);
   const askConsent = pilotCode !== "" || formError === "consent_required";
   const abort = useRef<AbortController | null>(null);
+  // Limits are said on this first screen, before the name and the quiz (ADR 0021).
+  const [room, setRoom] = useState<Room | null>(null);
+  const [checking, setChecking] = useState(false);
+  const roomNote = roomKey(room);
+  const roomShut = room?.reason === "paused" || room?.reason === "seed_limit_day";
 
   useEffect(() => heading.current?.focus(), []);
+  useEffect(() => {
+    if (!hasSession()) void askRoom(pilotCode).then(setRoom);
+  }, [pilotCode]);
   useEffect(() => () => abort.current?.abort(), []);
 
   const start = useCallback(async () => {
@@ -97,11 +106,17 @@ export function Work() {
       });
   }, [config, start]);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    who.current = { pseudonym: String(f.get("pseudonym") ?? "").trim(), inviteCode: String(f.get("invite") ?? "").trim(), consent: f.get("consent") === "on" };
+    const next = { pseudonym: String(f.get("pseudonym") ?? "").trim(), inviteCode: String(f.get("invite") ?? "").trim(), consent: f.get("consent") === "on" };
     setFormError(null);
+    setChecking(true);
+    const r = await askRoom(next.inviteCode);
+    setChecking(false);
+    setRoom(r);
+    if (roomKey(r)) return;
+    who.current = next;
     setQuizPassed(false);
     void start();
   };
@@ -116,7 +131,12 @@ export function Work() {
       </header>
 
       {!running && (
-        <form className="start-form" onSubmit={submit}>
+        <form className="start-form" onSubmit={(e) => void submit(e)}>
+          {roomNote && (
+            <p className="form-error" role="alert">
+              {t(`work.room.${roomNote}`)}
+            </p>
+          )}
           <label className="work-field">
             <span className="work-field-label">{t("work.pseudonym")}</span>
             <input name="pseudonym" required maxLength={PSEUDONYM_MAX} autoComplete="nickname" spellCheck={false} />
@@ -136,7 +156,7 @@ export function Work() {
               {t(`setup.errors.${errorKey(formError)}`)}
             </p>
           )}
-          <button type="submit" className="btn btn-primary" disabled={!config}>
+          <button type="submit" className="btn btn-primary" disabled={!config || roomShut || checking}>
             {t("work.start")}
           </button>
           <p className="quiet small">{t("work.keys")}</p>
