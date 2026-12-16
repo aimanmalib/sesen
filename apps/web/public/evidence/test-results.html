@@ -2498,6 +2498,35 @@ rollback. It brings the setup clock and the automatic retries above to the live 
 <td>exit 0: 106 links, 102 returned their document, 4 refuse scripts, 0 failed</td>
 </tr>
 </tbody></table></div>
+<h2 id="tester-findings-in-the-worker-flow-2026-12-16">Tester findings in the worker flow (2026-12-16)</h2>
+<p>Two changes from one pilot tester&#39;s comment (<a href="pilot.html#tester-findings">PILOT.md</a>): a note before «Start a
+paid task» when the chosen kind&#39;s practice is still to come, and «Show me a failed check» on the paid screen. Measured
+with <code>npx playwright test e2e/tester-findings.spec.ts</code> (Playwright 1.65.2, stand-in Fiber node, stubbed task API),
+3 tests in each of 2 projects, this host, about 05:40 UTC.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Chromium 1440</th>
+<th>WebKit iPhone 13</th>
+<th>Failing step on the old code</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>31e17c7</code> (before)</td>
+<td>0 of 3 pass</td>
+<td>0 of 3 pass</td>
+<td>no practice note; no «Show me a failed check» button on the paid screen</td>
+</tr>
+<tr>
+<td><code>195272e</code> (after)</td>
+<td>3 of 3 pass</td>
+<td>3 of 3 pass</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<p>The Malay card at 320 px has no sideways scroll (<code>expectFloor</code>), and the existing task and wallet specs
+(<code>e2e/task.spec.ts</code>, <code>e2e/wallet.spec.ts</code>, 18 runs) still pass on <code>195272e</code>.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

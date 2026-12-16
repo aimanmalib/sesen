@@ -1023,3 +1023,18 @@ rollback. It brings the setup clock and the automatic retries above to the live 
 | Setup line against the real steps | same run | «about 1 min 23 s left» at 5.6 s, and the wallet was ready 77.6 s later; channel step 63.0 s against the typical 63 s in config |
 | Setup panel on a phone | this host, WebKit iPhone 13, two live starts | first start: the starting-balance step had not finished after 90 s, and the script stopped there, before the 300 s stall limit, so no live automatic retry has been seen yet; second start: ready, 390 px page with no sideways scroll, no page errors |
 | Links, with live evidence files compared to the commit (`node scripts/check-links.mjs --current`) | same Depot Sandbox job | exit 0: 106 links, 102 returned their document, 4 refuse scripts, 0 failed |
+
+## Tester findings in the worker flow (2026-12-16)
+
+Two changes from one pilot tester's comment ([PILOT.md](research/PILOT.md#tester-findings)): a note before «Start a
+paid task» when the chosen kind's practice is still to come, and «Show me a failed check» on the paid screen. Measured
+with `npx playwright test e2e/tester-findings.spec.ts` (Playwright 1.65.2, stand-in Fiber node, stubbed task API),
+3 tests in each of 2 projects, this host, about 05:40 UTC.
+
+| Code | Chromium 1440 | WebKit iPhone 13 | Failing step on the old code |
+| --- | --- | --- | --- |
+| `31e17c7` (before) | 0 of 3 pass | 0 of 3 pass | no practice note; no «Show me a failed check» button on the paid screen |
+| `195272e` (after) | 3 of 3 pass | 3 of 3 pass | none |
+
+The Malay card at 320 px has no sideways scroll (`expectFloor`), and the existing task and wallet specs
+(`e2e/task.spec.ts`, `e2e/wallet.spec.ts`, 18 runs) still pass on `195272e`.
