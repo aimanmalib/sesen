@@ -2314,6 +2314,53 @@ text and the first screen described above to the live site.</p>
 </tr>
 </tbody></table></div>
 <p><code>docs/images/hero.gif</code> was recorded again from this deploy (960 x 600, 87 frames, 7.25 s, 1.2 MB; was 1.8 MB).</p>
+<h2 id="setup-clock-and-automatic-retries-2026-12-16">Setup clock and automatic retries (2026-12-16)</h2>
+<p>What: the setup panel&#39;s time-left line and the retries that replace «reload the page»
+(ADR 0025 (<code>docs/decisions/0025-setup-clock-and-retries.md</code>)). Typical step times in <code>config/sesen.json</code>
+<code>onboarding.langkah_s</code> (node 9 s, seed 10 s, channel 63 s, ready 1 s) come from the live runs above: «Direct channel
+funding» (node, seed and ready steps) and the H1 table (the median of the six recorded channel steps).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Time left from typical step times, «longer than usual» past them, which errors retry, config refuses a missing step</td>
+<td><code>npx vitest run tests/setup-time.test.ts</code></td>
+<td>7 of 7 passed</td>
+</tr>
+<tr>
+<td>Step and time left shown while the seed is held; no «reload» text; line gone when ready</td>
+<td><code>e2e/onboarding.spec.ts</code>, stand-in Fiber node, Chromium 1440 + WebKit iPhone 13</td>
+<td>passed on both</td>
+</tr>
+<tr>
+<td>A failed seed starts setup again by itself («try 1 of 3»), the second run finishes, no error left</td>
+<td>same</td>
+<td>passed on both</td>
+</tr>
+<tr>
+<td>A step stalled past <code>macet_s</code> (1 s in the test) starts again; after the last retry the line says «taking longer than usual»</td>
+<td>same</td>
+<td>passed on both</td>
+</tr>
+<tr>
+<td>After the retries run out the error shows «Automatic tries used: 1 of 1» and the worker&#39;s retry button</td>
+<td>same</td>
+<td>passed on both</td>
+</tr>
+<tr>
+<td>The rest of the onboarding, wallet, task and pilot browser tests with the new config keys</td>
+<td><code>e2e/onboarding.spec.ts</code>, <code>wallet</code>, <code>task</code>, <code>pilot</code></td>
+<td>24 of 24 and 32 of 32 passed</td>
+</tr>
+</tbody></table></div>
+<p>Screens checked (WebKit iPhone 13 at 390 px dark and 320 px light, Chromium likewise, both states): no horizontal
+overflow, the time unit stays on the number&#39;s line. No tester finding about the worker flow had come in when this was
+built (<code>docs/research/PILOT.md</code>, «Uncomfortable findings so far»: no written comment yet).</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

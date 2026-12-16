@@ -14,13 +14,13 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 126 source modules, 13,268 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 253 tests in 42 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 129 source modules, 13,537 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 264 tests in 43 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 398 tracked files</li>
+<li><a href="#files">Files</a>: 403 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,561 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,585 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
@@ -29,7 +29,7 @@
 <tr><td><code>batch-cli.ts</code></td><td>36</td></tr>
 <tr><td><code>board.ts</code></td><td>146</td></tr>
 <tr><td><code>check.ts</code></td><td>75</td></tr>
-<tr><td><code>config.ts</code></td><td>277</td></tr>
+<tr><td><code>config.ts</code></td><td>301</td></tr>
 <tr><td><code>db-cli.ts</code></td><td>26</td></tr>
 <tr><td><code>db.ts</code></td><td>25</td></tr>
 <tr><td><code>direct-funding.ts</code></td><td>116</td></tr>
@@ -89,7 +89,7 @@
 <tr><td><code>Request.tsx</code></td><td>156</td></tr>
 <tr><td><code>Work.tsx</code></td><td>171</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/components</code><span>29 modules, 2,239 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/components</code><span>30 modules, 2,287 lines</span></summary>
 <div><p>Parts shared by the screens.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>AdminPilot.tsx</code></td><td>29</td></tr>
@@ -115,34 +115,37 @@
 <tr><td><code>PracticePanel.tsx</code></td><td>111</td></tr>
 <tr><td><code>RealTable.tsx</code></td><td>27</td></tr>
 <tr><td><code>RestoreLink.tsx</code></td><td>38</td></tr>
-<tr><td><code>SetupPanel.tsx</code></td><td>56</td></tr>
+<tr><td><code>SetupClock.tsx</code></td><td>43</td></tr>
+<tr><td><code>SetupPanel.tsx</code></td><td>61</td></tr>
 <tr><td><code>SurveyPanel.tsx</code></td><td>99</td></tr>
 <tr><td><code>TaskItemView.tsx</code></td><td>99</td></tr>
 <tr><td><code>TaskPanel.tsx</code></td><td>261</td></tr>
 <tr><td><code>WalletPanel.tsx</code></td><td>170</td></tr>
 <tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/lib</code><span>19 modules, 1,192 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>21 modules, 1,334 lines</span></summary>
 <div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.ts</code></td><td>37</td></tr>
 <tr><td><code>api.ts</code></td><td>49</td></tr>
 <tr><td><code>ckb-address.ts</code></td><td>67</td></tr>
-<tr><td><code>config.ts</code></td><td>63</td></tr>
+<tr><td><code>config.ts</code></td><td>71</td></tr>
 <tr><td><code>direct-funding.ts</code></td><td>38</td></tr>
 <tr><td><code>guide.ts</code></td><td>39</td></tr>
 <tr><td><code>hash.ts</code></td><td>5</td></tr>
 <tr><td><code>i18n.tsx</code></td><td>64</td></tr>
 <tr><td><code>live.ts</code></td><td>49</td></tr>
 <tr><td><code>motion.ts</code></td><td>3</td></tr>
-<tr><td><code>onboard.ts</code></td><td>197</td></tr>
+<tr><td><code>onboard.ts</code></td><td>201</td></tr>
 <tr><td><code>practice.ts</code></td><td>18</td></tr>
 <tr><td><code>pricing.ts</code></td><td>50</td></tr>
 <tr><td><code>recovery.ts</code></td><td>62</td></tr>
 <tr><td><code>requester.ts</code></td><td>152</td></tr>
 <tr><td><code>route.tsx</code></td><td>36</td></tr>
+<tr><td><code>setup-time.ts</code></td><td>55</td></tr>
 <tr><td><code>task.ts</code></td><td>171</td></tr>
 <tr><td><code>theme.ts</code></td><td>30</td></tr>
+<tr><td><code>use-setup-retry.ts</code></td><td>75</td></tr>
 <tr><td><code>wallet.ts</code></td><td>62</td></tr>
 </tbody></table></div></details>
 <details class="fold"><summary><code>apps/web/src/node</code><span>4 modules, 276 lines</span></summary>
@@ -160,13 +163,13 @@
 <tr><td><code>measured.json</code></td><td>14</td></tr>
 <tr><td><code>real-status.json</code></td><td>4</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,446 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,478 lines</span></summary>
 <div><p>All interface text, in Malay and English, with the same keys.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
-<tr><td><code>en.json</code></td><td>723</td></tr>
-<tr><td><code>ms.json</code></td><td>723</td></tr>
+<tr><td><code>en.json</code></td><td>739</td></tr>
+<tr><td><code>ms.json</code></td><td>739</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,585 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,608 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
@@ -180,7 +183,7 @@
 <tr><td><code>task.css</code></td><td>269</td></tr>
 <tr><td><code>tokens.css</code></td><td>54</td></tr>
 <tr><td><code>wallet.css</code></td><td>89</td></tr>
-<tr><td><code>work.css</code></td><td>236</td></tr>
+<tr><td><code>work.css</code></td><td>259</td></tr>
 </tbody></table></div></details>
 <h2 id="tests">Tests</h2>
 <p>API tests use a stand-in for the Fiber node. Files under e2e/ drive the app in Chromium and in WebKit at iPhone 13 size. Payments on testnet are measured separately, on the test results page.</p>
@@ -483,7 +486,7 @@
 <li>how it works and real-vs-simulated read in both languages</li>
 <li>admin: 401 without a login; with it, pause stops new tasks and invite codes are made</li>
 </ul></div></details>
-<details class="fold"><summary><code>e2e/onboarding.spec.ts</code><span>8 tests</span></summary>
+<details class="fold"><summary><code>e2e/onboarding.spec.ts</code><span>12 tests</span></summary>
 <div><ul>
 <li>a new worker goes from the start form to a ready wallet with both transaction links</li>
 <li>with direct funding one transaction is both the starting balance and the channel, and no separate seed is asked for</li>
@@ -493,6 +496,10 @@
 <li>a returning worker resumes setup after a reload without the form</li>
 <li>setup and quiz fit a 320 px screen in Malay</li>
 <li>the start form shows its labels and inputs inside the form column, on top of the page</li>
+<li>while setup runs the panel names the step and the time left, and the line goes once the wallet is ready</li>
+<li>a failed step starts setup again by itself, shows the count, and finishes</li>
+<li>a stalled step is started again by itself; when the retries run out the panel says the step is slow</li>
+<li>after the automatic retries run out, the error shows the count and the worker's own retry button</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/pilot.spec.ts</code><span>6 tests</span></summary>
 <div><ul>
@@ -634,6 +641,20 @@
 <li>the roadmap uses the pilot page's targets and the price in config</li>
 <li>… gives the same three <span class="quiet">(once per case)</span></li>
 </ul></div></details>
+<details class="fold"><summary><code>tests/setup-time.test.ts</code><span>7 tests</span></summary>
+<div><p><strong>setup time left</strong></p>
+<ul>
+<li>counts the running step's remaining typical time plus every step after it</li>
+<li>says nothing is left to estimate once a step runs past its typical time</li>
+<li>shows nothing when no step runs or the start time is unknown</li>
+<li>retries timeouts and server-side failures by itself, never form or limit errors</li>
+<li>writes minutes and seconds with the words from the language file</li>
+</ul>
+<p><strong>setup timing config</strong></p>
+<ul>
+<li>loads typical step times, the stall limit and the retry limit for every step</li>
+<li>refuses a config without a step's typical time</li>
+</ul></div></details>
 <details class="fold"><summary><code>tests/submission.test.ts</code><span>13 tests</span></summary>
 <div><p><strong>submission texts</strong></p>
 <ul>
@@ -705,6 +726,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>Setup clock and automatic retries</strong><p><code>docs/decisions/0025-setup-clock-and-retries.md</code> <time>2026-12-16</time></p></li>
 <li><strong>The first screen on laptops, and a product card with a real payment</strong><p><code>docs/decisions/0024-first-screen-on-laptops.md</code> <time>2026-12-15</time></p></li>
 <li><strong>A code map page for readers without repository access</strong><p><code>docs/decisions/0023-code-map.md</code> <time>2026-12-15</time></p></li>
 <li><strong>Locks left behind by a closed tab</strong><p><code>docs/decisions/0022-locks-left-behind.md</code> <time>2026-12-15</time></p></li>
@@ -724,7 +746,6 @@
 <li><strong>First paid task: team batch from config, browser releases, per-network seed limit raised</strong><p><code>docs/decisions/0008-first-paid-task.md</code> <time>2026-12-08</time></p></li>
 <li><strong>Worker onboarding: a separate seed wallet, the browser drives, the platform node confirms</strong><p><code>docs/decisions/0007-worker-onboarding.md</code> <time>2026-12-08</time></p></li>
 <li><strong>Reserve the requester's funds and claim the task before paying the hold invoice</strong><p><code>docs/decisions/0006-reserve-before-pay.md</code> <time>2026-12-08</time></p></li>
-<li><strong>API core: schema, ledger, task states, check and the Fiber adapter seam</strong><p><code>docs/decisions/0005-api-core.md</code> <time>2026-12-08</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -753,7 +774,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>164 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>167 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -883,6 +904,7 @@
 <li>PracticePanel.tsx</li>
 <li>RealTable.tsx</li>
 <li>RestoreLink.tsx</li>
+<li>SetupClock.tsx</li>
 <li>SetupPanel.tsx</li>
 <li>SurveyPanel.tsx</li>
 <li>TaskItemView.tsx</li>
@@ -914,8 +936,10 @@
 <li>recovery.ts</li>
 <li>requester.ts</li>
 <li>route.tsx</li>
+<li>setup-time.ts</li>
 <li>task.ts</li>
 <li>theme.ts</li>
+<li>use-setup-retry.ts</li>
 <li>wallet.ts</li>
 </ul></li>
 <li>locales/
@@ -1005,7 +1029,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>53 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>54 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1034,6 +1058,7 @@
 <li>0022-locks-left-behind.md</li>
 <li>0023-code-map.md</li>
 <li>0024-first-screen-on-laptops.md</li>
+<li>0025-setup-clock-and-retries.md</li>
 </ul></li>
 <li>hantar/
 <ul>
@@ -1152,7 +1177,7 @@
 <li>s2.mjs</li>
 </ul></li>
 </ul></div></div></details>
-<details class="fold"><summary><code>tests/</code><span>15 files</span></summary>
+<details class="fold"><summary><code>tests/</code><span>16 files</span></summary>
 <div><div class="tree"><ul>
 <li>check-links.test.ts</li>
 <li>code-map.test.ts</li>
@@ -1165,6 +1190,7 @@
 <li>readme-code-links.test.ts</li>
 <li>real-vs-simulated.test.ts</li>
 <li>roadmap-measures.test.ts</li>
+<li>setup-time.test.ts</li>
 <li>submission.test.ts</li>
 <li>task-flow.test.ts</li>
 <li>wallet.test.ts</li>

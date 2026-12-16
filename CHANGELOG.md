@@ -8,6 +8,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Added
 
+- Worker setup says which step runs and about how long is left, from typical step times measured on testnet
+  (`onboarding.langkah_s`). A failed or stalled step starts setup again by itself, with the count shown and a
+  «Try now» button, instead of asking the worker to reload the page ([ADR 0025](docs/decisions/0025-setup-clock-and-retries.md)).
+
 - Evidence pages for judges at `/evidence/`: the nine judging criteria mapped to exact pages, and the test results,
   market, architecture, real and simulated split, go-to-market, regulation and pilot documents as web pages, plus the
   deck and the film. Generated from the documents by `scripts/build-evidence.mjs`; the README has the same table.

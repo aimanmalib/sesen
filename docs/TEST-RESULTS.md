@@ -948,3 +948,23 @@ text and the first screen described above to the live site.
 | Page metadata (title, description, preview image) | host check of the public page | passed, preview image 87 KB |
 
 `docs/images/hero.gif` was recorded again from this deploy (960 x 600, 87 frames, 7.25 s, 1.2 MB; was 1.8 MB).
+
+## Setup clock and automatic retries (2026-12-16)
+
+What: the setup panel's time-left line and the retries that replace «reload the page»
+([ADR 0025](decisions/0025-setup-clock-and-retries.md)). Typical step times in `config/sesen.json`
+`onboarding.langkah_s` (node 9 s, seed 10 s, channel 63 s, ready 1 s) come from the live runs above: «Direct channel
+funding» (node, seed and ready steps) and the H1 table (the median of the six recorded channel steps).
+
+| Check | How | Result |
+|---|---|---|
+| Time left from typical step times, «longer than usual» past them, which errors retry, config refuses a missing step | `npx vitest run tests/setup-time.test.ts` | 7 of 7 passed |
+| Step and time left shown while the seed is held; no «reload» text; line gone when ready | `e2e/onboarding.spec.ts`, stand-in Fiber node, Chromium 1440 + WebKit iPhone 13 | passed on both |
+| A failed seed starts setup again by itself («try 1 of 3»), the second run finishes, no error left | same | passed on both |
+| A step stalled past `macet_s` (1 s in the test) starts again; after the last retry the line says «taking longer than usual» | same | passed on both |
+| After the retries run out the error shows «Automatic tries used: 1 of 1» and the worker's retry button | same | passed on both |
+| The rest of the onboarding, wallet, task and pilot browser tests with the new config keys | `e2e/onboarding.spec.ts`, `wallet`, `task`, `pilot` | 24 of 24 and 32 of 32 passed |
+
+Screens checked (WebKit iPhone 13 at 390 px dark and 320 px light, Chromium likewise, both states): no horizontal
+overflow, the time unit stays on the number's line. No tester finding about the worker flow had come in when this was
+built (`docs/research/PILOT.md`, «Uncomfortable findings so far»: no written comment yet).
