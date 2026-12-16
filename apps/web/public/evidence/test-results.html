@@ -2359,8 +2359,8 @@ funding» (node, seed and ready steps) and the H1 table (the median of the six r
 </tr>
 </tbody></table></div>
 <p>Screens checked (WebKit iPhone 13 at 390 px dark and 320 px light, Chromium likewise, both states): no horizontal
-overflow, the time unit stays on the number&#39;s line. No tester finding about the worker flow had come in when this was
-built (<code>docs/research/PILOT.md</code>, «Uncomfortable findings so far»: no written comment yet).</p>
+overflow, the time unit stays on the number&#39;s line. One outside tester had
+written two comments about the worker flow in a chat; they were read after this was built and are not handled here.</p>
 <p>The first full-suite run on the remote machine failed the stall test on both browsers, and it found a real fault: the
 line «taking much longer than usual … try 1 of 1» waited for the clock&#39;s next one-second tick, so part of the wait
 before a retry passed with nothing on screen. The clock now also wakes at the moment the line is due. The unchanged
@@ -2386,6 +2386,43 @@ test, repeated on Depot Sandbox machines from clean copies (<code>--repeat-each=
 </tbody></table></div>
 <p>Full suite on the remote machine, commit <code>73a91ec</code>: 316 unit tests in 33 files and 116 browser tests, all passed (replaces
 309 and 108 above).</p>
+<h2 id="deploy-of-commit-c771002-2026-12-16">Deploy of commit <code>c771002</code> (2026-12-16)</h2>
+<p><code>bash deploy/deploy.sh</code> at about 02:40 UTC: the app image <code>c7710029d335</code> replaced <code>9ea5a8382bf1</code>, which stays ready for
+rollback. It brings the setup clock and the automatic retries above to the live site.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bash deploy/deploy.sh --status</code></td>
+<td>this host</td>
+<td>app <code>c7710029d335</code> healthy, node healthy, <code>https://sesen.sasateguh.com/</code> 200</td>
+</tr>
+<tr>
+<td>Live smoke, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, with a logger for the setup line added to the copy)</td>
+<td>Depot Sandbox, outside the host, job <code>berat-20261216-024357-5fb1</code></td>
+<td>exit 0: wallet ready at 83.2 s; first paid task at 109.2 s, settled in 1,099 ms, payment <code>0xb831b49a0773946dab03f2f8ce613ef5533053f10b7a5e5fe74a1c95367ec31d</code>; failed check cancelled</td>
+</tr>
+<tr>
+<td>Setup line against the real steps</td>
+<td>same run</td>
+<td>«about 1 min 23 s left» at 5.6 s, and the wallet was ready 77.6 s later; channel step 63.0 s against the typical 63 s in config</td>
+</tr>
+<tr>
+<td>Setup panel on a phone</td>
+<td>this host, WebKit iPhone 13, two live starts</td>
+<td>first start: the starting-balance step had not finished after 90 s, and the script stopped there, before the 300 s stall limit, so no live automatic retry has been seen yet; second start: ready, 390 px page with no sideways scroll, no page errors</td>
+</tr>
+<tr>
+<td>Links, with live evidence files compared to the commit (<code>node scripts/check-links.mjs --current</code>)</td>
+<td>same Depot Sandbox job</td>
+<td>exit 0: 106 links, 102 returned their document, 4 refuse scripts, 0 failed</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

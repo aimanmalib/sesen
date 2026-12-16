@@ -966,8 +966,8 @@ funding» (node, seed and ready steps) and the H1 table (the median of the six r
 | The rest of the onboarding, wallet, task and pilot browser tests with the new config keys | `e2e/onboarding.spec.ts`, `wallet`, `task`, `pilot` | 24 of 24 and 32 of 32 passed |
 
 Screens checked (WebKit iPhone 13 at 390 px dark and 320 px light, Chromium likewise, both states): no horizontal
-overflow, the time unit stays on the number's line. No tester finding about the worker flow had come in when this was
-built (`docs/research/PILOT.md`, «Uncomfortable findings so far»: no written comment yet).
+overflow, the time unit stays on the number's line. One outside tester had
+written two comments about the worker flow in a chat; they were read after this was built and are not handled here.
 
 The first full-suite run on the remote machine failed the stall test on both browsers, and it found a real fault: the
 line «taking much longer than usual … try 1 of 1» waited for the clock's next one-second tick, so part of the wait
@@ -981,3 +981,16 @@ test, repeated on Depot Sandbox machines from clean copies (`--repeat-each=20`, 
 
 Full suite on the remote machine, commit `73a91ec`: 316 unit tests in 33 files and 116 browser tests, all passed (replaces
 309 and 108 above).
+
+## Deploy of commit `c771002` (2026-12-16)
+
+`bash deploy/deploy.sh` at about 02:40 UTC: the app image `c7710029d335` replaced `9ea5a8382bf1`, which stays ready for
+rollback. It brings the setup clock and the automatic retries above to the live site.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| `bash deploy/deploy.sh --status` | this host | app `c7710029d335` healthy, node healthy, `https://sesen.sasateguh.com/` 200 |
+| Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, with a logger for the setup line added to the copy) | Depot Sandbox, outside the host, job `berat-20261216-024357-5fb1` | exit 0: wallet ready at 83.2 s; first paid task at 109.2 s, settled in 1,099 ms, payment `0xb831b49a0773946dab03f2f8ce613ef5533053f10b7a5e5fe74a1c95367ec31d`; failed check cancelled |
+| Setup line against the real steps | same run | «about 1 min 23 s left» at 5.6 s, and the wallet was ready 77.6 s later; channel step 63.0 s against the typical 63 s in config |
+| Setup panel on a phone | this host, WebKit iPhone 13, two live starts | first start: the starting-balance step had not finished after 90 s, and the script stopped there, before the 300 s stall limit, so no live automatic retry has been seen yet; second start: ready, 390 px page with no sideways scroll, no page errors |
+| Links, with live evidence files compared to the commit (`node scripts/check-links.mjs --current`) | same Depot Sandbox job | exit 0: 106 links, 102 returned their document, 4 refuse scripts, 0 failed |

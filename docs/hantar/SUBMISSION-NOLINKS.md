@@ -324,9 +324,10 @@ scripted answers are kept out of the data on purpose.
 This week (12 to 18 December). A second batch of 102 mixed Malay-English sentences written for Sesen, not
 scraped, so judges and testers do not run out of tasks. WebKit runs from outside my server, 11 of 12. A new film built
 around one continuous recorded run with the clock on screen. Two interface bugs fixed and live since 15 December: a
-raw text key as the practice card's title, and buttons in the browser's own font in WebKit. Pilot: opened to outside
-testers on 15 December; 2 worker accounts from one network address, perhaps one person, each finished a paid task; no
-written comments yet.
+raw text key as the practice card's title, and buttons in the browser's own font in WebKit. Setup now names the step and
+the time left, and starts again by itself when a step stalls, instead of asking for a reload (live since 16 December).
+Pilot: opened to outside testers on 15 December; 2 worker accounts from one network address, perhaps one person, each
+finished a paid task.
 
 What I need next is people, not code. A pilot with 10 to 15 students on one campus. One batch for an outside
 requester, to test the 33 sen price. Then pay in a stable asset over a UDT channel, and mainnet with «first earnings
