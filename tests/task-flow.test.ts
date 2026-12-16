@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { leaveTask, releaseTask, resumeTask, type TaskView } from "../apps/web/src/lib/task";
+import { beginTask, leaveTask, releaseTask, resumeTask, type TaskView } from "../apps/web/src/lib/task";
 import type { WorkerNode } from "../apps/web/src/node/types";
 
 // The browser side of one task (PRD 5.3) over a stand-in node and a stubbed fetch: what the node is told to do and
@@ -89,5 +89,27 @@ describe("leaving and coming back", () => {
     const v = await resumeTask(n, C, signal);
     expect(calls).toEqual(["settle 0xcdcd"]);
     expect(v?.paidAt).toBe(2);
+  });
+});
+
+describe("the link to Sesen's node before a task (ADR 0028)", () => {
+  it("connects again when the link dropped, before asking for a task", async () => {
+    const order: string[] = [];
+    let linked = false;
+    const n = {
+      hasPeer: async () => linked,
+      connect: async () => void (order.push("connect"), (linked = true)),
+      holdInvoice: async () => (order.push("invoice"), "fibt1"),
+      invoiceStatus: async () => "Received",
+    } as unknown as WorkerNode;
+    reply = (path) => (order.push(`api ${path}`), view({ status: path.endsWith("/invoice") ? "locked" : "requested" }));
+    await beginTask(n, { ...C, peer: { pubkey: "02aa", address: "/dns4/x" } }, signal);
+    expect(order.slice(0, 3)).toEqual(["connect", "api /api/tasks", "invoice"]);
+  });
+
+  it("asks for no task when the link cannot come back", async () => {
+    const n = { hasPeer: async () => false, connect: async () => undefined } as unknown as WorkerNode;
+    await expect(beginTask(n, { ...C, patienceMs: 5, peer: { pubkey: "02aa", address: "/dns4/x" } }, signal)).rejects.toThrow("peer_timeout");
+    expect(api).toEqual([]);
   });
 });

@@ -53,6 +53,16 @@ export interface TaskConfig {
   patienceMs: number;
   /** Hold invoice expiry, the task's time limit. */
   expirySeconds: number;
+  /** Sesen's node. A phone drops its link when the screen sleeps; without the link Sesen cannot pay (ADR 0028). */
+  peer?: { pubkey: string; address: string };
+}
+
+/** Connects this node to Sesen's node again when the link dropped, before anything needs a payment to cross it. */
+export async function reconnect(node: WorkerNode, c: TaskConfig, signal: AbortSignal): Promise<void> {
+  const peer = c.peer;
+  if (!peer || (await node.hasPeer(peer.pubkey))) return;
+  await node.connect(peer.address);
+  await until(async () => ((await node.hasPeer(peer.pubkey)) ? true : null), c, signal, "peer_timeout");
 }
 
 /** Errors the task card can explain; anything else shows the generic message. */
@@ -69,6 +79,7 @@ export const TASK_ERRORS = [
   "expired",
   "lock_timeout",
   "release_timeout",
+  "peer_timeout",
   "unknown",
 ] as const;
 export const taskErrorKey = (code: string): string => ((TASK_ERRORS as readonly string[]).includes(code) ? code : "unknown");
@@ -78,6 +89,7 @@ const DONE_INVOICE = new Set(["Cancelled", "Expired"]);
 
 /** Requests a task, makes its hold invoice and waits until this node sees the platform's payment arrive (locked). */
 export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSignal, kind?: Kind): Promise<TaskView> {
+  await reconnect(node, c, signal);
   const t = await api<TaskView>("POST", "/api/tasks", kind ? { kind } : undefined);
   try {
     const invoice = await node.holdInvoice(t.paymentHash, BigInt(t.amount), c.expirySeconds, `Sesen task ${t.id}`);
@@ -103,6 +115,8 @@ export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSi
 /** Sends the answers; the platform checks them and the result is released on this node. */
 export async function submitTask(node: WorkerNode, c: TaskConfig, t: TaskView, answers: Answer[], signal: AbortSignal): Promise<TaskView> {
   let decided: TaskView;
+  // The settle after a pass also crosses the link; a reconnect that fails here must not lose the answers.
+  await reconnect(node, c, signal).catch(() => undefined);
   try {
     decided = await api<TaskView>("POST", `/api/tasks/${t.id}/submit`, { answers });
   } catch (e) {

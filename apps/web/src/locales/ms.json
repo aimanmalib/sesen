@@ -317,6 +317,7 @@
       "expired": "Masa untuk tugasan ini tamat.",
       "lock_timeout": "Bayaran yang dikunci tidak sampai ke nod anda tepat pada masanya. Tiada apa bergerak. Cuba lagi.",
       "release_timeout": "Pelepasan mengambil masa lebih lama daripada biasa. Biarkan halaman terbuka, atau muat semula untuk menyelesaikannya.",
+      "peer_timeout": "Nod anda tidak dapat menghubungi nod Sesen, jadi bayaran tidak dapat dikunci. Tiada apa bergerak. Semak sambungan anda dan cuba lagi.",
       "unknown": "Sesuatu tidak kena dan tugasan terhenti. Cuba lagi.",
       "practice_required": "Jenis tugasan ini bermula dengan empat butir latihan."
     },

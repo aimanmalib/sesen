@@ -8,6 +8,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- A paid task no longer stops at once after the phone's screen slept: the worker's node connects to Sesen's node again
+  before a task is asked for ([ADR 0028](docs/decisions/0028-reconnect-before-a-task.md)).
 - Worker setup no longer sits on «Waiting» without a word when the in-browser node cannot load or start: the panel says
   so with the browser's own reason, retries with a new node, and asks for smaller buffers on phones short of memory
   ([ADR 0027](docs/decisions/0027-node-start-failures.md)). The node file is sent compressed (16.7 MB → about 6–8 MB).

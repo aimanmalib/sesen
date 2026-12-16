@@ -317,6 +317,7 @@
       "expired": "The time for this task ran out.",
       "lock_timeout": "The locked pay did not reach your node in time. Nothing moved. Try again.",
       "release_timeout": "The release is taking longer than usual. Keep the page open, or reload it to finish.",
+      "peer_timeout": "Your node could not reach Sesen's node, so the pay could not be locked. Nothing moved. Check your connection and try again.",
       "unknown": "Something went wrong and the task stopped. Try again.",
       "practice_required": "This kind of task starts with four practice items."
     },

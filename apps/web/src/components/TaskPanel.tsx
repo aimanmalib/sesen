@@ -14,7 +14,7 @@ type Phase = "idle" | "practice" | "locking" | "answering" | "checking" | "paid"
 const REASONS = ["incomplete", "too_fast", "gold_wrong", "left", "timeout", "cancelled"];
 
 function taskConfig(c: PublicConfig): TaskConfig {
-  return { pollMs: c.tugasan.semak_ms, patienceMs: c.tugasan.sabar_s * 1000, expirySeconds: c.had_masa_tugasan_s };
+  return { pollMs: c.tugasan.semak_ms, patienceMs: c.tugasan.sabar_s * 1000, expirySeconds: c.had_masa_tugasan_s, peer: { pubkey: c.nod.pubkey, address: c.nod.alamat_wss } };
 }
 
 /**
