@@ -23,3 +23,11 @@ export function createInvite(db: Db, uses: number, label: string, at: number, pi
 export function listInvites(db: Db): InviteRow[] {
   return db.prepare("select code, label, uses_left, pilot, created_at from invite_codes order by created_at desc").all() as InviteRow[];
 }
+
+/** Adds uses to an existing code (a pilot group grew); the total stays within INVITE_USES_MAX. Returns the new count, or null when unknown. */
+export function addInviteUses(db: Db, code: string, uses: number): number | null {
+  if (!Number.isInteger(uses) || uses < 1 || uses > INVITE_USES_MAX) throw new RangeError(`uses must be 1..${INVITE_USES_MAX}`);
+  const r = db.prepare("update invite_codes set uses_left = min(uses_left + ?, ?) where code = ?").run(uses, INVITE_USES_MAX, code);
+  if (r.changes !== 1) return null;
+  return (db.prepare("select uses_left from invite_codes where code = ?").get(code) as { uses_left: number }).uses_left;
+}

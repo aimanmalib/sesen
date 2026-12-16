@@ -2,7 +2,7 @@ import { ckbToShannons } from "./amount.js";
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import { logEvent } from "./events.js";
-import { checkSeedLimits, OnboardingError, refreshSeed } from "./onboarding.js";
+import { checkSeedLimits, joinedWithInvite, OnboardingError, refreshSeed } from "./onboarding.js";
 import { FundingRefusedError, type CkbSeeder, type RpcScript } from "./seeder.js";
 import { isPaused } from "./settings.js";
 import type { WorkerRow } from "./workers.js";
@@ -54,7 +54,7 @@ export class DirectFunding {
     if (live) return { mode: "seed", reason: "seeded" };
     if (isPaused(db, config)) throw new OnboardingError("paused", "onboarding is paused");
     const at = this.now();
-    checkSeedLimits(db, config, ip, at);
+    checkSeedLimits(db, config, ip, at, joinedWithInvite(db, worker.id));
     if (this.turn && this.turn.until > at && this.turn.workerId !== worker.id) return { mode: "seed", reason: "busy" };
     if ((await this.unconfirmed(at)) > 0) return { mode: "seed", reason: "busy" };
     this.turn = { workerId: worker.id, until: at + config.dana_luar.sabar_s * 1000 };
@@ -76,7 +76,7 @@ export class DirectFunding {
       if (db.prepare("select 1 from seeds where worker_id = ? and status <> 'failed'").get(worker.id)) {
         throw new OnboardingError("funding_turn", "this worker already has a seed");
       }
-      checkSeedLimits(db, config, ip, at);
+      checkSeedLimits(db, config, ip, at, joinedWithInvite(db, worker.id));
       return Number(
         db.prepare("insert into seeds (worker_id, amount, status, ip, created_at, kind) values (?, ?, 'pending', ?, ?, 'channel')").run(worker.id, Number(maxSpend), ip, at)
           .lastInsertRowid,

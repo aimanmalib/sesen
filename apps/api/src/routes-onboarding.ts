@@ -25,6 +25,13 @@ export function registerOnboardingRoutes(app: FastifyInstance, { db, quiz, onboa
 
   app.get("/api/quiz", async () => publicQuiz(quiz));
 
+  // The first screen asks this before the name and the quiz, so a full day or a busy shared network is said at once.
+  app.get<{ Querystring: { invite?: string } }>(
+    "/api/setup/room",
+    { schema: { querystring: { type: "object", additionalProperties: false, properties: { invite: { type: "string", maxLength: 32 } } } } },
+    async (req) => onboarding.room(req.ip, req.query.invite ?? ""),
+  );
+
   app.get("/api/workers/me", async (req, reply) => {
     const w = auth(req, reply);
     if (!w) return reply;

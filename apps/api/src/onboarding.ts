@@ -45,16 +45,37 @@ export const ONBOARDING_STATUS: Record<OnboardingErrorCode, number> = {
 
 const DAY_MS = 86_400_000;
 
-/** Seed limits from config (per rolling day, per client network). Both kinds of seed row count. Throws OnboardingError. */
-export function checkSeedLimits(db: Db, config: SesenConfig, ip: string, at: number): void {
+/**
+ * Seed limits from config (per rolling day, per client network). Both kinds of seed row count. Throws OnboardingError.
+ * A worker who joined with a known invite code skips the per-network limit: judges and students often share one
+ * campus or office address, and the code's own use count is the limit for them (ADR 0021). The daily limit always holds.
+ */
+export function checkSeedLimits(db: Db, config: SesenConfig, ip: string, at: number, invited: boolean): void {
+  const reason = seedLimitReason(db, config, ip, at, invited);
+  if (reason === "seed_limit_day") throw new OnboardingError(reason, "the seed limit for today is reached");
+  if (reason === "seed_limit_ip") throw new OnboardingError(reason, "the seed limit for this network today is reached");
+}
+
+/** Which seed limit a new worker from `ip` would hit now, or null when there is room. */
+export function seedLimitReason(db: Db, config: SesenConfig, ip: string, at: number, invited: boolean): "seed_limit_day" | "seed_limit_ip" | null {
   const since = at - DAY_MS;
   const count = (sql: string, ...args: unknown[]) => (db.prepare(sql).get(...args) as { n: number }).n;
-  if (count("select count(*) as n from seeds where status <> 'failed' and created_at > ?", since) >= config.benih_had_sehari) {
-    throw new OnboardingError("seed_limit_day", "the seed limit for today is reached");
-  }
+  if (count("select count(*) as n from seeds where status <> 'failed' and created_at > ?", since) >= config.benih_had_sehari) return "seed_limit_day";
+  if (invited) return null;
   if (count("select count(*) as n from seeds where status <> 'failed' and ip = ? and created_at > ?", ip, since) >= config.benih_had_setiap_ip_sehari) {
-    throw new OnboardingError("seed_limit_ip", "the seed limit for this network today is reached");
+    return "seed_limit_ip";
   }
+  return null;
+}
+
+/** Whether this worker joined with an invite code that exists (codes are spent when the worker registers). */
+export function joinedWithInvite(db: Db, workerId: number): boolean {
+  return !!db.prepare("select 1 from workers w join invite_codes i on i.code = w.invite_code where w.id = ?").get(workerId);
+}
+
+/** Whether an invite code exists and still has a use left (the first screen asks before the worker types anything else). */
+export function inviteUsable(db: Db, code: string): boolean {
+  return !!db.prepare("select 1 from invite_codes where code = ? and uses_left > 0").get(code);
 }
 
 export interface SeedView {
@@ -129,6 +150,18 @@ export class Onboarding {
     return { status: row.status, txHash: row.tx_hash, amountCkb: row.amount / 1e8, address };
   }
 
+  /**
+   * Whether a new worker from `ip` could be set up now, asked by the first screen before the name and the quiz.
+   * `invite` is the code typed or carried in the link; only a usable code lifts the per-network limit.
+   */
+  room(ip: string, invite: string): { open: boolean; reason: "paused" | "seed_limit_day" | "seed_limit_ip" | null; invite: "none" | "usable" | "unusable" } {
+    const { db, config } = this.deps;
+    const code = invite.trim();
+    const inviteState = code === "" ? "none" : inviteUsable(db, code) ? "usable" : "unusable";
+    const reason = isPaused(db, config) ? "paused" : seedLimitReason(db, config, ip, this.now(), inviteState === "usable");
+    return { open: reason === null, reason, invite: inviteState };
+  }
+
   /** Sends the seed once per worker; asking again returns the same seed. A failed send may be retried. */
   async seed(worker: WorkerRow, lock: FundingLock, ip: string): Promise<SeedView> {
     const { db, config } = this.deps;
@@ -149,7 +182,7 @@ export class Onboarding {
     const seedId = db.transaction(() => {
       const again = this.latestSeed(worker.id);
       if (again && again.status !== "failed") return null;
-      checkSeedLimits(db, config, ip, at);
+      checkSeedLimits(db, config, ip, at, joinedWithInvite(db, worker.id));
       db.prepare("update workers set ckb_address = ? where id = ?").run(address, worker.id);
       return Number(
         db.prepare("insert into seeds (worker_id, amount, status, ip, created_at) values (?, ?, 'pending', ?, ?)").run(worker.id, amount, ip, at)
