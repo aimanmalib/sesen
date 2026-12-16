@@ -41,11 +41,11 @@ export function createWorkerNode(): WorkerNode {
     return { pubkey: bare(info.pubkey), fundingLock: { codeHash: l.code_hash, hashType: l.hash_type, args: l.args } };
   };
   /** The live channel with a peer: the ready one first, else any not yet closed. */
-  const channel = async (pubkey: string): Promise<RawChannel | undefined> => {
-    const r = (await fiber.listChannels({ pubkey: bare(pubkey) } as never)) as unknown as { channels: RawChannel[] };
-    const list = r.channels.filter((c) => bare(c.pubkey) === bare(pubkey) && c.state.state_name !== "Closed");
-    return list.find((x) => x.state.state_name === "ChannelReady") ?? list[0];
-  };
+  const channels = async (pubkey: string): Promise<RawChannel[]> =>
+    ((await fiber.listChannels({ pubkey: bare(pubkey) } as never)) as unknown as { channels: RawChannel[] }).channels.filter(
+      (c) => bare(c.pubkey) === bare(pubkey) && c.state.state_name !== "Closed",
+    );
+  const channel = async (pubkey: string) => channels(pubkey).then((l) => l.find((x) => x.state.state_name === "ChannelReady") ?? l[0]);
   return {
     /** Starts once per page; a retry after a failed start tries again. */
     start(ckbRpcUrl) {
@@ -85,8 +85,8 @@ export function createWorkerNode(): WorkerNode {
     async submitFunding(channelId, signedTx) {
       await fiber.submitSignedFundingTx({ channel_id: channelId, signed_funding_tx: signedTx } as never);
     },
-    async abandon(pubkey) {
-      const c = await channel(pubkey);
+    async abandon(pubkey, channelId) {
+      const c = channelId ? (await channels(pubkey)).find((x) => x.channel_id === channelId) : await channel(pubkey);
       if (c && c.state.state_name !== "ChannelReady") await fiber.abandonChannel({ channel_id: c.channel_id } as never);
     },
     // Same calls the P0 spike measured (spike/p0/node.ts); settle_invoice has no wrapper in fiber-js 0.10.1.

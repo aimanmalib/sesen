@@ -37,6 +37,9 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- An automatic setup retry could start while the stalled run was still inside a node call; when that call ended late,
+  the old run could drop the new run's channel, ask for a second seed and overwrite the setup panel. A replaced run now
+  stops at its next step, sends nothing more, and drops only a channel it opened itself (ADR 0025).
 - A task whose worker closed the tab kept the requester's money locked in the ledger for good, because only the worker's
   page asked the node about the payment. The server now asks by itself until the node has an answer, and the proof wall
   no longer counts a lock as cancelled before the refund ([ADR 0022](docs/decisions/0022-locks-left-behind.md)).

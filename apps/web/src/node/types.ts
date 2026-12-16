@@ -50,8 +50,11 @@ export interface WorkerNode {
   openFunded(pubkey: string, fundingShannons: bigint, fundingLock: RpcScript): Promise<{ channelId: string; unsignedTx: unknown }>;
   /** Hands the node the funding transaction the seed wallet signed; the node broadcasts it. */
   submitFunding(channelId: string, signedTx: unknown): Promise<void>;
-  /** Drops a channel with this peer that never became ready, so a fresh one can be opened. */
-  abandon(pubkey: string): Promise<void>;
+  /**
+   * Drops a channel with this peer that never became ready, so a fresh one can be opened. With `channelId`, only that
+   * channel (the one the caller opened itself); without it, the peer's first unready channel.
+   */
+  abandon(pubkey: string, channelId?: string): Promise<void>;
   /**
    * Hold invoice for one task (PRD 5.3): the node knows only the payment hash; the preimage stays with the platform
    * until the check passes. Returns the encoded invoice.

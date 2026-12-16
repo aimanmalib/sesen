@@ -66,14 +66,27 @@ export const initialProgress = (): Progress => ({
   stepAt: null,
 });
 
+const aborted = () => new DOMException("aborted", "AbortError");
+
+/** Waits `ms`, or rejects with AbortError at once when the run was already replaced or is replaced while waiting. */
 export const pause = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
+    if (signal.aborted) return reject(aborted());
     const t = setTimeout(resolve, ms);
-    signal.addEventListener("abort", () => {
-      clearTimeout(t);
-      reject(new DOMException("aborted", "AbortError"));
-    });
+    signal.addEventListener(
+      "abort",
+      () => {
+        clearTimeout(t);
+        reject(aborted());
+      },
+      { once: true },
+    );
   });
+
+/** A replaced run (automatic retry, ADR 0025) stops at the next await instead of acting on the node or the API. */
+export const stopIfReplaced = (signal: AbortSignal): void => {
+  if (signal.aborted) throw aborted();
+};
 
 /** Polls `probe` every `pollMs` until it returns a value; throws `timeoutCode` after `patienceMs`. */
 export async function until<T>(
@@ -85,6 +98,7 @@ export async function until<T>(
   const end = Date.now() + c.patienceMs;
   for (;;) {
     const v = await probe();
+    stopIfReplaced(signal);
     if (v !== null) return v;
     if (Date.now() > end) throw new Error(timeoutCode);
     await pause(c.pollMs, signal);
@@ -101,7 +115,9 @@ export interface Registration {
 /** Connects the node to the platform node unless it already is. */
 export async function ensurePeer(node: WorkerNode, c: OnboardConfig, signal: AbortSignal): Promise<void> {
   if (await node.hasPeer(c.nodePubkey)) return;
+  stopIfReplaced(signal);
   await node.connect(c.nodeAddress);
+  stopIfReplaced(signal);
   await until(async () => ((await node.hasPeer(c.nodePubkey)) ? true : null), c, signal, "peer_timeout");
 }
 
@@ -118,6 +134,7 @@ export async function runOnboarding(
 ): Promise<void> {
   const p = initialProgress();
   const set = (patch: Partial<Progress>, steps: Partial<Record<StepId, StepState>> = {}) => {
+    if (signal.aborted) return; // the panel belongs to the run that replaced this one
     Object.assign(p, patch);
     Object.assign(p.steps, steps);
     if (Object.values(steps).includes("working")) p.stepAt = Date.now();
@@ -127,6 +144,7 @@ export async function runOnboarding(
   try {
     set({}, { node: "working" });
     const { pubkey, fundingLock } = await node.start(c.ckbRpcUrl);
+    stopIfReplaced(signal);
     if (!session()) {
       if (!who) throw new Error("no_session");
       const r = await api<{ token: string }>("POST", "/api/workers", {
@@ -135,18 +153,21 @@ export async function runOnboarding(
         ...(who.inviteCode ? { inviteCode: who.inviteCode } : {}),
         ...(who.consent ? { consent: true } : {}),
       });
+      stopIfReplaced(signal);
       saveSession(r.token);
     }
     set({}, { node: "done", seed: "working" });
 
     current = "seed";
     const directTx = c.direct ? await fundDirect(node, c, signal) : null;
+    stopIfReplaced(signal);
     if (directTx) {
       set({ mode: "direct", seedTx: directTx, fundingTx: directTx }, { seed: "done", channel: "working" });
       current = "channel";
     } else {
       set({ mode: "seed" });
       const seed = await api<{ txHash: string | null; status: string }>("POST", "/api/workers/me/seed", { fundingLock });
+      stopIfReplaced(signal);
       set({ seedTx: seed.txHash });
       const confirmed = await until(
         async () => {
@@ -163,7 +184,9 @@ export async function runOnboarding(
 
       current = "channel";
       await ensurePeer(node, c, signal);
-      if (!(await node.channelWith(c.nodePubkey))) await node.openChannel(c.nodePubkey, c.channelShannons);
+      const open = await node.channelWith(c.nodePubkey);
+      stopIfReplaced(signal);
+      if (!open) await node.openChannel(c.nodePubkey, c.channelShannons);
     }
     const ch = await until(
       async () => {
@@ -194,7 +217,7 @@ export async function runOnboarding(
     );
     set({ fundingTx: confirmedChannel.fundingTxHash ?? p.fundingTx }, { ready: "done" });
   } catch (e) {
-    if ((e as Error).name === "AbortError") return;
+    if (signal.aborted || (e as Error).name === "AbortError") return;
     const code = e instanceof ApiError ? e.code : (e as Error).message || "unknown";
     set({ error: code, stepAt: Date.now() }, { [current]: "waiting" });
   }

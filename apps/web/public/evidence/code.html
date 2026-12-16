@@ -14,10 +14,10 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 129 source modules, 13,546 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 264 tests in 43 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 129 source modules, 13,589 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 268 tests in 44 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 403 tracked files</li>
+<li><a href="#files">Files</a>: 404 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,585 lines</span></summary>
@@ -123,20 +123,20 @@
 <tr><td><code>WalletPanel.tsx</code></td><td>170</td></tr>
 <tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/lib</code><span>21 modules, 1,343 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>21 modules, 1,383 lines</span></summary>
 <div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.ts</code></td><td>37</td></tr>
 <tr><td><code>api.ts</code></td><td>49</td></tr>
 <tr><td><code>ckb-address.ts</code></td><td>67</td></tr>
 <tr><td><code>config.ts</code></td><td>71</td></tr>
-<tr><td><code>direct-funding.ts</code></td><td>38</td></tr>
+<tr><td><code>direct-funding.ts</code></td><td>55</td></tr>
 <tr><td><code>guide.ts</code></td><td>39</td></tr>
 <tr><td><code>hash.ts</code></td><td>5</td></tr>
 <tr><td><code>i18n.tsx</code></td><td>64</td></tr>
 <tr><td><code>live.ts</code></td><td>49</td></tr>
 <tr><td><code>motion.ts</code></td><td>3</td></tr>
-<tr><td><code>onboard.ts</code></td><td>201</td></tr>
+<tr><td><code>onboard.ts</code></td><td>224</td></tr>
 <tr><td><code>practice.ts</code></td><td>18</td></tr>
 <tr><td><code>pricing.ts</code></td><td>50</td></tr>
 <tr><td><code>recovery.ts</code></td><td>62</td></tr>
@@ -148,13 +148,13 @@
 <tr><td><code>use-setup-retry.ts</code></td><td>84</td></tr>
 <tr><td><code>wallet.ts</code></td><td>62</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/node</code><span>4 modules, 276 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/node</code><span>4 modules, 279 lines</span></summary>
 <div><p>The worker's Fiber node, which runs in the browser.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>fiber-node.ts</code></td><td>136</td></tr>
 <tr><td><code>keystore.ts</code></td><td>56</td></tr>
 <tr><td><code>load.ts</code></td><td>14</td></tr>
-<tr><td><code>types.ts</code></td><td>70</td></tr>
+<tr><td><code>types.ts</code></td><td>73</td></tr>
 </tbody></table></div></details>
 <details class="fold"><summary><code>apps/web/src/content</code><span>3 modules, 34 lines</span></summary>
 <div><p>Measured results and the real or simulated table, as the screens quote them.</p>
@@ -640,6 +640,14 @@
 <ul>
 <li>the roadmap uses the pilot page's targets and the price in config</li>
 <li>… gives the same three <span class="quiet">(once per case)</span></li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/setup-replaced-run.test.ts</code><span>4 tests</span></summary>
+<div><p><strong>a setup run replaced by the automatic retry</strong></p>
+<ul>
+<li>fails late without dropping the new run's channel, asking for a seed or sending updates</li>
+<li>succeeds late and drops only the channel it opened itself, without asking for a signature</li>
+<li>replaced while the seed wallet signs: hands the signed transaction to the node and drops nothing</li>
+<li>does not wait at all once the run is already replaced</li>
 </ul></div></details>
 <details class="fold"><summary><code>tests/setup-time.test.ts</code><span>7 tests</span></summary>
 <div><p><strong>setup time left</strong></p>
@@ -1177,7 +1185,7 @@
 <li>s2.mjs</li>
 </ul></li>
 </ul></div></div></details>
-<details class="fold"><summary><code>tests/</code><span>16 files</span></summary>
+<details class="fold"><summary><code>tests/</code><span>17 files</span></summary>
 <div><div class="tree"><ul>
 <li>check-links.test.ts</li>
 <li>code-map.test.ts</li>
@@ -1190,6 +1198,7 @@
 <li>readme-code-links.test.ts</li>
 <li>real-vs-simulated.test.ts</li>
 <li>roadmap-measures.test.ts</li>
+<li>setup-replaced-run.test.ts</li>
 <li>setup-time.test.ts</li>
 <li>submission.test.ts</li>
 <li>task-flow.test.ts</li>
