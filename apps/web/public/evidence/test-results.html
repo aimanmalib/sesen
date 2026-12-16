@@ -2966,6 +2966,45 @@ four. The landing page now uses the same sum.</p>
 <td>fails: 1,200 tasks against the server&#39;s 1,500</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-16-seed-limits-with-an-invite-code-said-on-the-first-screen-adr-0021-amended">2026-12-16: seed limits with an invite code, said on the first screen (ADR 0021 amended)</h2>
+<p>A tester on a network that had reached 12 setups was refused with <code>seed_limit_ip</code> only after typing a name, an
+invite code and four quiz answers. A worker who joined with an invite code is now not held to the per-network limit;
+the daily limit (120), the code&#39;s uses and the pause switch still hold. The start form asks <code>GET /api/setup/room</code>
+before registering.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>13 setups from one network with a code</td>
+<td><code>apps/api/test/seed-limits-invite.test.ts</code>, limits 12 per network and 120 per day, in-memory database</td>
+<td>13 × HTTP 201; the next worker without a code: 429 <code>seed_limit_ip</code>; another network without a code: 201</td>
+</tr>
+<tr>
+<td>Worker 121 of the day</td>
+<td>same file, 120 workers with a code from different networks, then one more</td>
+<td>429 <code>seed_limit_day</code>; 120 seeds sent</td>
+</tr>
+<tr>
+<td>First-screen answer</td>
+<td>same file: no code, usable code, unknown code, used-up code, full day, paused</td>
+<td><code>open</code> and <code>reason</code> as expected in all six</td>
+</tr>
+<tr>
+<td>New checks fail on the old code</td>
+<td>same file against <code>apps/api/src</code> at <code>55328b7</code></td>
+<td>5 of 7 fail (the 13-with-a-code test among them)</td>
+</tr>
+<tr>
+<td>Start form, Chromium 1440 and WebKit iPhone 13</td>
+<td><code>e2e/setup-room.spec.ts</code> with <code>onboarding</code>, <code>pilot</code> and <code>first-screen</code> specs, Depot Sandbox from a <code>git archive</code> copy</td>
+<td>44 passed; a busy network shows the sentence before anything is typed and registers no worker; a usable code goes on; a full day disables Start setup (Malay, 320 px)</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

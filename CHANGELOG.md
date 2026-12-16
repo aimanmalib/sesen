@@ -8,6 +8,12 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- Worker setup no longer refuses judges or a pilot group on one shared network after they typed everything: a worker
+  with an invite code is not held to the per-network limit (the daily limit and the code's uses still are), and the
+  first screen of `/work` says before the name and the quiz when setup is paused, the day is full, or the network is
+  busy without a code ([ADR 0021](docs/decisions/0021-seed-limits-for-judging.md), amended). `invite-cli.js add`
+  adds uses to an existing code.
+
 - Sesen's node: a node watch (`scripts/node-watch.sh`, every 10 minutes) restarts it when its memory is near its
   limit, when it does not answer, or when it has no peers twice in a row; its limit is now 2 GiB. On 16 Dec it filled
   1 GiB after 8 days and dropped every peer while it still looked healthy.

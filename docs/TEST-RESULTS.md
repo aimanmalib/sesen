@@ -1193,3 +1193,18 @@ four. The landing page now uses the same sum.
 | Page and server agree | `tests/home-figures.test.ts`: `exampleBatch` against `costPreview` for the example batch in `config/sesen.json`, and fixed inputs (2,000 items × 3, five items per task, 30 sen, 10 %) | 1,500 tasks both; RM 450 + RM 45 = RM 495 |
 | New check fails on the old sum | same file against the previous `apps/web/src/lib/pricing.ts` | fails: 1,200 tasks against the server's 1,500 |
 
+
+## 2026-12-16: seed limits with an invite code, said on the first screen (ADR 0021 amended)
+
+A tester on a network that had reached 12 setups was refused with `seed_limit_ip` only after typing a name, an
+invite code and four quiz answers. A worker who joined with an invite code is now not held to the per-network limit;
+the daily limit (120), the code's uses and the pause switch still hold. The start form asks `GET /api/setup/room`
+before registering.
+
+| Check | How | Result |
+| --- | --- | --- |
+| 13 setups from one network with a code | `apps/api/test/seed-limits-invite.test.ts`, limits 12 per network and 120 per day, in-memory database | 13 × HTTP 201; the next worker without a code: 429 `seed_limit_ip`; another network without a code: 201 |
+| Worker 121 of the day | same file, 120 workers with a code from different networks, then one more | 429 `seed_limit_day`; 120 seeds sent |
+| First-screen answer | same file: no code, usable code, unknown code, used-up code, full day, paused | `open` and `reason` as expected in all six |
+| New checks fail on the old code | same file against `apps/api/src` at `55328b7` | 5 of 7 fail (the 13-with-a-code test among them) |
+| Start form, Chromium 1440 and WebKit iPhone 13 | `e2e/setup-room.spec.ts` with `onboarding`, `pilot` and `first-screen` specs, Depot Sandbox from a `git archive` copy | 44 passed; a busy network shows the sentence before anything is typed and registers no worker; a usable code goes on; a full day disables Start setup (Malay, 320 px) |

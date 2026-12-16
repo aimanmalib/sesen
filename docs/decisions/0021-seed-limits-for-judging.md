@@ -32,3 +32,21 @@ rate. Check both balances during judging (`docs/RUNBOOK.md`, section 3).
 ## Undo
 
 Set the two values back to 40 and 4 and deploy. The top-up can stay: both wallets belong to the platform.
+
+## Amendment, 2026-12-16: an invite code lifts the per-network limit
+
+A tester on one network was refused with `seed_limit_ip` only after typing a name, an invite code and four quiz
+answers. Judges on one campus or office network share one address, and twelve setups per address is not enough
+for a class or a judging room.
+
+- A worker who joined with an invite code that exists skips `benih_had_setiap_ip_sehari`
+  (`checkSeedLimits` in `apps/api/src/onboarding.ts`, used by the seed and by direct funding). The code's own
+  use count is the limit for those workers. `benih_had_sehari` and the pause switch still hold for everyone, and
+  seeds sent with a code still count towards the per-network limit of workers without one.
+- `GET /api/setup/room?invite=<code>` says whether one more worker from this network can be set up now. The start
+  form on `/work` asks it when the page opens and again on "Start setup", before registering, and says in plain
+  words (EN and BM) why it cannot go on: paused, the day's setups used, or a busy network without a usable code.
+- `invite-cli.js add <code> <uses>` adds uses to an existing code (capped at 1,000), for a pilot group that grew.
+
+Undo: drop the `invited` argument from `checkSeedLimits` (always check the network), remove the route and the
+form check, and deploy. Codes keep the uses they were given.
