@@ -999,7 +999,17 @@ replaced, and the node drops a channel by its id, so a run only drops the channe
 | Replaced while the seed wallet signs: the signed transaction still goes to the node, nothing dropped | same | not run | passed |
 | Onboarding browser tests | `e2e/onboarding.spec.ts`, stand-in Fiber node, Chromium 1440 + WebKit iPhone 13, this host | | 24 of 24 passed |
 
-Not yet on the live site: the host had 16 GB free, under the deploy floor, at 04:05 UTC.
+On the live site since 2026-12-16 about 05:20 UTC: `MIN_FREE_GB=17 bash deploy/deploy.sh` (18 GB free) replaced app image
+`c7710029d335` with `1d2306bdec6d` (commit `1d2306b`); `c7710029d335` stays ready for rollback.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| `bash deploy/deploy.sh --status` | this host | app `1d2306bdec6d` healthy, node healthy, `https://sesen.sasateguh.com/` 200 |
+| Headers and page meta | this host, `curl -I` and a page meta check | COOP `same-origin`, COEP `require-corp`, `X-Robots-Tag: noindex`; meta check passed (social image 87 KB) |
+| Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, new smoke invite code) | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261216-052140-3c52` | exit 0: wallet ready at 69.1 s (channel step done at 68.3 s); first paid task at 93.9 s, settled in 1,107 ms, payment `0xa6e330d3a7e51c18be883215f51d4d22223aaea7a03f2107cde4e48fe44181a9`, listed in `/api/live`; failed check cancelled |
+
+This run did not stall, so it did not trigger an automatic retry on the live site. The replaced-run case is covered by
+the unit tests above only.
 
 ## Deploy of commit `c771002` (2026-12-16)
 

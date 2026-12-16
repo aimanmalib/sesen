@@ -2433,7 +2433,34 @@ replaced, and the node drops a channel by its id, so a run only drops the channe
 <td>24 of 24 passed</td>
 </tr>
 </tbody></table></div>
-<p>Not yet on the live site: the host had 16 GB free, under the deploy floor, at 04:05 UTC.</p>
+<p>On the live site since 2026-12-16 about 05:20 UTC: <code>MIN_FREE_GB=17 bash deploy/deploy.sh</code> (18 GB free) replaced app image
+<code>c7710029d335</code> with <code>1d2306bdec6d</code> (commit <code>1d2306b</code>); <code>c7710029d335</code> stays ready for rollback.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bash deploy/deploy.sh --status</code></td>
+<td>this host</td>
+<td>app <code>1d2306bdec6d</code> healthy, node healthy, <code>https://sesen.sasateguh.com/</code> 200</td>
+</tr>
+<tr>
+<td>Headers and page meta</td>
+<td>this host, <code>curl -I</code> and a page meta check</td>
+<td>COOP <code>same-origin</code>, COEP <code>require-corp</code>, <code>X-Robots-Tag: noindex</code>; meta check passed (social image 87 KB)</td>
+</tr>
+<tr>
+<td>Live smoke, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, new smoke invite code)</td>
+<td>Depot Sandbox, outside the host, clean <code>git archive</code> copy, job <code>berat-20261216-052140-3c52</code></td>
+<td>exit 0: wallet ready at 69.1 s (channel step done at 68.3 s); first paid task at 93.9 s, settled in 1,107 ms, payment <code>0xa6e330d3a7e51c18be883215f51d4d22223aaea7a03f2107cde4e48fe44181a9</code>, listed in <code>/api/live</code>; failed check cancelled</td>
+</tr>
+</tbody></table></div>
+<p>This run did not stall, so it did not trigger an automatic retry on the live site. The replaced-run case is covered by
+the unit tests above only.</p>
 <h2 id="deploy-of-commit-c771002-2026-12-16">Deploy of commit <code>c771002</code> (2026-12-16)</h2>
 <p><code>bash deploy/deploy.sh</code> at about 02:40 UTC: the app image <code>c7710029d335</code> replaced <code>9ea5a8382bf1</code>, which stays ready for
 rollback. It brings the setup clock and the automatic retries above to the live site.</p>
