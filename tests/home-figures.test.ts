@@ -55,7 +55,7 @@ describe("requester price example", () => {
     const fixed = exampleBatch({ sen_setiap_tugasan: 30, contoh_butir: 2000, contoh_pertimbangan: 3, pertimbangan_setiap_tugasan: 5, yuran_platform_peratus: 10 });
     expect(fixed).toMatchObject({ perTask: 4, itemsPerTask: 5, tasks: 1500, workersSen: 45000, feeSen: 4500, totalSen: 49500 });
     expect(formatRinggit(fixed.totalSen, "en")).toBe("RM 495");
-    expect(paidPerTask(1)).toBe(1);
+    expect(paidPerTask({ pertimbangan_setiap_tugasan: 1 })).toBe(1);
   });
 
   it("rounds the platform fee to the sen and changes with config", () => {

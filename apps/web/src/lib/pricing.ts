@@ -29,12 +29,12 @@ export interface Batch {
  * One of every `pertimbangan_setiap_tugasan` items in a task is Sesen's hidden check, so a task carries one fewer paid
  * judgment. Same sum as the server's `costPreview` (apps/api/src/requesters.ts), which a test holds equal.
  */
-export function paidPerTask(pertimbanganSetiapTugasan: number): number {
-  return Math.max(1, pertimbanganSetiapTugasan - 1);
+export function paidPerTask(c: Pick<PriceInputs, "pertimbangan_setiap_tugasan">): number {
+  return Math.max(1, c.pertimbangan_setiap_tugasan - 1);
 }
 
 export function exampleBatch(c: PriceInputs): Batch {
-  const perTask = paidPerTask(c.pertimbangan_setiap_tugasan);
+  const perTask = paidPerTask(c);
   const tasks = Math.ceil((c.contoh_butir * c.contoh_pertimbangan) / perTask);
   const workersSen = tasks * c.sen_setiap_tugasan;
   const feeSen = Math.round((workersSen * c.yuran_platform_peratus) / 100);
