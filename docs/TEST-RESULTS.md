@@ -982,6 +982,25 @@ test, repeated on Depot Sandbox machines from clean copies (`--repeat-each=20`, 
 Full suite on the remote machine, commit `73a91ec`: 316 unit tests in 33 files and 116 browser tests, all passed (replaces
 309 and 108 above).
 
+### A run replaced by the automatic retry (2026-12-16)
+
+A review of the retries above found that a retry started a second setup run while the stalled one could still be
+inside a node call, on the same node in the same page. When that call ended late, the old run dropped the peer's first
+unready channel (the new run's), released the funding turn, asked for a separate seed and updated the panel again.
+A reload had hidden this, because it ended the old run with the page. Fix: every await checks whether the run was
+replaced, and the node drops a channel by its id, so a run only drops the channel it opened itself
+([ADR 0025](decisions/0025-setup-clock-and-retries.md)).
+
+| Check | How | Before, commit `b06aa25` | After |
+|---|---|---|---|
+| Old run's channel open fails late: new run's channel kept, no seed, no funding cleanup, no panel updates | `npx vitest run tests/setup-replaced-run.test.ts`, stand-in node | failed (new run ended in `channel_timeout`) | passed |
+| Old run's channel open succeeds late: only its own channel dropped, no signature asked | same | failed (old run asked for a signature and submitted) | passed |
+| A wait on an already replaced run ends at once | same | failed (waited) | passed |
+| Replaced while the seed wallet signs: the signed transaction still goes to the node, nothing dropped | same | not run | passed |
+| Onboarding browser tests | `e2e/onboarding.spec.ts`, stand-in Fiber node, Chromium 1440 + WebKit iPhone 13, this host | | 24 of 24 passed |
+
+Not yet on the live site: the host had 16 GB free, under the deploy floor, at 04:05 UTC.
+
 ## Deploy of commit `c771002` (2026-12-16)
 
 `bash deploy/deploy.sh` at about 02:40 UTC: the app image `c7710029d335` replaced `9ea5a8382bf1`, which stays ready for

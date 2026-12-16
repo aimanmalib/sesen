@@ -2386,6 +2386,54 @@ test, repeated on Depot Sandbox machines from clean copies (<code>--repeat-each=
 </tbody></table></div>
 <p>Full suite on the remote machine, commit <code>73a91ec</code>: 316 unit tests in 33 files and 116 browser tests, all passed (replaces
 309 and 108 above).</p>
+<h3 id="a-run-replaced-by-the-automatic-retry-2026-12-16">A run replaced by the automatic retry (2026-12-16)</h3>
+<p>A review of the retries above found that a retry started a second setup run while the stalled one could still be
+inside a node call, on the same node in the same page. When that call ended late, the old run dropped the peer&#39;s first
+unready channel (the new run&#39;s), released the funding turn, asked for a separate seed and updated the panel again.
+A reload had hidden this, because it ended the old run with the page. Fix: every await checks whether the run was
+replaced, and the node drops a channel by its id, so a run only drops the channel it opened itself
+(ADR 0025 (<code>docs/decisions/0025-setup-clock-and-retries.md</code>)).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Before, commit <code>b06aa25</code></th>
+<th>After</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Old run&#39;s channel open fails late: new run&#39;s channel kept, no seed, no funding cleanup, no panel updates</td>
+<td><code>npx vitest run tests/setup-replaced-run.test.ts</code>, stand-in node</td>
+<td>failed (new run ended in <code>channel_timeout</code>)</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>Old run&#39;s channel open succeeds late: only its own channel dropped, no signature asked</td>
+<td>same</td>
+<td>failed (old run asked for a signature and submitted)</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>A wait on an already replaced run ends at once</td>
+<td>same</td>
+<td>failed (waited)</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>Replaced while the seed wallet signs: the signed transaction still goes to the node, nothing dropped</td>
+<td>same</td>
+<td>not run</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>Onboarding browser tests</td>
+<td><code>e2e/onboarding.spec.ts</code>, stand-in Fiber node, Chromium 1440 + WebKit iPhone 13, this host</td>
+<td></td>
+<td>24 of 24 passed</td>
+</tr>
+</tbody></table></div>
+<p>Not yet on the live site: the host had 16 GB free, under the deploy floor, at 04:05 UTC.</p>
 <h2 id="deploy-of-commit-c771002-2026-12-16">Deploy of commit <code>c771002</code> (2026-12-16)</h2>
 <p><code>bash deploy/deploy.sh</code> at about 02:40 UTC: the app image <code>c7710029d335</code> replaced <code>9ea5a8382bf1</code>, which stays ready for
 rollback. It brings the setup clock and the automatic retries above to the live site.</p>
