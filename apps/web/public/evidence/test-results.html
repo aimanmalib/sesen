@@ -2776,9 +2776,12 @@ next to the strongest landing page among other entries in the same category, bot
 page has a drawn world of its own (characters and a pattern) around its product, where Sesen has a mark, one accent and
 the product card.</p>
 <h2 id="fresh-clone-check-2026-12-16">Fresh clone check (2026-12-16)</h2>
-<p>The «Run it» command in the README, run word for word from a copy of commit <code>6f7a596</code> made with <code>git archive</code> (no
-untracked files, no deployment settings), on a fresh Depot Sandbox machine: Linux x86_64, Node v22.23.5, npm 10.9.9,
-no package cache. One run, 2026-12-16 09:41 UTC.</p>
+<p>The «Run it» line in the README, <code>npm ci &amp;&amp; npm run build &amp;&amp; npm start</code>, run exactly as written (one chained command,
+no extra flags) from a copy of commit <code>3f01cd2</code> made with <code>git archive</code>, on a fresh Depot Sandbox machine: Linux
+x86_64, Node v22.23.5, npm 10.9.9, no package cache. One run, 2026-12-16 10:13 UTC. Two differences from a <code>git clone</code>:
+the tracked file <code>deploy/site.env</code> (host names for the deploy script; no app or build code reads it) was left out,
+because the sandbox refuses files with that name, and one check script was added that starts the command in the
+background and then probes the server.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -2788,19 +2791,9 @@ no package cache. One run, 2026-12-16 09:41 UTC.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>npm ci</code></td>
-<td>exit 0</td>
-<td>4 s</td>
-</tr>
-<tr>
-<td><code>npm run build</code></td>
-<td>exit 0</td>
-<td>7 s</td>
-</tr>
-<tr>
-<td><code>npm start</code>, then <code>GET /api/health</code> until 200</td>
-<td>200, <code>{&quot;ok&quot;:true,&quot;mod&quot;:&quot;L1&quot;,&quot;rangkaian&quot;:&quot;testnet&quot;}</code></td>
-<td>1 s</td>
+<td><code>npm ci &amp;&amp; npm run build &amp;&amp; npm start</code>, then <code>GET /api/health</code> until 200</td>
+<td>200, <code>{&quot;ok&quot;:true,&quot;mod&quot;:&quot;L1&quot;,&quot;rangkaian&quot;:&quot;testnet&quot;}</code>; <code>npm ci</code> added 582 packages</td>
+<td>12 s from the start of <code>npm ci</code></td>
 </tr>
 <tr>
 <td><code>GET /</code>, <code>/live</code>, <code>/request</code></td>
@@ -2823,7 +2816,10 @@ no package cache. One run, 2026-12-16 09:41 UTC.</p>
 <td></td>
 </tr>
 </tbody></table></div>
-<p>The check stops if install or build fails, then compares each status code with the one expected; every one matched.</p>
+<p>The server can only answer if install and build both exited 0, since the three steps are joined with <code>&amp;&amp;</code>. The check
+then compares each status code with the one expected; every one matched.</p>
+<p>An earlier run the same day (commit <code>6f7a596</code>, 09:41 UTC) ran the three steps one at a time with
+<code>npm ci --no-audit --no-fund</code>; it also passed, but it was not the README line as written, so this run replaces it.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

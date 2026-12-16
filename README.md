@@ -122,8 +122,8 @@ endpoints that need a Fiber node answer `503`. The full stack (Sesen node, seed 
 is in [runbook](docs/RUNBOOK.md). Development: `npm run dev -w apps/web` (port 5173, proxies `/api` to a
 server started with `npm start`).
 
-Checked from a fresh clone on 2026-12-16 (commit 6f7a596): the command above, word for word, on a clean Linux machine
-with Node 22, then the pages and a payment endpoint probed ([test results](docs/TEST-RESULTS.md#fresh-clone-check-2026-12-16)).
+Checked from a fresh clone on 2026-12-16 (commit 3f01cd2): the command above, exactly as written, on a clean Linux
+machine with Node 22, then the pages and a payment endpoint probed ([test results](docs/TEST-RESULTS.md#fresh-clone-check-2026-12-16)).
 
 ## Tests
 

@@ -1117,18 +1117,23 @@ the product card.
 
 ## Fresh clone check (2026-12-16)
 
-The «Run it» command in the README, run word for word from a copy of commit `6f7a596` made with `git archive` (no
-untracked files, no deployment settings), on a fresh Depot Sandbox machine: Linux x86_64, Node v22.23.5, npm 10.9.9,
-no package cache. One run, 2026-12-16 09:41 UTC.
+The «Run it» line in the README, `npm ci && npm run build && npm start`, run exactly as written (one chained command,
+no extra flags) from a copy of commit `3f01cd2` made with `git archive`, on a fresh Depot Sandbox machine: Linux
+x86_64, Node v22.23.5, npm 10.9.9, no package cache. One run, 2026-12-16 10:13 UTC. Two differences from a `git clone`:
+the tracked file `deploy/site.env` (host names for the deploy script; no app or build code reads it) was left out,
+because the sandbox refuses files with that name, and one check script was added that starts the command in the
+background and then probes the server.
 
 | Step | Result | Time |
 |---|---|---|
-| `npm ci` | exit 0 | 4 s |
-| `npm run build` | exit 0 | 7 s |
-| `npm start`, then `GET /api/health` until 200 | 200, `{"ok":true,"mod":"L1","rangkaian":"testnet"}` | 1 s |
+| `npm ci && npm run build && npm start`, then `GET /api/health` until 200 | 200, `{"ok":true,"mod":"L1","rangkaian":"testnet"}`; `npm ci` added 582 packages | 12 s from the start of `npm ci` |
 | `GET /`, `/live`, `/request` | 200, the app page with its root element | |
 | `GET /api/config`, `/api/live` | 200; the proof wall is empty on a new database | |
 | Register a worker with a new invite code (`invite-cli.js create 1`), `POST /api/workers` | 201 | |
 | `POST /api/tasks` as that worker | 503 `fiber_unavailable`, as the README says for endpoints that need a Fiber node | |
 
-The check stops if install or build fails, then compares each status code with the one expected; every one matched.
+The server can only answer if install and build both exited 0, since the three steps are joined with `&&`. The check
+then compares each status code with the one expected; every one matched.
+
+An earlier run the same day (commit `6f7a596`, 09:41 UTC) ran the three steps one at a time with
+`npm ci --no-audit --no-fund`; it also passed, but it was not the README line as written, so this run replaces it.
