@@ -24,13 +24,16 @@ Where the announcement's list of submission items is answered:
 
 ## Team update
 
-N/A. One-person team: Aiman Malib, Malaysia. I am a student myself, the same group Sesen is built for.
+Two people, Malaysia:
+
+- Aiman Malib: product, the Fiber integration and the tests. I am a student myself, the same group Sesen is built for.
+- Nur Arifah Hana: runs the pilot. She is a semester-2 student at Innovative University College (IUC). She set up her
+  own wallet on her phone, did paid tasks, reported what confused her, and brought in the first family testers.
 
 Sesen is a new product, built for this hackathon. The first commit is from 7 December 2026. Sasa Teguh
 (https://sasateguh.com) is my company and only lends the domain.
 
-I built the product, the Fiber integration and the tests. The gap is real: I still need someone to run the campus
-pilot and talk to requesters.
+The gap is real: we still need testers outside our own circle, and we have not talked to requesters yet.
 
 ## Team name
 
@@ -141,13 +144,16 @@ the task pay, so none of that activity is bought.
 
 ## Validation and traction
 
-Outside use so far is small, and I count it strictly: worker accounts from one network address count as one person.
+Outside use so far is small, and most of it is close to home. I count strictly: worker accounts from one network
+address count as one person, unless we know who they are. Hana, who is in the team, is not counted.
 
-Workers. On 15 December 2026 I shared the pilot link in a test exchange with another hackathon team. Count from the
-live database on 16 December 2026 at 09:12 UTC: 15 worker accounts joined with a pilot code from 4 network addresses
-(11 of those accounts came from one address within an hour, and none of them was paid). 3 accounts from 2 addresses
-finished a paid task, so I count 2 people: 3 paid tasks, median 529 ms from check to «Paid». The one survey answer scored easy to start 4 of 5, trust in the
-payment 4, use again 4 and understanding «locked for you» 3. One answer is not a finding.
+Workers. On 15 December 2026 I shared the pilot link in a test exchange with another hackathon team; on 16 December
+Hana and I asked family. Count from the live database on 16 December 2026 at 15:25 UTC: 22 worker accounts joined
+with a pilot code. 5 people outside the team finished a paid task: 2 from the test exchange (2 network addresses) and
+3 family members on my home Wi-Fi. 6 paid tasks, median 523 ms from check to «Paid». 11 accounts came from one other address within an hour, and none
+was paid; they look like a script, not people. 3 survey answers: one scored easy to start 4 of 5, trust in the payment
+4, use again 4 and understanding «locked for you» 3; the two family answers are all 5 of 5. Family answers are not a
+finding. What we learned from Hana: the 4 setup questions were not clear to her at first.
 
 Requesters. No language-model team has been asked yet. The first thing to test with them is the price: 33 sen for a
 one-minute task.

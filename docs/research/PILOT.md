@@ -1,16 +1,15 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-16 15:20 UTC: **the pilot has started; most testers so far are people the team knows.** The pilot
-link was shared on 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public
-«Build on CKB» Telegram group, and on 2026-12-16 with people the team knows. Since then 22 worker accounts have joined
-with a pilot code, from 5 network addresses (2 accounts never reached the seed step, so their address is not recorded).
-7 accounts finished a paid task. Counting accounts from one network address once, that is 3 people. The team says that
-the 4 testers on one address between 15:06 and 15:16 UTC on 2026-12-16 are 4 different people it knows, none of them
-in the team, which makes 6 people with a paid task. Read those 4 as friends-and-family testing: one place, one
-quarter of an hour, and every one of their survey answers is 5 of 5.
-11 of the accounts came from one address, about 5 minutes apart, and none was paid, which looks like a script rather
-than 11 people. 4 accounts answered the survey; 2 wrote in the open question («All clear.», «Impressive👍🏻»), which
-is praise, not a finding. There is one
+Status on 2026-12-16 15:25 UTC: **the pilot has started; most testers so far are family.** The pilot link was shared
+on 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
+Telegram group, and on 2026-12-16 with family. Since then 22 worker accounts have joined with a pilot code, from 5
+network addresses (2 accounts never reached the seed step, so their address is not recorded).
+Hana, who runs the pilot, joined the team on 2026-12-16 and is not counted as a tester. Without her, 5 people outside
+the team finished a paid task (6 paid tasks): 2 from the test exchange, on 2 network addresses, and 3 family members
+on the founder's home Wi-Fi between 15:06 and 15:16 UTC on 2026-12-16. Counting by address alone would give 3.
+11 of the accounts came from one other address, about 5 minutes apart, and none was paid, which looks like a script
+rather than 11 people. 3 survey answers from outside the team; the 2 family answers are 5 of 5 on every question and
+one wrote «Impressive👍🏻» in the open question, which is praise, not a finding. There is one
 written comment from a tester (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
 updated from `scripts/pilot-metrics.sh` until the submission closes.
 
@@ -40,7 +39,7 @@ workers, 3 paid workers, 3 paid tasks with a median release of 529 ms, 2 not pas
 pilot invite codes, 4 joined, 4 consents, 1 survey). The script counts worker accounts, not people. Which accounts
 share a network address comes from the funding records in the same database (one record per account, read only, at
 the same time); the addresses themselves are not published. Accounts from different addresses may still be one person.
-Nobody in the team used a pilot code; the team's own runs use workers named `smoke-…`, which the script counts as
+Until 2026-12-16 nobody in the team used a pilot code (Hana joined the team after her own test); the team's own runs use workers named `smoke-…`, which the script counts as
 `automated`.
 
 The one survey answer (scale 1 to 5): easy to start 4, understood «locked for you» 3, trusts the payment 4, would use
@@ -51,11 +50,11 @@ it again 4. The open question was left blank. One answer is not a finding; it is
 What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
 results; the daily count below shows where the pilot stands.
 
-| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:20 UTC |
+| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:25 UTC |
 |---|---|---|---|
-| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 6 (7 accounts; 3 by address, see above) |
-| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 4 |
-| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 2 short ones (praise, see above) |
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 5, 3 of them family (see above) |
+| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 3 (2 family) |
+| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 1 short one (praise, see above) |
 
 ## Daily count
 
