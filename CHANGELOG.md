@@ -36,6 +36,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Changed
 
+- Pilot count of 2026-12-16 06:13 UTC: 4 worker accounts joined from 3 network addresses, 3 finished a paid task (2
+  people when accounts from one address are counted once), 15 judgments, 1 survey answer
+  ([PILOT.md](docs/research/PILOT.md#daily-count)).
+
 - The judge guide starts as one row on laptops too, so the headline, main button and product card are on the first screen
   at 1440 x 900 (ADR 0024).
 

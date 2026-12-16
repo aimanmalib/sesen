@@ -83,8 +83,8 @@ Research so far is desk research plus the product's own numbers.
 Why now. Amazon Mechanical Turk «permanently closed on September 30, 2026». Prolific does not take participants from
 Malaysia or Indonesia. A team that needs Malay or Indonesian judgments has fewer places to go than a year ago.
 
-Research with users: just started. After the pilot link was shared on 15 December 2026, 2 worker accounts joined from one
-network address, perhaps one person, and 1 answered the survey. No requester team has been asked yet.
+Research with users: just started. After the pilot link was shared on 15 December 2026, 4 worker accounts joined from 3
+network addresses, and 1 answered the survey. No requester team has been asked yet.
 
 TAM: global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
 
@@ -127,9 +127,9 @@ track record on hidden gold items. Today that is a plan, not a moat.
 Shown today: per-task pay works end to end on CKB testnet. In scripted runs on 11, 12 and 14 December 2026, 116 of
 116 passed tasks were paid on the first attempt.
 
-Not shown: whether students will do the tasks and come back. Pilot count on 15 December 2026, 19:03 UTC: 2 worker
-accounts joined from one network address and each finished a paid task. They may be one person, and one person is not
-a pattern.
+Not shown: whether students will do the tasks and come back. Pilot count on 16 December 2026, 06:13 UTC: 3 worker
+accounts from 2 network addresses each finished a paid task. Counted by address that is 2 people, and 2 is not a
+pattern.
 
 Not shown: that a requester will pay. Price is the first thing to test. My working price for mainnet is 30 sen to the
 worker for a one-minute task. At 40 tasks an hour that is RM12, above Malaysia's minimum wage of RM8.72 an hour. The
@@ -142,9 +142,9 @@ the task pay, so none of that activity is bought.
 ## Validation and traction
 
 The pilot opened to people outside the team on 15 December 2026, when I shared the link in a test exchange with
-another hackathon team. Count from the live database on 15 December 2026, 19:03 UTC: 2 worker accounts joined with a
-pilot code, 2 finished a paid task (10 judgments, median 539 ms from check to paid), 1 survey answer. Both accounts came from one network address within 11 minutes, so I
-count them as 1 person. That one answer scored easy to start, trust in the payment and use again 4 of 5, and
+another hackathon team. Count from the live database on 16 December 2026, 06:13 UTC: 4 worker accounts joined with a
+pilot code, 3 finished a paid task (15 judgments, median 529 ms from check to paid), 1 survey answer. Two of the paid accounts came from one network address within 11
+minutes, so I count 2 people. That one answer scored easy to start, trust in the payment and use again 4 of 5, and
 understanding «locked for you» 3 of 5. One answer is not a finding. No requester team has been asked yet.
 
 What I could test alone, I tested. Scripted runs on CKB testnet (11, 12 and 14 December 2026, workers named `smoke-…`,
@@ -328,7 +328,7 @@ raw text key as the practice card's title, and buttons in the browser's own font
 the time left, and starts again by itself when a step stalls, instead of asking for a reload (live since 16 December).
 Two changes from a tester's comment, live since 16 December: the card warns before the tap that a kind's first task
 starts with unpaid practice, and the paid screen offers the failed check directly.
-Pilot: opened to outside testers on 15 December; 2 worker accounts from one network address, perhaps one person, each
+Pilot: opened to outside testers on 15 December; by 16 December 3 worker accounts from 2 network addresses had each
 finished a paid task.
 
 What I need next is people, not code. A pilot with 10 to 15 students on one campus. One batch for an outside
