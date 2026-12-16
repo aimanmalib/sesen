@@ -2527,6 +2527,38 @@ with <code>npx playwright test e2e/tester-findings.spec.ts</code> (Playwright 1.
 </tbody></table></div>
 <p>The Malay card at 320 px has no sideways scroll (<code>expectFloor</code>), and the existing task and wallet specs
 (<code>e2e/task.spec.ts</code>, <code>e2e/wallet.spec.ts</code>, 18 runs) still pass on <code>195272e</code>.</p>
+<h2 id="deploy-of-commit-9e2dfe0-2026-12-16">Deploy of commit <code>9e2dfe0</code> (2026-12-16)</h2>
+<p><code>MIN_FREE_GB=17 bash deploy/deploy.sh</code> at about 05:47 UTC (17 GB free): the app image <code>9e2dfe01b853</code> replaced
+<code>1d2306bdec6d</code>, which stays ready for rollback. It brings the two tester-finding changes above to the live site.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Deploy script public check</td>
+<td>this host</td>
+<td><code>https://sesen.sasateguh.com/</code> 200, <code>wss://sesen-node.sasateguh.com/</code> upgrade 101</td>
+</tr>
+<tr>
+<td>Page meta (<code>meta-awam</code>)</td>
+<td>this host</td>
+<td>pass, og:image 87 KB</td>
+</tr>
+<tr>
+<td>Live smoke, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, fresh smoke invite code)</td>
+<td>Depot Sandbox, outside the host, job <code>berat-20261216-054931-76dd</code></td>
+<td>exit 0: wallet ready at 107.2 s; first paid task at 132.0 s, settled in 1,099 ms, payment <code>0xd7dac7c7ff990394dc1e960a90771f990851ea73e87bf271983d86968721bdd4</code> (listed by <code>/api/live</code>); failed check cancelled</td>
+</tr>
+<tr>
+<td>New practice note in the live bundle</td>
+<td>this host, <code>curl</code> of <code>/work</code> and its scripts</td>
+<td>the English note text is in the served script</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

@@ -326,6 +326,8 @@ scraped, so judges and testers do not run out of tasks. WebKit runs from outside
 around one continuous recorded run with the clock on screen. Two interface bugs fixed and live since 15 December: a
 raw text key as the practice card's title, and buttons in the browser's own font in WebKit. Setup now names the step and
 the time left, and starts again by itself when a step stalls, instead of asking for a reload (live since 16 December).
+Two changes from a tester's comment, live since 16 December: the card warns before the tap that a kind's first task
+starts with unpaid practice, and the paid screen offers the failed check directly.
 Pilot: opened to outside testers on 15 December; 2 worker accounts from one network address, perhaps one person, each
 finished a paid task.
 

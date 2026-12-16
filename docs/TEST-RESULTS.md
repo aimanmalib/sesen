@@ -1038,3 +1038,15 @@ with `npx playwright test e2e/tester-findings.spec.ts` (Playwright 1.65.2, stand
 
 The Malay card at 320 px has no sideways scroll (`expectFloor`), and the existing task and wallet specs
 (`e2e/task.spec.ts`, `e2e/wallet.spec.ts`, 18 runs) still pass on `195272e`.
+
+## Deploy of commit `9e2dfe0` (2026-12-16)
+
+`MIN_FREE_GB=17 bash deploy/deploy.sh` at about 05:47 UTC (17 GB free): the app image `9e2dfe01b853` replaced
+`1d2306bdec6d`, which stays ready for rollback. It brings the two tester-finding changes above to the live site.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| Deploy script public check | this host | `https://sesen.sasateguh.com/` 200, `wss://sesen-node.sasateguh.com/` upgrade 101 |
+| Page meta (`meta-awam`) | this host | pass, og:image 87 KB |
+| Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code) | Depot Sandbox, outside the host, job `berat-20261216-054931-76dd` | exit 0: wallet ready at 107.2 s; first paid task at 132.0 s, settled in 1,099 ms, payment `0xd7dac7c7ff990394dc1e960a90771f990851ea73e87bf271983d86968721bdd4` (listed by `/api/live`); failed check cancelled |
+| New practice note in the live bundle | this host, `curl` of `/work` and its scripts | the English note text is in the served script |
