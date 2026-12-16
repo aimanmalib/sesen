@@ -85,7 +85,11 @@
     "perbendaharaan_min_ckb": 60000,
     "benih_amaran_peratus": 80,
     "asap_had_s": 1200,
-    "asap_cuba": 2
+    "asap_cuba": 2,
+    "$comment_nod": "Node watch (scripts/node-watch.sh, every 10 minutes from cron): Sesen's node is restarted when its memory reaches nod_mula_semula_peratus of its limit, or when it does not answer within nod_rpc_had_s; an alert goes out when it reaches nod_amaran_peratus. On 16 Dec 2026 the node filled its limit after 8 days and dropped every peer while it still looked healthy.",
+    "nod_amaran_peratus": 80,
+    "nod_mula_semula_peratus": 92,
+    "nod_rpc_had_s": 20
   },
   "pilot": {
     "soalan_skala": ["easyStart", "understandLocked", "trustPayment", "useAgain"],

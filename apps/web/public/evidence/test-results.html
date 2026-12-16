@@ -2917,8 +2917,32 @@ then compares each status code with the one expected; every one matched.</p>
 <td>5 peers back within 10 s, 31 MiB used</td>
 </tr>
 </tbody></table></div>
-<p>The health check only asks whether the node answers RPC, so it missed this. Not fixed yet: an alert on the node&#39;s memory
-and peer count.</p>
+<p>The health check only asks whether the node answers RPC, so it missed this. Afterwards:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full setup and paid task from another network (a Malaysian ISP address), after the restart</td>
+<td>WebKit iPhone 13: wallet ready in 134 s, task paid (PASS)</td>
+</tr>
+<tr>
+<td>Node memory, 3 minutes apart after the restart</td>
+<td>108 MiB both times: no fast growth</td>
+</tr>
+<tr>
+<td>Ledger after the stuck lock</td>
+<td>lock of task 247 back to 0, no unbalanced transaction, total 0</td>
+</tr>
+<tr>
+<td><code>scripts/node-watch.sh</code> (6 tests, readings given) and once on the live node in dry mode, under cron&#39;s bare environment</td>
+<td>OK, memory 5 % of limit, 5 peers</td>
+</tr>
+</tbody></table></div>
+<p>The watch&#39;s real restart was not run from the script; the same <code>docker restart</code> command was run by hand above.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

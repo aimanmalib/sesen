@@ -8,6 +8,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- Sesen's node: a node watch (`scripts/node-watch.sh`, every 10 minutes) restarts it when its memory is near its
+  limit, when it does not answer, or when it has no peers twice in a row; its limit is now 2 GiB. On 16 Dec it filled
+  1 GiB after 8 days and dropped every peer while it still looked healthy.
+
 - A paid task no longer stops at once after the phone's screen slept: the worker's node connects to Sesen's node again
   before a task is asked for ([ADR 0028](docs/decisions/0028-reconnect-before-a-task.md)).
 - Worker setup no longer sits on «Waiting» without a word when the in-browser node cannot load or start: the panel says

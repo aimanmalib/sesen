@@ -1171,5 +1171,13 @@ Two deploy commits name the wrong source commit: `2d30c18` says «77b6» (image 
 | A paid task's lock (`/api/tasks/247/invoice`) | no answer from the node; the task expired and its lock was given back |
 | Limit raised to 2 GiB (`infra/compose.yml`) and the node restarted | 5 peers back within 10 s, 31 MiB used |
 
-The health check only asks whether the node answers RPC, so it missed this. Not fixed yet: an alert on the node's memory
-and peer count.
+The health check only asks whether the node answers RPC, so it missed this. Afterwards:
+
+| Check | Result |
+|---|---|
+| Full setup and paid task from another network (a Malaysian ISP address), after the restart | WebKit iPhone 13: wallet ready in 134 s, task paid (PASS) |
+| Node memory, 3 minutes apart after the restart | 108 MiB both times: no fast growth |
+| Ledger after the stuck lock | lock of task 247 back to 0, no unbalanced transaction, total 0 |
+| `scripts/node-watch.sh` (6 tests, readings given) and once on the live node in dry mode, under cron's bare environment | OK, memory 5 % of limit, 5 peers |
+
+The watch's real restart was not run from the script; the same `docker restart` command was run by hand above.

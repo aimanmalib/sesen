@@ -107,6 +107,7 @@ hashes. It uses one seed from the per-network daily limit.
 | Pilot numbers | `bash scripts/pilot-metrics.sh` |
 | Treasury and seed balances | `node scripts/treasury.mjs show`, `node scripts/seed-wallet.mjs show` |
 | Daily check while people depend on the site | `SESEN_INVITE_FILE=<file> node scripts/daily-check.mjs` (below) |
+| Sesen's node full or stuck | `bash scripts/node-watch.sh` every 10 minutes from cron: restarts the node at `pantau.nod_mula_semula_peratus` memory, after no answer, or after no peers in two checks in a row; alerts at `pantau.nod_amaran_peratus` |
 | A task shown as still locked | Wait: `bash scripts/payment-reconcile.sh` names it, and the server returns the money once the node reports the payment failed ([ADR 0022](decisions/0022-locks-left-behind.md)) |
 
 `scripts/daily-check.mjs` reads both balances and the seeds sent in the last 24 hours, then runs one full live smoke. It
