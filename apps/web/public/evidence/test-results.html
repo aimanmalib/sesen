@@ -3526,6 +3526,42 @@ moved since 2026-12-16 15:18 UTC, so the submission text&#39;s count of 16 Decem
 <td>exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-17-a-second-batch-kept-for-people-from-chosen-sentences-adr-0035">2026-12-17: a second batch kept for people, from chosen sentences (ADR 0035)</h2>
+<p>ADR 0035 (<code>docs/decisions/0035-people-batch-from-lines.md</code>), commit <code>199767a</code>. Deploy of that commit was held: <code>df -BG /</code> showed
+16 GB free at 19:36 UTC, below the 17 GB the deploy script needs, so the live image is still <code>2fd395e</code>. The batch was
+made in the app container with a one-off script that runs the same steps as the new <code>createPeopleBatch(…, lines)</code>
+against the modules already in the image (<code>parseRows</code>, <code>createBatch</code>, people-only flag, <code>setBatchStatus</code> launch, one
+transaction). No task was requested, locked or submitted at the time.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step (19:36–19:40 UTC, live database)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sentences of <code>data/t2-rojak-batch-2.txt</code> in batch 8 with a passed answer from a non-scripted worker, read-only</td>
+<td>0 answers: 98 of 102; 1 answer: 4</td>
+</tr>
+<tr>
+<td>First 30 of the 98, workspace 1, 2 answers each, «Sesen-BM-2 T2 people»</td>
+<td>batch 17, running, people-only, 30 sentences + 12 gold items</td>
+</tr>
+<tr>
+<td><code>pickTask</code> read-only, T2, only batch 17, newest non-scripted worker</td>
+<td>batch 17, 4 items</td>
+</tr>
+<tr>
+<td>same for the newest <code>smoke-…</code> worker</td>
+<td>no task</td>
+</tr>
+<tr>
+<td><code>apps/api/test/people-batch.test.ts</code> on the host (<code>--testTimeout=60000</code>; host load average 12–24 made the 5 s default time out on the unchanged tests too)</td>
+<td>5 of 5 passed</td>
+</tr>
+</tbody></table></div>
+<p>Worker link for the batch: <code>https://sesen.sasateguh.com/work?batch=17&amp;kind=T2</code>. <code>batch-cli.js people-lines</code> reaches the
+live site with the next deploy.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

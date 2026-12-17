@@ -1412,3 +1412,23 @@ The requester form now opens on a kind this browser already passed the practice 
 | Deploy `sesen@bd56ab6312d8`, then page metadata check of `https://sesen.sasateguh.com/` | passed (og:image 87 KB) |
 | Live requester smoke from outside the host: `node scripts/asap-peminta.mjs --browser webkit` (now checks the opened template before loading samples, no tap on a kind), Playwright 1.65.2 WebKit iPhone 13, fresh smoke invite code, Depot Sandbox job `berat-20261217-182425-f37e`, 2026-12-17 18:30 UTC, n = 1 | exit 0: the form opened on «English words», checked, at 4.6 s; batch 16 launched, worker link `/work?batch=16&kind=T2`; one practice round, then 2 tasks PAID (settle 1,104 ms and 1,081 ms, `0x1458ed8a3c1c3bdc05d6dc1861593d63956d83c72c45f19cfe0555a03e7449ed`, `0x6ae3462a5c1ae51a6c26fdeacfb9c69785609afd35878fa464651d7a40b270f4`); «8 of 8 items answered», 8 rows marked scripted, the download holds 8 lines and 0 scripted votes |
 | `node scripts/check-links.mjs --current` from outside the host, clean `git archive` of `bd56ab6` (the deployed commit), Depot Sandbox job `berat-20261217-183627-ec26` | exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed |
+
+## 2026-12-17: a second batch kept for people, from chosen sentences (ADR 0035)
+
+[ADR 0035](decisions/0035-people-batch-from-lines.md), commit `199767a`. Deploy of that commit was held: `df -BG /` showed
+16 GB free at 19:36 UTC, below the 17 GB the deploy script needs, so the live image is still `2fd395e`. The batch was
+made in the app container with a one-off script that runs the same steps as the new `createPeopleBatch(…, lines)`
+against the modules already in the image (`parseRows`, `createBatch`, people-only flag, `setBatchStatus` launch, one
+transaction). No task was requested, locked or submitted at the time.
+
+| Step (19:36–19:40 UTC, live database) | Result |
+|---|---|
+| Sentences of `data/t2-rojak-batch-2.txt` in batch 8 with a passed answer from a non-scripted worker, read-only | 0 answers: 98 of 102; 1 answer: 4 |
+| First 30 of the 98, workspace 1, 2 answers each, «Sesen-BM-2 T2 people» | batch 17, running, people-only, 30 sentences + 12 gold items |
+| `pickTask` read-only, T2, only batch 17, newest non-scripted worker | batch 17, 4 items |
+| same for the newest `smoke-…` worker | no task |
+| `apps/api/test/people-batch.test.ts` on the host (`--testTimeout=60000`; host load average 12–24 made the 5 s default time out on the unchanged tests too) | 5 of 5 passed |
+
+Worker link for the batch: `https://sesen.sasateguh.com/work?batch=17&kind=T2`. `batch-cli.js people-lines` reaches the
+live site with the next deploy.
+

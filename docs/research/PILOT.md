@@ -74,6 +74,7 @@ the accounts that joined on 2026-12-15 came from one network address.
 | 2026-12-15 19:03 | 2 | 2 | 2 | 2 | 10 | 1 | 0 |
 | 2026-12-16 06:13 | 2 | 4 | 4 | 3 | 15 | 1 | 0 |
 | 2026-12-17 09:33 | 2 | 21 | 21 | 7 | 50 | 4 | 0 |
+| 2026-12-17 19:39 | 3 | 21 | 21 | 7 | 50 | 4 | 0 |
 
 ## What we know without a pilot, and what it does not tell us
 
@@ -123,4 +124,6 @@ The tester is not named here; the comment is paraphrased, not quoted.
 ## Dataset
 
 None yet. A dataset in `data/` with a CC BY 4.0 card is published only from pilot answers given with consent, once
-items have votes from more than one person; today no item has a vote from more than one pilot account, and the pilot has 50 judgments.
+items have votes from more than one person. On 2026-12-17 at 19:38 UTC a second batch kept for people was launched
+(batch 17, ADR 0035): 30 sentences from `data/t2-rojak-batch-2.txt` that had no answer from a person, 2 answers each,
+never served to scripted workers; today no item has a vote from more than one pilot account, and the pilot has 50 judgments.
