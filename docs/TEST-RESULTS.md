@@ -1447,3 +1447,18 @@ its `fee` field. Read only; run at 2026-12-17T20:24Z.
 
 Why zero: the platform node pays each worker over the worker's own direct channel, one hop, so no routing fee applies.
 On-chain fees fall at channel open and at withdrawal, not per task. Testnet CKB has no value.
+
+## 2026-12-17: deck market slide from the bottom up, pilot line from the count
+
+The deck's market slide (slide 8) now carries the [MARKET.md](MARKET.md) «Bottom-up market» numbers: 5 named builders of
+Malay models or data, the same 2,000-item batch at the Sesen working price and at Prolific's floor, 710,395 bachelor's
+students, and the Fiber fee per paid task. The go-to-market slide's pilot line is the `bash scripts/pilot-metrics.sh`
+count read at 2026-12-17T21:51Z (cohort `pilot`: 21 joined, 7 paid workers; with one network address counted once and
+Hana not counted, 5 people outside the team, 3 of them family, as in [research/PILOT.md](research/PILOT.md)).
+
+| Check | Result |
+|---|---|
+| Deck built by the judging-pack engine | 12 slides; `docs/deck.pdf` sha256 `fecb3464c1c5…` = `deck/JANA.json` |
+| Deck number check (every number on a slide found in README, TEST-RESULTS, MARKET, GTM-ROADMAP, PILOT, REAL-VS-SIMULATED, `config/sesen.json`) and style check | 35 numbers, 0 missing; 0 style findings |
+| Deck text size, measured in Chromium on the 1920 px canvas | smallest text 24 px (slide header), none under 24 px |
+| Slides 8 and 9 looked at as images | no overlap, no text cut off |
