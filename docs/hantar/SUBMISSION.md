@@ -283,7 +283,7 @@ One run on the live site on CKB testnet, recorded on 15 December 2026 in an iPho
 0:54 The 2 CKB pay is locked with a hold invoice before the task starts.
 1:11 The check passes. The invoice settles 1100 ms later in this run. The median over 116 scripted tasks is 1003 ms.
 1:33 A failed check cancels the invoice. Nothing moves.
-1:39 A requester pastes sentences, sees the cost and launches a batch. Two scripted workers finish it and the results download as JSONL. The file has no votes in it, because Sesen keeps scripted answers out of the data.
+1:39 A requester pastes sentences, sees the cost and launches a batch. Two scripted workers finish it and the results download as JSON Lines. The file has no votes in it, because Sesen keeps scripted answers out of the data.
 2:19 What is not real yet: requester money is a testnet credit, and there is no cash-out to ringgit. Testnet CKB has no value.
 
 The film was recorded before the pilot link was shared, so its closing caption is out of date. Pilot numbers are under "Validation and traction".
@@ -316,7 +316,7 @@ Works today on CKB testnet:
 - A worker with no wallet gets a Fiber node in their own browser and a funded channel to Sesen.
 - Each task's pay is locked by a hold invoice before the work starts. A passed check settles it. A failed check cancels it.
 - The worker withdraws by closing the channel.
-- A requester funds a workspace with a Fiber invoice or with demo credit, launches a batch, shares one worker link, watches the board and downloads the answers as JSONL. Unused balance goes back over Fiber.
+- A requester funds a workspace with a Fiber invoice or with demo credit, launches a batch, shares one worker link, watches the board and downloads the answers as JSON Lines. Unused balance goes back over Fiber.
 - A public proof wall lists the latest payments with their hashes.
 
 Numbers. In scripted runs on 11, 12 and 14 December 2026, 116 of 116 passed tasks were paid on the first attempt. From "pass" to "Paid" the median was 1003 ms (n = 116). From the first tap in an empty browser to the first "Paid" the median was 115.0 s (n = 10). Outside the team, 5 people had a paid task by 16 December, and 3 of them are my family.
