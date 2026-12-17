@@ -18,7 +18,7 @@
     set("channels", node.channels ?? "unknown");
     set("peers", node.peers ?? "unknown");
     const at = new Date(node.checkedAt);
-    set("at", Number.isNaN(at.getTime()) ? "unknown" : at.toISOString().replace("T", " ").slice(0, 19) + " UTC");
+    set("at", Number.isNaN(at.getTime()) ? "unknown" : at.toISOString().replace("T", " ").slice(0, 16) + " UTC");
   } catch {
     box.dataset.state = "unknown";
     set("state", "Could not read /api/health from this page");
