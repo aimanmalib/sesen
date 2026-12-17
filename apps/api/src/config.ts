@@ -17,6 +17,8 @@ export interface SesenConfig {
   rangkaian: "testnet";
   benih_ckb: number;
   dana_pekerja_ckb: number;
+  /** Part of the worker's channel funding kept as the opener's reserve; it returns to the worker on close (ADR 0002). */
+  rizab_saluran_ckb: number;
   auto_terima: {
     open_channel_auto_accept_min_ckb_funding_amount: number;
     auto_accept_channel_ckb_funding_amount: number;
@@ -179,6 +181,7 @@ export function parseConfig(raw: unknown): SesenConfig {
     rangkaian: "testnet",
     benih_ckb: num(raw, "benih_ckb", ""),
     dana_pekerja_ckb: num(raw, "dana_pekerja_ckb", ""),
+    rizab_saluran_ckb: num(raw, "rizab_saluran_ckb", ""),
     auto_terima: {
       open_channel_auto_accept_min_ckb_funding_amount: num(auto, "open_channel_auto_accept_min_ckb_funding_amount", "auto_terima."),
       auto_accept_channel_ckb_funding_amount: num(auto, "auto_accept_channel_ckb_funding_amount", "auto_terima."),
@@ -256,6 +259,9 @@ export function parseConfig(raw: unknown): SesenConfig {
   if (cfg.peminta.bayaran_min_ckb > cfg.peminta.bayaran_maks_ckb) throw new ConfigError("peminta.bayaran_min_ckb cannot exceed peminta.bayaran_maks_ckb");
   if (cfg.peminta.invois_min_ckb > cfg.peminta.invois_maks_ckb) throw new ConfigError("peminta.invois_min_ckb cannot exceed peminta.invois_maks_ckb");
   if (cfg.lebihan_lalai > cfg.peminta.lebihan_maks) throw new ConfigError("lebihan_lalai cannot exceed peminta.lebihan_maks");
+  if (cfg.rizab_saluran_ckb >= cfg.dana_pekerja_ckb) {
+    throw new ConfigError("rizab_saluran_ckb must be below dana_pekerja_ckb (the rest is what the worker can spend)");
+  }
   if (cfg.benih_ckb - cfg.dana_pekerja_ckb < MIN_CELL_CKB) {
     throw new ConfigError(`benih_ckb must exceed dana_pekerja_ckb by at least ${MIN_CELL_CKB} (change cell), see docs/decisions/0002`);
   }
@@ -294,6 +300,7 @@ export function publicConfig(c: SesenConfig) {
     kuiz: c.kuiz,
     benih_ckb: c.benih_ckb,
     dana_pekerja_ckb: c.dana_pekerja_ckb,
+    rizab_saluran_ckb: c.rizab_saluran_ckb,
     pengeluaran_kadar_yuran: c.pengeluaran_kadar_yuran,
     nod: c.nod,
     onboarding: c.onboarding,

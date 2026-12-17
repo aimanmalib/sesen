@@ -23,6 +23,8 @@ describe("config/sesen.json", () => {
     ["quiz threshold above questions", { kuiz: { soalan: 4, ambang_lulus: 5 } }, /ambang_lulus/],
     ["minimum time above limit", { masa_minimum_tugasan_s: 400 }, /masa_minimum/],
     ["time warning at or above limit", { amaran_masa_tugasan_s: 300 }, /amaran_masa/],
+    ["channel reserve equal to the funding", { rizab_saluran_ckb: 101 }, /rizab_saluran_ckb/],
+    ["channel reserve above the funding", { rizab_saluran_ckb: 150 }, /rizab_saluran_ckb/],
     ["seed leaves change below one cell", { benih_ckb: 160, dana_pekerja_ckb: 101 }, /change cell/],
     ["pilot question id with spaces", { pilot: { ...(raw().pilot as object), soalan_skala: ["easy start"] } }, /soalan_skala/],
     ["pilot id in both lists", { pilot: { ...(raw().pilot as object), soalan_terbuka: ["easyStart"] } }, /unique/],

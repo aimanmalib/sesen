@@ -102,7 +102,11 @@ export function WalletPanel({ config, refresh }: { config: PublicConfig; refresh
           {bal === undefined ? "…" : ckb(bal?.localShannons ?? 0n)}
         </p>
         <p className="quiet small">
-          {bal === null ? t("wallet.noChannel") : closing ? t("wallet.closing") : t("wallet.balanceNote")}
+          {bal === null
+            ? t("wallet.noChannel")
+            : closing
+              ? t("wallet.closing")
+              : t("wallet.balanceNote", { reserve: formatCkb(config.rizab_saluran_ckb, lang) })}
           {bal && bal.pendingShannons > 0n && ` ${t("wallet.pending", { amount: ckb(bal.pendingShannons) })}`}
         </p>
       </div>

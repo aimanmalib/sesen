@@ -15,8 +15,8 @@ export interface Seen {
   paid: Record<string, unknown>[];
 }
 
-/** `ownPilot`: the spec stubs /api/workers/me/pilot itself; otherwise the worker is outside the pilot. */
-export async function stubWorker(page: Page, opts: { practised: string[]; ownPilot?: boolean }) {
+/** `ownPilot`: the spec stubs /api/workers/me/pilot itself; otherwise the worker is outside the pilot. `config`: values laid over /api/config. */
+export async function stubWorker(page: Page, opts: { practised: string[]; ownPilot?: boolean; config?: Record<string, unknown> }) {
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   const paid: Record<string, unknown>[] = [];
   const seen: Seen = { paid };
@@ -26,7 +26,7 @@ export async function stubWorker(page: Page, opts: { practised: string[]; ownPil
     kind === "T1" ? PAIRS.map((p, i) => ({ id: 200 + i, content: p })) : [1, 2, 3, 4, 5].map((n) => ({ id: 300 + n, content: { teks: `Mesej pelanggan ${n}`, niat: INTENTS } }));
   await page.route("**/api/config", async (route) => {
     const c = await (await route.fetch()).json();
-    await json(route, 200, { ...c, gerbang_jemputan: true, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
+    await json(route, 200, { ...c, ...opts.config, gerbang_jemputan: true, onboarding: { ...c.onboarding, semak_ms: 100, sabar_s: 30 }, tugasan: { semak_ms: 50, sabar_s: 10 } });
   });
   await page.route("**/api/workers/me", (route) =>
     json(route, 200, { pseudonym: "x", nodePubkey: PUBKEY, quizPassed: true, skills: [...skills], seed: { status: "confirmed", txHash: "0x" + "5e".repeat(32), amountCkb: 1, address: "ckt1q" }, channel: null }),

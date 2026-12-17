@@ -5,6 +5,7 @@
   "rangkaian": "testnet",
   "benih_ckb": 163,
   "dana_pekerja_ckb": 101,
+  "rizab_saluran_ckb": 100,
   "auto_terima": {
     "open_channel_auto_accept_min_ckb_funding_amount": 1,
     "auto_accept_channel_ckb_funding_amount": 600

@@ -180,7 +180,7 @@
       },
       "channel": {
         "title": "Saluran bayaran dibuka",
-        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen."
+        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen. {reserve} daripadanya kekal dalam saluran sebagai rizab dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
       },
       "ready": {
         "title": "Sesen mengesahkan saluran",
@@ -190,7 +190,7 @@
     "direct": {
       "seed": {
         "title": "Sesen membiayai saluran anda",
-        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda, ditandatangani Sesen."
+        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda, ditandatangani Sesen. {reserve} daripadanya kekal dalam saluran sebagai rizab dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
       },
       "channel": {
         "title": "Saluran bayaran dibuka",
@@ -312,6 +312,12 @@
       "cancelled": "kunci dibatalkan pada peranti anda.",
       "unknown": "platform tidak memberi sebab."
     },
+    "goldHidden": "Sesen tidak menunjukkan ayat mana yang menjadi semakan: ayat semakan yang sama turut menguji pekerja lain.",
+    "goldTip": {
+      "T1": "Petua: baca kedua-dua terjemahan hingga habis; satu perkataan, nombor atau \"tidak\" yang berubah boleh menjadikannya salah.",
+      "T2": "Petua: ketik setiap perkataan Inggeris, termasuk yang pendek atau mudah terlepas seperti \"ok\", \"so\" atau \"lunch\".",
+      "T3": "Petua: baca seluruh mesej dan pilih apa yang pelanggan mahu dibuat, bukan perkataan pertama yang nampak seperti niat."
+    },
     "retry": "Cuba lagi",
     "errors": {
       "quiz_required": "Jawab empat soalan dahulu; tugasan berbayar dibuka selepas itu.",
@@ -373,7 +379,7 @@
     "title": "Dompet anda",
     "noChannel": "Belum ada saluran terbuka: lengkapkan persediaan untuk mendapatkannya.",
     "closing": "Saluran anda sedang ditutup; baki pergi ke rantaian ke alamat yang anda beri.",
-    "balanceNote": "Dalam saluran anda dengan Sesen, seperti yang dilaporkan nod anda sendiri.",
+    "balanceNote": "Dalam saluran anda dengan Sesen, seperti yang dilaporkan nod anda sendiri. Saluran itu juga memegang rizab {reserve} milik anda, yang kembali kepada anda bersama baki ini bila anda mengeluarkan wang.",
     "pending": "Tambah {amount} dikunci dalam tugasan.",
     "remind": "Anda sudah dibayar. Muat turun fail pemulihan sekarang: tanpanya, mengosongkan pelayar ini menghilangkan kunci kepada wang ini.",
     "backup": "Muat turun fail pemulihan",

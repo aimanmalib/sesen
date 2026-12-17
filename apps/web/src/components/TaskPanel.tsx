@@ -271,6 +271,11 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
             <span className="quiet">{t("task.reason")} </span>
             {t(`task.reasons.${REASONS.includes(task.reason ?? "") ? task.reason : "unknown"}`)}
           </p>
+          {task.reason === "gold_wrong" && (
+            <p className="quiet small" data-testid="gold-hint">
+              {t("task.goldHidden")} {t(`task.goldTip.${task.kind}`)}
+            </p>
+          )}
           {chooser}
           <button type="button" className="btn btn-primary" onClick={() => void start()}>
             {t("task.again")}

@@ -17,7 +17,7 @@ const evidence = async (page: Page, name: string) => {
 };
 
 /** `limitS`/`warnS` stand in for had_masa_tugasan_s/amaran_masa_tugasan_s so the clock runs out within the test. */
-async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: boolean; limitS?: number; warnS?: number }) {
+async function stubReadyWorker(page: Page, opts: { outcome: Outcome; reason?: string; leftOver?: boolean; limitS?: number; warnS?: number }) {
   const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
   const seen: { submitted?: { answers: { itemId: number; value: number[] }[] }; abandoned?: boolean } = {};
   let task: Record<string, unknown> | null = null;
@@ -59,7 +59,7 @@ async function stubReadyWorker(page: Page, opts: { outcome: Outcome; leftOver?: 
     if (url.endsWith("/submit")) {
       seen.submitted = route.request().postDataJSON();
       const pass = opts.outcome === "pass" && seen.submitted!.answers.length === SENTENCES.length;
-      task = pass ? { ...task, status: "passed", decidedAt: Date.now(), preimage: PREIMAGE } : { ...task, status: "failed", decidedAt: Date.now(), reason: "incomplete" };
+      task = pass ? { ...task, status: "passed", decidedAt: Date.now(), preimage: PREIMAGE } : { ...task, status: "failed", decidedAt: Date.now(), reason: opts.reason ?? "incomplete" };
       return json(route, 200, task);
     }
     if (url.endsWith("/abandon")) {
@@ -111,6 +111,24 @@ test("show me a failed check: the real check refuses, the lock is cancelled and 
   await expect(page.locator(".job-stamp")).toHaveText("Nothing moved");
   await expect(page.getByText(/not every sentence was answered/)).toBeVisible();
   await expect(page.getByText(/went back to the requester/)).toBeVisible();
+});
+
+test("a wrong check sentence: the reason, why the sentence is not shown, and a reading tip for this kind", async ({ page }) => {
+  await stubReadyWorker(page, { outcome: "fail", reason: "gold_wrong" });
+  await page.getByRole("button", { name: /start a paid task/i }).click();
+  for (let i = 0; i < SENTENCES.length; i++) {
+    await page.getByRole("button", { name: i < SENTENCES.length - 1 ? /next sentence/i : /send answers/i }).click();
+  }
+  await expect(page.locator(".job-stamp")).toHaveText("Nothing moved");
+  await expect(page.getByText(/check sentence with known English words was answered wrongly/)).toBeVisible();
+  const hint = page.getByTestId("gold-hint");
+  await expect(hint).toContainText("Sesen does not show which sentence was the check");
+  await expect(hint).toContainText("tap every English word, including short or easy-to-miss ones");
+  // The hint names no sentence of the task.
+  for (const s of SENTENCES) await expect(hint).not.toContainText(s);
+  await page.locator(".job").scrollIntoViewIfNeeded();
+  await evidence(page, "gold-hint");
+  await expectFloor(page);
 });
 
 test("a task left open by a closed tab is cancelled on the next visit", async ({ page }) => {

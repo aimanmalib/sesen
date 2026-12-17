@@ -13,7 +13,11 @@ export function SetupPanel({ progress, config, onRetry }: { progress: Progress; 
   const { t, lang } = useT();
   const watch = useSetupRetry(progress, config.onboarding, onRetry);
   const txFor: Partial<Record<StepId, string | null>> = { seed: progress.seedTx, channel: progress.fundingTx };
-  const vars = { seed: formatCkb(config.benih_ckb, lang), channel: formatCkb(config.dana_pekerja_ckb, lang) };
+  const vars = {
+    seed: formatCkb(config.benih_ckb, lang),
+    channel: formatCkb(config.dana_pekerja_ckb, lang),
+    reserve: formatCkb(config.rizab_saluran_ckb, lang),
+  };
   return (
     <section className="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">{t("setup.title")}</h2>

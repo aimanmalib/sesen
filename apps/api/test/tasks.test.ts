@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FnnRpcError } from "../src/fnn.js";
 import { account, balance, ledgerTotal, unbalancedTransactions } from "../src/ledger.js";
-import { answersFor, FEE, harness, lockedTask, newWorker, PAY, type Harness, type TaskJson } from "./support/fixture.js";
+import { answersFor, FEE, GOLD, harness, lockedTask, newWorker, PAY, type Harness, type TaskJson } from "./support/fixture.js";
 
 const post = (h: Harness, url: string, headers: Record<string, string>, payload?: unknown) =>
   h.app.inject({ method: "POST", url, headers, ...(payload === undefined ? {} : { payload: payload as Record<string, unknown> }) });
@@ -56,6 +56,22 @@ describe("one task, end to end over the stand-in Fiber node", () => {
     expect(balance(h.db, account.worker(w.workerId))).toBe(0);
     expect(balance(h.db, account.fee)).toBe(0);
     expectHealthyLedger(h);
+  });
+
+  it("gold_wrong: the failed answer does not single out the check sentence or its answer (tester finding)", async () => {
+    const h = await harness();
+    const w = await newWorker(h.app);
+    const t = await lockedTask(h, w);
+    h.clock.advance(h.config.masa_minimum_tugasan_s + 1);
+    const done = (await post(h, `/api/tasks/${t.id}/submit`, w.auth, { answers: answersFor(t, false) })).json() as TaskJson;
+    expect(done.reason).toBe("gold_wrong");
+    const text = JSON.stringify(done);
+    expect(text).not.toContain(JSON.stringify(GOLD.tokens));
+    expect(text).not.toMatch(/gold_?answer|goldItem|gold_item/i);
+    expect(Object.keys(done).filter((k) => /gold|correct|expect|solution/i.test(k))).toEqual([]);
+    // The items are the list the worker already saw, in the same order: none is marked or dropped.
+    expect(done.items.map((i) => i.id)).toEqual(t.items.map((i) => i.id));
+    expect(JSON.stringify({ ...done, items: undefined })).not.toMatch(/gold sentence/);
   });
 
   it("too fast: answers sent before the minimum time fail with too_fast", async () => {

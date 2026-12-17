@@ -2,10 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { expectFloor, watch } from "./helpers";
 import { PAIRS, stubWorker } from "./stub-worker";
 
-// Two findings from a pilot tester (docs/research/PILOT.md "Tester findings"), on the stand-in Fiber node
+// Findings from testers (docs/research/PILOT.md "Tester findings"), on the stand-in Fiber node
 // (SESEN_FAKE_NODE=1) with stubbed API endpoints. Values are frozen fixtures, not owner data.
 // 1. "Start a paid task" led to unpaid practice with no warning: the card now says so before the tap.
 // 2. After a paid task, the failed check was only reachable by starting another task: it is now on the paid screen.
+// 3. Setup said 101 CKB went into the channel and the wallet showed 1 CKB: both now say the rest is the worker's reserve.
+// (The fourth, the hidden-check hint after a wrong check sentence, is in task.spec.ts.)
 
 test.describe.configure({ timeout: 90_000 });
 
@@ -77,4 +79,26 @@ test("the paid screen offers the failed check directly: one tap, the lock is can
   // The paid task stays the only payment.
   expect(seen.paid).toHaveLength(1);
   w.expectClean();
+});
+
+test("the reserve: setup and the wallet say which part of the channel funding stays as the worker's reserve", async ({ page }) => {
+  // Frozen fixture amounts, unlike the live config, so the words must come from config, not from the copy.
+  await stubWorker(page, { practised: ["T2"], config: { dana_pekerja_ckb: 110, rizab_saluran_ckb: 90 } });
+  const channel = page.locator('.setup-step[data-step="channel"]');
+  await expect(channel).toContainText("Your node puts 110 CKB into a channel with Sesen.");
+  await expect(channel).toContainText("90 CKB of it stays in the channel as its reserve and comes back to you with your balance when you withdraw");
+  const wallet = page.locator(".wallet-head");
+  await expect(wallet).toContainText("The channel also holds your 90 CKB reserve, which comes back to you with this balance when you withdraw.");
+  await wallet.scrollIntoViewIfNeeded();
+  await evidence(page, "reserve-wallet");
+  await expectFloor(page);
+});
+
+test("the reserve in Malay, at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => localStorage.setItem("sesen.lang", "ms"));
+  await stubWorker(page, { practised: ["T2"], config: { dana_pekerja_ckb: 110, rizab_saluran_ckb: 90 } });
+  await expect(page.locator('.setup-step[data-step="channel"]')).toContainText("90 CKB daripadanya kekal dalam saluran sebagai rizab");
+  await expect(page.locator(".wallet-head")).toContainText("rizab 90 CKB milik anda");
+  await expectFloor(page);
 });

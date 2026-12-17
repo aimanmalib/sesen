@@ -28,6 +28,8 @@ export interface PublicConfig {
   // Wallet and the platform node
   benih_ckb: number;
   dana_pekerja_ckb: number;
+  /** The channel reserve inside dana_pekerja_ckb: the worker's, returned on withdraw (ADR 0002). */
+  rizab_saluran_ckb: number;
   /** Withdraw (channel close) fee rate, shannons per 1000 bytes. */
   pengeluaran_kadar_yuran: number;
   /** Typical seconds per setup step, the stall limit and the automatic retries (config onboarding, ADR 0025). */

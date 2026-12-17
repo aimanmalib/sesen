@@ -180,7 +180,7 @@
       },
       "channel": {
         "title": "Payment channel opens",
-        "body": "Your node puts {channel} into a channel with Sesen."
+        "body": "Your node puts {channel} into a channel with Sesen. {reserve} of it stays in the channel as its reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
       },
       "ready": {
         "title": "Sesen confirms the channel",
@@ -190,7 +190,7 @@
     "direct": {
       "seed": {
         "title": "Sesen funds your channel",
-        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel, signed by Sesen."
+        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel, signed by Sesen. {reserve} of it stays in the channel as its reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
       },
       "channel": {
         "title": "Payment channel opens",
@@ -312,6 +312,12 @@
       "cancelled": "the lock was cancelled on your device.",
       "unknown": "the platform did not give a reason."
     },
+    "goldHidden": "Sesen does not show which sentence was the check: the same check sentences test other workers too.",
+    "goldTip": {
+      "T1": "Tip: read both translations to the end; one changed word, number or \"not\" can make a translation wrong.",
+      "T2": "Tip: tap every English word, including short or easy-to-miss ones such as \"ok\", \"so\" or \"lunch\".",
+      "T3": "Tip: read the whole message and pick what the customer wants done, not the first word that looks like an intent."
+    },
     "retry": "Try again",
     "errors": {
       "quiz_required": "Pass the four questions first; paid tasks open after that.",
@@ -373,7 +379,7 @@
     "title": "Your wallet",
     "noChannel": "No open channel yet: finish setup to get one.",
     "closing": "Your channel is closing; the balance goes on-chain to the address you gave.",
-    "balanceNote": "In your channel with Sesen, as your own node reports it.",
+    "balanceNote": "In your channel with Sesen, as your own node reports it. The channel also holds your {reserve} reserve, which comes back to you with this balance when you withdraw.",
     "pending": "Plus {amount} locked in a task.",
     "remind": "You have been paid. Download your recovery file now: without it, clearing this browser loses the keys to this money.",
     "backup": "Download recovery file",

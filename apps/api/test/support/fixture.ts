@@ -19,6 +19,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   rangkaian: "testnet",
   benih_ckb: 200,
   dana_pekerja_ckb: 110,
+  rizab_saluran_ckb: 100,
   auto_terima: { open_channel_auto_accept_min_ckb_funding_amount: 1, auto_accept_channel_ckb_funding_amount: 600 },
   bayaran_tugasan_ckb: 2,
   yuran_platform_peratus: 10,
