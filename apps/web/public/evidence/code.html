@@ -15,7 +15,7 @@
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
 <li><a href="#modules">Modules</a>: 135 source modules, 14,644 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 329 tests in 56 files; a test written for a list of cases counts once</li>
+<li><a href="#tests">Tests</a>: 330 tests in 56 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
 <li><a href="#files">Files</a>: 434 tracked files</li>
 </ul>
@@ -618,12 +618,13 @@
 <li>recovery file: downloaded keys restore on a fresh browser and download again unchanged</li>
 <li>the wallet fits a 320 px screen in Malay</li>
 </ul></div></details>
-<details class="fold"><summary><code>tests/check-links.test.ts</code><span>10 tests</span></summary>
+<details class="fold"><summary><code>tests/check-links.test.ts</code><span>11 tests</span></summary>
 <div><p><strong>finding links</strong></p>
 <ul>
 <li>takes URLs out of Markdown, HTML and prose without the punctuation around them</li>
 <li>resolves relative links of an evidence page and the bare site name in the deck</li>
 <li>reads all four sources</li>
+<li>finds no address with a backtick or other markup in it, prose included</li>
 <li>has a marker for every API address of the site that a judge can meet</li>
 </ul>
 <p><strong>judging an answer</strong></p>

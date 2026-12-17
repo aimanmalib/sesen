@@ -34,6 +34,12 @@ describe("finding links", () => {
     }
   });
 
+  it("finds no address with a backtick or other markup in it, prose included", () => {
+    // 17 Dec 2026: a row that described a broken link wrote that link in full, and the check picked it up from the text.
+    const site = JSON.parse(readFileSync(join(ROOT, "config/evidence.json"), "utf8")).site as string;
+    for (const [u, from] of collect(site) as Map<string, string[]>) expect(u, `${u} in ${from.join(", ")}`).not.toMatch(/[`<>*|]|%60/i);
+  });
+
   it("has a marker for every API address of the site that a judge can meet", () => {
     // An API answers JSON, never the app shell or a page title, so without a marker the check fails it (17 Dec 2026).
     const real = JSON.parse(readFileSync(join(ROOT, "config/links.json"), "utf8"));
