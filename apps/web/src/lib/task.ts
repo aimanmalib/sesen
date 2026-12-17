@@ -135,6 +135,13 @@ async function lock(node: WorkerNode, c: TaskConfig, signal: AbortSignal, id: nu
   }
 }
 
+/** Dials Sesen's node when this node no longer lists it as a peer; a failed dial is tried again on a later poll. */
+async function redial(node: WorkerNode, c: TaskConfig): Promise<void> {
+  const peer = c.peer;
+  if (!peer || (await node.hasPeer(peer.pubkey).catch(() => true))) return;
+  await node.connect(peer.address).catch(() => undefined);
+}
+
 /** Sends the answers; the platform checks them and the result is released on this node. */
 export async function submitTask(node: WorkerNode, c: TaskConfig, t: TaskView, answers: Answer[], signal: AbortSignal): Promise<TaskView> {
   let decided: TaskView;
@@ -166,7 +173,19 @@ export async function releaseTask(node: WorkerNode, c: TaskConfig, t: TaskView, 
   const status = await node.invoiceStatus(t.paymentHash);
   if (t.status === "passed" && t.preimage) {
     if (status === "Received") await node.settle(t.paymentHash, t.preimage);
-    await until(async () => ((await node.invoiceStatus(t.paymentHash)) === "Paid" ? true : null), c, signal, "release_timeout");
+    let polls = 0;
+    await until(
+      async () => {
+        if ((await node.invoiceStatus(t.paymentHash)) === "Paid") return true;
+        // The settle crosses the link too. Sesen's node cannot dial this one, so when it restarted after the answers
+        // were sent, this node dials it again; the channel then finishes the settle (node kill test, ADR 0036).
+        if (++polls % RELINK_WAIT_POLLS === 0) await redial(node, c);
+        return null;
+      },
+      c,
+      signal,
+      "release_timeout",
+    );
   } else if (status === "Received" || status === "Open") {
     await node.cancel(t.paymentHash);
   }

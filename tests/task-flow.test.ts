@@ -51,6 +51,23 @@ describe("releasing a decided task on the worker's node", () => {
     expect(v.paidAt).toBe(9);
   });
 
+  it("dials Sesen's node again when it restarted between the settle and the payment (node kill test, ADR 0036)", async () => {
+    // The settle is accepted on this node, but the invoice turns Paid only once the link to Sesen is back.
+    let linked = false;
+    let s = "Received";
+    const order: string[] = [];
+    const n = {
+      invoiceStatus: async () => (s === "Settled" && linked ? "Paid" : s === "Settled" ? "Received" : s),
+      settle: async () => void (order.push("settle"), (s = "Settled")),
+      hasPeer: async () => linked,
+      connect: async () => void (order.push("connect"), (linked = true)),
+    } as unknown as WorkerNode;
+    reply = () => view({ status: "passed", held: false, paidAt: 9 });
+    const v = await releaseTask(n, { ...C, peer: { pubkey: "02aa", address: "/dns4/x" } }, view({ status: "passed", preimage: "0xcdcdcd" }), signal);
+    expect(order).toEqual(["settle", "connect"]);
+    expect(v.paidAt).toBe(9);
+  });
+
   it("a failure cancels the invoice and never settles", async () => {
     const { n, calls } = node("Received");
     reply = () => view({ status: "failed", held: false, refundedAt: 3 });
