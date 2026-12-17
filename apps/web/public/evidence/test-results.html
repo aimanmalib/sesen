@@ -2984,6 +2984,63 @@ live node, under cron&#39;s bare environment (<code>env -i HOME=$HOME PATH=/usr/
 </tbody></table></div>
 <p>The memory figure in the script&#39;s line is anonymous memory only (page cache left out), so it reads lower than
 <code>docker stats</code>.</p>
+<h2 id="node-kill-test">Node kill test</h2>
+<p>Date: 2026-12-17, 22:32–22:48 UTC. Live site <code>sesen@2fd395e1c697</code> during the runs, fnn 0.10.1, one scripted worker
+(<code>smoke-…</code>, a new invite code) in WebKit at iPhone 13 size, <code>scripts/node-kill-test.sh</code> (ADR 0036 (<code>docs/decisions/0036-node-status-and-kill-test.md</code>)).
+Each kill is <code>docker kill -s KILL sesen-fnn</code> followed by <code>docker start sesen-fnn</code>, with the node watch lock held and
+no task of a real person in progress (checked in the database before each kill). Runs at least 5 minutes apart; the
+test stops at the first failed run. After each run <code>scripts/payment-reconcile.sh --since 22:31 UTC</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Node killed</th>
+<th>Node answering again</th>
+<th>Task result</th>
+<th>Settle</th>
+<th>Reconcile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>22:33:54 UTC, payment locked</td>
+<td>after 8.1 s (4 peers)</td>
+<td>PAID, task 283 (<code>0x064160a9…</code>)</td>
+<td>6,315 ms</td>
+<td>mismatches: none</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22:38:57 UTC, payment locked</td>
+<td>after 10.3 s (4 peers)</td>
+<td>PAID, task 284 (<code>0xf4e985d5…</code>)</td>
+<td>4,134 ms</td>
+<td>mismatches: none</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22:44:17 UTC, answers sent, before the settle</td>
+<td>after 7.6 s (4 peers)</td>
+<td><strong>failed</strong>: the server passed task 287 (<code>0xd301a4d4…</code>) but the page stopped with «The release is taking longer than usual» after 5 minutes</td>
+<td>none</td>
+<td>1 mismatch: task 287 holds its 2.2 CKB lock, node payment <code>Inflight</code></td>
+</tr>
+</tbody></table></div>
+<p>Result: <strong>2 of 3 runs passed.</strong> The test stopped after run 3, as it must; no fourth run was made.</p>
+<p><strong>What happened in run 3.</strong> Sesen&#39;s node came back in 7.6 s, but it cannot dial a worker&#39;s browser node, and the
+browser dialled Sesen&#39;s node only before sending the answers. The settle therefore never crossed the link. When the
+browser closed, the worker&#39;s channel ended up closed on chain (fnn reports it <code>Closed</code>,
+<code>UNCOOPERATIVE_REMOTE|WAITING_ONCHAIN_SETTLEMENT</code>, closing transaction
+<a href="https://testnet.explorer.nervos.org/transaction/0x753ec0737e72eff47b76c409e2e2f26a479c70b0a8d4d7076491cf5682ec142b"><code>0x753ec073…</code></a>),
+with the 2 CKB payment still an outgoing lock that expires on 2026-12-20 at 05:23:58 UTC. What the node does at that
+time has not been seen yet, so it is not claimed here.</p>
+<p><strong>Fix.</strong> While it waits for a settle to finish, the worker&#39;s page now dials Sesen&#39;s node again when the link is gone
+(<code>apps/web/src/lib/task.ts</code>, <code>releaseTask</code>); <code>tests/task-flow.test.ts</code> has a test that fails on the previous code.
+The fix is live from <code>sesen@aec79a96ff96</code>; it has not been through a kill test, because the test allows three runs.</p>
+<p>Between runs 2 and 3 (22:39:38–22:39:59 UTC) another scripted worker (<code>smoke-…</code>, a separate check) did two tasks on
+the same node: one passed and paid, one failed check refunded; the reconcile above counts both and finds no mismatch.</p>
+<p><code>/api/health</code> now reports the node (<code>&quot;node&quot;:{&quot;reachable&quot;:true,&quot;version&quot;:&quot;0.10.1&quot;,&quot;channels&quot;:106,&quot;peers&quot;:4,…}</code> at
+22:53 UTC after the deploy), and the evidence index shows it as «Platform node now».</p>
 <h2 id="2026-12-16-example-batch-price-matches-the-server">2026-12-16: example batch price matches the server</h2>
 <p>The landing page&#39;s example batch divided by all five items of a task, but one of the five is Sesen&#39;s hidden check,
 which nobody is paid for. The server&#39;s cost preview (<code>costPreview</code>, <code>apps/api/src/requesters.ts</code>) already divided by

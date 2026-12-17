@@ -1200,6 +1200,40 @@ live node, under cron's bare environment (`env -i HOME=$HOME PATH=/usr/bin:/bin`
 The memory figure in the script's line is anonymous memory only (page cache left out), so it reads lower than
 `docker stats`.
 
+## Node kill test
+
+Date: 2026-12-17, 22:32–22:48 UTC. Live site `sesen@2fd395e1c697` during the runs, fnn 0.10.1, one scripted worker
+(`smoke-…`, a new invite code) in WebKit at iPhone 13 size, `scripts/node-kill-test.sh` ([ADR 0036](decisions/0036-node-status-and-kill-test.md)).
+Each kill is `docker kill -s KILL sesen-fnn` followed by `docker start sesen-fnn`, with the node watch lock held and
+no task of a real person in progress (checked in the database before each kill). Runs at least 5 minutes apart; the
+test stops at the first failed run. After each run `scripts/payment-reconcile.sh --since 22:31 UTC`.
+
+| Run | Node killed | Node answering again | Task result | Settle | Reconcile |
+|---|---|---|---|---|---|
+| 1 | 22:33:54 UTC, payment locked | after 8.1 s (4 peers) | PAID, task 283 (`0x064160a9…`) | 6,315 ms | mismatches: none |
+| 2 | 22:38:57 UTC, payment locked | after 10.3 s (4 peers) | PAID, task 284 (`0xf4e985d5…`) | 4,134 ms | mismatches: none |
+| 3 | 22:44:17 UTC, answers sent, before the settle | after 7.6 s (4 peers) | **failed**: the server passed task 287 (`0xd301a4d4…`) but the page stopped with «The release is taking longer than usual» after 5 minutes | none | 1 mismatch: task 287 holds its 2.2 CKB lock, node payment `Inflight` |
+
+Result: **2 of 3 runs passed.** The test stopped after run 3, as it must; no fourth run was made.
+
+**What happened in run 3.** Sesen's node came back in 7.6 s, but it cannot dial a worker's browser node, and the
+browser dialled Sesen's node only before sending the answers. The settle therefore never crossed the link. When the
+browser closed, the worker's channel ended up closed on chain (fnn reports it `Closed`,
+`UNCOOPERATIVE_REMOTE|WAITING_ONCHAIN_SETTLEMENT`, closing transaction
+[`0x753ec073…`](https://testnet.explorer.nervos.org/transaction/0x753ec0737e72eff47b76c409e2e2f26a479c70b0a8d4d7076491cf5682ec142b)),
+with the 2 CKB payment still an outgoing lock that expires on 2026-12-20 at 05:23:58 UTC. What the node does at that
+time has not been seen yet, so it is not claimed here.
+
+**Fix.** While it waits for a settle to finish, the worker's page now dials Sesen's node again when the link is gone
+(`apps/web/src/lib/task.ts`, `releaseTask`); `tests/task-flow.test.ts` has a test that fails on the previous code.
+The fix is live from `sesen@aec79a96ff96`; it has not been through a kill test, because the test allows three runs.
+
+Between runs 2 and 3 (22:39:38–22:39:59 UTC) another scripted worker (`smoke-…`, a separate check) did two tasks on
+the same node: one passed and paid, one failed check refunded; the reconcile above counts both and finds no mismatch.
+
+`/api/health` now reports the node (`"node":{"reachable":true,"version":"0.10.1","channels":106,"peers":4,…}` at
+22:53 UTC after the deploy), and the evidence index shows it as «Platform node now».
+
 ## 2026-12-16: example batch price matches the server
 
 The landing page's example batch divided by all five items of a task, but one of the five is Sesen's hidden check,

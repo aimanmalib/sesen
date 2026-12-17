@@ -139,7 +139,7 @@ function indexPage(cfg, root) {
 </section>
 <section class="node-now" id="node-now" data-state="unknown" aria-labelledby="node-now-title">
 <h2 id="node-now-title"><span class="pulse" aria-hidden="true"></span>Platform node now</h2>
-<p class="quiet">Sesen's own Fiber node on CKB testnet, read from <a href="/api/health">/api/health</a> when this page opens. The app keeps working when the node is down; tasks wait for it.</p>
+<p class="quiet">Sesen's own Fiber node on CKB testnet, read from <code>/api/health</code> when this page opens. The app keeps working when the node is down; tasks wait for it.</p>
 <dl>
 <div><dt>State</dt><dd data-k="state">Reading /api/health</dd></div>
 <div><dt>Version</dt><dd data-k="version">–</dd></div>

@@ -8,6 +8,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Added
 
+- `GET /api/health` reports Sesen's own Fiber node (`node`: reachable, version, channels, peers, time of the reading,
+  asked at most once per `pantau.nod_status_cache_s`), and the evidence index shows it as «Platform node now»;
+  `scripts/node-kill-test.sh` kills the node during scripted payments and reconciles after each run
+  ([ADR 0036](docs/decisions/0036-node-status-and-kill-test.md)). First result: 2 of 3 runs passed (TEST-RESULTS
+  «Node kill test»).
 - The batch form opens on the kind this browser already practised, else on `peminta.templat_lalai` («English words»),
   and lists it first ([ADR 0034](docs/decisions/0034-default-batch-template.md)).
 - A batch kept for people: `batch-cli.js people` creates and launches a small batch of sample sentences that the
@@ -26,6 +31,9 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- A worker's page waiting for a settle now dials Sesen's node again when the link is gone; before, a node restart
+  between the answers and the settle left the page at «The release is taking longer than usual» (found by the node
+  kill test, run 3).
 - On a phone each step of setup, practice, the tasks and the requester workspace opens with its title at the top of the
   screen instead of cut off; the setup text is two sentences with the rest under «More», and the channel reserve sentence stays on the funding
   step itself; `/live` shows ten payments and
