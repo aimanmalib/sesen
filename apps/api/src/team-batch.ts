@@ -4,7 +4,9 @@ import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
 import { logEvent } from "./events.js";
 import { account, balance, transfer } from "./ledger.js";
-import { templateItems, type Template } from "./templates.js";
+import { createBatch, setBatchStatus, type BatchAction } from "./requesters.js";
+import { parseRows } from "./rows.js";
+import { sampleLines, templateItems, type Template } from "./templates.js";
 import { hashToken } from "./workers.js";
 
 /**
@@ -53,4 +55,27 @@ export function fundTeam(db: Db, requesterId: number, ckb: number, at: number): 
   if (!db.prepare("select 1 from requesters where id = ?").get(requesterId)) throw new Error(`no requester ${requesterId}`);
   transfer(db, "fund.team", `requester:${requesterId}`, account.funding("team"), account.requester(requesterId), amount, at);
   return balance(db, account.requester(requesterId));
+}
+
+/**
+ * A small batch kept for people (ADR 0032): the template's first `items` sample sentences (the ones «Load sample
+ * sentences» puts in the requester form), `redundancy` answers each, at the configured task pay, created in the team's
+ * workspace and launched. Scripted workers are never served it and people are served it first (task-pick.ts).
+ */
+export function createPeopleBatch(db: Db, config: SesenConfig, requesterId: number, t: Template, name: string, items: number, redundancy: number, at: number): number {
+  const { items: rows, problems } = parseRows(t, "lines", sampleLines(t, items).join("\n"), config.peminta.teks_maks_aksara, config.kelompok_butir_maks);
+  if (problems.length || rows.length !== items) throw new Error(`template ${t.id} has no ${items} clean sample sentences`);
+  return db.transaction(() => {
+    const id = createBatch(db, config, requesterId, t, { name, payCkb: config.bayaran_tugasan_ckb, redundancy }, rows, at);
+    db.prepare("update batches set people_only = 1 where id = ?").run(id);
+    setBatchStatus(db, config, requesterId, id, "launch", at);
+    return id;
+  })();
+}
+
+/** Pause, resume (launch) or end a batch from the server, in whichever workspace it belongs to. Returns the new status. */
+export function setTeamBatchStatus(db: Db, config: SesenConfig, batchId: number, action: BatchAction, at: number): string {
+  const b = db.prepare("select requester_id from batches where id = ?").get(batchId) as { requester_id: number } | undefined;
+  if (!b) throw new Error(`no batch ${batchId}`);
+  return setBatchStatus(db, config, b.requester_id, batchId, action, at);
 }

@@ -32,7 +32,7 @@ export function minSecondsFor(minSeconds: number, items: number, size: number): 
  * batch whose requester can cover pay + fee on top of what its other unreserved tasks already promise. Ordinary items
  * the worker has seen are skipped, and an item is not handed out again once `redundancy` tasks that are active or
  * passed include it. When fewer than (size - 1) are left the task carries what is left at a share of the pay
- * (shortTaskPay), so a batch always finishes. `randomInt(n)` places the gold item. `kinds` limits the batches to those
+ * (shortTaskPay), so a batch always finishes. Batches kept for people come first and are skipped for scripted workers. `randomInt(n)` places the gold item. `kinds` limits the batches to those
  * task kinds (PRD 7); null = any kind. `onlyBatch` limits the choice to that one batch.
  */
 export function pickTask(
@@ -44,12 +44,16 @@ export function pickTask(
   kinds: readonly string[] | null = null,
   onlyBatch: number | null = null,
 ): PickedBatch | null {
+  // A batch kept for people (ADR 0032) is never served to a scripted worker (smoke-..., ADR 0008) and comes first
+  // for everyone else.
+  const scripted = isScripted(db, workerId) ? 1 : 0;
   const batches = db
     .prepare(
       `select id, requester_id, kind, pay, redundancy from batches where status = 'running'
-       and (? is null or kind in (select value from json_each(?))) and (? is null or id = ?) order by id`,
+       and (? is null or kind in (select value from json_each(?))) and (? is null or id = ?)
+       and not (people_only = 1 and ? = 1) order by people_only desc, id`,
     )
-    .all(kinds && 1, kinds && JSON.stringify(kinds), onlyBatch, onlyBatch) as { id: number; requester_id: number; kind: string; pay: number; redundancy: number }[];
+    .all(kinds && 1, kinds && JSON.stringify(kinds), onlyBatch, onlyBatch, scripted) as { id: number; requester_id: number; kind: string; pay: number; redundancy: number }[];
 
   const ordinary = db.prepare(`
     select i.id from items i
@@ -85,6 +89,12 @@ export function pickTask(
     return { batchId: b.id, requesterId: b.requester_id, kind: b.kind, pay, fee, itemIds };
   }
   return null;
+}
+
+/** Workers named `smoke-…` are the scripted live check, not people (ADR 0008). */
+export function isScripted(db: Db, workerId: number): boolean {
+  const w = db.prepare("select pseudonym from workers where id = ?").get(workerId) as { pseudonym: string } | undefined;
+  return w !== undefined && w.pseudonym.startsWith("smoke-");
 }
 
 export type Choice = { pick: PickedBatch } | { practice: string } | null;

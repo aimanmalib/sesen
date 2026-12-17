@@ -14,19 +14,19 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 132 source modules, 14,411 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 319 tests in 54 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 132 source modules, 14,466 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 322 tests in 55 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 426 tracked files</li>
+<li><a href="#files">Files</a>: 428 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,753 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,808 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
 <tr><td><code>amount.ts</code></td><td>13</td></tr>
 <tr><td><code>app.ts</code></td><td>108</td></tr>
-<tr><td><code>batch-cli.ts</code></td><td>36</td></tr>
+<tr><td><code>batch-cli.ts</code></td><td>48</td></tr>
 <tr><td><code>board.ts</code></td><td>153</td></tr>
 <tr><td><code>check.ts</code></td><td>75</td></tr>
 <tr><td><code>config.ts</code></td><td>324</td></tr>
@@ -47,7 +47,7 @@
 <tr><td><code>metrics-cli.ts</code></td><td>23</td></tr>
 <tr><td><code>metrics-report.ts</code></td><td>25</td></tr>
 <tr><td><code>metrics.ts</code></td><td>151</td></tr>
-<tr><td><code>migrations.ts</code></td><td>239</td></tr>
+<tr><td><code>migrations.ts</code></td><td>247</td></tr>
 <tr><td><code>onboarding.ts</code></td><td>251</td></tr>
 <tr><td><code>pilot.ts</code></td><td>80</td></tr>
 <tr><td><code>practice.ts</code></td><td>50</td></tr>
@@ -63,10 +63,10 @@
 <tr><td><code>seeder.ts</code></td><td>156</td></tr>
 <tr><td><code>server.ts</code></td><td>31</td></tr>
 <tr><td><code>settings.ts</code></td><td>26</td></tr>
-<tr><td><code>task-pick.ts</code></td><td>113</td></tr>
+<tr><td><code>task-pick.ts</code></td><td>123</td></tr>
 <tr><td><code>task-state.ts</code></td><td>45</td></tr>
 <tr><td><code>tasks.ts</code></td><td>386</td></tr>
-<tr><td><code>team-batch.ts</code></td><td>56</td></tr>
+<tr><td><code>team-batch.ts</code></td><td>81</td></tr>
 <tr><td><code>templates.ts</code></td><td>177</td></tr>
 <tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
 <tr><td><code>workers.ts</code></td><td>98</td></tr>
@@ -348,6 +348,13 @@
 <ul>
 <li>serves the questions without the answers</li>
 <li>passes at the config threshold and keeps the pass</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/people-batch.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>a batch kept for people (ADR 0032)</strong></p>
+<ul>
+<li>is created launched with the first 8 sample sentences plus the gold item, marked people-only</li>
+<li>is served to people before an older running batch, for 8 × 3 / 4 = 6 tasks, then the older batch again</li>
+<li>is never served to a scripted worker (smoke-…); with the team batch paused such a worker gets no task</li>
 </ul></div></details>
 <details class="fold"><summary><code>apps/api/test/pilot.test.ts</code><span>8 tests</span></summary>
 <div><p><strong>pilot consent</strong></p>
@@ -842,6 +849,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>A batch kept for people</strong><p><code>docs/decisions/0032-batch-kept-for-people.md</code> <time>2026-12-17</time></p></li>
 <li><strong>The requester loop on screen: sample sentences, a worker link, the answers table</strong><p><code>docs/decisions/0031-requester-loop-screens.md</code> <time>2026-12-17</time></p></li>
 <li><strong>The last task of a batch carries the sentences left; a batch link serves its batch first</strong><p><code>docs/decisions/0030-short-last-task-and-batch-link.md</code> <time>2026-12-17</time></p></li>
 <li><strong>Restart Sesen's node at a quiet hour, never under a task</strong><p><code>docs/decisions/0029-quiet-node-restart.md</code> <time>2026-12-17</time></p></li>
@@ -861,7 +869,6 @@
 <li><strong>Direct channel funding: the seed wallet funds the worker's channel in one transaction (stretch S2)</strong><p><code>docs/decisions/0015-direct-channel-funding.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Pilot mode: consent, five-question survey, numbers from the database</strong><p><code>docs/decisions/0014-pilot-mode.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Compact judge guide on phones</strong><p><code>docs/decisions/0013-compact-guide-on-phones.md</code> <time>2026-12-09</time></p></li>
-<li><strong>Quiz above the setup steps on phones</strong><p><code>docs/decisions/0012-quiz-above-setup-on-phones.md</code> <time>2026-12-09</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -890,7 +897,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>173 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>174 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -964,6 +971,7 @@
 <li>lock-sweep.test.ts</li>
 <li>migrations.test.ts</li>
 <li>onboarding.test.ts</li>
+<li>people-batch.test.ts</li>
 <li>pilot.test.ts</li>
 <li>practice.test.ts</li>
 <li>preimage.test.ts</li>
@@ -1151,7 +1159,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>60 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>61 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1187,6 +1195,7 @@
 <li>0029-quiet-node-restart.md</li>
 <li>0030-short-last-task-and-batch-link.md</li>
 <li>0031-requester-loop-screens.md</li>
+<li>0032-batch-kept-for-people.md</li>
 </ul></li>
 <li>hantar/
 <ul>

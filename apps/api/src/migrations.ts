@@ -189,6 +189,11 @@ export const MIGRATIONS: readonly string[] = [
   );
   create index withdrawals_requester on withdrawals(requester_id);
   `,
+  // 9: a batch kept for people (ADR 0032). Scripted live checks (workers named smoke-...) are never served it, and
+  // people are served it before other batches. An added column only.
+  `
+  alter table batches add column people_only integer not null default 0;
+  `,
 ];
 
 /**
@@ -197,6 +202,9 @@ export const MIGRATIONS: readonly string[] = [
  * shipped before this map and have no down step; a rollback that would need one is refused.
  */
 export const DOWN: Readonly<Record<number, string>> = {
+  9: `
+  alter table batches drop column people_only;
+  `,
   8: `
   drop table withdrawals;
   `,
