@@ -7,19 +7,10 @@
 // passes the eligibility quiz, then does one paid task that must end PAID and one "show me a failed check" that must
 // end with nothing moved. Prints step times, payment hashes and the settle time. The invite code is never printed.
 // The smoke worker answers gold sentences from config/tugasan and leaves ordinary ones blank (its name starts "smoke-").
-import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { ccc } from "@ckb-ccc/core";
+import { resolve } from "node:path";
 import { chromium, devices, webkit } from "@playwright/test";
+import { smokeWorker } from "./asap-worker.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const readJson = (...p) => JSON.parse(readFileSync(resolve(root, ...p), "utf8"));
-const config = readJson("config", "sesen.json");
-const quiz = readJson("config", "kuiz-kelayakan.json");
-const t2 = readJson("config", "tugasan", "t2-rojak.json");
-// Gold and practice sentences with their English words; a new worker meets the four T2 practice items first.
-const gold = new Map([...t2.emas, ...t2.kuiz].map((g) => [g.teks.split(/\s+/).join(" "), g.inggeris]));
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : dflt;
@@ -60,41 +51,19 @@ const trail = [];
 const keep = (s) => trail.push(s.slice(0, 200)) > 8 && trail.shift();
 page.on("console", (m) => m.type() === "error" && keep(`console: ${m.text()}`));
 page.on("requestfailed", (r) => keep(`request failed: ${r.method()} ${new URL(r.url()).pathname} ${r.failure()?.errorText ?? ""}`));
+const w = smokeWorker(page, { invite, t0, mark, shot: (name) => shot(page, name) });
+const paidSummary = async () => {
+  const { payment_hash, settle_ms } = await w.paidTask();
+  return { payment_hash, settle_ms };
+};
 let rc = 1;
 try {
   await page.goto(`${url}/work`);
-  const form = page.getByRole("button", { name: /start setup/i });
-  await Promise.race([form.waitFor(), page.locator(".setup-step").first().waitFor()]);
-  if (await form.count()) {
-    await page.getByLabel(/short name/i).fill(`smoke-${t0.toString(36)}`);
-    // The invite field appears once /api/config has loaded, which can come after the button on a distant network.
-    if (invite) await page.getByLabel(/invite code/i).waitFor({ timeout: 60_000 });
-    if (await page.getByLabel(/invite code/i).count()) await page.getByLabel(/invite code/i).fill(invite);
-    await form.click();
-  }
-  mark(profile ? "started_or_resumed" : "started", { cross_origin_isolated: await page.evaluate(() => globalThis.crossOriginIsolated) });
-  for (const id of ["node", "seed", "channel", "ready"]) {
-    const done = page.locator(`.setup-step[data-step="${id}"][data-state="done"]`);
-    const failed = page.locator(".setup-error");
-    await Promise.race([done.waitFor({ timeout: 15 * 60_000 }), failed.waitFor({ timeout: 15 * 60_000 })]);
-    if (!(await done.count())) {
-      const at = await page.locator('.setup-step[data-state="working"]').getAttribute("data-step").catch(() => id);
-      throw new Error(`setup error at ${at ?? id}: ${await failed.innerText()}`);
-    }
-    mark(`${id}_done`);
-  }
-  const hashOf = async (id) => (await page.locator(`.setup-step[data-step="${id}"] .tx-link`).getAttribute("href")).match(/0x[0-9a-f]{64}/)[0];
-  const seedTx = await hashOf("seed");
-  const fundingTx = await hashOf("channel");
-  const client = new ccc.ClientPublicTestnet({ url: config.ckb_rpc_url });
-  const status = async (h) => (await client.getTransaction(h))?.status ?? "unknown";
-  const result = { seed_tx: seedTx, seed_status: await status(seedTx), funding_tx: fundingTx, funding_status: await status(fundingTx) };
-  mark("chain_checked", result);
-  if (result.seed_status !== "committed" || result.funding_status !== "committed") throw new Error("a transaction is not committed");
-  await passQuiz(page);
+  await w.onboard(Boolean(profile));
+  await w.passQuiz();
   mark("quiz_passed");
-  for (let i = 0; i < paidRuns; i++) mark("task_paid", await paidTask(page));
-  for (let i = 0; i < failedRuns; i++) mark("task_failed", await failedTask(page));
+  for (let i = 0; i < paidRuns; i++) mark("task_paid", await paidSummary());
+  for (let i = 0; i < failedRuns; i++) mark("task_failed", await w.failedTask());
   if (errors.length) throw new Error(`page errors: ${errors.join(" | ")}`);
   rc = 0;
 } catch (e) {
@@ -104,81 +73,3 @@ try {
   await browser.close();
 }
 process.exit(rc);
-
-async function passQuiz(p) {
-  const begin = p.getByRole("button", { name: /start a paid task|do another task/i });
-  // A resumed worker passed before; give the page a moment to show the task card instead of the quiz.
-  await Promise.race([begin.first().waitFor({ timeout: 15_000 }), p.locator(".quiz-opt").first().waitFor({ timeout: 15_000 })]).catch(() => undefined);
-  if (await begin.count()) return;
-  for (const q of quiz.soalan) await p.locator(".quiz-opt", { has: p.locator(`input[name="${q.id}"]`) }).nth(q.jawapan).click();
-  await p.getByRole("button", { name: /check my answers/i }).click();
-  await begin.first().waitFor({ timeout: 60_000 });
-}
-
-/** Taps the English words of the sentence on screen, as the template marks them. */
-async function tapEnglish(p) {
-  const words = await p.locator(".job-word").allInnerTexts();
-  const english = gold.get(words.join(" ")) ?? [];
-  for (const [k, w] of words.entries()) if (english.includes(w)) await p.locator(".job-word").nth(k).click();
-}
-
-/** The T2 practice (four unpaid items) shows before a new worker's first paid task. */
-async function passPractice(p) {
-  const total = t2.kuiz.length;
-  for (let i = 0; i < total; i++) {
-    await tapEnglish(p);
-    await p.getByRole("button", { name: i < total - 1 ? /next item/i : /check my answers/i }).click();
-  }
-  mark("practice_passed");
-  await p.locator(".practice").getByRole("button", { name: /start a paid task/i }).click();
-}
-
-async function lockTask(p, button) {
-  await p.getByRole("button", { name: button }).click();
-  const locked = p.locator(".job-state", { hasText: /LOCKED FOR YOU/ });
-  const stopped = p.locator(".job[data-phase=error]");
-  const practice = p.locator(".job[data-phase=practice] .job-word");
-  await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 }), practice.first().waitFor({ timeout: 5 * 60_000 })]);
-  if (await practice.count()) {
-    await passPractice(p);
-    await Promise.race([locked.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
-  }
-  if (await stopped.count()) throw new Error(`task did not lock: ${await stopped.innerText()}`);
-  const at = Date.now();
-  await shot(p, button.source.includes("start") ? "locked" : "locked-2");
-  return { lockedAt: at, hash: await p.locator(".job-hash").getAttribute("title") };
-}
-
-async function outcome(p) {
-  const stamp = p.locator(".job-stamp");
-  const stopped = p.locator(".job[data-phase=error]");
-  await Promise.race([stamp.waitFor({ timeout: 5 * 60_000 }), stopped.waitFor({ timeout: 5 * 60_000 })]);
-  if (await stopped.count()) throw new Error(`task stopped: ${await stopped.innerText()}`);
-  return { stamp: await stamp.innerText(), text: await p.locator(".job-body").innerText() };
-}
-
-async function paidTask(p) {
-  const { lockedAt, hash } = await lockTask(p, /start a paid task|do another task/i);
-  const total = await p.locator(".job-cell").count();
-  for (let i = 0; i < total; i++) {
-    await tapEnglish(p);
-    if (i < total - 1) await p.getByRole("button", { name: /next sentence/i }).click();
-  }
-  // The check refuses answers sent faster than the task minimum (config).
-  const wait = config.masa_minimum_tugasan_s * 1000 + 2000 - (Date.now() - lockedAt);
-  if (wait > 0) await p.waitForTimeout(wait);
-  await p.getByRole("button", { name: /send answers/i }).click();
-  const o = await outcome(p);
-  await shot(p, "paid");
-  if (o.stamp !== "PAID") throw new Error(`expected PAID, got ${o.stamp}: ${o.text}`);
-  return { payment_hash: hash, settle_ms: Number(o.text.match(/(\d+) ms/)?.[1] ?? NaN) };
-}
-
-async function failedTask(p) {
-  const { hash } = await lockTask(p, /do another task/i);
-  await p.getByRole("button", { name: /show me a failed check/i }).click();
-  const o = await outcome(p);
-  await shot(p, "not-paid");
-  if (o.stamp !== "Nothing moved") throw new Error(`expected Nothing moved, got ${o.stamp}: ${o.text}`);
-  return { payment_hash: hash, reason: o.text.match(/Why:\s*(.+)/)?.[1] ?? null };
-}
