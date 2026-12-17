@@ -1,6 +1,6 @@
 [
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nSESEN\n\nGet paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.\n\nProof wall on the live site at 1440 px: the latest payments and totals for all of them\n\nhttps://sesen.sasateguh.com\n\nCKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh.",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nSESEN\n\nGet paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.\n\nProof wall on the live site at 1440 px: three of its totals and a square for each of the latest locks\n\nhttps://sesen.sasateguh.com\n\nCKB testnet. Built in Malaysia by Aiman Malib and Nur Arifah Hana.",
   "links": [
    {
     "href": "https://sesen.sasateguh.com/",
@@ -24,11 +24,11 @@
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nTECHNICAL SOUNDNESS\nTRUST MODEL, REAL AND SIMULATED\nReal on testnet: both Fiber nodes, channels, hold invoices locked, settled and cancelled.\nEvery decided task is matched to the node’s own payment record.\nNot trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.\nSimulated: requester demo credit. No ringgit or rupiah conversion.\nReal and simulated page on the live site at 1440 px",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nTECHNICAL SOUNDNESS\nTRUST MODEL, REAL AND SIMULATED\n\nFiber nodes, channels and hold invoices are real on CKB testnet; only requester credit is simulated.\n\nReal and simulated page on the live site at 1440 px\n\nEvery decided task is matched to the node’s own payment record.\n\nNot trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.\n\nSimulated: requester demo credit. No ringgit or rupiah conversion.",
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nFUNCTIONAL COMPLETENESS\nWHAT WORKS TODAY, MEASURED LIVE\n116 of 116\npassed tasks paid on the first attempt\n1003 ms\nmedian from «pass» to invoice «Paid» (p95 2719 ms)\n22 of 22\nfailed checks with the lock returned\n115.0 s\nmedian start click to first «Paid», no wallet (n = 10)\n\nCKB testnet, 2026-12-11 to 2026-12-14. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nFUNCTIONAL COMPLETENESS\nWHAT WORKS TODAY, MEASURED LIVE\n116 of 116\npassed tasks paid on the first attempt (scripted runs, 11–14 Dec)\n1003 ms\nmedian from «pass» to invoice «Paid» (p95 2719 ms)\n22 of 22\nfailed checks with the lock returned\n115.0 s\nmedian start click to first «Paid», no wallet (n = 10)\n\nCKB testnet, 2026-12-11 to 2026-12-14. All runs scripted, none is a person. Source: docs/TEST-RESULTS.md",
   "links": []
  },
  {
@@ -36,19 +36,19 @@
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nMARKET VIABILITY\nWHO PAYS, AND WHAT IT COSTS TODAY\nRequesters pay: language-model teams, ML teams and researchers who need Malay judgements.\nWorkers earn per task, with no minimum payout. Sesen keeps a 10 % platform fee.\nData labelling: USD 2.61 billion in 2026 (Mordor Intelligence). The Malay share is not published.\nTestnet amounts are not prices; starting each worker is the operator’s capital cost.\nRequester workspace at 1440 px: batches, board, export",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nMARKET VIABILITY\nWHO PAYS, AND WHAT IT COSTS TODAY\n\nLanguage-model teams, ML teams and researchers pay for Malay judgements.\n\nRequester workspace at 1440 px: batches, board, export\n\nWorkers earn per task, with no minimum payout. Sesen keeps a 10 % platform fee.\n\nData labelling: USD 2.61 billion in 2026 (Mordor Intelligence). The Malay share is not published.\n\nTestnet amounts are not prices; starting each worker is the operator’s capital cost.",
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nUSER ACQUISITION AND GO-TO-MARKET\nCAMPUS CODES AND REQUESTER LINKS\nOne student organiser per campus shares an invite code; joins and paid tasks are counted per code.\nRequesters share batch links and bring their own audience.\nFinished batches become open Malay datasets that link back. None is published yet.\nPilot by 16 Dec 2026: 3 outside accounts from 2 network addresses finished a paid task. The target is 10 people. Until then, a plan, not a result.",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nUSER ACQUISITION AND GO-TO-MARKET\nCAMPUS CODES AND REQUESTER LINKS\nOne student organiser per campus shares an invite code; joins and paid tasks are counted per code.\nEach launched batch has a worker link that serves its sentences first. Live on testnet since 17 Dec 2026.\nFinished batches become open Malay datasets that link back. None is published yet.\nPilot by 17 Dec 2026: 5 people outside the team finished a paid task, 3 of them family. The target is 10 people.",
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nPOTENTIAL FOR FURTHER DEVELOPMENT\nEACH STEP UNBLOCKS THE NEXT\nPilot\n10–15 students, then one outside requester batch.\nStable pay\nPay in RUSD over a UDT channel instead of CKB.\nMainnet\nA worker’s reserve comes from their first earnings, not a treasury seed.\nAFTER THAT\nReceive while offline through a liquidity service.\nIndonesian tasks.\nCash-out through a licensed partner.",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nPOTENTIAL FOR FURTHER DEVELOPMENT\nEACH STEP UNBLOCKS THE NEXT\nPilot\n10–15 students, then one outside requester batch.\nStable pay\nPay in a stable asset over a UDT channel: SUSD on testnet, then RUSD.\nMainnet\nA worker’s reserve comes from their first earnings, not a treasury seed.\nAFTER THAT\nReceive while offline through a liquidity service.\nIndonesian tasks.\nCash-out through a licensed partner.",
   "links": []
  },
  {
-  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nDOCUMENTATION QUALITY AND TEAM\nEVERY NUMBER HAS A SOURCE\nREADME with a three-step judge guide and a link to the line of every Fiber call.\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\nOne test gate, run locally and on a clean remote machine: lint, types, unit and browser tests.\nTeam: Aiman Malib, Sasa Teguh, Malaysia.\nProof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched",
+  "text": "SESEN · SHOW ME THE USE CASE: FIBER NETWORK PRODUCT HACKATHON\nDOCUMENTATION QUALITY AND TEAM\nEVERY NUMBER HAS A SOURCE\n\nA README with a three-step judge guide and a link to the line of every Fiber call.\n\nProof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched\n\nArchitecture, runbook, test results, market, regulation and decision records, each with a way to undo it.\n\nOne test gate, run locally and on a clean remote machine: lint, types, unit and browser tests.\n\nTeam: Aiman Malib (product, Fiber, tests) and Nur Arifah Hana (pilot), Malaysia.",
   "links": []
  },
  {

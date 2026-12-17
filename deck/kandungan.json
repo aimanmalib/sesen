@@ -25,10 +25,10 @@
    "lead": "Get paid for every task, the second it’s accepted. Malay data work, each task paid on its own over Fiber Network.",
    "kaki": [
     "https://sesen.sasateguh.com",
-    "CKB testnet. Built in Malaysia by Aiman Malib, Sasa Teguh."
+    "CKB testnet. Built in Malaysia by Aiman Malib and Nur Arifah Hana."
    ],
    "gambar": "../docs/images/deck-cover.png",
-   "kapsyen": "Proof wall on the live site at 1440 px: the latest payments and totals for all of them"
+   "kapsyen": "Proof wall on the live site at 1440 px: three of its totals and a square for each of the latest locks"
   },
   {
    "jenis": "biasa",
@@ -67,17 +67,17 @@
    "kapsyen": "Worker setup on the live site: the Fiber node starts in this browser. iPhone 13 profile, dark and light"
   },
   {
-   "jenis": "biasa",
+   "jenis": "gambar",
    "tajuk": "Trust model, real and simulated",
    "kriteria": "Technical soundness",
-   "poin": [
-    "Real on testnet: both Fiber nodes, channels, hold invoices locked, settled and cancelled.",
+   "gambar": "../docs/images/deck-browser-real.png",
+   "kapsyen": "Real and simulated page on the live site at 1440 px",
+   "lead": "Fiber nodes, channels and hold invoices are real on CKB testnet; only requester credit is simulated.",
+   "kaki": [
     "Every decided task is matched to the node’s own payment record.",
     "Not trustless: Sesen holds the preimage, so Sesen is the judge. Rules are automatic and every failure shows its reason.",
     "Simulated: requester demo credit. No ringgit or rupiah conversion."
-   ],
-   "gambar": "../docs/images/deck-browser-real.png",
-   "kapsyen": "Real and simulated page on the live site at 1440 px"
+   ]
   },
   {
    "jenis": "angka",
@@ -86,7 +86,7 @@
    "angka": [
     {
      "nilai": "116 of 116",
-     "label": "passed tasks paid on the first attempt"
+     "label": "passed tasks paid on the first attempt (scripted runs, 11–14 Dec)"
     },
     {
      "nilai": "1003 ms",
@@ -118,17 +118,17 @@
    "kapsyen": "Landing page, iPhone 13 profile, dark and light theme"
   },
   {
-   "jenis": "biasa",
+   "jenis": "gambar",
    "tajuk": "Who pays, and what it costs today",
    "kriteria": "Market viability",
-   "poin": [
-    "Requesters pay: language-model teams, ML teams and researchers who need Malay judgements.",
+   "gambar": "../docs/images/deck-browser-request.png",
+   "kapsyen": "Requester workspace at 1440 px: batches, board, export",
+   "lead": "Language-model teams, ML teams and researchers pay for Malay judgements.",
+   "kaki": [
     "Workers earn per task, with no minimum payout. Sesen keeps a 10 % platform fee.",
     "Data labelling: USD 2.61 billion in 2026 (Mordor Intelligence). The Malay share is not published.",
     "Testnet amounts are not prices; starting each worker is the operator’s capital cost."
-   ],
-   "gambar": "../docs/images/deck-browser-request.png",
-   "kapsyen": "Requester workspace at 1440 px: batches, board, export"
+   ]
   },
   {
    "jenis": "biasa",
@@ -136,9 +136,9 @@
    "kriteria": "User acquisition and go-to-market",
    "poin": [
     "One student organiser per campus shares an invite code; joins and paid tasks are counted per code.",
-    "Requesters share batch links and bring their own audience.",
+    "Each launched batch has a worker link that serves its sentences first. Live on testnet since 17 Dec 2026.",
     "Finished batches become open Malay datasets that link back. None is published yet.",
-    "Pilot by 16 Dec 2026: 3 outside accounts from 2 network addresses finished a paid task. The target is 10 people. Until then, a plan, not a result."
+    "Pilot by 17 Dec 2026: 5 people outside the team finished a paid task, 3 of them family. The target is 10 people."
    ]
   },
   {
@@ -152,7 +152,7 @@
     },
     {
      "nama": "Stable pay",
-     "buka": "Pay in RUSD over a UDT channel instead of CKB."
+     "buka": "Pay in a stable asset over a UDT channel: SUSD on testnet, then RUSD."
     },
     {
      "nama": "Mainnet",
@@ -167,17 +167,17 @@
    ]
   },
   {
-   "jenis": "biasa",
+   "jenis": "gambar",
    "tajuk": "Every number has a source",
    "kriteria": "Documentation quality and team",
-   "poin": [
-    "README with a three-step judge guide and a link to the line of every Fiber call.",
+   "gambar": "../docs/images/deck-browser-live.png",
+   "kapsyen": "Proof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched",
+   "lead": "A README with a three-step judge guide and a link to the line of every Fiber call.",
+   "kaki": [
     "Architecture, runbook, test results, market, regulation and decision records, each with a way to undo it.",
     "One test gate, run locally and on a clean remote machine: lint, types, unit and browser tests.",
-    "Team: Aiman Malib, Sasa Teguh, Malaysia."
-   ],
-   "gambar": "../docs/images/deck-browser-live.png",
-   "kapsyen": "Proof wall at 1440 px: a square for each of the latest locks, cancelled ones hatched"
+    "Team: Aiman Malib (product, Fiber, tests) and Nur Arifah Hana (pilot), Malaysia."
+   ]
   },
   {
    "jenis": "biasa",

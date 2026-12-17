@@ -25,8 +25,9 @@ HOST = "sesen.sasateguh.com"
 
 # Each output: (file, kind, sources, crop for browser captures as x0, y0, x1, y1 in CSS px, address path).
 OUTPUTS = [
-    # The cover box is wide and short (about 2.2 : 1): heading, totals and the first row of the wall, below the header.
-    ("deck-cover.png", "card", ["desktop-light-live.png"], (80, 64, 1360, 640), None),
+    # The cover box is under half the slide wide: the first three totals and the wall, so the numbers read at deck size.
+    # The right edge stops before the fourth total and the wall's last column, so nothing is cut in half.
+    ("deck-cover.png", "card", ["desktop-light-live.png"], (80, 470, 1032, 740), None),
     ("deck-phones-home.png", "phones", ["phone-dark-home.png", "phone-light-home.png"], None, None),
     ("deck-phones-work.png", "phones", ["phone-dark-work.png", "phone-light-work.png"], None, None),
     ("deck-browser-real.png", "browser", ["desktop-light-real.png"], (0, 0, 1440, 900), "/real"),
