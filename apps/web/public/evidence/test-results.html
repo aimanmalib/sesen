@@ -3240,7 +3240,70 @@ host, in-memory database. Config for the API test from <code>apps/api/test/suppo
 <td>40 files, 369 tests: all pass after the evidence pages were built again</td>
 </tr>
 </tbody></table></div>
-<p>Not live yet: the next deploy carries it (JR2).</p>
+<p>Live since the deploy of <code>a53eff0</code> on 2026-12-17; the live run is in the next section.</p>
+<h2 id="2026-12-17-the-requester-loop-on-the-live-site-from-outside-the-host">2026-12-17: the requester loop on the live site, from outside the host</h2>
+<p><code>node scripts/asap-peminta.mjs --browser webkit</code> (added in this change; the worker steps it shares with
+<code>scripts/asap-hidup.mjs</code> are in <code>scripts/asap-worker.mjs</code>), Playwright 1.65.2 WebKit with the iPhone 13 profile, on a
+Depot Sandbox machine (job <code>berat-20261217-033158-6c9c</code>), against <code>https://sesen.sasateguh.com</code> running <code>a53eff0</code>,
+2026-12-17 03:38 UTC. A fresh smoke invite code made for this run; the worker&#39;s name starts <code>smoke-</code>, so its answers
+are scripted. One browser, two tabs, n = 1 run.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Seconds from start</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Workspace opened, DEMO testnet credit added</td>
+<td>4.4</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>«English words», «Load 8 sample sentences», Create batch, Launch</td>
+<td>38.6</td>
+<td>batch 11 «Running», worker link <code>/work?batch=11&amp;kind=T2</code></td>
+</tr>
+<tr>
+<td>Worker tab opens the link: setup, seed and channel on chain</td>
+<td>137.4</td>
+<td>one transaction <code>0x617543d6e7101a47ebc6f610e5e72020817911e0aef16f49b79090a8a3375544</code> for seed and channel, <code>committed</code></td>
+</tr>
+<tr>
+<td>Quiz, then the note «You opened a batch link…» shows</td>
+<td>138.5</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Task 1 from batch 11 (4 batch sentences + 1 check)</td>
+<td>162.0</td>
+<td>PAID, settle 1,110 ms, <code>0xba2a5ec47d79e559a5ca2248b16fc06f1fc655885341dd769e3aefa60a564c51</code></td>
+</tr>
+<tr>
+<td>Task 2 from batch 11 (the other 4)</td>
+<td>183.0</td>
+<td>PAID, settle 1,074 ms, <code>0xae65a766921ca04869d201afb42a062318f8feb8cccd0f8a9b55ecc279a90970</code></td>
+</tr>
+<tr>
+<td>Wallet shows the reserve sentence</td>
+<td>183.0</td>
+<td>«… The channel also holds your 100 CKB reserve, which comes back to you with this balance when you withdraw.»</td>
+</tr>
+<tr>
+<td>Requester tab, «Show answers»</td>
+<td>183.6</td>
+<td>«8 of 8 items answered», 8 rows, each answer marked «scripted»</td>
+</tr>
+<tr>
+<td>Download JSONL</td>
+<td>184.4</td>
+<td>8 lines, 0 votes (scripted answers are left out of the file)</td>
+</tr>
+</tbody></table></div>
+<p>Result: PASS, no page errors. The smoke worker leaves ordinary sentences blank, so every answer reads «no English
+words». A file holding human answers is shown by <code>e2e/batch-link.spec.ts</code> and <code>apps/api/test/batch-results.test.ts</code>
+(previous section).</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

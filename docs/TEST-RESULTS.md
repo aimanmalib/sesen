@@ -1299,5 +1299,29 @@ host, in-memory database. Config for the API test from `apps/api/test/support/fi
 | Requester workspace spec unchanged | `e2e/request.spec.ts` | 3 of 3 pass in both browsers |
 | Everything else in Vitest | `npx vitest run` at the root | 40 files, 369 tests: all pass after the evidence pages were built again |
 
-Not live yet: the next deploy carries it (JR2).
+Live since the deploy of `a53eff0` on 2026-12-17; the live run is in the next section.
+
+## 2026-12-17: the requester loop on the live site, from outside the host
+
+`node scripts/asap-peminta.mjs --browser webkit` (added in this change; the worker steps it shares with
+`scripts/asap-hidup.mjs` are in `scripts/asap-worker.mjs`), Playwright 1.65.2 WebKit with the iPhone 13 profile, on a
+Depot Sandbox machine (job `berat-20261217-033158-6c9c`), against `https://sesen.sasateguh.com` running `a53eff0`,
+2026-12-17 03:38 UTC. A fresh smoke invite code made for this run; the worker's name starts `smoke-`, so its answers
+are scripted. One browser, two tabs, n = 1 run.
+
+| Step | Seconds from start | Result |
+| --- | --- | --- |
+| Workspace opened, DEMO testnet credit added | 4.4 | pass |
+| «English words», «Load 8 sample sentences», Create batch, Launch | 38.6 | batch 11 «Running», worker link `/work?batch=11&kind=T2` |
+| Worker tab opens the link: setup, seed and channel on chain | 137.4 | one transaction `0x617543d6e7101a47ebc6f610e5e72020817911e0aef16f49b79090a8a3375544` for seed and channel, `committed` |
+| Quiz, then the note «You opened a batch link…» shows | 138.5 | pass |
+| Task 1 from batch 11 (4 batch sentences + 1 check) | 162.0 | PAID, settle 1,110 ms, `0xba2a5ec47d79e559a5ca2248b16fc06f1fc655885341dd769e3aefa60a564c51` |
+| Task 2 from batch 11 (the other 4) | 183.0 | PAID, settle 1,074 ms, `0xae65a766921ca04869d201afb42a062318f8feb8cccd0f8a9b55ecc279a90970` |
+| Wallet shows the reserve sentence | 183.0 | «… The channel also holds your 100 CKB reserve, which comes back to you with this balance when you withdraw.» |
+| Requester tab, «Show answers» | 183.6 | «8 of 8 items answered», 8 rows, each answer marked «scripted» |
+| Download JSONL | 184.4 | 8 lines, 0 votes (scripted answers are left out of the file) |
+
+Result: PASS, no page errors. The smoke worker leaves ordinary sentences blank, so every answer reads «no English
+words». A file holding human answers is shown by `e2e/batch-link.spec.ts` and `apps/api/test/batch-results.test.ts`
+(previous section).
 

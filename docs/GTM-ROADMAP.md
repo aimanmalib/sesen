@@ -33,7 +33,8 @@ roadmap below reduces.
    keeps the code it joined with, so joins and paid tasks can be counted per code; `scripts/pilot-metrics.sh`
    reports the pilot cohort as a whole today.
 2. **Requesters share batch links.** A requester who needs judgements brings their own audience as well as their
-   budget.
+   budget. Each launched batch shows a worker link (`/work?batch=<id>`); people who open it get that batch's
+   sentences first while it has work. Live on CKB testnet since 2026-12-17 ([TEST-RESULTS](TEST-RESULTS.md)).
 3. **Datasets as the calling card.** Team batches, once people have worked them, would be published as open Malay
    datasets that say how they were made and link back. None is published yet.
 

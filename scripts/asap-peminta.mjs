@@ -83,7 +83,7 @@ try {
   const reserve = worker.getByText(/reserve, which comes back to you/);
   await reserve.first().waitFor({ timeout: 60_000 });
   mark("wallet_reserve_note", { text: (await reserve.first().innerText()).slice(0, 200) });
-  await shot(worker, "wallet");
+  await shot(worker, "worker-wallet");
   await worker.close();
 
   // Back in the requester tab.

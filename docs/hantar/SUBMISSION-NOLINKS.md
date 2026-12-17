@@ -191,7 +191,7 @@ profile.
 work, and a failed check says which rule failed.
 
 **Reach:** campus first, through one student organiser per campus with an invite code (joins and paid tasks are
-counted per code); requesters who bring their own contacts; finished team batches published as open Malay
+counted per code); requesters who share their own batch links; finished team batches published as open Malay
 datasets that link back.
 
 ## Revenue model and sustainability
@@ -302,7 +302,7 @@ says «no outside users yet»; the pilot count is under «Validation and tractio
 
 ## Hosted demo (or interface) and testing instructions
 
-https://sesen.sasateguh.com on CKB testnet. No wallet and no sign-up. About five minutes.
+https://sesen.sasateguh.com on CKB testnet. No wallet and no sign-up. About eight minutes.
 
 Judge code: `D3AEWM`. Type it under «Invite code» on the first screen. The code keeps public traffic from using up the
 daily testnet funding before you arrive.
@@ -313,9 +313,9 @@ daily testnet funding before you arrive.
    Malay is needed. The card says «Locked for you» before you start, then «Paid» with the time in
    milliseconds. Then choose «Show me a failed check»: the lock is cancelled and nothing moves.
 3. Open the proof wall, https://sesen.sasateguh.com/live, and find your payment hash.
-4. Requester side: «I need data» on the landing page. Open a workspace, add testnet credit, paste eight Malay
-   sentences, see the cost, press «Launch», then download the file. New batches wait behind ours, so your rows have
-   no votes yet.
+4. Requester side, in the same browser: «I need data», open a workspace, add testnet credit, press «Load sample
+   sentences», then «Launch». Open the batch link as a worker and do its two tasks. Your answers appear in the results
+   table and in the download.
 
 Setup starts again by itself when a step stalls. The browser node was tested in Chromium and WebKit (iPhone 13
 profile), not on every phone.

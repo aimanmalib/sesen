@@ -14,6 +14,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   agreement. Votes from the scripted live check are marked there and stay out of the file. «1 worker», not
   «1 workers». The judge guide has a fifth step on `/request`
   ([ADR 0031](docs/decisions/0031-requester-loop-screens.md)).
+- `scripts/asap-peminta.mjs`, a live smoke of the requester loop (sample sentences, Launch, worker link, the batch's
+  tasks, answers table, download); the worker steps it shares with `scripts/asap-hidup.mjs` live in
+  `scripts/asap-worker.mjs`. First run on the live site from outside the host: 8 of 8 answered
+  ([TEST-RESULTS](docs/TEST-RESULTS.md)).
 
 ### Fixed
 
