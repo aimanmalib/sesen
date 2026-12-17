@@ -134,7 +134,7 @@ describe("submission texts without evidence links", () => {
     const fallback = readFileSync(join(ROOT, NOLINKS), "utf8");
     expect(fallback).not.toMatch(/evidence pages/i);
     expect(fallback).not.toMatch(/market notes|regulation notes|test results say so/i);
-    expect(fallback).not.toMatch(/(?:Sources|Details|Plan and conditions): /);
+    expect(fallback).not.toMatch(/(?:Sources|Details|Details and every source|Plan and conditions): /);
     // The pilot count (worker accounts, not people) stays: it is the field's own claim, not a pointer.
     // Shape only: the numbers change with every daily count.
     expect(fallback).toMatch(/Count from the\s+live database on [\s\S]+? UTC: \d+ worker accounts joined\s+with a\s+pilot code/);
@@ -143,7 +143,7 @@ describe("submission texts without evidence links", () => {
   });
 
   it("refuses a text whose pointer sentence was reworded", () => {
-    expect(() => withoutEvidenceLinks(text.replace("Sources are in the market notes", "See the market notes"))).toThrow(
+    expect(() => withoutEvidenceLinks(text.replace("Details and every source:", "See the market notes:"))).toThrow(
       /pointer sentence/,
     );
   });

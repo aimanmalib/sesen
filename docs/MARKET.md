@@ -1,7 +1,7 @@
 # Market
 
 Who Sesen is for, what they use today, and what that costs them. Every number has a source URL; pages were
-opened on **2026-12-11** (UTC), and the sources in «Sizing the reachable market» on **2026-12-14**. Quotes are verbatim. Where a fact could not be checked it is not here. Pilot results
+opened on **2026-12-11** (UTC), the sources in «Sizing the reachable market» on **2026-12-14**, and those in «Bottom-up market» on **2026-12-17**. Quotes are verbatim. Where a fact could not be checked it is not here. Pilot results
 with real users: [research/PILOT.md](research/PILOT.md) (started 2026-12-15; by 2026-12-16, three worker accounts with a paid task, from two network addresses). Plan built on this:
 [GTM-ROADMAP.md](GTM-ROADMAP.md).
 
@@ -85,6 +85,96 @@ Arithmetic, with the assumptions named:
 
 Price is the lever: Sesen at the working price costs a requester about 28 % of Prolific's floor per participant-hour.
 Whether a team buys at that price is the first thing to test with an outside requester.
+
+## Bottom-up market (2026-12-18)
+
+Built from the bottom: who buys Malay data today, what they pay elsewhere, how many students could do the work, and what
+a payout costs. Every page below was opened on **2026-12-17** (UTC) unless a row says otherwise; the Fiber fee was
+measured the same day on CKB testnet. Assumptions are marked **assumption**.
+
+### Named buyers of Malay data
+
+Organisations that build Malay language models or collect Malay data, from what they publish. None of them is a Sesen
+customer. YTL AI Labs, AI Singapore (SEA-LION) and SEACrowd were sent a free-batch offer by email on 2026-12-16; none has
+replied, so they are listed here as model builders from public sources, not as customers or as interested.
+
+| Organisation | What they publish | Source (opened 2026-12-17) |
+|---|---|---|
+| YTL AI Labs | ILMU, launched 12 August 2025, «Malaysia’s first multimodal large language model (LLM)», built with Universiti Malaya; MalayMMLU, «a comprehensive benchmark designed to evaluate large language models (LLMs) in Bahasa Melayu» | [ILMU press release](https://www.ytlpowerinternational.com/press-releases/ytl-ai-labs-launches-ilmu-100-malaysian-ai-built-by-malaysians-for-malaysians/), [MalayMMLU press release](https://www.ytlpowerinternational.com/press-releases/ytl-ai-labs-releases-the-first-malaymmlu) |
+| AI Singapore (SEA-LION) | Models and safety tools «across 8 regional languages», Malay among them | [sea-lion.ai](https://sea-lion.ai/) |
+| Mesolitica | «We develop Multimodality AI, lab from Malaysia»; open models «including Malaysian context and dataset» | [huggingface.co/mesolitica](https://huggingface.co/mesolitica) |
+| Sea AI Lab (Sailor) | «a suite of Open Language Models tailored for South-East Asia», Malay among the languages named | [github.com/sail-sg/sailor-llm](https://github.com/sail-sg/sailor-llm) (README) |
+| SEACrowd | «a joint collaboration to collect NLP datasets for Southeast Asian languages» | [github.com/SEACrowd/seacrowd-datahub](https://github.com/SEACrowd/seacrowd-datahub) |
+
+### Annotation prices today
+
+What a team pays today for one human judgement, from public pricing pages.
+
+| Service | Price | Source (opened 2026-12-17) |
+|---|---|---|
+| Prolific | Participant reward set by the requester, «the minimum pay allowed is £6.00 / $8.00 per hour», plus a platform fee: «usually 42.8% for corporate customers, and a discounted 33.3% for academic or non-profit customers» | [Prolific pricing](https://www.prolific.com/pricing) |
+| Amazon Bedrock, human model evaluation with your own workers | «a charge of $0.21 per completed human task», model inference extra; the workers are your own and paid by you | [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) |
+| Amazon Augmented AI (A2I) | Worked example: «$0.03 per image» for the first 100,000 human-reviewed images, then $0.02; with an outside workforce the reviewer payment is extra, e.g. «$0.012 per page» per reviewer | [Amazon A2I pricing](https://aws.amazon.com/augmented-ai/pricing/) |
+| Sesen, working price (**assumption**, nobody has paid it) | 33 sen for a one-minute task of four paid judgements: 30 sen to the worker plus a 10 % fee (`harga_kerja`, `yuran_platform_peratus` in `config/sesen.json`) | this repository |
+
+The same batch at each price, with 2,000 items × 3 judgements = 6,000 judgements, at USD 1 = RM 4.17 (Bank Negara
+Malaysia, 11 December 2026, table above; the API refused this host on 2026-12-17):
+
+- Sesen: 6,000 ÷ 4 = 1,500 tasks × RM 0.33 = **RM 495**, workers included.
+- Prolific at its floor: 1,500 tasks at 40 an hour = 37.5 participant-hours × USD 8 × 1.428 = USD 428.40, about **RM 1,786**
+  (and Malaysia is not on its participant country list, see above).
+- Amazon Bedrock: 6,000 × USD 0.21 = USD 1,260, about **RM 5,254** in platform charges alone, before paying the workers.
+  This counts one judgement as one «completed human task» (**assumption**: a task may hold more than one rating).
+- Amazon A2I with outside reviewers: 2,000 × USD 0.03 + 6,000 × USD 0.012 = USD 132, about **RM 550**; its example
+  workforce was Amazon Mechanical Turk, which «permanently closed on September 30, 2026» (see above).
+
+### Student supply
+
+Ministry of Higher Education, *Statistik Pendidikan Tinggi 2025*, chapter 1, Table 1.1 (enrolment by level of study in
+2025): **1,367,929** students enrolled in Malaysian higher education institutions; **710,395** at bachelor's level, of
+whom 401,172 in public universities; 372,944 at diploma level. The total includes international students.
+Source: [mohe.gov.my, Bab 1 Makro 2025 (PDF)](https://mohe.gov.my/en/download/statistics/2025-1-1/1851-bab-1-makro-2025-pdf/file),
+downloaded 2026-12-17. The ministry figure reported by Malay Mail from its MyMoHES system (1,264,541 on 31 December
+2025, table above) is a different count; the published table is used from here on.
+
+What one batch asks of them: 37.5 hours of work. If 1 % of bachelor's students (7,104, **assumption**) did ten tasks a
+month, that is 71,040 tasks a month, 47 batches' worth. Workers are not the limit; buyers are.
+
+### Payout fees compared
+
+| Platform or payout method | Minimum before a worker is paid | Fee per payment | Source (opened 2026-12-17) |
+|---|---|---|---|
+| Prolific (participants) | «You need at least £6.00 or $6.00 to cash out.» Once every 24 hours | — | [cash-out help](https://participant-help.prolific.com/en/articles/445064-i-m-having-issues-cashing-out) |
+| Clickworker | PayPal: «Minimum Payable Amount €10»; Payoneer €/$20; smaller balances «carried over» | set by the payment provider | [payment methods](https://support-workplace.clickworker.com/en/support/solutions/articles/80000672350) |
+| Appen Experts | none fixed, but «we will hold your payment on your behalf where we know the payment is less than the fees» | by provider and country | [payout options](https://appenexperts.com/faq/payments/flexible-payout-options-with-dots/) |
+| PayPal Malaysia | — | Payouts (sender): 2 % capped at 4.00 MYR domestic; receiving a domestic commercial payment: 3.90 % + 2.00 MYR | [PayPal MY fees](https://www.paypal.com/my/webapps/mpp/merchant-fees) |
+| CHIP Send (Malaysian bank payouts) | — | «Transfer fee: RM 1.00 per successful transfer» | [CHIP pricing](https://chip-in.asia/pricing) |
+| Wise, receiving USD by wire or Swift (Malaysian resident) | — | 6.11 USD per payment | [Wise MY receive pricing](https://wise.com/my/pricing/receive) |
+| **Sesen on Fiber, per task (measured, testnet)** | **none: each task is paid on its own** | **0 shannons in 197 of 197 paid tasks** (median 0, max 0) | `bash scripts/payment-fees.sh`, [TEST-RESULTS.md](TEST-RESULTS.md) «Fiber fee per paid task» |
+
+The Sesen row is fnn `get_payment` (field `fee`) for every task with status `passed`, read on 2026-12-17T20:24Z: 197
+payments made between 2026-12-08 and 2026-12-17 (190 by scripted `smoke-…` workers, 7 to people). The platform pays the
+worker over their own direct channel, so there is no routing hop to charge a fee. On-chain fees are paid when a channel
+opens and when a worker withdraws (`pengeluaran_kadar_yuran` in `config/sesen.json`), not per task. Testnet CKB has no
+value; this shows the shape of the cost, not a price.
+
+At 33 sen a task, the fixed part of the cheapest payout above (CHIP, RM 1.00) is three times the task. That is why every
+platform above batches pay, and why Sesen can pay each task.
+
+### Year one, counted from the bottom
+
+| Step | Number | Kind |
+|---|---|---|
+| Named buyers above | 5 | counted |
+| Buyers who run paid batches in year one | 2 (under half) | **assumption**; none has replied yet |
+| Batches per buyer per year | 4 | **assumption** |
+| Price per batch (2,000 items × 3 judgements) | RM 495, of which RM 45 to Sesen | working price, **assumption** |
+| Through the platform | 2 × 4 × RM 495 = **RM 3,960** | arithmetic |
+| Sesen's revenue | 2 × 4 × RM 45 = **RM 360** | arithmetic |
+| Paid tasks | 2 × 4 × 1,500 = 12,000 | arithmetic |
+
+Year one from named buyers alone is small. What changes it is the number of buyers, not the price: each extra team at
+four batches a year adds RM 1,980 through the platform. The first test is whether one of the five pays for a second batch.
 
 ## Demand for Malay and Indonesian data
 

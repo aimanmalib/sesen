@@ -29,7 +29,7 @@ const LINK = String.raw`(?:\[[^\]]+\]\(${EVIDENCE}\)|\(?${EVIDENCE}\)?)`;
 const POINTERS = [
   // Header of the file: numbers are traced to files in the repository instead.
   [String.raw`Every number comes from ${LINK}, a sourced document on the\n${LINK}, or`, "Every number comes from `docs/TEST-RESULTS.md`, a sourced document under\n`docs/`, or"],
-  [String.raw` Sources are in the market notes\n${LINK}, opened again on 15 December 2026\.`, ""],
+  [String.raw` Details and every source:\n${LINK}`, ""],
   [String.raw`\nRuns, dates and transaction hashes: ${LINK}\n`, ""],
   [String.raw`\(sourced in ${LINK}; not reviewed by a lawyer\)`, "(not reviewed by a lawyer)"],
   [String.raw` Evidence pages with the test results and their sources\n${LINK}\.`, ""],

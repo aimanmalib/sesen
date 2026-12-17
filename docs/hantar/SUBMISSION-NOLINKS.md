@@ -86,35 +86,34 @@ workers who need to be paid in ringgit today (Sesen runs on testnet and has no c
 
 ## Market research and size
 
-Research so far is desk research plus the product's own numbers. Dataset counts are from 16
-December.
+Five teams publish Malay language models or Malay data today: the ILMU and MalayMMLU team at YTL, the SEA-LION team
+in Singapore, Mesolitica, the Sailor team at Sea and SEACrowd. None is a customer; three have my email from 16
+December and none has replied. What they pay elsewhere for one human judgement, from public pricing pages opened on 17
+December 2026: Prolific charges a participant floor of USD 8 an hour plus a 42.8% fee, and does not take participants
+from Malaysia. Amazon Bedrock charges USD 0.21 per completed human evaluation task before the workers are paid. The same
+batch of 2,000 items with three judgements each costs about RM1,786 on Prolific at its floor, RM5,254 in Bedrock
+charges alone, and RM495 on Sesen at my working price of 33 sen a task (not yet paid by anyone). Paying the worker is
+the other half. Clickworker holds pay until €10, Prolific until £6 or USD 6, and a Malaysian bank payout on CHIP costs
+RM1.00, three times a task. On Sesen I read the Fiber fee of all 197 paid tasks from the platform node: 0 for each
+one on CKB testnet (8 to 17 December 2026), because each worker is paid over their own direct channel.
 
-Why now. Amazon Mechanical Turk «permanently closed on September 30, 2026». Prolific does not take participants from
-Malaysia or Indonesia. A team that needs Malay or Indonesian judgments has fewer places to go than a year ago.
+Year one, counted from the bottom, with the assumptions named: 2 of the 5 run paid batches (assumption), 4 batches each
+(assumption), RM495 a batch. That is RM3,960 through the platform, RM360 to Sesen and 12,000 paid tasks. It is small. It
+grows with the number of buyers, not the price: each extra team adds RM1,980 a year.
 
-Research with users has just started. 5 people outside the team have done a paid task, and three requester teams have
-my first email. Details are under Validation and traction.
+Workers are not the limit. The Ministry of Higher Education counts 1,367,929 students in Malaysian higher education in
+2025, 710,395 of them at bachelor's level (Statistik Pendidikan Tinggi 2025, Table 1.1:
+https://mohe.gov.my/en/download/statistics/2025-1-1/1851-bab-1-makro-2025-pdf/file). One batch is 37.5 hours of work.
 
-TAM: global data labelling, USD 2.61 billion in 2026 (Mordor Intelligence).
+Why now. Amazon Mechanical Turk "permanently closed on September 30, 2026", and Prolific is not open to Malaysia. A
+team that needs Malay judgements has fewer places to go than a year ago.
 
-SAM, my own estimate, counted from what teams publish. Hugging Face has 2,658 datasets tagged Malay or Indonesian,
-each counted once (API count, 16 December 2026). Across 11 Southeast Asian languages it has 6,679. Many are
-multilingual or come from the same team, so this is a ceiling. If one dataset in ten stands for a team that buys two
-evaluation batches a year (2,000 items, three judgments each, RM495 a batch at my working price), Malay and Indonesian
-come to about RM260,000 a year and the 11 languages to about RM660,000. I start with Malay because I can reach both
-sides myself: I am a student here, and these teams publish their work in the open. A new language needs new task files
-and a new interface text file. The payment side stays the same.
+Wider, from published datasets: Hugging Face has 2,658 datasets tagged Malay or Indonesian (16 December 2026). If one in
+ten stands for a team buying two batches a year, Malay and Indonesian come to about RM260,000 a year. I start with Malay
+because I can reach both sides myself. A new language needs new task files and an interface text file; the payment
+side stays the same.
 
-SOM, first 12 months on mainnet: 5 requester teams, 4 batches each. That is 30,000 paid tasks and about RM9,900
-through the platform.
-
-Workers are not the limit. Malaysia had 1,264,541 students in higher education at the end of 2025 (Ministry of Higher
-Education, reported by Malay Mail:
-https://www.malaymail.com/news/malaysia/2026/07/05/mohe-international-students-form-126pc-of-ipt-enrolment-and-do-not-reduce-opportunities-for-malaysians/226435).
-
-Price is the lever. On Prolific a requester pays at least USD 11.42 per participant-hour (USD 8 floor plus a 42.8%
-fee). My working price is RM13.20, about USD 3.17, and the worker still earns RM12 an hour against a minimum wage of
-RM8.72. Whether teams buy at that gap is the first thing I will test with an outside requester.
+The global data labelling market is USD 2.61 billion in 2026 (Mordor Intelligence).
 
 ## Competition and differentiation
 
