@@ -15,7 +15,7 @@
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
 <li><a href="#modules">Modules</a>: 135 source modules, 14,644 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 328 tests in 56 files; a test written for a list of cases counts once</li>
+<li><a href="#tests">Tests</a>: 329 tests in 56 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
 <li><a href="#files">Files</a>: 434 tracked files</li>
 </ul>
@@ -671,7 +671,7 @@
 <li>gives a signed transaction back when the node cannot broadcast it, then uses the separate seed</li>
 <li>shows a pause instead of falling back, and never asks when dana_luar is off</li>
 </ul></div></details>
-<details class="fold"><summary><code>tests/evidence-pages.test.ts</code><span>7 tests</span></summary>
+<details class="fold"><summary><code>tests/evidence-pages.test.ts</code><span>8 tests</span></summary>
 <div><p><strong>evidence pages</strong></p>
 <ul>
 <li>are up to date with the documents (run `node scripts/build-evidence.mjs` after editing one)</li>
@@ -680,6 +680,7 @@
 <li>point every criterion at a generated page and heading, a copied file, or an app route</li>
 <li>copy the deck and the film from tracked files</li>
 <li>never link into the repository: documents become pages, everything else plain text</li>
+<li>never carry a backtick or other markup into a link address</li>
 <li>are also in the README as a table with the absolute page addresses</li>
 </ul></div></details>
 <details class="fold"><summary><code>tests/home-figures.test.ts</code><span>5 tests</span></summary>

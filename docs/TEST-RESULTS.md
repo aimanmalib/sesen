@@ -1387,4 +1387,4 @@ moved since 2026-12-16 15:18 UTC, so the submission text's count of 16 December 
 | Deck number check (every number on a slide found in README, TEST-RESULTS, MARKET, GTM-ROADMAP, PILOT, REAL-VS-SIMULATED) and style check | 20 numbers, 0 missing; 0 style findings |
 | Deck text size, measured in Chromium on the 1920 px canvas | smallest content text 30 px, none under 24 px |
 | `node scripts/check-links.mjs --current` from outside the host, clean `git archive` of `ac2b2fd`, Depot Sandbox job `berat-20261217-095915-9f16` | exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed; the run before the marker fix (`berat-20261217-095113-ac11`) failed `/api/config` and `/api/setup/room` as «app shell not found» |
-| `Page metadata check of `https://sesen.sasateguh.com/` after the deploy | passed (og:image 87 KB) |
+| Page metadata check of `https://sesen.sasateguh.com/` after the deploy | passed (og:image 87 KB) |

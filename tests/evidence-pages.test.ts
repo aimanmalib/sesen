@@ -107,6 +107,14 @@ describe("evidence pages", () => {
     }
   });
 
+  it("never carry a backtick or other markup into a link address", () => {
+    for (const [name, html] of pages) {
+      if (!name.endsWith(".html")) continue;
+      const hrefs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1] as string);
+      for (const h of hrefs) expect(h, `${name}: ${h}`).not.toMatch(/[`<>*|]|%60/);
+    }
+  });
+
   it("are also in the README as a table with the absolute page addresses", () => {
     const readme = readFileSync(join(ROOT, "README.md"), "utf8");
     const at = readme.indexOf("## Judging criteria: where to look");
