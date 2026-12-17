@@ -1371,3 +1371,20 @@ built app with the stand-in node and stubbed endpoints, iPhone 13 viewport (390 
 | `e2e/step-top.spec.ts` and `e2e/tester-findings.spec.ts` after the channel reserve sentence moved back onto the funding step, Chromium and WebKit, Depot Sandbox job `berat-20261217-082344-a292` | 20 of 20 passed; the two reserve tests check the sentence is visible without opening «More» |
 | The two reserve tests on the screens of `cdb68c2` (reserve under «More»), Depot Sandbox job `berat-20261217-083155-4545` | 4 of 4 failed |
 | Live setup screen after deploy `sesen@83d6c039cf31`, WebKit iPhone 13, from outside the host (fresh smoke invite code each), 2026-12-17 | English and Malay: «100 CKB of it stays in the channel as your reserve…» / «100 CKB daripadanya kekal dalam saluran sebagai rizab milik anda…» shown on the «Payment channel opens» step with «More» closed; no sideways scroll |
+
+## 2026-12-17: the pilot page, the submission text and the deck give the same numbers
+
+`bash scripts/pilot-metrics.sh --json` on the production database at 09:33 UTC, cohort `pilot`: 21 worker accounts,
+7 paid accounts, 7 paid tasks with a median release of 521 ms, 50 judgments, 4 surveys. One paid account is Hana's
+(team); without it, 6 paid tasks with a median of 522 ms from 6 accounts on 3 network addresses, counted as 5 people
+(two accounts on one address count once; three family members on one home connection are known). The count has not
+moved since 2026-12-16 15:18 UTC, so the submission text's count of 16 December 17:18 UTC still holds.
+
+| Check | Result |
+|---|---|
+| Live `https://sesen.sasateguh.com/evidence/pilot.html` after deploy `sesen@57dfb48865bc` | «21 worker accounts», «5 people outside the team», «6 paid tasks», «522 ms», the same as `docs/hantar/SUBMISSION.md` and the deck's pilot line |
+| Live `evidence/deck.pdf` against `docs/deck.pdf` | same sha256 (`0e1b7152adfe…`), 12 slides |
+| Deck number check (every number on a slide found in README, TEST-RESULTS, MARKET, GTM-ROADMAP, PILOT, REAL-VS-SIMULATED) and style check | 20 numbers, 0 missing; 0 style findings |
+| Deck text size, measured in Chromium on the 1920 px canvas | smallest content text 30 px, none under 24 px |
+| `node scripts/check-links.mjs --current` from outside the host, clean `git archive` of `ac2b2fd`, Depot Sandbox job `berat-20261217-095915-9f16` | exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed; the run before the marker fix (`berat-20261217-095113-ac11`) failed `/api/config` and `/api/setup/room` as «app shell not found» |
+| `Page metadata check of `https://sesen.sasateguh.com/` after the deploy | passed (og:image 87 KB) |

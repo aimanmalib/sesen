@@ -3413,6 +3413,44 @@ built app with the stand-in node and stubbed endpoints, iPhone 13 viewport (390 
 <td>English and Malay: «100 CKB of it stays in the channel as your reserve…» / «100 CKB daripadanya kekal dalam saluran sebagai rizab milik anda…» shown on the «Payment channel opens» step with «More» closed; no sideways scroll</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-17-the-pilot-page-the-submission-text-and-the-deck-give-the-same-numbers">2026-12-17: the pilot page, the submission text and the deck give the same numbers</h2>
+<p><code>bash scripts/pilot-metrics.sh --json</code> on the production database at 09:33 UTC, cohort <code>pilot</code>: 21 worker accounts,
+7 paid accounts, 7 paid tasks with a median release of 521 ms, 50 judgments, 4 surveys. One paid account is Hana&#39;s
+(team); without it, 6 paid tasks with a median of 522 ms from 6 accounts on 3 network addresses, counted as 5 people
+(two accounts on one address count once; three family members on one home connection are known). The count has not
+moved since 2026-12-16 15:18 UTC, so the submission text&#39;s count of 16 December 17:18 UTC still holds.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Live <code>https://sesen.sasateguh.com/evidence/pilot.html</code> after deploy <code>sesen@57dfb48865bc</code></td>
+<td>«21 worker accounts», «5 people outside the team», «6 paid tasks», «522 ms», the same as <code>docs/hantar/SUBMISSION.md</code> and the deck&#39;s pilot line</td>
+</tr>
+<tr>
+<td>Live <code>evidence/deck.pdf</code> against <code>docs/deck.pdf</code></td>
+<td>same sha256 (<code>0e1b7152adfe…</code>), 12 slides</td>
+</tr>
+<tr>
+<td>Deck number check (every number on a slide found in README, TEST-RESULTS, MARKET, GTM-ROADMAP, PILOT, REAL-VS-SIMULATED) and style check</td>
+<td>20 numbers, 0 missing; 0 style findings</td>
+</tr>
+<tr>
+<td>Deck text size, measured in Chromium on the 1920 px canvas</td>
+<td>smallest content text 30 px, none under 24 px</td>
+</tr>
+<tr>
+<td><code>node scripts/check-links.mjs --current</code> from outside the host, clean <code>git archive</code> of <code>ac2b2fd</code>, Depot Sandbox job <code>berat-20261217-095915-9f16</code></td>
+<td>exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed; the run before the marker fix (<code>berat-20261217-095113-ac11</code>) failed <code>/api/config</code> and <code>/api/setup/room</code> as «app shell not found»</td>
+</tr>
+<tr>
+<td><code>Page metadata check of </code><a href="https://sesen.sasateguh.com/`">https://sesen.sasateguh.com/`</a> after the deploy</td>
+<td>passed (og:image 87 KB)</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
