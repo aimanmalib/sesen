@@ -21,8 +21,10 @@ const FILES = [
 const NO_USERS = /no outside\s+(?:users?|testers?)|no pilot (?:users?|participants?)|(?:belum ada|tiada)\s+(?:pengguna|penguji)\s+luar/i;
 const PEOPLE_COUNT = /(?:\d+|one|two|three)\s+(?:people|persons?|outside\s+testers?)\s+(?:have\s+|has\s+|had\s+)?(?:joined|finished)/i;
 
-// The film was recorded before the pilot link was shared; these two texts quote its caption and say so.
+// The film was recorded before the pilot link was shared. REAL-VS-SIMULATED.md quotes its caption; the submission
+// text only says the closing caption is out of date, so the form never repeats the old claim.
 const QUOTED = /«no outside\s+users yet»/g;
+const OUT_OF_DATE = /closing caption is out of date/;
 
 describe("pilot claims", () => {
   it.each(FILES)("%s does not deny the pilot or count accounts as people", (file) => {
@@ -33,8 +35,10 @@ describe("pilot claims", () => {
 
   it("explains the film's older caption for as long as the film carries it", () => {
     const filmSaysSo = NO_USERS.test(read("video/index.html"));
-    for (const file of ["docs/REAL-VS-SIMULATED.md", "docs/hantar/SUBMISSION.md"]) {
-      expect(read(file).search(QUOTED) >= 0, file).toBe(filmSaysSo);
+    expect(read("docs/REAL-VS-SIMULATED.md").search(QUOTED) >= 0, "docs/REAL-VS-SIMULATED.md").toBe(filmSaysSo);
+    for (const file of ["docs/hantar/SUBMISSION.md", "docs/hantar/SUBMISSION-NOLINKS.md"]) {
+      expect(OUT_OF_DATE.test(read(file)), file).toBe(filmSaysSo);
+      expect(read(file).search(QUOTED), file).toBe(-1);
     }
   });
 });

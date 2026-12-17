@@ -137,7 +137,7 @@ describe("submission texts without evidence links", () => {
     expect(fallback).not.toMatch(/(?:Sources|Details|Details and every source|Plan and conditions): /);
     // The pilot count (worker accounts, not people) stays: it is the field's own claim, not a pointer.
     // Shape only: the numbers change with every daily count.
-    expect(fallback).toMatch(/Count from the\s+live database on [\s\S]+? UTC: \d+ worker accounts joined\s+with a\s+pilot code/);
+    expect(fallback).toMatch(/\d+ worker accounts had joined with a pilot code, from \d+ network addresses/);
     expect(fallback).toMatch(/\d+ people outside the team finished a paid task/);
     expect(fallback).not.toMatch(/Runs, dates and transaction hashes/);
   });

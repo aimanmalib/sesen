@@ -32,7 +32,8 @@ const POINTERS = [
   [String.raw` Details and every source:\n${LINK}`, ""],
   [String.raw`\nRuns, dates and transaction hashes: ${LINK}\n`, ""],
   [String.raw`\(sourced in ${LINK}; not reviewed by a lawyer\)`, "(not reviewed by a lawyer)"],
-  [String.raw` Evidence pages with the test results and their sources\n${LINK}\.`, ""],
+  // The pilot paragraph of «Validation and traction» ends on a bare link to the pilot page.
+  [String.raw` ${LINK}\n\nSurvey:`, "\n\nSurvey:"],
 ];
 
 export const withoutEvidenceLinks = (text) => {
