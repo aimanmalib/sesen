@@ -91,7 +91,11 @@
     "$comment_nod": "Node watch (scripts/node-watch.sh, every 10 minutes from cron): Sesen's node is restarted when its memory reaches nod_mula_semula_peratus of its limit, or when it does not answer within nod_rpc_had_s; an alert goes out when it reaches nod_amaran_peratus. On 16 Dec 2026 the node filled its limit after 8 days and dropped every peer while it still looked healthy.",
     "nod_amaran_peratus": 80,
     "nod_mula_semula_peratus": 92,
-    "nod_rpc_had_s": 20
+    "nod_rpc_had_s": 20,
+    "$comment_senyap": "Quiet restart (scripts/node-watch.sh --quiet-restart, once a day from cron at a quiet hour): the node is restarted only when no task is in progress; otherwise it checks again nod_senyap_cuba times nod_senyap_jarak_s apart and then skips until the next day. After any restart it waits up to nod_rakan_had_s for a peer. A daily restart keeps the node's memory low without ever cutting a payment in progress.",
+    "nod_senyap_cuba": 6,
+    "nod_senyap_jarak_s": 120,
+    "nod_rakan_had_s": 120
   },
   "pilot": {
     "soalan_skala": ["easyStart", "understandLocked", "trustPayment", "useAgain"],

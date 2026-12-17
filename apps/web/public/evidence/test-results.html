@@ -2909,8 +2909,8 @@ then compares each status code with the one expected; every one matched.</p>
 <td>empty: a pilot tester&#39;s new browser node stayed at «Starting balance arrives» because it could not connect</td>
 </tr>
 <tr>
-<td>A paid task&#39;s lock (<code>/api/tasks/247/invoice</code>)</td>
-<td>no answer from the node; the task expired and its lock was given back</td>
+<td>A task&#39;s invoice request (<code>/api/tasks/247/invoice</code>)</td>
+<td>no answer from the node; the task was never locked (no invoice stored, no ledger entry for its lock) and it expired</td>
 </tr>
 <tr>
 <td>Limit raised to 2 GiB (<code>infra/compose.yml</code>) and the node restarted</td>
@@ -2931,18 +2931,59 @@ then compares each status code with the one expected; every one matched.</p>
 </tr>
 <tr>
 <td>Node memory, 3 minutes apart after the restart</td>
-<td>108 MiB both times: no fast growth</td>
+<td>108 MiB both times; the 10-minute watch log later showed it rising for the first hours after a restart, so a daily quiet restart was added (below)</td>
 </tr>
 <tr>
-<td>Ledger after the stuck lock</td>
-<td>lock of task 247 back to 0, no unbalanced transaction, total 0</td>
+<td>Ledger after task 247</td>
+<td>no entry for its lock, no unbalanced transaction, total 0</td>
 </tr>
 <tr>
 <td><code>scripts/node-watch.sh</code> (6 tests, readings given) and once on the live node in dry mode, under cron&#39;s bare environment</td>
 <td>OK, memory 5 % of limit, 5 peers</td>
 </tr>
 </tbody></table></div>
-<p>The watch&#39;s real restart was not run from the script; the same <code>docker restart</code> command was run by hand above.</p>
+<p>The watch&#39;s real restart was not run from the script that day; the same <code>docker restart</code> command was run by hand above. The script&#39;s own restart ran on 17 December (next section).</p>
+<h2 id="2026-12-17-quiet-restart-of-sesens-node-from-the-script-01080112-utc">2026-12-17: quiet restart of Sesen&#39;s node from the script (01:08–01:12 UTC)</h2>
+<p>Commit: this change to <code>scripts/node-watch.sh</code> (ADR 0029 (<code>docs/decisions/0029-quiet-node-restart.md</code>)). One real run on the
+live node, under cron&#39;s bare environment (<code>env -i HOME=$HOME PATH=/usr/bin:/bin</code>) and the watch&#39;s lock file.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker stats sesen-fnn</code> before (up since 2026-12-16 21:23 UTC)</td>
+<td>463.6 MiB of its 2 GiB limit</td>
+</tr>
+<tr>
+<td><code>scripts/node-watch.sh --quiet-restart</code></td>
+<td><code>RESTARTED (quiet) before: memory 20% of limit, rpc ok peers=2, 0 tasks in progress (check 1); after 10s: 0% of limit, rpc ok peers=5</code>, exit 0</td>
+</tr>
+<tr>
+<td><code>docker stats sesen-fnn</code> after</td>
+<td>29.43 MiB; container healthy</td>
+</tr>
+<tr>
+<td>Live smoke after the restart, fresh WebKit iPhone 13 profile, new smoke invite code</td>
+<td>PASS: wallet ready in 92.4 s, task paid (settle 4102 ms, payment <code>0x7c6288b2…</code>), failed check refunded (<code>0x0ab7cd9b…</code>)</td>
+</tr>
+<tr>
+<td><code>scripts/payment-reconcile.sh --since 2026-12-17T01:00:00Z</code></td>
+<td>2 decided tasks, mismatches: none</td>
+</tr>
+<tr>
+<td><code>tests/node-watch.test.ts</code></td>
+<td>12 passed; on the previous script 5 of them fail (it restarted for memory with tasks in progress and had no quiet mode)</td>
+</tr>
+<tr>
+<td>Cron</td>
+<td>daily at 22:20 UTC, same lock as the 10-minute watch; run once in dry mode under the bare environment: <code>RESTARTED (quiet, dry) …, 0 tasks in progress (check 1)</code>, exit 0</td>
+</tr>
+</tbody></table></div>
+<p>The memory figure in the script&#39;s line is anonymous memory only (page cache left out), so it reads lower than
+<code>docker stats</code>.</p>
 <h2 id="2026-12-16-example-batch-price-matches-the-server">2026-12-16: example batch price matches the server</h2>
 <p>The landing page&#39;s example batch divided by all five items of a task, but one of the five is Sesen&#39;s hidden check,
 which nobody is paid for. The server&#39;s cost preview (<code>costPreview</code>, <code>apps/api/src/requesters.ts</code>) already divided by

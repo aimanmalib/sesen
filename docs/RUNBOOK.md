@@ -107,7 +107,8 @@ hashes. It uses one seed from the per-network daily limit.
 | Pilot numbers | `bash scripts/pilot-metrics.sh` |
 | Treasury and seed balances | `node scripts/treasury.mjs show`, `node scripts/seed-wallet.mjs show` |
 | Daily check while people depend on the site | `SESEN_INVITE_FILE=<file> node scripts/daily-check.mjs` (below) |
-| Sesen's node full or stuck | `bash scripts/node-watch.sh` every 10 minutes from cron: restarts the node at `pantau.nod_mula_semula_peratus` memory, after no answer, or after no peers in two checks in a row; alerts at `pantau.nod_amaran_peratus` |
+| Sesen's node full or stuck | `bash scripts/node-watch.sh` every 10 minutes from cron: restarts the node after no answer, or after no peers in two checks in a row; at `pantau.nod_mula_semula_peratus` memory it restarts only when no task is in progress (otherwise it alerts and tries again next time); alerts at `pantau.nod_amaran_peratus` |
+| Keep the node's memory low | `bash scripts/node-watch.sh --quiet-restart` once a day at a quiet hour, under the same lock as the watch: restarts only when no task is in progress, checking `pantau.nod_senyap_cuba` times `pantau.nod_senyap_jarak_s` apart, then skips until the next day; waits up to `pantau.nod_rakan_had_s` for a peer |
 | A task shown as still locked | Wait: `bash scripts/payment-reconcile.sh` names it, and the server returns the money once the node reports the payment failed ([ADR 0022](decisions/0022-locks-left-behind.md)) |
 
 `scripts/daily-check.mjs` reads both balances and the seeds sent in the last 24 hours, then runs one full live smoke. It
@@ -116,6 +117,7 @@ prints `OK` and exits 0, or prints one `ALERT:` line per problem and exits 1; th
 <label>`). From cron, give the full path of Node 22, a lock so two runs never overlap, and your own alert command:
 
 ```cron
+20 22 * * * cd /srv/sesen && flock -w 600 state/node-watch.lock bash scripts/node-watch.sh --quiet-restart >> state/node-watch.log 2>&1 || <your alert command>
 37 22 * * * cd /srv/sesen && SESEN_INVITE_FILE=state/smoke.code flock -n state/daily-check.lock /opt/node22/bin/node scripts/daily-check.mjs >> state/daily-check.log 2>&1 || <your alert command>
 ```
 

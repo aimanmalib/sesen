@@ -8,9 +8,10 @@ const state = mkdtempSync(join(tmpdir(), "node-watch-"));
 afterAll(() => rmSync(state, { recursive: true, force: true }));
 
 /** scripts/node-watch.sh with readings given, so no Docker and nothing restarted (NODE_WATCH_DRY). */
-function run(env: Record<string, string>): { out: string; code: number } {
+function run(env: Record<string, string>, args: string[] = []): { out: string; code: number } {
   try {
-    const out = execFileSync("bash", ["scripts/node-watch.sh"], { env: { ...process.env, NODE_WATCH_DRY: "1", NODE_WATCH_STATE: state, ...env }, encoding: "utf8" });
+    const base = { ...process.env, NODE_WATCH_DRY: "1", NODE_WATCH_STATE: state, NODE_WATCH_ACTIVE: "0", NODE_WATCH_GAP_S: "0" };
+    const out = execFileSync("bash", ["scripts/node-watch.sh", ...args], { env: { ...base, ...env }, encoding: "utf8" });
     return { out: out.trim(), code: 0 };
   } catch (e) {
     const err = e as { stdout: string; status: number };
@@ -42,5 +43,35 @@ describe("node watch (config pantau.nod_*)", () => {
     expect(run({ NODE_WATCH_MEM_PCT: "10", NODE_WATCH_RPC: "ok peers=0" }).code).toBe(0);
     writeFileSync(join(state, "node-watch.no-peers"), "");
     expect(run({ NODE_WATCH_MEM_PCT: "10", NODE_WATCH_RPC: "ok peers=0" }).out).toMatch(/^RESTARTED \(dry\) .*no peers in two checks/);
+  });
+  it("waits for tasks in progress before a memory restart", () => {
+    const r = run({ NODE_WATCH_MEM_PCT: "95", NODE_WATCH_RPC: "ok peers=3", NODE_WATCH_ACTIVE: "2" });
+    expect(r.out).toMatch(/^ALERT .*memory at 95%.*waiting for 2 task\(s\) in progress/);
+    expect(r.code).toBe(1);
+  });
+  it("does not restart for memory when the tasks in progress cannot be counted", () => {
+    expect(run({ NODE_WATCH_MEM_PCT: "95", NODE_WATCH_RPC: "ok peers=3", NODE_WATCH_ACTIVE: "-1" }).out).toMatch(/^ALERT .*waiting for an unknown number/);
+  });
+  it("restarts a node that does not answer even with tasks in progress", () => {
+    expect(run({ NODE_WATCH_MEM_PCT: "95", NODE_WATCH_RPC: "fail", NODE_WATCH_ACTIVE: "1" }).out).toMatch(/^RESTARTED \(dry\) .*no answer/);
+  });
+});
+
+describe("quiet restart (config pantau.nod_senyap_*)", () => {
+  const quiet = (env: Record<string, string>) => run({ NODE_WATCH_MEM_PCT: "20", NODE_WATCH_RPC: "ok peers=2", ...env }, ["--quiet-restart"]);
+  it("restarts when no task is in progress", () => {
+    const r = quiet({ NODE_WATCH_ACTIVE: "0" });
+    expect(r.out).toMatch(/^RESTARTED \(quiet, dry\) before: memory 20% .*0 tasks in progress \(check 1\)/);
+    expect(r.code).toBe(0);
+  });
+  it("skips, exit 0, while a task stays in progress", () => {
+    const r = quiet({ NODE_WATCH_ACTIVE: "1" });
+    expect(r.out).toMatch(/^SKIPPED quiet restart: 1 task\(s\) still in progress after \d+ checks/);
+    expect(r.code).toBe(0);
+  });
+  it("alerts and does not restart when the tasks cannot be counted", () => {
+    const r = quiet({ NODE_WATCH_ACTIVE: "-1" });
+    expect(r.out).toMatch(/^ALERT quiet restart: .*not restarted/);
+    expect(r.code).toBe(1);
   });
 });

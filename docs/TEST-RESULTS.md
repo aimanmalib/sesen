@@ -1168,7 +1168,7 @@ Two deploy commits name the wrong source commit: `2d30c18` says «77b6» (image 
 |---|---|
 | `docker stats sesen-fnn` after 8 days up | 1016 MiB of its 1 GiB limit, 608 GB read from disk; the container still reported healthy |
 | `list_peers` on Sesen's node | empty: a pilot tester's new browser node stayed at «Starting balance arrives» because it could not connect |
-| A paid task's lock (`/api/tasks/247/invoice`) | no answer from the node; the task expired and its lock was given back |
+| A task's invoice request (`/api/tasks/247/invoice`) | no answer from the node; the task was never locked (no invoice stored, no ledger entry for its lock) and it expired |
 | Limit raised to 2 GiB (`infra/compose.yml`) and the node restarted | 5 peers back within 10 s, 31 MiB used |
 
 The health check only asks whether the node answers RPC, so it missed this. Afterwards:
@@ -1176,11 +1176,29 @@ The health check only asks whether the node answers RPC, so it missed this. Afte
 | Check | Result |
 |---|---|
 | Full setup and paid task from another network (a Malaysian ISP address), after the restart | WebKit iPhone 13: wallet ready in 134 s, task paid (PASS) |
-| Node memory, 3 minutes apart after the restart | 108 MiB both times: no fast growth |
-| Ledger after the stuck lock | lock of task 247 back to 0, no unbalanced transaction, total 0 |
+| Node memory, 3 minutes apart after the restart | 108 MiB both times; the 10-minute watch log later showed it rising for the first hours after a restart, so a daily quiet restart was added (below) |
+| Ledger after task 247 | no entry for its lock, no unbalanced transaction, total 0 |
 | `scripts/node-watch.sh` (6 tests, readings given) and once on the live node in dry mode, under cron's bare environment | OK, memory 5 % of limit, 5 peers |
 
-The watch's real restart was not run from the script; the same `docker restart` command was run by hand above.
+The watch's real restart was not run from the script that day; the same `docker restart` command was run by hand above. The script's own restart ran on 17 December (next section).
+
+## 2026-12-17: quiet restart of Sesen's node from the script (01:08–01:12 UTC)
+
+Commit: this change to `scripts/node-watch.sh` ([ADR 0029](decisions/0029-quiet-node-restart.md)). One real run on the
+live node, under cron's bare environment (`env -i HOME=$HOME PATH=/usr/bin:/bin`) and the watch's lock file.
+
+| Check | Result |
+|---|---|
+| `docker stats sesen-fnn` before (up since 2026-12-16 21:23 UTC) | 463.6 MiB of its 2 GiB limit |
+| `scripts/node-watch.sh --quiet-restart` | `RESTARTED (quiet) before: memory 20% of limit, rpc ok peers=2, 0 tasks in progress (check 1); after 10s: 0% of limit, rpc ok peers=5`, exit 0 |
+| `docker stats sesen-fnn` after | 29.43 MiB; container healthy |
+| Live smoke after the restart, fresh WebKit iPhone 13 profile, new smoke invite code | PASS: wallet ready in 92.4 s, task paid (settle 4102 ms, payment `0x7c6288b2…`), failed check refunded (`0x0ab7cd9b…`) |
+| `scripts/payment-reconcile.sh --since 2026-12-17T01:00:00Z` | 2 decided tasks, mismatches: none |
+| `tests/node-watch.test.ts` | 12 passed; on the previous script 5 of them fail (it restarted for memory with tasks in progress and had no quiet mode) |
+| Cron | daily at 22:20 UTC, same lock as the 10-minute watch; run once in dry mode under the bare environment: `RESTARTED (quiet, dry) …, 0 tasks in progress (check 1)`, exit 0 |
+
+The memory figure in the script's line is anonymous memory only (page cache left out), so it reads lower than
+`docker stats`.
 
 ## 2026-12-16: example batch price matches the server
 

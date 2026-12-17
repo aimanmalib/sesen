@@ -15,9 +15,9 @@
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
 <li><a href="#modules">Modules</a>: 130 source modules, 13,960 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 304 tests in 51 files; a test written for a list of cases counts once</li>
+<li><a href="#tests">Tests</a>: 310 tests in 51 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 416 tracked files</li>
+<li><a href="#files">Files</a>: 417 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,674 lines</span></summary>
@@ -656,7 +656,7 @@
 <li>shows step 1 as working while the node downloads, then the browser's reason</li>
 <li>reports a start that fails the same way, and passes the time limit to the node</li>
 </ul></div></details>
-<details class="fold"><summary><code>tests/node-watch.test.ts</code><span>6 tests</span></summary>
+<details class="fold"><summary><code>tests/node-watch.test.ts</code><span>12 tests</span></summary>
 <div><p><strong>node watch (config pantau.nod_*)</strong></p>
 <ul>
 <li>says OK under the alert level</li>
@@ -665,6 +665,15 @@
 <li>restarts when the node does not answer, whatever its memory</li>
 <li>alerts when memory cannot be read</li>
 <li>restarts after no peers in two checks in a row, not after one</li>
+<li>waits for tasks in progress before a memory restart</li>
+<li>does not restart for memory when the tasks in progress cannot be counted</li>
+<li>restarts a node that does not answer even with tasks in progress</li>
+</ul>
+<p><strong>quiet restart (config pantau.nod_senyap_*)</strong></p>
+<ul>
+<li>restarts when no task is in progress</li>
+<li>skips, exit 0, while a task stays in progress</li>
+<li>alerts and does not restart when the tasks cannot be counted</li>
 </ul></div></details>
 <details class="fold"><summary><code>tests/pilot-claims.test.ts</code><span>2 tests</span></summary>
 <div><p><strong>pilot claims</strong></p>
@@ -808,6 +817,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>Restart Sesen's node at a quiet hour, never under a task</strong><p><code>docs/decisions/0029-quiet-node-restart.md</code> <time>2026-12-17</time></p></li>
 <li><strong>Reconnect to Sesen's node before a task</strong><p><code>docs/decisions/0028-reconnect-before-a-task.md</code> <time>2026-12-16</time></p></li>
 <li><strong>When the in-browser node does not start</strong><p><code>docs/decisions/0027-node-start-failures.md</code> <time>2026-12-16</time></p></li>
 <li><strong>The first screen on phones: both ways in before the product card</strong><p><code>docs/decisions/0026-first-screen-on-phones.md</code> <time>2026-12-16</time></p></li>
@@ -827,7 +837,6 @@
 <li><strong>Quiz above the setup steps on phones</strong><p><code>docs/decisions/0012-quiz-above-setup-on-phones.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Proof wall, judge guide and admin screen</strong><p><code>docs/decisions/0011-proof-wall-guide-admin.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Requester workspace: secret link, two ways to add money, batches from a template, board and export</strong><p><code>docs/decisions/0010-requester-workspace.md</code> <time>2026-12-09</time></p></li>
-<li><strong>Worker wallet, recovery file, and the T1/T3 task kinds with a practice quiz per kind</strong><p><code>docs/decisions/0009-wallet-and-task-kinds.md</code> <time>2026-12-08</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -1113,7 +1122,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>57 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>58 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1146,6 +1155,7 @@
 <li>0026-first-screen-on-phones.md</li>
 <li>0027-node-start-failures.md</li>
 <li>0028-reconnect-before-a-task.md</li>
+<li>0029-quiet-node-restart.md</li>
 </ul></li>
 <li>hantar/
 <ul>
