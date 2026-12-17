@@ -217,7 +217,7 @@ in the worker app. The first three are covered by <code>e2e/tester-findings.spec
 </tr>
 <tr>
 <td>Setup said Sesen put 101 CKB into the channel, but the wallet showed 1 CKB, and it was not clear whose the other 100 CKB were.</td>
-<td>Setup (under «More») and the wallet now say that part of the channel funding stays in the channel as its reserve, that the reserve belongs to the worker and comes back with the balance on withdraw, and that the balance shown is the part that can be spent. Both amounts come from <code>config/sesen.json</code> (<code>dana_pekerja_ckb</code>, <code>rizab_saluran_ckb</code>).</td>
+<td>Setup (on the channel step itself, not under «More») and the wallet now say that part of the channel funding stays in the channel as its reserve, that the reserve belongs to the worker and comes back with the balance on withdraw, and that the balance shown is the part that can be spent. Both amounts come from <code>config/sesen.json</code> (<code>dana_pekerja_ckb</code>, <code>rizab_saluran_ckb</code>).</td>
 </tr>
 <tr>
 <td>After a failed hidden check, the tester asked to see which sentence was wrong, since some English words are easy to miss.</td>

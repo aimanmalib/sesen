@@ -25,7 +25,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 ### Fixed
 
 - On a phone each step of setup, practice, the tasks and the requester workspace opens with its title at the top of the
-  screen instead of cut off; the setup text is two sentences with the rest under «More»; `/live` shows ten payments and
+  screen instead of cut off; the setup text is two sentences with the rest under «More», and the channel reserve sentence stays on the funding
+  step itself; `/live` shows ten payments and
   ten funding transactions with a «Show more» button (new config key `dinding.papar_baris`)
   ([ADR 0033](docs/decisions/0033-phone-steps-and-short-wall.md)).
 - A batch now finishes: when fewer than four sentences are left, the last task carries the sentences left at the

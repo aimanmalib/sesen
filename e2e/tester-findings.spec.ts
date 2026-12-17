@@ -86,8 +86,10 @@ test("the reserve: setup and the wallet say which part of the channel funding st
   await stubWorker(page, { practised: ["T2"], config: { dana_pekerja_ckb: 110, rizab_saluran_ckb: 90 } });
   const channel = page.locator('.setup-step[data-step="channel"]');
   await expect(channel).toContainText("Your node puts 110 CKB into a channel with Sesen.");
-  await page.locator(".setup .more summary").click();
-  await expect(page.locator(".setup .more-body")).toContainText("90 CKB of the 110 CKB stays in the channel as its reserve and comes back to you with your balance when you withdraw");
+  // Shown on the step itself, not under «More» (tester message: whose were the other 100 CKB?).
+  await expect(channel).toContainText("90 CKB of it stays in the channel as your reserve and comes back to you with your balance when you withdraw");
+  await expect(channel.getByText(/as your reserve/)).toBeVisible();
+  await expect(page.locator(".setup .more-body")).not.toContainText("reserve");
   const wallet = page.locator(".wallet-head");
   await expect(wallet).toContainText("The channel also holds your 90 CKB reserve, which comes back to you with this balance when you withdraw.");
   await wallet.scrollIntoViewIfNeeded();
@@ -99,8 +101,8 @@ test("the reserve in Malay, at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.addInitScript(() => localStorage.setItem("sesen.lang", "ms"));
   await stubWorker(page, { practised: ["T2"], config: { dana_pekerja_ckb: 110, rizab_saluran_ckb: 90 } });
-  await page.locator(".setup .more summary").click();
-  await expect(page.locator(".setup .more-body")).toContainText("90 CKB daripada 110 CKB itu kekal dalam saluran sebagai rizab");
+  await expect(page.locator('.setup-step[data-step="channel"]')).toContainText("90 CKB daripadanya kekal dalam saluran sebagai rizab milik anda");
+  await expect(page.locator('.setup-step[data-step="channel"]').getByText(/rizab milik anda/)).toBeVisible();
   await expect(page.locator(".wallet-head")).toContainText("rizab 90 CKB milik anda");
   await expectFloor(page);
 });

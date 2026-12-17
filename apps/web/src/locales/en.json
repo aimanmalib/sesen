@@ -182,7 +182,7 @@
       },
       "channel": {
         "title": "Payment channel opens",
-        "body": "Your node puts {channel} into a channel with Sesen."
+        "body": "Your node puts {channel} into a channel with Sesen. {reserve} of it stays in the channel as your reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
       },
       "ready": {
         "title": "Sesen confirms the channel",
@@ -192,7 +192,7 @@
     "direct": {
       "seed": {
         "title": "Sesen funds your channel",
-        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel."
+        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel. {reserve} of it stays in the channel as your reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
       },
       "channel": {
         "title": "Payment channel opens",
@@ -207,8 +207,7 @@
     "tx": "Transaction on the CKB testnet explorer:",
     "keepOpen": "Keep this page open while the channel waits for a few testnet blocks. If a step stalls or fails, Sesen tries it again by itself.",
     "more": {
-      "blocks": "Testnet blocks come every few seconds. Each new try shows here, and finished steps are kept.",
-      "reserve": "{reserve} of the {channel} stays in the channel as its reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
+      "blocks": "Testnet blocks come every few seconds. Each new try shows here, and finished steps are kept."
     },
     "eta": {
       "step": "Step {n} of {of}:",

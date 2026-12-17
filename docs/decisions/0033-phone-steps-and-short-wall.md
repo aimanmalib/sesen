@@ -15,8 +15,10 @@ was 20,518 px tall on an iPhone 13.
   (`scroll-margin-top`), unless the whole step is already on the screen. It does not scroll on the first view, so an
   opened page starts at its top. Used for setup, practice, the task card, the requester workspace and a new batch. The
   site header is in the page flow, so there is no sticky bar to allow for.
-- The setup lead and the «keep this page open» note are two sentences each. What they said before, with the channel
-  reserve, is under «More» (a native `<details>`).
+- The setup lead and the «keep this page open» note are two sentences each. The rest of what they said is under
+  «More» (a native `<details>`). The channel reserve sentence is not: it stays on the funding step (`setup.steps.channel.body`
+  and `setup.direct.seed.body`), because a tester asked whose the rest of the channel funding was, and a hidden answer
+  does not answer that (`e2e/tester-findings.spec.ts` checks it without opening «More»).
 - `/live` shows `dinding.papar_baris` (10) rows of payments and of funding transactions, and as many again per tap of
   «Show more». The API still returns `dinding.bayaran_maks` / `saluran_maks` rows; the count line follows the rows on
   the screen, and the field of cells and the totals are unchanged.

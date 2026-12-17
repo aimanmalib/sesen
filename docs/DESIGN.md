@@ -32,7 +32,7 @@ the gate is on. Then two columns on a laptop, one on a phone: the setup panel an
 lists the four real steps as a column of sen cells, the hero's motif: outlined while waiting, the outline breathing
 (opacity only) while working, filled with the accent when done, joined by a rule that turns accent as steps finish.
 The seed and channel steps link their transaction hashes (mono, shortened) to the testnet explorer. The lead and the note under the steps
-are two sentences each; the rest, with the channel reserve, sits under a «More» disclosure. Each step opens with its
+are two sentences each; the rest sits under a «More» disclosure. The channel reserve sentence stays on the channel step itself. Each step opens with its
 title at the top of the screen (ADR 0033). Quiz questions
 are Malay first with the English gloss quiet underneath; each option is a full-width row of at least 44 px.
 Under the title one line says which step runs and about how long is left (typical step times from config, ADR 0025);

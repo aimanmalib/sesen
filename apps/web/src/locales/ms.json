@@ -182,7 +182,7 @@
       },
       "channel": {
         "title": "Saluran bayaran dibuka",
-        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen."
+        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen. {reserve} daripadanya kekal dalam saluran sebagai rizab milik anda dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
       },
       "ready": {
         "title": "Sesen mengesahkan saluran",
@@ -192,7 +192,7 @@
     "direct": {
       "seed": {
         "title": "Sesen membiayai saluran anda",
-        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda."
+        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda. {reserve} daripadanya kekal dalam saluran sebagai rizab milik anda dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
       },
       "channel": {
         "title": "Saluran bayaran dibuka",
@@ -207,8 +207,7 @@
     "tx": "Transaksi di penjelajah CKB testnet:",
     "keepOpen": "Biarkan halaman ini terbuka sementara saluran menunggu beberapa blok testnet. Jika satu langkah tersekat atau gagal, Sesen mencubanya semula sendiri.",
     "more": {
-      "blocks": "Blok testnet tiba setiap beberapa saat. Setiap cubaan baharu dipapar di sini, dan langkah yang siap disimpan.",
-      "reserve": "{reserve} daripada {channel} itu kekal dalam saluran sebagai rizab dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
+      "blocks": "Blok testnet tiba setiap beberapa saat. Setiap cubaan baharu dipapar di sini, dan langkah yang siap disimpan."
     },
     "eta": {
       "step": "Langkah {n} daripada {of}:",

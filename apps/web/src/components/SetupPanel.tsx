@@ -64,7 +64,6 @@ export function SetupPanel({ progress, config, onRetry }: { progress: Progress; 
       )}
       <More>
         <p>{t("setup.more.blocks")}</p>
-        <p>{t("setup.more.reserve", vars)}</p>
       </More>
     </section>
   );
