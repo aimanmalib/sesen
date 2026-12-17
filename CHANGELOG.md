@@ -8,6 +8,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- A batch now finishes: when fewer than four sentences are left, the last task carries the sentences left at the
+  same share of the pay, so 3 × 1 and 10 × 1 batches are judged in full and the charge stays within the cost shown
+  before launch. `POST /api/tasks` takes an optional `batch` id from a requester's batch link and serves that batch
+  first ([ADR 0030](docs/decisions/0030-short-last-task-and-batch-link.md)).
 - Sesen's node is restarted once a day at a quiet hour, and only when no task is in progress; the 10-minute watch
   also waits for tasks before a memory restart ([ADR 0029](docs/decisions/0029-quiet-node-restart.md)).
 - Setup and the wallet now say that part of the worker's channel funding stays in the channel as its reserve, belongs

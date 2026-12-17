@@ -5,8 +5,7 @@ import type { Db } from "./db.js";
 import { logEvent } from "./events.js";
 import type { FiberAdapter, PaymentStatus } from "./fiber.js";
 import { account, balance, post, transfer } from "./ledger.js";
-import { skillsOf } from "./practice.js";
-import { pickTask } from "./task-pick.js";
+import { chooseTask, minSecondsFor } from "./task-pick.js";
 import { isPaused } from "./settings.js";
 import { assertTransition, type TaskState } from "./task-state.js";
 
@@ -119,7 +118,7 @@ export class TaskService {
    * Step 1 (PRD 5.3): pick a task, make a fresh preimage and hand the browser its hash. `kind` asks for one task
    * kind; tasks come only from kinds whose practice quiz the worker passed, else practice_required names the kind.
    */
-  request(workerId: number, kind?: string): TaskView {
+  request(workerId: number, kind?: string, batch?: number | null): TaskView {
     if (isPaused(this.db, this.config)) throw new TaskError("paused", "new tasks are paused");
     this.expireDue();
     const at = this.now();
@@ -128,16 +127,11 @@ export class TaskService {
         .prepare("select id from tasks where worker_id = ? and status in ('requested', 'locked', 'submitted')")
         .get(workerId);
       if (active) throw new TaskError("active_task_exists", "finish or leave your current task first");
-      const pickFrom = (kinds: readonly string[] | null) =>
-        pickTask(this.db, workerId, this.config.pertimbangan_setiap_tugasan, this.config.yuran_platform_peratus, this.randomInt, kinds);
-      const skills = skillsOf(this.db, workerId);
-      const wanted = kind ? [kind] : null;
-      const pick = pickFrom(wanted ? wanted.filter((k) => skills.includes(k)) : skills);
-      if (!pick) {
-        const untried = pickFrom(wanted);
-        if (untried) throw new TaskError("practice_required", `pass the ${untried.kind} practice quiz first`, untried.kind);
-        throw new TaskError("no_task_available", "no task is available right now");
-      }
+      const c = this.config;
+      const choice = chooseTask(this.db, workerId, { size: c.pertimbangan_setiap_tugasan, feePercent: c.yuran_platform_peratus, randomInt: this.randomInt, kind, batch });
+      if (choice && "practice" in choice) throw new TaskError("practice_required", `pass the ${choice.practice} practice quiz first`, choice.practice);
+      if (!choice) throw new TaskError("no_task_available", "no task is available right now");
+      const pick = choice.pick;
       const preimage = this.random32();
       if (preimage.length !== 32) throw new Error("preimage must be 32 bytes");
       const hash = "0x" + createHash("sha256").update(preimage).digest("hex");
@@ -229,7 +223,7 @@ export class TaskService {
       const stored = answers.map((a) => ({ itemId: a.itemId, value: JSON.stringify(a.value ?? null) }));
       answers.forEach((a, i) => ins.run(taskId, a.itemId, stored[i]?.value, a.ms));
       this.move(t, "submitted", at);
-      const result = checkTask({ items, answers: stored, lockedAt: t.locked_at as number, submittedAt: at, minSeconds: this.config.masa_minimum_tugasan_s });
+      const result = checkTask({ items, answers: stored, lockedAt: t.locked_at as number, submittedAt: at, minSeconds: minSecondsFor(this.config.masa_minimum_tugasan_s, items.length, this.config.pertimbangan_setiap_tugasan) });
       if (result.pass) {
         this.move(t, "passed", at);
       } else {

@@ -14,13 +14,13 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 130 source modules, 13,960 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 310 tests in 51 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 130 source modules, 14,005 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 314 tests in 52 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 417 tracked files</li>
+<li><a href="#files">Files</a>: 419 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,674 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,719 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
@@ -58,14 +58,14 @@
 <tr><td><code>routes-pilot.ts</code></td><td>45</td></tr>
 <tr><td><code>routes-requester.ts</code></td><td>238</td></tr>
 <tr><td><code>routes-wallet.ts</code></td><td>59</td></tr>
-<tr><td><code>routes.ts</code></td><td>164</td></tr>
+<tr><td><code>routes.ts</code></td><td>167</td></tr>
 <tr><td><code>rows.ts</code></td><td>111</td></tr>
 <tr><td><code>seeder.ts</code></td><td>156</td></tr>
 <tr><td><code>server.ts</code></td><td>31</td></tr>
 <tr><td><code>settings.ts</code></td><td>26</td></tr>
-<tr><td><code>task-pick.ts</code></td><td>65</td></tr>
+<tr><td><code>task-pick.ts</code></td><td>113</td></tr>
 <tr><td><code>task-state.ts</code></td><td>45</td></tr>
-<tr><td><code>tasks.ts</code></td><td>392</td></tr>
+<tr><td><code>tasks.ts</code></td><td>386</td></tr>
 <tr><td><code>team-batch.ts</code></td><td>56</td></tr>
 <tr><td><code>templates.ts</code></td><td>169</td></tr>
 <tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
@@ -198,6 +198,17 @@
 <li>caches hashed assets forever and the shell never</li>
 <li>reports health from the database and exposes only the public config</li>
 <li>serves the static evidence pages, not the app shell, with or without the trailing slash</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/batch-finish.test.ts</code><span>4 tests</span></summary>
+<div><p><strong>a batch finishes: the last task carries the sentences left (JR2a)</strong></p>
+<ul>
+<li>{items} items x {redundancy} with {people} worker(s): every item judged {redundancy}x, charge &lt;= preview, ledger balanced</li>
+<li>a short task pays its share of the task pay and needs its share of the minimum time</li>
+</ul>
+<p><strong>batch link: /work?batch=&lt;id&gt; serves that batch first (JR2a)</strong></p>
+<ul>
+<li>serves the linked batch while it has work, then the usual order; an id that is not a running batch changes nothing</li>
+<li>a linked batch of a kind the worker has not practised asks for that practice quiz</li>
 </ul></div></details>
 <details class="fold"><summary><code>apps/api/test/concurrency.test.ts</code><span>5 tests</span></summary>
 <div><p><strong>locking a task while the platform node is slow</strong></p>
@@ -817,6 +828,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>The last task of a batch carries the sentences left; a batch link serves its batch first</strong><p><code>docs/decisions/0030-short-last-task-and-batch-link.md</code> <time>2026-12-17</time></p></li>
 <li><strong>Restart Sesen's node at a quiet hour, never under a task</strong><p><code>docs/decisions/0029-quiet-node-restart.md</code> <time>2026-12-17</time></p></li>
 <li><strong>Reconnect to Sesen's node before a task</strong><p><code>docs/decisions/0028-reconnect-before-a-task.md</code> <time>2026-12-16</time></p></li>
 <li><strong>When the in-browser node does not start</strong><p><code>docs/decisions/0027-node-start-failures.md</code> <time>2026-12-16</time></p></li>
@@ -836,7 +848,6 @@
 <li><strong>Compact judge guide on phones</strong><p><code>docs/decisions/0013-compact-guide-on-phones.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Quiz above the setup steps on phones</strong><p><code>docs/decisions/0012-quiz-above-setup-on-phones.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Proof wall, judge guide and admin screen</strong><p><code>docs/decisions/0011-proof-wall-guide-admin.md</code> <time>2026-12-09</time></p></li>
-<li><strong>Requester workspace: secret link, two ways to add money, batches from a template, board and export</strong><p><code>docs/decisions/0010-requester-workspace.md</code> <time>2026-12-09</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -865,7 +876,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>169 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>170 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -928,6 +939,7 @@
 <li>mock-fiber.ts</li>
 </ul></li>
 <li>app.test.ts</li>
+<li>batch-finish.test.ts</li>
 <li>concurrency.test.ts</li>
 <li>config.test.ts</li>
 <li>core.test.ts</li>
@@ -1122,7 +1134,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>58 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>59 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1156,6 +1168,7 @@
 <li>0027-node-start-failures.md</li>
 <li>0028-reconnect-before-a-task.md</li>
 <li>0029-quiet-node-restart.md</li>
+<li>0030-short-last-task-and-batch-link.md</li>
 </ul></li>
 <li>hantar/
 <ul>

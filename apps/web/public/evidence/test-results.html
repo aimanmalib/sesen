@@ -3148,6 +3148,46 @@ sentence and its answer are not shown: each kind has one shared pool of check se
 <p>The Playwright runs ran in Depot Sandbox from a <code>git archive</code> copy of the working tree (jobs <code>berat-20261217-000427-deb2</code>
 for the new code, <code>berat-20261217-001316-57b7</code> for the old UI and config with the new tests). Not live yet: the next
 deploy carries it.</p>
+<h2 id="2026-12-17-a-batch-finishes-and-a-batch-link-serves-its-batch-first-api">2026-12-17: a batch finishes, and a batch link serves its batch first (API)</h2>
+<p>Before: a task needed four of the requester&#39;s sentences left for the worker, so a batch of 3 sentences × 1 person
+never started and 10 × 1 stopped at 8 of 10 (ADR 0030 (<code>docs/decisions/0030-short-last-task-and-batch-link.md</code>)). Now the
+last task carries the sentences left at the same share of the pay. Vitest 5.1.2 on Node 22, stand-in Fiber node, in-memory
+database, config from <code>apps/api/test/support/fixture.ts</code> (task of 5 items, pay 2 CKB, fee 10 %).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Every sentence judged <code>redundancy</code> times; requester charge ≤ <code>costPreview</code>; ledger balanced</td>
+<td><code>apps/api/test/batch-finish.test.ts</code>: 3×1, 5×1, 10×1 and 10×3, each with the minimum number of workers (= redundancy) and with two more, workers taking tasks in turn until none is offered</td>
+<td>8 of 8 pass</td>
+</tr>
+<tr>
+<td>Same scenarios on the old picker</td>
+<td>the same file without the two new helper imports, on <code>a9e22a0</code></td>
+<td>8 of 8 fail: 3×1 judged 0/0/0, 5×1 stopped at 4 of 5, 10×1 at 8 of 10, 10×3 with 3 workers <code>[2,2,3,3,3,3,2,2,2,2]</code></td>
+</tr>
+<tr>
+<td>A short task pays its share and needs its share of the minimum time</td>
+<td>same file: 2 sentences left → 3 items, amount ⌊2 CKB × 2/4⌋; 15 s × 3/5 = 9 s</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Batch link: linked batch first, then the usual order; ids 999999, <code>&quot;abc&quot;</code>, -1, 1.5 change nothing; an unpractised kind asks for its practice quiz</td>
+<td>same file, two tests</td>
+<td>pass; both fail on <code>a9e22a0</code></td>
+</tr>
+<tr>
+<td>Nothing else in the API broke</td>
+<td><code>npx vitest run</code> in <code>apps/api</code></td>
+<td>19 files, 166 tests pass</td>
+</tr>
+</tbody></table></div>
+<p>Not live yet: the next deploy carries it.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

@@ -78,10 +78,13 @@ export function registerRoutes(app: FastifyInstance, { config, db, fiber, now = 
     if (!w || !s) return reply;
     // Paid work starts only after the eligibility quiz (PRD 3.1 step 2).
     if (w.quiz_passed_at === null) return reply.code(403).send({ error: "quiz_required", message: "pass the eligibility quiz first" });
-    // Optional body {kind}; older clients send none and get any kind they have practised.
-    const kind = (req.body as { kind?: unknown } | null | undefined)?.kind;
+    // Optional body {kind, batch}; older clients send none and get any kind they have practised. `batch` comes from a
+    // requester's batch link (/work?batch=<id>): that batch first; an id that is not a whole number is ignored.
+    const body = req.body as { kind?: unknown; batch?: unknown } | null | undefined;
+    const kind = body?.kind;
     if (kind !== undefined && !(KINDS as readonly unknown[]).includes(kind)) return reply.code(400).send({ error: "bad_request", message: "unknown task kind" });
-    return reply.code(201).send(s.request(w.id, kind as string | undefined));
+    const batch = Number(body?.batch);
+    return reply.code(201).send(s.request(w.id, kind as string | undefined, Number.isSafeInteger(batch) && batch > 0 ? batch : null));
   });
 
   app.get("/api/tasks/current", async (req, reply) => {

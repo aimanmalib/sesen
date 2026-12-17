@@ -1265,3 +1265,20 @@ sentence and its answer are not shown: each kind has one shared pool of check se
 The Playwright runs ran in Depot Sandbox from a `git archive` copy of the working tree (jobs `berat-20261217-000427-deb2`
 for the new code, `berat-20261217-001316-57b7` for the old UI and config with the new tests). Not live yet: the next
 deploy carries it.
+
+## 2026-12-17: a batch finishes, and a batch link serves its batch first (API)
+
+Before: a task needed four of the requester's sentences left for the worker, so a batch of 3 sentences × 1 person
+never started and 10 × 1 stopped at 8 of 10 ([ADR 0030](decisions/0030-short-last-task-and-batch-link.md)). Now the
+last task carries the sentences left at the same share of the pay. Vitest 5.1.2 on Node 22, stand-in Fiber node, in-memory
+database, config from `apps/api/test/support/fixture.ts` (task of 5 items, pay 2 CKB, fee 10 %).
+
+| Check | How | Result |
+| --- | --- | --- |
+| Every sentence judged `redundancy` times; requester charge ≤ `costPreview`; ledger balanced | `apps/api/test/batch-finish.test.ts`: 3×1, 5×1, 10×1 and 10×3, each with the minimum number of workers (= redundancy) and with two more, workers taking tasks in turn until none is offered | 8 of 8 pass |
+| Same scenarios on the old picker | the same file without the two new helper imports, on `a9e22a0` | 8 of 8 fail: 3×1 judged 0/0/0, 5×1 stopped at 4 of 5, 10×1 at 8 of 10, 10×3 with 3 workers `[2,2,3,3,3,3,2,2,2,2]` |
+| A short task pays its share and needs its share of the minimum time | same file: 2 sentences left → 3 items, amount ⌊2 CKB × 2/4⌋; 15 s × 3/5 = 9 s | pass |
+| Batch link: linked batch first, then the usual order; ids 999999, `"abc"`, -1, 1.5 change nothing; an unpractised kind asks for its practice quiz | same file, two tests | pass; both fail on `a9e22a0` |
+| Nothing else in the API broke | `npx vitest run` in `apps/api` | 19 files, 166 tests pass |
+
+Not live yet: the next deploy carries it.
