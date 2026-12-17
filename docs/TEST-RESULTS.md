@@ -1366,3 +1366,5 @@ built app with the stand-in node and stubbed endpoints, iPhone 13 viewport (390 
 | `e2e/step-top.spec.ts` and `e2e/live.spec.ts`, Chromium and WebKit, each test three times | 90 of 90 passed |
 | `e2e/step-top.spec.ts` on the previous screens, WebKit | 5 of 5 failed: the title was cut off or low after the start form, after a practice item and after a new batch; there was no «More» |
 | Height of `/live` with 100 payments, 137 locks and 40 funding transactions, WebKit, English | 4,651 px (the live site before: 20,518 px); the test holds it under 5,000 px in both languages |
+| Live `/live` after deploy `sesen@cdb68c271ebd`, WebKit iPhone 13, from outside the host, 2026-12-17 | 4,693 px in English, 4,804 px in Malay, ten payments and ten funding transactions, no sideways scroll; one tap on «Show more payments» gives 20 rows |
+| Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code), Depot Sandbox, job `berat-20261217-062439-1907` | exit 0: wallet ready at 64.8 s; task PAID at 90.1 s, settle 1,096 ms, `0xe549db46738e2aa9b110b37fc050f47214706fa738fdc8e24fab063e9c568c01`; the failed check moved nothing |
