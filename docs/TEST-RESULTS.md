@@ -1395,3 +1395,20 @@ moved since 2026-12-16 15:18 UTC, so the submission text's count of 16 December 
 | Deploy `sesen@54017f70b854`, then page metadata check of `https://sesen.sasateguh.com/` | passed (og:image 87 KB); live `evidence/test-results.html` and `evidence/code.html` byte-identical to the commit |
 | `node scripts/check-links.mjs --current` from outside the host, clean `git archive` of `54017f7` (the deployed commit), Depot Sandbox job `berat-20261217-165734-ae95` | 110 links: 106 ok, 4 refuse scripts, 0 failed; no live evidence file differs from the commit |
 | Live smoke after that deploy, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code), same Depot Sandbox job | exit 0: cross-origin isolated; wallet ready at 103.9 s; task PAID at 129.1 s, settle 1,099 ms, `0xbcde0144df2a1608e06ef35d031a81aa067d41599440ccdf28209636b0304f33`; the failed check moved nothing |
+
+## 2026-12-17: the batch form opens on «English words» (ADR 0034)
+
+The requester form now opens on a kind this browser already passed the practice quiz for, then on
+`peminta.templat_lalai` (`"T2"`, «English words»), then on the first template, and lists it first.
+
+| Check | Result |
+|---|---|
+| `tests/default-template.test.ts` (three orders of choice, list order, the shipped kind has a template file) on a clean `git archive` of `942c913` with only the new test copied in | fails: the module it tests does not exist |
+| The same test on `bd56ab6` | 5 of 5 pass |
+| `e2e/request.spec.ts` and `e2e/batch-link.spec.ts`, Chromium 1440 and WebKit iPhone 13, on the host | 10 of 10 pass; the first requester test now also checks that the form opens on the configured kind, listed first |
+| Test gate on Depot CI for `bd56ab6`, first run | Vitest 380 of 380; Playwright 153 of 154: `[webkit-iphone13] e2e/onboarding.spec.ts:72` (the quiz on `/work`, not touched by this change) did not see the quiz within 5 s |
+| That test alone, WebKit iPhone 13, `--repeat-each=40`, clean `git archive` of `bd56ab6`, Depot Sandbox job `berat-20261217-175601-63cd` | 40 of 40 pass |
+| Test gate on Depot CI for `bd56ab6`, second run, same commit | Vitest 380 of 380, Playwright 154 of 154, all green |
+| Deploy `sesen@bd56ab6312d8`, then page metadata check of `https://sesen.sasateguh.com/` | passed (og:image 87 KB) |
+| Live requester smoke from outside the host: `node scripts/asap-peminta.mjs --browser webkit` (now checks the opened template before loading samples, no tap on a kind), Playwright 1.65.2 WebKit iPhone 13, fresh smoke invite code, Depot Sandbox job `berat-20261217-182425-f37e`, 2026-12-17 18:30 UTC, n = 1 | exit 0: the form opened on «English words», checked, at 4.6 s; batch 16 launched, worker link `/work?batch=16&kind=T2`; one practice round, then 2 tasks PAID (settle 1,104 ms and 1,081 ms, `0x1458ed8a3c1c3bdc05d6dc1861593d63956d83c72c45f19cfe0555a03e7449ed`, `0x6ae3462a5c1ae51a6c26fdeacfb9c69785609afd35878fa464651d7a40b270f4`); «8 of 8 items answered», 8 rows marked scripted, the download holds 8 lines and 0 scripted votes |
+| `node scripts/check-links.mjs --current` from outside the host, clean `git archive` of `bd56ab6` (the deployed commit), Depot Sandbox job `berat-20261217-183627-ec26` | exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed |

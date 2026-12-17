@@ -2,12 +2,12 @@
 // Live smoke of the requester loop on the real domain and CKB testnet (ADR 0031). Not part of the test gate.
 //   SESEN_INVITE=<smoke code> node scripts/asap-peminta.mjs [--url https://sesen.sasateguh.com] [--browser webkit|chromium]
 //                                                          [--shots <dir>]
-// One browser, as a judge would: open a workspace, add the DEMO testnet credit, load the sample sentences of the
-// "English words" template, Launch, open the batch's worker link in a second tab, onboard a fresh worker (seed and
-// channel transactions checked on chain), do the batch's tasks until it has no work left, read the reserve sentence in
-// the wallet, then "Show answers" in the requester tab must say every item answered, each answer marked "scripted"
-// (the worker's name starts "smoke-"), and the downloaded JSONL must hold no scripted answers. The invite code is never
-// printed. Use a smoke code, never the judges' code.
+// One browser, as a judge would: open a workspace, add the DEMO testnet credit, check the form opened on the
+// configured template ("English words"), load its sample sentences, Launch, open the batch's worker link in a second
+// tab, onboard a fresh worker (seed and channel transactions checked on chain), do the batch's tasks until it has no
+// work left, read the reserve sentence in the wallet, then "Show answers" in the requester tab must say every item
+// answered, each answer marked "scripted" (the worker's name starts "smoke-"), and the downloaded JSONL must hold no
+// scripted answers. The invite code is never printed. Use a smoke code, never the judges' code.
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +17,7 @@ import { smokeWorker } from "./asap-worker.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const en = JSON.parse(readFileSync(resolve(root, "apps", "web", "src", "locales", "en.json"), "utf8"));
 const R = en.request;
+const defaultKind = JSON.parse(readFileSync(resolve(root, "config", "sesen.json"), "utf8")).peminta.templat_lalai;
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : dflt;
@@ -49,7 +50,12 @@ try {
   await page.getByRole("button", { name: new RegExp(escape(R.fund.demoTag)) }).click();
   await page.getByRole("status").filter({ hasText: R.fund.notices.demoAdded }).waitFor({ timeout: 60_000 });
   mark("workspace_funded");
-  await page.getByRole("radio", { name: en.task.kinds.T2 }).click();
+  // A fresh browser has passed no practice quiz, so the form opens on peminta.templat_lalai, listed first (ADR 0034).
+  const first = page.getByRole("radiogroup", { name: R.form.template }).getByRole("radio").first();
+  await first.waitFor();
+  const opened = { kind: (await first.textContent())?.trim(), checked: await first.getAttribute("aria-checked") };
+  if (opened.kind !== en.task.kinds[defaultKind] || opened.checked !== "true") throw new Error(`form did not open on ${defaultKind}: ${JSON.stringify(opened)}`);
+  mark("default_template", opened);
   await page.getByRole("button", { name: /^Load \d+ sample sentences$/ }).click();
   const sentences = (await page.getByLabel(R.form.items).inputValue()).split("\n").filter(Boolean).map((s) => s.split(/\s+/).join(" "));
   await page.getByRole("button", { name: R.form.create }).click();
@@ -57,7 +63,7 @@ try {
   await row.getByRole("button", { name: R.launch }).click();
   await row.locator(".req-status", { hasText: R.status.running }).waitFor({ timeout: 60_000 });
   const link = (await row.locator(".req-share .req-link-text").textContent()) ?? "";
-  const batch = Number(/\/work\?batch=(\d+)&kind=T2$/.exec(link)?.[1]);
+  const batch = Number(new RegExp(`/work\\?batch=(\\d+)&kind=${defaultKind}$`).exec(link)?.[1]);
   if (!(batch > 0)) throw new Error(`no worker link on the batch row: ${link}`);
   mark("batch_launched", { batch, items: sentences.length, preview: (await page.locator(".req-preview").innerText().catch(() => "")).slice(0, 120) });
   await shot(page, "launched");

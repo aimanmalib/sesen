@@ -3479,6 +3479,53 @@ moved since 2026-12-16 15:18 UTC, so the submission text&#39;s count of 16 Decem
 <td>exit 0: cross-origin isolated; wallet ready at 103.9 s; task PAID at 129.1 s, settle 1,099 ms, <code>0xbcde0144df2a1608e06ef35d031a81aa067d41599440ccdf28209636b0304f33</code>; the failed check moved nothing</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-17-the-batch-form-opens-on-english-words-adr-0034">2026-12-17: the batch form opens on «English words» (ADR 0034)</h2>
+<p>The requester form now opens on a kind this browser already passed the practice quiz for, then on
+<code>peminta.templat_lalai</code> (<code>&quot;T2&quot;</code>, «English words»), then on the first template, and lists it first.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tests/default-template.test.ts</code> (three orders of choice, list order, the shipped kind has a template file) on a clean <code>git archive</code> of <code>942c913</code> with only the new test copied in</td>
+<td>fails: the module it tests does not exist</td>
+</tr>
+<tr>
+<td>The same test on <code>bd56ab6</code></td>
+<td>5 of 5 pass</td>
+</tr>
+<tr>
+<td><code>e2e/request.spec.ts</code> and <code>e2e/batch-link.spec.ts</code>, Chromium 1440 and WebKit iPhone 13, on the host</td>
+<td>10 of 10 pass; the first requester test now also checks that the form opens on the configured kind, listed first</td>
+</tr>
+<tr>
+<td>Test gate on Depot CI for <code>bd56ab6</code>, first run</td>
+<td>Vitest 380 of 380; Playwright 153 of 154: <code>[webkit-iphone13] e2e/onboarding.spec.ts:72</code> (the quiz on <code>/work</code>, not touched by this change) did not see the quiz within 5 s</td>
+</tr>
+<tr>
+<td>That test alone, WebKit iPhone 13, <code>--repeat-each=40</code>, clean <code>git archive</code> of <code>bd56ab6</code>, Depot Sandbox job <code>berat-20261217-175601-63cd</code></td>
+<td>40 of 40 pass</td>
+</tr>
+<tr>
+<td>Test gate on Depot CI for <code>bd56ab6</code>, second run, same commit</td>
+<td>Vitest 380 of 380, Playwright 154 of 154, all green</td>
+</tr>
+<tr>
+<td>Deploy <code>sesen@bd56ab6312d8</code>, then page metadata check of <code>https://sesen.sasateguh.com/</code></td>
+<td>passed (og:image 87 KB)</td>
+</tr>
+<tr>
+<td>Live requester smoke from outside the host: <code>node scripts/asap-peminta.mjs --browser webkit</code> (now checks the opened template before loading samples, no tap on a kind), Playwright 1.65.2 WebKit iPhone 13, fresh smoke invite code, Depot Sandbox job <code>berat-20261217-182425-f37e</code>, 2026-12-17 18:30 UTC, n = 1</td>
+<td>exit 0: the form opened on «English words», checked, at 4.6 s; batch 16 launched, worker link <code>/work?batch=16&amp;kind=T2</code>; one practice round, then 2 tasks PAID (settle 1,104 ms and 1,081 ms, <code>0x1458ed8a3c1c3bdc05d6dc1861593d63956d83c72c45f19cfe0555a03e7449ed</code>, <code>0x6ae3462a5c1ae51a6c26fdeacfb9c69785609afd35878fa464651d7a40b270f4</code>); «8 of 8 items answered», 8 rows marked scripted, the download holds 8 lines and 0 scripted votes</td>
+</tr>
+<tr>
+<td><code>node scripts/check-links.mjs --current</code> from outside the host, clean <code>git archive</code> of <code>bd56ab6</code> (the deployed commit), Depot Sandbox job <code>berat-20261217-183627-ec26</code></td>
+<td>exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
