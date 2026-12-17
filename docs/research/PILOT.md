@@ -1,12 +1,14 @@
 # Pilot with outside users (H4)
 
-Status on 2026-12-16 15:25 UTC: **the pilot has started; most testers so far are family.** The pilot link was shared
+Status on 2026-12-17 09:33 UTC: **the pilot has started; most testers so far are family.** The pilot link was shared
 on 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
-Telegram group, and on 2026-12-16 with family. Since then 22 worker accounts have joined with a pilot code, from 5
-network addresses (2 accounts never reached the seed step, so their address is not recorded).
+Telegram group, and on 2026-12-16 with family. Since then 21 worker accounts have joined with a pilot code, from 5
+network addresses (1 account never reached the seed step, so its address is not recorded). The count stopped at
+2026-12-16 15:18 UTC: no pilot account has joined or been paid since. An earlier version of this page said 22; one
+of those was a scripted `smoke-…` account, which the script counts as `automated`, not as a person.
 Hana, who runs the pilot, joined the team on 2026-12-16 and is not counted as a tester. Without her, 5 people outside
 the team finished a paid task (6 paid tasks): 2 from the test exchange, on 2 network addresses, and 3 family members
-on the founder's home Wi-Fi between 15:06 and 15:16 UTC on 2026-12-16. Counting by address alone would give 3.
+on the founder's home Wi-Fi between 15:06 and 15:18 UTC on 2026-12-16. Counting by address alone would give 3.
 11 of the accounts came from one other address, about 5 minutes apart, and none was paid, which looks like a script
 rather than 11 people. 3 survey answers from outside the team; the 2 family answers are 5 of 5 on every question and
 one wrote «Impressive👍🏻» in the open question, which is praise, not a finding. There are three
@@ -27,16 +29,18 @@ updated from `scripts/pilot-metrics.sh` until the submission closes.
 
 ## Target and result
 
-| Measure (PRD H4) | Target | Result on 2026-12-16 06:13 UTC |
+| Measure (PRD H4) | Target | Result on 2026-12-17 09:33 UTC |
 |---|---|---|
-| People outside the team who finished at least one paid task | ≥ 10 | 2 (3 paid worker accounts from 2 network addresses) |
-| Judgments by pilot workers | ≥ 300 | 15 |
+| People outside the team who finished at least one paid task | ≥ 10 | 5 (6 paid worker accounts from 3 network addresses; 3 of the people are family) |
+| Judgments by pilot workers | ≥ 300 | 50 (including Hana's) |
 | Short interviews | ≥ 5 | 0 |
 | Agreement between workers on items with 2+ pilot votes | reported | none (no item has two pilot votes) |
 
-Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-16 06:13 UTC (cohort `pilot`: 4
-workers, 3 paid workers, 3 paid tasks with a median release of 529 ms, 2 not passed and refunded, 15 judgments; 2
-pilot invite codes, 4 joined, 4 consents, 1 survey). The script counts worker accounts, not people. Which accounts
+Source: `bash scripts/pilot-metrics.sh --json` on the production database, 2026-12-17 09:33 UTC (cohort `pilot`: 21
+workers, 7 paid workers, 7 paid tasks with a median release of 521 ms, 7 not passed of which 6 refunded and 1 still
+locked, 50 judgments; 2 pilot invite codes, 21 joined, 21 consents, 4 surveys). One of the 7 paid accounts is Hana's;
+without it, 6 paid tasks with a median release of 522 ms, the figure the submission text uses. The script counts
+worker accounts, not people. Which accounts
 share a network address comes from the funding records in the same database (one record per account, read only, at
 the same time); the addresses themselves are not published. Accounts from different addresses may still be one person.
 Until 2026-12-16 nobody in the team used a pilot code (Hana joined the team after her own test); the team's own runs use workers named `smoke-…`, which the script counts as
@@ -50,11 +54,11 @@ it again 4. The open question was left blank. One answer is not a finding; it is
 What would count as a first result before the submission closes (2026-12-18 23:59 UTC). These are targets, not
 results; the daily count below shows where the pilot stands.
 
-| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:25 UTC |
-|---|---|---|---|
-| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 5, 3 of them family (see above) |
-| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 3 (2 family) |
-| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 1 short one (praise, see above) |
+| Target | Measured by | 2026-12-16 06:13 UTC | 2026-12-16 15:25 UTC | 2026-12-17 09:33 UTC |
+|---|---|---|---|---|
+| ≥ 5 people outside the team with at least one paid task | `pilot-metrics.sh`, cohort `pilot`, `workersPaid`, accounts from one network address counted once | 2 (3 accounts) | 5, 3 of them family (see above) | 5, 3 of them family |
+| ≥ 3 survey answers | `pilot-metrics.sh`, `pilot.surveys` | 1 | 3 (2 family) | 3 from outside the team (2 family), plus Hana's |
+| ≥ 1 quote without a name, from the open question or a tester's message | consent point 4 on the pilot consent screen | 0 | 1 short one (praise, see above) | 1 short one (praise) |
 
 ## Daily count
 
@@ -69,6 +73,7 @@ the accounts that joined on 2026-12-15 came from one network address.
 | 2026-12-15 18:15 | 2 | 2 | 2 | 1 | 5 | 1 | 0 |
 | 2026-12-15 19:03 | 2 | 2 | 2 | 2 | 10 | 1 | 0 |
 | 2026-12-16 06:13 | 2 | 4 | 4 | 3 | 15 | 1 | 0 |
+| 2026-12-17 09:33 | 2 | 21 | 21 | 7 | 50 | 4 | 0 |
 
 ## What we know without a pilot, and what it does not tell us
 
@@ -80,9 +85,9 @@ the accounts that joined on 2026-12-15 came from one network address.
 
 ## Uncomfortable findings so far
 
-- Three worker accounts outside the team have each finished one paid task, but two of them came from one network
-  address within 11 minutes. They may be one person trying twice, and Sesen has no check that tells a person from a
-  program. Every claim about workers' experience still rests on one survey answer.
+- Six worker accounts outside the team have each finished one paid task. Two of them came from one network address
+  within 11 minutes and are counted as one person, since they may be one person trying twice; three are family on one
+  home connection. Sesen has no check that tells a person from a program. Claims about workers' experience rest on 3 survey answers from outside the team, 2 of them from family.
 - One account joined and gave consent on 2026-12-15 at 21:51 UTC and has not started a task. Sesen cannot ask why.
 - The first testers came from a test exchange with another hackathon team, not from the students Sesen is for. Their
   answers say something about the flow, not about Malay-speaking students.
@@ -118,4 +123,4 @@ The tester is not named here; the comment is paraphrased, not quoted.
 ## Dataset
 
 None yet. A dataset in `data/` with a CC BY 4.0 card is published only from pilot answers given with consent, once
-items have votes from more than one person; today no item has a vote from more than one pilot account, and the pilot has 15 judgments.
+items have votes from more than one person; today no item has a vote from more than one pilot account, and the pilot has 50 judgments.
