@@ -3463,6 +3463,18 @@ moved since 2026-12-16 15:18 UTC, so the submission text&#39;s count of 16 Decem
 <td>exit 0: 110 links, 106 ok, 4 refuse scripts, 0 failed</td>
 </tr>
 <tr>
+<td>The row recording the fix above wrote the broken address in full, and <code>check-links.mjs</code> reads addresses from prose too; <code>check-links.mjs --current</code> on <code>95540bd</code></td>
+<td>exit 1: 111 links, 1 failed. Fixed in <code>54017f7</code>: the row now describes the address in words, and a new test fails on a backtick or markup in any address the check collects, prose included (red on <code>95540bd</code>, green on <code>54017f7</code>)</td>
+</tr>
+<tr>
+<td>Deploy <code>sesen@54017f70b854</code>, then page metadata check of <code>https://sesen.sasateguh.com/</code></td>
+<td>passed (og:image 87 KB); live <code>evidence/test-results.html</code> and <code>evidence/code.html</code> byte-identical to the commit</td>
+</tr>
+<tr>
+<td><code>node scripts/check-links.mjs --current</code> from outside the host, clean <code>git archive</code> of <code>54017f7</code> (the deployed commit), Depot Sandbox job <code>berat-20261217-165734-ae95</code></td>
+<td>110 links: 106 ok, 4 refuse scripts, 0 failed; no live evidence file differs from the commit</td>
+</tr>
+<tr>
 <td>Live smoke after that deploy, WebKit iPhone 13 (<code>node scripts/asap-hidup.mjs --browser webkit</code>, fresh smoke invite code), same Depot Sandbox job</td>
 <td>exit 0: cross-origin isolated; wallet ready at 103.9 s; task PAID at 129.1 s, settle 1,099 ms, <code>0xbcde0144df2a1608e06ef35d031a81aa067d41599440ccdf28209636b0304f33</code>; the failed check moved nothing</td>
 </tr>
