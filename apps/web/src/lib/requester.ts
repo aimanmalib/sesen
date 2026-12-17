@@ -99,6 +99,8 @@ export interface Workspace {
   batches: Board[];
   /** `samples`: the template's own sentences as pasted lines, for «Load sample sentences». */
   templates: { id: string; kind: Kind; columns: string[]; gold: number; samples: string[] }[];
+  /** Task kind the batch form opens on when this browser has passed no practice quiz (config peminta.templat_lalai). */
+  defaultKind?: string;
   limits: Limits;
   fiber: boolean;
 }

@@ -3,7 +3,7 @@ import { BatchBoard } from "../components/BatchBoard";
 import { BatchForm } from "../components/BatchForm";
 import { FundPanel } from "../components/FundPanel";
 import { WithdrawPanel } from "../components/WithdrawPanel";
-import { ApiError } from "../lib/api";
+import { ApiError, api, session } from "../lib/api";
 import { formatCkb, usePublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
 import { useStepTop } from "../lib/step-top";
@@ -32,11 +32,23 @@ export function Request() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Kinds this browser's worker passed the practice quiz for; the batch form waits for them so its list does not move under a tap.
+  const [practised, setPractised] = useState<string[] | null>(() => (session() ? null : []));
 
   const page = useRef<HTMLDivElement>(null);
   useStepTop(page, !token ? "form" : ws ? "open" : null);
 
   useEffect(() => heading.current?.focus(), []);
+  useEffect(() => {
+    if (practised !== null) return;
+    let live = true;
+    api<{ skills?: string[] }>("GET", "/api/workers/me")
+      .then((me) => live && setPractised(me.skills ?? []))
+      .catch(() => live && setPractised([]));
+    return () => {
+      live = false;
+    };
+  }, [practised]);
 
   const apply = useCallback((r: Workspace | ApiError | Error) => {
     if (!(r instanceof Error)) {
@@ -162,7 +174,7 @@ export function Request() {
           </aside>
           <div className="req-main">
             <BatchBoard batches={ws.batches} balance={ws.balance} feePercent={ws.limits.feePercent} onChanged={refresh} />
-            <BatchForm ws={ws} onCreated={refresh} />
+            {practised !== null && <BatchForm ws={ws} practised={practised} onCreated={refresh} />}
           </div>
         </div>
       )}

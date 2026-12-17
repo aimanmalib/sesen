@@ -43,7 +43,8 @@
     "keluar_min_ckb": 1,
     "keluar_sabar_s": 300,
     "contoh_butir": 8,
-    "contoh_lebihan": 1
+    "contoh_lebihan": 1,
+    "templat_lalai": "T2"
   },
   "pengeluaran_kadar_yuran": 1000,
   "nod": {

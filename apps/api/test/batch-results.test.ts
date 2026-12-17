@@ -24,7 +24,9 @@ async function sampleBatch(h: Harness): Promise<Ws & { batchId: number }> {
   const me = (await h.app.inject({ method: "GET", url: "/api/requester", headers })).json() as {
     templates: { id: string; kind: string; samples: string[] }[];
     limits: { sampleRedundancy: number };
+    defaultKind: string;
   };
+  expect(me.defaultKind).toBe(h.config.peminta.templat_lalai);
   const t2 = me.templates.find((t) => t.kind === "T2") as { id: string; samples: string[] };
   await post(h, "/api/requester/demo-credit", headers);
   const made = await post(h, "/api/requester/batches", headers, { name: "Sample", template: t2.id, format: "lines", text: t2.samples.join("\n"), payCkb: 2, redundancy: me.limits.sampleRedundancy });

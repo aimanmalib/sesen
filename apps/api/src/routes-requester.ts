@@ -95,6 +95,7 @@ export function registerRequesterRoutes(app: FastifyInstance, { config, db, temp
       withdrawable: withdrawable(db, r.id),
       batches: batchBoards(db, r.id),
       templates: [...templates.values()].map((t) => ({ id: t.id, kind: t.jenis, columns: csvColumns(t), gold: t.emas.length, samples: sampleLines(t, p.contoh_butir) })),
+      defaultKind: p.templat_lalai,
       limits: {
         payMinCkb: p.bayaran_min_ckb,
         payMaxCkb: p.bayaran_maks_ckb,

@@ -8,6 +8,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Added
 
+- The batch form opens on the kind this browser already practised, else on `peminta.templat_lalai` («English words»),
+  and lists it first ([ADR 0034](docs/decisions/0034-default-batch-template.md)).
 - A batch kept for people: `batch-cli.js people` creates and launches a small batch of sample sentences that the
   scripted live check never takes and that people are served first; `batch-cli.js pause|resume|end` changes any
   batch's status ([ADR 0032](docs/decisions/0032-batch-kept-for-people.md)).

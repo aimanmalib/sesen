@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { ApiError } from "../lib/api";
 import { formatCkb } from "../lib/config";
 import { useT } from "../lib/i18n";
+import { defaultTemplateId, templatesDefaultFirst } from "../lib/default-template";
 import { rq, toCkb, type BatchDraft, type Preview, type Workspace } from "../lib/requester";
 
 /** Wait after the last keystroke before asking the server for a cost preview. */
@@ -10,11 +11,14 @@ const PREVIEW_DELAY_MS = 400;
 /**
  * New batch (PRD 3.2): a template (task kind), the requester's own items pasted as lines or read from a CSV file, pay
  * per task and redundancy, and the cost preview the server works out from config. The batch starts as a draft.
+ * `practised` = task kinds this browser's worker passed the practice quiz for; one of them opens first.
  */
-export function BatchForm({ ws, onCreated }: { ws: Workspace; onCreated: () => void }) {
+export function BatchForm({ ws, practised, onCreated }: { ws: Workspace; practised: readonly string[]; onCreated: () => void }) {
   const { t, lang } = useT();
   const L = ws.limits;
-  const [template, setTemplate] = useState(ws.templates[0]?.id ?? "");
+  const [firstId] = useState(() => defaultTemplateId(ws.templates, practised, ws.defaultKind));
+  const [template, setTemplate] = useState(firstId);
+  const listed = templatesDefaultFirst(ws.templates, firstId);
   const [name, setName] = useState("");
   const [text, setText] = useState("");
   const [file, setFile] = useState<{ name: string; text: string } | null>(null);
@@ -104,7 +108,7 @@ export function BatchForm({ ws, onCreated }: { ws: Workspace; onCreated: () => v
       <fieldset className="req-fieldset">
         <legend className="work-field-label">{t("request.form.template")}</legend>
         <div className="job-kinds" role="radiogroup" aria-label={t("request.form.template")}>
-          {ws.templates.map((x) => (
+          {listed.map((x) => (
             <button key={x.id} type="button" role="radio" className="job-kind" aria-checked={template === x.id} onClick={() => setTemplate(x.id)}>
               {t(`task.kinds.${x.kind}`)}
             </button>

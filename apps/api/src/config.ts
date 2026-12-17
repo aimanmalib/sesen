@@ -54,6 +54,8 @@ export interface SesenConfig {
     /** «Load sample sentences» on the batch form: how many of the template's own items, and workers per item. */
     contoh_butir: number;
     contoh_lebihan: number;
+    /** Task kind (T1, T2, T3) the batch form opens on unless this browser already passed another kind's practice quiz. */
+    templat_lalai: string;
   };
   /** Fee rate the worker's node offers when it closes its channel to withdraw (shannons per 1000 bytes). */
   pengeluaran_kadar_yuran: number;
@@ -219,6 +221,7 @@ export function parseConfig(raw: unknown): SesenConfig {
       keluar_sabar_s: num(pem, "keluar_sabar_s", "peminta.", 30),
       contoh_butir: num(pem, "contoh_butir", "peminta.", 1),
       contoh_lebihan: num(pem, "contoh_lebihan", "peminta.", 1),
+      templat_lalai: str(pem, "templat_lalai", "peminta."),
     },
     pengeluaran_kadar_yuran: num(raw, "pengeluaran_kadar_yuran", "", 1000),
     nod: { pubkey: str(nod, "pubkey", "nod."), alamat_wss: str(nod, "alamat_wss", "nod."), alamat_ckb: str(nod, "alamat_ckb", "nod.") },

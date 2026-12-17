@@ -36,6 +36,12 @@ test("a requester opens a workspace, adds demo credit, creates, launches and exp
   await expect(page.getByRole("status")).toHaveText(R.fund.notices.demoAdded);
   await expect(balance).not.toHaveText(/^0\s?CKB$/);
 
+  // No practice quiz in this browser: the form opens on the configured kind, listed first.
+  const { peminta } = JSON.parse(readFileSync("config/sesen.json", "utf8")) as { peminta: { templat_lalai: keyof typeof en.task.kinds } };
+  const kinds = page.getByRole("radiogroup", { name: R.form.template }).getByRole("radio");
+  await expect(kinds.first()).toHaveText(en.task.kinds[peminta.templat_lalai]);
+  await expect(kinds.first()).toHaveAttribute("aria-checked", "true");
+
   await page.getByLabel(R.form.name).fill("Intent sample");
   await page.getByRole("radio", { name: en.task.kinds.T3 }).click();
   await page.getByLabel(R.form.items).fill(LINES.join("\n"));
