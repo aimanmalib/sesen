@@ -5,6 +5,7 @@ import { useT } from "../lib/i18n";
 import { ApiError } from "../lib/api";
 import { answered, beginTask, codeOf, emptyAnswer, KINDS, leaveOnHide, leaveTask, payMs, resumeTask, submitTask, taskErrorKey, type ItemAnswer, type Kind, type TaskConfig, type TaskView } from "../lib/task";
 import { rememberBatchLink } from "../lib/batch-link";
+import { useStepTop } from "../lib/step-top";
 import { loadWorkerNode } from "../node/load";
 import { PracticePanel } from "./PracticePanel";
 import { TaskItemView } from "./TaskItemView";
@@ -41,6 +42,8 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
   const itemShown = useRef(0);
   const times = useRef<number[]>([]);
   const abort = useRef(new AbortController());
+  const card = useRef<HTMLElement>(null);
+  useStepTop(card, `${phase} ${at}`);
   const cfg = taskConfig(config);
   const amount = task ? formatCkb(task.amount / 1e8, lang) : formatCkb(config.bayaran_tugasan_ckb, lang);
 
@@ -173,7 +176,7 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
   const item = task?.items[at];
 
   return (
-    <section className="job" aria-labelledby="job-title" data-phase={phase}>
+    <section ref={card} className="job" aria-labelledby="job-title" data-phase={phase}>
       <h2 id="job-title" className="visually-hidden">
         {t("task.title")}
       </h2>

@@ -61,6 +61,55 @@
   background: var(--accent-soft);
 }
 
+/* Where a step stops when it is brought to the top of the screen (lib/step-top.ts). */
+.start-form,
+.work-grid,
+.ready,
+.job,
+.practice,
+.req-board {
+  scroll-margin-top: calc(var(--u) * 2);
+}
+
+/* Details a worker can skip: one tap row with a drawn chevron. */
+.more {
+  justify-self: start;
+  max-width: var(--prose);
+}
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  min-height: var(--touch);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-quiet);
+  text-underline-offset: 0.3em;
+  list-style: none;
+  cursor: pointer;
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.more summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 2px solid var(--ink-quiet);
+  border-bottom: 2px solid var(--ink-quiet);
+  transform: rotate(45deg);
+}
+.more[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+.more-body {
+  display: grid;
+  gap: var(--u);
+  padding-bottom: var(--u);
+}
+
 .work-grid {
   display: grid;
   gap: calc(var(--u) * 5);

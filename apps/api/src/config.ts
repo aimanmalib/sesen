@@ -84,7 +84,7 @@ export interface SesenConfig {
   /** sapu_kunci_s: how often the server looks again at decided tasks that still hold locked funds (ADR 0022). */
   tugasan: { semak_ms: number; sabar_s: number; sapu_kunci_s: number };
   /** Public proof wall /live (PRD 3.1 step 5): refresh period and how many rows it lists. */
-  dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number };
+  dinding: { semak_ms: number; bayaran_maks: number; saluran_maks: number; papar_baris: number };
   /** Worker wallet: how many of the worker's latest payments its history lists (the count and total cover all of them). */
   dompet: { bayaran_maks: number };
   /** Daily check (scripts/daily-check.mjs): balances and seed share that raise an alert, and the live smoke's time limit and tries. */
@@ -229,6 +229,7 @@ export function parseConfig(raw: unknown): SesenConfig {
       semak_ms: num(din, "semak_ms", "dinding.", 1000),
       bayaran_maks: num(din, "bayaran_maks", "dinding.", 1),
       saluran_maks: num(din, "saluran_maks", "dinding.", 1),
+      papar_baris: num(din, "papar_baris", "dinding.", 1),
     },
     dompet: { bayaran_maks: num(dom, "bayaran_maks", "dompet.", 1) },
     pantau: {

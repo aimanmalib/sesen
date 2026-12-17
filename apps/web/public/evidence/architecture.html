@@ -137,7 +137,7 @@ Unused Fiber money can leave through an invoice from the requester&#39;s own nod
 (ADR 0016 (<code>docs/decisions/0016-requester-withdrawal.md</code>)). Export gives the answers and per-item agreement; automated
 smoke workers are excluded.</p>
 <h2 id="proof-wall">Proof wall</h2>
-<p><code>/live</code> lists the newest <code>dinding.bayaran_maks</code> locked payments with their payment hashes and status (a line says
+<p><code>/api/live</code> returns and <code>/live</code> lists, <code>dinding.papar_baris</code> at a time, the newest <code>dinding.bayaran_maks</code> locked payments with their payment hashes and status (a line says
 how many of all locks it shows), the newest <code>dinding.saluran_maks</code> on-chain funding transactions with explorer links,
 totals over every lock, and the table of what is real (ADR 0011 (<code>docs/decisions/0011-proof-wall-guide-admin.md</code>)). It reads the
 platform&#39;s own records, refreshed every <code>dinding.semak_ms</code>.</p>

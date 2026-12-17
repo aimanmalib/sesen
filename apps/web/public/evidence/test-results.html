@@ -3370,6 +3370,29 @@ task either. The pause was not needed: <code>pickTask</code> already serves peop
 </tr>
 </tbody></table></div>
 <p>Unit tests: <code>apps/api/test/people-batch.test.ts</code> 3/3; its two serving tests fail on the previous <code>task-pick.ts</code>.</p>
+<h2 id="2026-12-17-phone-screens-each-step-from-its-title-and-a-short-proof-wall">2026-12-17: phone screens, each step from its title, and a short proof wall</h2>
+<p>ADR 0033 (<code>docs/decisions/0033-phone-steps-and-short-wall.md</code>). Playwright 1.65.2 on a Linux sandbox outside the host, the
+built app with the stand-in node and stubbed endpoints, iPhone 13 viewport (390 x 664).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>e2e/step-top.spec.ts</code> and <code>e2e/live.spec.ts</code>, Chromium and WebKit, each test three times</td>
+<td>90 of 90 passed</td>
+</tr>
+<tr>
+<td><code>e2e/step-top.spec.ts</code> on the previous screens, WebKit</td>
+<td>5 of 5 failed: the title was cut off or low after the start form, after a practice item and after a new batch; there was no «More»</td>
+</tr>
+<tr>
+<td>Height of <code>/live</code> with 100 payments, 137 locks and 40 funding transactions, WebKit, English</td>
+<td>4,651 px (the live site before: 20,518 px); the test holds it under 5,000 px in both languages</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

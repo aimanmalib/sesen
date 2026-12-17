@@ -149,9 +149,11 @@
       }
     }
   },
+  "more": "Butiran lanjut",
   "work": {
     "title": "Sediakan dompet pekerja anda",
-    "lead": "Sesen menjalankan satu nod Fiber kecil dalam pelayar ini. Kuncinya dijana di sini dan kekal pada peranti ini. Nod itu membuka saluran bayaran ke Sesen di CKB testnet, dibiayai dari dompet Sesen, biasanya dalam satu transaksi (baki permulaan berasingan dahulu bila persediaan lain sedang berjalan), dan selepas itu setiap tugasan boleh membayar anda sebaik semakannya lulus.",
+    "lead": "Sesen menjalankan dompet Fiber kecil dalam pelayar ini, dan kuncinya kekal pada peranti ini. Sesen membiayainya di CKB testnet, jadi setiap tugasan boleh membayar anda sebaik semakannya lulus.",
+    "more": "Dompet ini ialah nod Fiber. Ia membuka saluran bayaran ke Sesen di CKB testnet, dibiayai dari dompet Sesen, biasanya dalam satu transaksi; bila persediaan lain sedang berjalan, baki permulaan berasingan tiba dahulu.",
     "pseudonym": "Pilih nama pendek",
     "pseudonymHint": "Bukan nama sebenar anda. Ia melabel sejarah kerja anda sendiri; Sesen tidak meminta nama, nombor telefon atau IC.",
     "invite": "Kod jemputan",
@@ -180,7 +182,7 @@
       },
       "channel": {
         "title": "Saluran bayaran dibuka",
-        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen. {reserve} daripadanya kekal dalam saluran sebagai rizab dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
+        "body": "Nod anda meletakkan {channel} ke dalam saluran dengan Sesen."
       },
       "ready": {
         "title": "Sesen mengesahkan saluran",
@@ -190,7 +192,7 @@
     "direct": {
       "seed": {
         "title": "Sesen membiayai saluran anda",
-        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda, ditandatangani Sesen. {reserve} daripadanya kekal dalam saluran sebagai rizab dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
+        "body": "{channel} di CKB testnet terus dari dompet Sesen ke dalam saluran anda."
       },
       "channel": {
         "title": "Saluran bayaran dibuka",
@@ -203,7 +205,11 @@
       "done": "Selesai"
     },
     "tx": "Transaksi di penjelajah CKB testnet:",
-    "keepOpen": "Blok testnet tiba setiap beberapa saat, dan saluran menunggu beberapa blok. Biarkan halaman ini terbuka. Jika satu langkah tersekat atau gagal, Sesen memulakan penyediaan semula sendiri dan memaparkan setiap cubaan di sini; langkah yang siap disimpan.",
+    "keepOpen": "Biarkan halaman ini terbuka sementara saluran menunggu beberapa blok testnet. Jika satu langkah tersekat atau gagal, Sesen mencubanya semula sendiri.",
+    "more": {
+      "blocks": "Blok testnet tiba setiap beberapa saat. Setiap cubaan baharu dipapar di sini, dan langkah yang siap disimpan.",
+      "reserve": "{reserve} daripada {channel} itu kekal dalam saluran sebagai rizab dan kembali kepada anda bersama baki anda bila anda mengeluarkan wang; baki yang dipapar ialah bahagian yang boleh dibelanjakan."
+    },
     "eta": {
       "step": "Langkah {n} daripada {of}:",
       "left": "lebih kurang {s} lagi",
@@ -641,7 +647,9 @@
     "openedAt": "dibuka {time}",
     "how": "Cara ia berfungsi dan apa yang boleh dipercayai",
     "real": "Apa yang benar dan apa yang disimulasi",
-    "shown": "Memaparkan {shown} terbaharu daripada {total} tugasan yang dikunci. Jumlah di atas mengira kesemuanya."
+    "shown": "Memaparkan {shown} terbaharu daripada {total} tugasan yang dikunci. Jumlah di atas mengira kesemuanya.",
+    "morePayments": "Papar lagi bayaran",
+    "moreChannels": "Papar lagi transaksi"
   },
   "how": {
     "title": "Cara Sesen membayar satu tugasan",

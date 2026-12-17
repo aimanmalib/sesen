@@ -1355,3 +1355,14 @@ task either. The pause was not needed: `pickTask` already serves people batch 12
 | Batch 12 after that check | 24 slots open: the scripted worker took none |
 
 Unit tests: `apps/api/test/people-batch.test.ts` 3/3; its two serving tests fail on the previous `task-pick.ts`.
+
+## 2026-12-17: phone screens, each step from its title, and a short proof wall
+
+[ADR 0033](decisions/0033-phone-steps-and-short-wall.md). Playwright 1.65.2 on a Linux sandbox outside the host, the
+built app with the stand-in node and stubbed endpoints, iPhone 13 viewport (390 x 664).
+
+| Check | Result |
+|---|---|
+| `e2e/step-top.spec.ts` and `e2e/live.spec.ts`, Chromium and WebKit, each test three times | 90 of 90 passed |
+| `e2e/step-top.spec.ts` on the previous screens, WebKit | 5 of 5 failed: the title was cut off or low after the start form, after a practice item and after a new batch; there was no «More» |
+| Height of `/live` with 100 payments, 137 locks and 40 funding transactions, WebKit, English | 4,651 px (the live site before: 20,518 px); the test holds it under 5,000 px in both languages |

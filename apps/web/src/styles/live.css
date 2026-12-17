@@ -161,7 +161,8 @@ tr[data-result="not_paid"] .pay-result {
   font-size: var(--fs-data);
 }
 @media (max-width: 859px) {
-  /* Each cell carries its column name (data-label), so the header row is not needed here. */
+  /* Four lines per payment: result and amount, kind and settle time, hash, time locked. The header row is hidden;
+     cells that do not explain themselves carry their column name (data-label). */
   .pay-table thead {
     display: none;
   }
@@ -172,24 +173,40 @@ tr[data-result="not_paid"] .pay-result {
     display: block;
   }
   .pay-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: calc(var(--u) * 2);
     padding-block: calc(var(--u) * 1.5);
     border-bottom: 1px solid var(--rule);
   }
   .pay-table td {
-    display: grid;
-    grid-template-columns: 13ch minmax(0, 1fr);
-    gap: var(--u);
-    padding: 2px 0;
+    padding: 1px 0;
     border: 0;
     overflow-wrap: anywhere;
   }
-  .pay-table td::before {
-    content: attr(data-label);
+  .pay-table td:nth-child(4),
+  .pay-table td:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+  .pay-table td:nth-child(2),
+  .pay-table td:nth-child(6) {
+    grid-column: 2;
+    text-align: right;
+  }
+  .pay-table td:nth-child(6) {
+    grid-row: 2;
+  }
+  .pay-table td:nth-child(n + 4)::before {
+    content: attr(data-label) " ";
     color: var(--ink-quiet);
+    font-family: var(--font-display);
   }
   .pay-table td:empty {
     display: none;
   }
+}
+.show-more {
+  margin-top: calc(var(--u) * 3);
 }
 .live-empty {
   display: grid;
@@ -207,6 +224,7 @@ tr[data-result="not_paid"] .pay-result {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 calc(var(--u) * 2);
+  padding-bottom: calc(var(--u) * 0.5);
   border-bottom: 1px solid var(--rule);
 }
 .chain-list .tx-link {

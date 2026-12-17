@@ -31,7 +31,9 @@ An operate screen: one accent button (start setup), everything else quiet. A sho
 the gate is on. Then two columns on a laptop, one on a phone: the setup panel and the eligibility quiz. The panel
 lists the four real steps as a column of sen cells, the hero's motif: outlined while waiting, the outline breathing
 (opacity only) while working, filled with the accent when done, joined by a rule that turns accent as steps finish.
-The seed and channel steps link their transaction hashes (mono, shortened) to the testnet explorer. Quiz questions
+The seed and channel steps link their transaction hashes (mono, shortened) to the testnet explorer. The lead and the note under the steps
+are two sentences each; the rest, with the channel reserve, sits under a «More» disclosure. Each step opens with its
+title at the top of the screen (ADR 0033). Quiz questions
 are Malay first with the English gloss quiet underneath; each option is a full-width row of at least 44 px.
 Under the title one line says which step runs and about how long is left (typical step times from config, ADR 0025);
 past a step's typical time it says «taking longer than usual» in the quiet ink. A failure or a stalled step starts
@@ -101,7 +103,7 @@ Read pages. The headline in display type, a lead, then the content. `/live`: fou
 first (filled accent = paid, crossed = lock cancelled, breathing outline = locked now); a cell that arrives while
 the page is open plays one scale-and-opacity entrance. Payments are a table on a laptop and labelled rows on a
 phone; scripted live-check runs carry a small outlined "scripted" tag. Funding transactions are mono links to the
-testnet explorer. `/how`: a sequence between two lifelines drawn in HTML and CSS (labels reflow, readable at
+testnet explorer. Both lists open with ten rows and an outlined «Show more» button under them (ADR 0033). `/how`: a sequence between two lifelines drawn in HTML and CSS (labels reflow, readable at
 320 px); the pass path is accent, the failure path dashed and quiet. `/real`: the declared real/simulated split,
 then the build status table the start page also shows.
 

@@ -22,6 +22,7 @@ function liveBody(payments: Record<string, unknown>[], extraLocks = 0) {
     payments,
     channels: [{ fundingTxHash: FUNDING, openedAt: Date.UTC(2026, 11, 8, 6, 0), automated: false }],
     refreshMs: 500,
+    rowsStep: 10,
   };
 }
 
@@ -239,4 +240,47 @@ test("admin: 401 without a login; with it, pause stops new tasks and invite code
   await evidence(admin, "admin-320");
   log.expectClean();
   await ctx.close();
+});
+
+test("a phone gets a short proof wall: the newest ten rows of each list, and the rest by the button", async ({ page }) => {
+  const hash = (i: number) => "0x" + i.toString(16).padStart(64, "0");
+  const payments = Array.from({ length: 100 }, (_, i) => ({
+    paymentHash: hash(i + 1), kind: "T2", amount: 2e8, result: "paid", lockedAt: 1.7e12 - i * 6e4, decidedAt: 1.7e12, paidAt: 1.7e12 + 500, settleMs: 500, automated: i % 2 === 0,
+  }));
+  const channels = Array.from({ length: 40 }, (_, i) => ({ fundingTxHash: hash(900 + i), openedAt: 1.7e12 - i * 6e4, automated: true }));
+  await page.route("**/api/live", (route) => json(route, { ...liveBody(payments, 37), channels }));
+  const rows = page.locator(".pay-table tbody tr");
+  const links = page.locator(".chain-list li");
+  const line = (n: number) => page.locator(".live-list").getByText(en.live.shown.replace("{shown}", String(n)).replace("{total}", "137"));
+  await page.setViewportSize(devices["iPhone 13"].viewport);
+  await page.goto("/live");
+  await expect(rows).toHaveCount(10);
+  await expect(links).toHaveCount(10);
+  await expect(line(10)).toBeVisible();
+  await expectFloor(page);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(5000);
+  if (process.env.SESEN_EVIDENCE_DIR) await page.screenshot({ path: `${process.env.SESEN_EVIDENCE_DIR}/live-${test.info().project.name}-full.png`, fullPage: true });
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.live.title);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(5000);
+  await page.setViewportSize(NARROW);
+  await expectFloor(page);
+  await page.setViewportSize(devices["iPhone 13"].viewport);
+  await page.getByRole("button", { name: "EN" }).click();
+  const more = page.getByRole("button", { name: en.live.morePayments });
+  await more.scrollIntoViewIfNeeded();
+  await evidence(page, "phone-show-more");
+  await more.click();
+  await expect(rows).toHaveCount(20);
+  await expect(line(20)).toBeVisible();
+  // The next poll keeps the rows that were opened.
+  await page.waitForResponse("**/api/live");
+  await expect(rows).toHaveCount(20);
+  for (let n = 30; n <= 100; n += 10) {
+    await more.click();
+    await expect(rows).toHaveCount(n);
+  }
+  await expect(more).toHaveCount(0);
+  await page.getByRole("button", { name: en.live.moreChannels }).click();
+  await expect(links).toHaveCount(20);
 });

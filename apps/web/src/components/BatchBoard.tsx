@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ApiError } from "../lib/api";
 import { formatCkb } from "../lib/config";
 import { useT } from "../lib/i18n";
+import { useStepTop } from "../lib/step-top";
 import { batchLink, downloadExport, rq, toCkb, type Board } from "../lib/requester";
 import { BatchResults } from "./BatchResults";
 
@@ -137,8 +138,11 @@ function Row({ b, balance, feePercent, onChanged }: { b: Board; balance: number;
 /** The requester's batches, newest first: status, judgments as cells, the five figures, controls and export. */
 export function BatchBoard({ batches, balance, feePercent, onChanged }: { batches: Board[]; balance: number; feePercent: number; onChanged: () => void }) {
   const { t } = useT();
+  // The form sits under the board: a new batch lands above it, off the screen on a phone.
+  const board = useRef<HTMLElement>(null);
+  useStepTop(board, String(batches.length));
   return (
-    <section className="req-board" aria-labelledby="req-board-title">
+    <section ref={board} className="req-board" aria-labelledby="req-board-title">
       <h2 id="req-board-title">{t("request.batches")}</h2>
       {batches.length === 0 ? (
         <p className="quiet">{t("request.noBatches")}</p>

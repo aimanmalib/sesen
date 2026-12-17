@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { LiveField } from "../components/LiveField";
 import { LiveShown } from "../components/LiveShown";
+import { ShowMore, useRows } from "../components/ShowMore";
 import { RealTable } from "../components/RealTable";
 import { formatCkb, usePublicConfig } from "../lib/config";
 import { shortHash, txUrl } from "../lib/hash";
@@ -15,6 +16,8 @@ export function Live() {
   const { t, lang } = useT();
   const config = usePublicConfig();
   const { view, at, offline, fresh } = useLive();
+  const payments = useRows(view?.payments ?? [], view?.rowsStep ?? 1);
+  const channels = useRows(view?.channels ?? [], view?.rowsStep ?? 1);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   const time = (ms: number) => new Intl.DateTimeFormat(lang === "ms" ? "ms-MY" : "en-GB", { dateStyle: "medium", timeStyle: "medium" }).format(ms);
@@ -57,7 +60,7 @@ export function Live() {
       {view && (
         <section className="wrap section live-list" aria-labelledby="pay-title">
           <h2 id="pay-title">{t("live.paymentsTitle")}</h2>
-          <LiveShown shown={view.payments.length} total={view.totals.locks} />
+          <LiveShown shown={payments.rows.length} total={view.totals.locks} />
           {view.totals.automatedPaid > 0 && <p className="small quiet prose">{t("live.automated", { n: num(view.totals.automatedPaid) })}</p>}
           {view.payments.length === 0 ? (
             <div className="live-empty">
@@ -79,7 +82,7 @@ export function Live() {
                 </tr>
               </thead>
               <tbody>
-                {view.payments.map((p) => (
+                {payments.rows.map((p) => (
                   <tr key={p.paymentHash} data-result={p.result}>
                     <td data-label={t("live.col.result")}>
                       <span>
@@ -103,6 +106,7 @@ export function Live() {
               </tbody>
             </table>
           )}
+          <ShowMore more={payments.more} label={t("live.morePayments")} />
         </section>
       )}
 
@@ -112,7 +116,7 @@ export function Live() {
           <p className="prose quiet">{view.channels.length ? t("live.channelsLead") : t("live.channelsNone")}</p>
           {config && view.channels.length > 0 && (
             <ul className="chain-list">
-              {view.channels.map((c) => (
+              {channels.rows.map((c) => (
                 <li key={c.fundingTxHash}>
                   <a className="mono tx-link" href={txUrl(config.penjelajah_tx_url, c.fundingTxHash)} target="_blank" rel="noreferrer" title={c.fundingTxHash}>
                     {shortHash(c.fundingTxHash, 8)}
@@ -123,6 +127,7 @@ export function Live() {
               ))}
             </ul>
           )}
+          <ShowMore more={channels.more} label={t("live.moreChannels")} />
         </section>
       )}
 

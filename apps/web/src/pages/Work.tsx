@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { EligibilityQuiz } from "../components/EligibilityQuiz";
+import { More } from "../components/More";
 import { PilotConsent } from "../components/PilotConsent";
 import { SetupPanel } from "../components/SetupPanel";
 import { SurveyPanel } from "../components/SurveyPanel";
@@ -12,6 +13,7 @@ import { useT } from "../lib/i18n";
 import { errorKey, hasSession, initialProgress, runOnboarding, type Progress, type Registration } from "../lib/onboard";
 import { rememberBatchLink } from "../lib/batch-link";
 import { askRoom, roomKey, type Room } from "../lib/room";
+import { useStepTop } from "../lib/step-top";
 import { loadWorkerNode, nodeSupported } from "../node/load";
 
 const PSEUDONYM_MAX = 40;
@@ -62,6 +64,14 @@ export function Work() {
   const [checking, setChecking] = useState(false);
   const roomNote = roomKey(room);
   const roomShut = room?.reason === "paused" || room?.reason === "seed_limit_day";
+
+  // Each step opens with its title at the top of the screen: the form, quiz and setup, then the tasks.
+  const form = useRef<HTMLFormElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const ready = useRef<HTMLElement>(null);
+  const passed = quizPassed ? (progress.steps.ready === "done" ? "ready" : "setup") : "quiz";
+  const step = !running ? "form" : quizPassed === null ? null : passed;
+  useStepTop(step === "form" ? form : step === "ready" ? ready : grid, step);
 
   useEffect(() => heading.current?.focus(), []);
   useEffect(() => {
@@ -131,10 +141,13 @@ export function Work() {
           {t("work.title")}
         </h1>
         <p className="prose lead">{t("work.lead")}</p>
+        <More>
+          <p>{t("work.more")}</p>
+        </More>
       </header>
 
       {!running && (
-        <form className="start-form" onSubmit={(e) => void submit(e)}>
+        <form ref={form} className="start-form" onSubmit={(e) => void submit(e)}>
           {roomNote && (
             <p className="form-error" role="alert">
               {t(`work.room.${roomNote}`)}
@@ -168,7 +181,7 @@ export function Work() {
       )}
 
       {running && config && (
-        <div className="work-grid">
+        <div ref={grid} className="work-grid">
           {/* The quiz comes first so that on one-column phones nothing above it grows while setup runs;
               on desktop the grid places it in column 2 explicitly (ADR 0012). */}
           {quizPassed !== null && (
@@ -182,7 +195,7 @@ export function Work() {
           )}
           <SetupPanel progress={progress} config={config} onRetry={() => void start()} />
           {progress.steps.ready === "done" && (
-            <section className="ready" aria-labelledby="ready-title">
+            <section ref={ready} className="ready" aria-labelledby="ready-title">
               <h2 id="ready-title">{t("ready.title")}</h2>
               {quizPassed ? <TaskPanel config={config} practised={skills} onSettled={() => setSettled((n) => n + 1)} /> : <p>{t("ready.quizFirst")}</p>}
               {quizPassed && <SurveyPanel config={config} refresh={settled} />}

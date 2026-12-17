@@ -78,7 +78,8 @@
   "dinding": {
     "semak_ms": 5000,
     "bayaran_maks": 100,
-    "saluran_maks": 40
+    "saluran_maks": 40,
+    "papar_baris": 10
   },
   "dompet": {
     "bayaran_maks": 50

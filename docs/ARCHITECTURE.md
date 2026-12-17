@@ -113,7 +113,7 @@ smoke workers are excluded.
 
 ## Proof wall
 
-`/live` lists the newest `dinding.bayaran_maks` locked payments with their payment hashes and status (a line says
+`/api/live` returns and `/live` lists, `dinding.papar_baris` at a time, the newest `dinding.bayaran_maks` locked payments with their payment hashes and status (a line says
 how many of all locks it shows), the newest `dinding.saluran_maks` on-chain funding transactions with explorer links,
 totals over every lock, and the table of what is real ([ADR 0011](decisions/0011-proof-wall-guide-admin.md)). It reads the
 platform's own records, refreshed every `dinding.semak_ms`.

@@ -14,13 +14,13 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 132 source modules, 14,466 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 322 tests in 55 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 135 source modules, 14,647 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 327 tests in 56 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 428 tracked files</li>
+<li><a href="#files">Files</a>: 434 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,808 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,812 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
@@ -29,7 +29,7 @@
 <tr><td><code>batch-cli.ts</code></td><td>48</td></tr>
 <tr><td><code>board.ts</code></td><td>153</td></tr>
 <tr><td><code>check.ts</code></td><td>75</td></tr>
-<tr><td><code>config.ts</code></td><td>324</td></tr>
+<tr><td><code>config.ts</code></td><td>325</td></tr>
 <tr><td><code>db-cli.ts</code></td><td>26</td></tr>
 <tr><td><code>db.ts</code></td><td>25</td></tr>
 <tr><td><code>direct-funding.ts</code></td><td>116</td></tr>
@@ -41,8 +41,8 @@
 <tr><td><code>invite-cli.ts</code></td><td>38</td></tr>
 <tr><td><code>invites.ts</code></td><td>33</td></tr>
 <tr><td><code>ledger.ts</code></td><td>69</td></tr>
-<tr><td><code>live-view.ts</code></td><td>33</td></tr>
-<tr><td><code>live.ts</code></td><td>82</td></tr>
+<tr><td><code>live-view.ts</code></td><td>35</td></tr>
+<tr><td><code>live.ts</code></td><td>83</td></tr>
 <tr><td><code>lock-sweep.ts</code></td><td>58</td></tr>
 <tr><td><code>metrics-cli.ts</code></td><td>23</td></tr>
 <tr><td><code>metrics-report.ts</code></td><td>25</td></tr>
@@ -77,23 +77,23 @@
 <tr><td><code>App.tsx</code></td><td>37</td></tr>
 <tr><td><code>main.tsx</code></td><td>30</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 906 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 928 lines</span></summary>
 <div><p>One module per screen.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>Admin.tsx</code></td><td>190</td></tr>
 <tr><td><code>Home.tsx</code></td><td>104</td></tr>
 <tr><td><code>How.tsx</code></td><td>38</td></tr>
-<tr><td><code>Live.tsx</code></td><td>140</td></tr>
+<tr><td><code>Live.tsx</code></td><td>145</td></tr>
 <tr><td><code>Notice.tsx</code></td><td>21</td></tr>
 <tr><td><code>Real.tsx</code></td><td>50</td></tr>
-<tr><td><code>Request.tsx</code></td><td>167</td></tr>
-<tr><td><code>Work.tsx</code></td><td>196</td></tr>
+<tr><td><code>Request.tsx</code></td><td>171</td></tr>
+<tr><td><code>Work.tsx</code></td><td>209</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/components</code><span>31 modules, 2,492 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/components</code><span>33 modules, 2,538 lines</span></summary>
 <div><p>Parts shared by the screens.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>AdminPilot.tsx</code></td><td>29</td></tr>
-<tr><td><code>BatchBoard.tsx</code></td><td>154</td></tr>
+<tr><td><code>BatchBoard.tsx</code></td><td>158</td></tr>
 <tr><td><code>BatchForm.tsx</code></td><td>194</td></tr>
 <tr><td><code>BatchResults.tsx</code></td><td>104</td></tr>
 <tr><td><code>EligibilityQuiz.tsx</code></td><td>123</td></tr>
@@ -110,21 +110,23 @@
 <tr><td><code>LiveField.tsx</code></td><td>15</td></tr>
 <tr><td><code>LiveShown.tsx</code></td><td>12</td></tr>
 <tr><td><code>Mark.tsx</code></td><td>17</td></tr>
+<tr><td><code>More.tsx</code></td><td>13</td></tr>
 <tr><td><code>PhoneDemo.tsx</code></td><td>108</td></tr>
 <tr><td><code>PilotConsent.tsx</code></td><td>28</td></tr>
 <tr><td><code>PixelField.tsx</code></td><td>120</td></tr>
-<tr><td><code>PracticePanel.tsx</code></td><td>111</td></tr>
+<tr><td><code>PracticePanel.tsx</code></td><td>114</td></tr>
 <tr><td><code>RealTable.tsx</code></td><td>27</td></tr>
 <tr><td><code>RestoreLink.tsx</code></td><td>38</td></tr>
 <tr><td><code>SetupClock.tsx</code></td><td>43</td></tr>
-<tr><td><code>SetupPanel.tsx</code></td><td>66</td></tr>
+<tr><td><code>SetupPanel.tsx</code></td><td>71</td></tr>
+<tr><td><code>ShowMore.tsx</code></td><td>18</td></tr>
 <tr><td><code>SurveyPanel.tsx</code></td><td>99</td></tr>
 <tr><td><code>TaskItemView.tsx</code></td><td>99</td></tr>
-<tr><td><code>TaskPanel.tsx</code></td><td>300</td></tr>
+<tr><td><code>TaskPanel.tsx</code></td><td>303</td></tr>
 <tr><td><code>WalletPanel.tsx</code></td><td>174</td></tr>
 <tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/lib</code><span>23 modules, 1,538 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>24 modules, 1,564 lines</span></summary>
 <div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.ts</code></td><td>37</td></tr>
@@ -146,6 +148,7 @@
 <tr><td><code>room.ts</code></td><td>26</td></tr>
 <tr><td><code>route.tsx</code></td><td>36</td></tr>
 <tr><td><code>setup-time.ts</code></td><td>56</td></tr>
+<tr><td><code>step-top.ts</code></td><td>26</td></tr>
 <tr><td><code>task.ts</code></td><td>208</td></tr>
 <tr><td><code>theme.ts</code></td><td>30</td></tr>
 <tr><td><code>use-setup-retry.ts</code></td><td>84</td></tr>
@@ -166,13 +169,13 @@
 <tr><td><code>measured.json</code></td><td>14</td></tr>
 <tr><td><code>real-status.json</code></td><td>4</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,578 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,594 lines</span></summary>
 <div><p>All interface text, in Malay and English, with the same keys.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
-<tr><td><code>en.json</code></td><td>789</td></tr>
-<tr><td><code>ms.json</code></td><td>789</td></tr>
+<tr><td><code>en.json</code></td><td>797</td></tr>
+<tr><td><code>ms.json</code></td><td>797</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,728 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,795 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
@@ -180,13 +183,13 @@
 <tr><td><code>guide.css</code></td><td>190</td></tr>
 <tr><td><code>home-more.css</code></td><td>224</td></tr>
 <tr><td><code>home.css</code></td><td>354</td></tr>
-<tr><td><code>live.css</code></td><td>370</td></tr>
+<tr><td><code>live.css</code></td><td>388</td></tr>
 <tr><td><code>pilot.css</code></td><td>166</td></tr>
 <tr><td><code>request.css</code></td><td>374</td></tr>
 <tr><td><code>task.css</code></td><td>287</td></tr>
 <tr><td><code>tokens.css</code></td><td>54</td></tr>
 <tr><td><code>wallet.css</code></td><td>89</td></tr>
-<tr><td><code>work.css</code></td><td>259</td></tr>
+<tr><td><code>work.css</code></td><td>308</td></tr>
 </tbody></table></div></details>
 <h2 id="tests">Tests</h2>
 <p>API tests use a stand-in for the Fiber node. Files under e2e/ drive the app in Chromium and in WebKit at iPhone 13 size. Payments on testnet are measured separately, on the test results page.</p>
@@ -535,7 +538,7 @@
 <li>the landing page shows the measured row, the film, the requester price and five questions</li>
 <li>the invite screen tells a judge where the judge code is</li>
 </ul></div></details>
-<details class="fold"><summary><code>e2e/live.spec.ts</code><span>9 tests</span></summary>
+<details class="fold"><summary><code>e2e/live.spec.ts</code><span>10 tests</span></summary>
 <div><ul>
 <li>the judge guide opens by itself on the first visit, hides for good, and the footer opens it again</li>
 <li>on a phone the guide row leaves the headline and the main button on the first screen</li>
@@ -546,6 +549,7 @@
 <li>the proof wall on the real API starts empty and points to the worker app</li>
 <li>how it works and real-vs-simulated read in both languages</li>
 <li>admin: 401 without a login; with it, pause stops new tasks and invite codes are made</li>
+<li>a phone gets a short proof wall: the newest ten rows of each list, and the rest by the button</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/onboarding.spec.ts</code><span>12 tests</span></summary>
 <div><ul>
@@ -581,6 +585,13 @@
 <div><ul>
 <li>a busy shared network is said on the first screen, and a usable invite code goes on</li>
 <li>a full day disables Start setup before anything is typed, in Malay too</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/step-top.spec.ts</code><span>4 tests</span></summary>
+<div><ul>
+<li>setup on a phone: form, quiz, then the ready wallet each open with their title ({lang})</li>
+<li>the setup text is short, and the rest opens under More</li>
+<li>tasks on a phone: practice, each sentence, paid and not paid open with the card's title</li>
+<li>the requester on a phone: the workspace and a new batch open with their title</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/task.spec.ts</code><span>6 tests</span></summary>
 <div><ul>
@@ -849,6 +860,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>Phone screens: each step from its title, short setup text, ten rows on the wall</strong><p><code>docs/decisions/0033-phone-steps-and-short-wall.md</code> <time>2026-12-17</time></p></li>
 <li><strong>A batch kept for people</strong><p><code>docs/decisions/0032-batch-kept-for-people.md</code> <time>2026-12-17</time></p></li>
 <li><strong>The requester loop on screen: sample sentences, a worker link, the answers table</strong><p><code>docs/decisions/0031-requester-loop-screens.md</code> <time>2026-12-17</time></p></li>
 <li><strong>The last task of a batch carries the sentences left; a batch link serves its batch first</strong><p><code>docs/decisions/0030-short-last-task-and-batch-link.md</code> <time>2026-12-17</time></p></li>
@@ -868,7 +880,6 @@
 <li><strong>Requester withdrawal: the platform node pays an invoice from the requester's own Fiber node (stretch S3)</strong><p><code>docs/decisions/0016-requester-withdrawal.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Direct channel funding: the seed wallet funds the worker's channel in one transaction (stretch S2)</strong><p><code>docs/decisions/0015-direct-channel-funding.md</code> <time>2026-12-09</time></p></li>
 <li><strong>Pilot mode: consent, five-question survey, numbers from the database</strong><p><code>docs/decisions/0014-pilot-mode.md</code> <time>2026-12-09</time></p></li>
-<li><strong>Compact judge guide on phones</strong><p><code>docs/decisions/0013-compact-guide-on-phones.md</code> <time>2026-12-09</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -897,7 +908,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>174 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>177 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -1026,6 +1037,7 @@
 <li>LiveField.tsx</li>
 <li>LiveShown.tsx</li>
 <li>Mark.tsx</li>
+<li>More.tsx</li>
 <li>PhoneDemo.tsx</li>
 <li>PilotConsent.tsx</li>
 <li>PixelField.tsx</li>
@@ -1034,6 +1046,7 @@
 <li>RestoreLink.tsx</li>
 <li>SetupClock.tsx</li>
 <li>SetupPanel.tsx</li>
+<li>ShowMore.tsx</li>
 <li>SurveyPanel.tsx</li>
 <li>TaskItemView.tsx</li>
 <li>TaskPanel.tsx</li>
@@ -1067,6 +1080,7 @@
 <li>room.ts</li>
 <li>route.tsx</li>
 <li>setup-time.ts</li>
+<li>step-top.ts</li>
 <li>task.ts</li>
 <li>theme.ts</li>
 <li>use-setup-retry.ts</li>
@@ -1159,7 +1173,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>61 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>62 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1196,6 +1210,7 @@
 <li>0030-short-last-task-and-batch-link.md</li>
 <li>0031-requester-loop-screens.md</li>
 <li>0032-batch-kept-for-people.md</li>
+<li>0033-phone-steps-and-short-wall.md</li>
 </ul></li>
 <li>hantar/
 <ul>
@@ -1235,7 +1250,7 @@
 <li>TEST-RESULTS.md</li>
 <li>deck.pdf</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>e2e/</code><span>19 files</span></summary>
+<details class="fold"><summary><code>e2e/</code><span>21 files</span></summary>
 <div><div class="tree"><ul>
 <li>fakes/
 <ul>
@@ -1254,6 +1269,8 @@
 <li>pilot.spec.ts</li>
 <li>request.spec.ts</li>
 <li>setup-room.spec.ts</li>
+<li>step-top.spec.ts</li>
+<li>stub-setup.ts</li>
 <li>stub-worker.ts</li>
 <li>task.spec.ts</li>
 <li>tester-findings.spec.ts</li>

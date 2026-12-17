@@ -42,7 +42,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   dana_luar: { aktif: true, yuran_maks_ckb: 0.1, sabar_s: 120 },
   tugasan: { semak_ms: 200, sabar_s: 60, sapu_kunci_s: 300 },
   pantau: { dompet_benih_min_ckb: 1000, perbendaharaan_min_ckb: 10000, benih_amaran_peratus: 80, asap_had_s: 600, asap_cuba: 2 },
-  dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40 },
+  dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40, papar_baris: 10 },
   dompet: { bayaran_maks: 50 },
   pilot: { soalan_skala: ["easy", "trust"], soalan_terbuka: ["confusing"], skala_maks: 5, teks_maks_aksara: 200, borang_selepas_bayaran: 1 },
   ckb_rpc_url: "https://rpc.example/",

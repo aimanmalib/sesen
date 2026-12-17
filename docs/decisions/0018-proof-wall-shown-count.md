@@ -49,3 +49,6 @@ pre-deploy captures as the deck's and are replaced at the same time.
 Update 2026-12-12, after the deploy of `e936a19`: the proof wall screenshots were captured again from the live site
 (`scripts/capture-video.mjs`), so the film's proof scene, deck slides 1 and 11, and `docs/images/screenshot-desktop.png`
 and `phone-light-live.png` now show «Payments, as they happened». The film was rendered again with the same narration.
+
+Amended 2026-12-17 by [ADR 0033](0033-phone-steps-and-short-wall.md): `/live` opens with `dinding.papar_baris` rows and
+the line counts the rows on the screen.

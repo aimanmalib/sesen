@@ -24,6 +24,10 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- On a phone each step of setup, practice, the tasks and the requester workspace opens with its title at the top of the
+  screen instead of cut off; the setup text is two sentences with the rest under «More»; `/live` shows ten payments and
+  ten funding transactions with a «Show more» button (new config key `dinding.papar_baris`)
+  ([ADR 0033](docs/decisions/0033-phone-steps-and-short-wall.md)).
 - A batch now finishes: when fewer than four sentences are left, the last task carries the sentences left at the
   same share of the pay, so 3 × 1 and 10 × 1 batches are judged in full and the charge stays within the cost shown
   before launch. `POST /api/tasks` takes an optional `batch` id from a requester's batch link and serves that batch

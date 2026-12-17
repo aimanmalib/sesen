@@ -30,4 +30,6 @@ export interface LiveView {
   payments: LivePayment[];
   channels: LiveChannel[];
   refreshMs: number;
+  /** Rows each list on /live shows first, and adds per tap of its button (config dinding.papar_baris). */
+  rowsStep: number;
 }

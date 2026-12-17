@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useT } from "../lib/i18n";
 import { loadPractice, sendPractice, type PracticeResult, type PracticeView } from "../lib/practice";
 import { answered, codeOf, emptyAnswer, type ItemAnswer, type Kind } from "../lib/task";
+import { useStepTop } from "../lib/step-top";
 import { TaskItemView } from "./TaskItemView";
 
 /**
@@ -16,6 +17,8 @@ export function PracticePanel({ kind, need, onPassed, onClose }: { kind: Kind; n
   const [result, setResult] = useState<PracticeResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  useStepTop(panel, `${view ? "items" : "loading"} ${at} ${result ? "result" : ""}`);
 
   useEffect(() => {
     let live = true;
@@ -52,7 +55,7 @@ export function PracticePanel({ kind, need, onPassed, onClose }: { kind: Kind; n
   const value = values[at] ?? emptyAnswer(kind);
 
   return (
-    <div className="job-body practice" data-kind={kind}>
+    <div ref={panel} className="job-body practice" data-kind={kind}>
       <p className="job-practice-title">{t("practice.title", { kind: t(`task.kinds.${kind}`) })}</p>
       <p className="quiet">{t("practice.lead", { total: total || 4, need })}</p>
 

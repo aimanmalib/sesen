@@ -20,7 +20,7 @@ async function stubLive(page: Page, automated: boolean, settleMs: number | null 
     { ...base, paymentHash: HASH, amount: 3e8, result: "paid", paidAt: 1.7e12 + 1e4, settleMs },
   ];
   const totals = { locks: 2, paid: 1, paidAmount: 3e8, notPaid: 1, channels: 1, automatedPaid: automated ? 1 : 0 };
-  await page.route("**/api/live", (route) => route.fulfill({ json: { totals, payments, channels: [], refreshMs: 60_000 } }));
+  await page.route("**/api/live", (route) => route.fulfill({ json: { totals, payments, channels: [], refreshMs: 60_000, rowsStep: 10 } }));
 }
 
 test("on a 1440 x 900 laptop the first visit shows the headline, lead, main button and product card, in both languages", async ({ page }) => {

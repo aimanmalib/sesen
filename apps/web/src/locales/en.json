@@ -149,9 +149,11 @@
       }
     }
   },
+  "more": "More",
   "work": {
     "title": "Set up your worker wallet",
-    "lead": "Sesen runs a small Fiber node in this browser. Its keys are made here and stay on this device. The node opens a payment channel to Sesen on CKB testnet, funded from Sesen's wallet, usually in one transaction (a separate starting balance first when another setup is in flight), and from then on each task can pay you the moment its check passes.",
+    "lead": "Sesen runs a small Fiber wallet in this browser, and its keys stay on this device. Sesen funds it on CKB testnet, so each task can pay you the moment its check passes.",
+    "more": "The wallet is a Fiber node. It opens a payment channel to Sesen on CKB testnet, funded from Sesen's wallet, usually in one transaction; when another setup is in flight, a separate starting balance comes first.",
     "pseudonym": "Pick a short name",
     "pseudonymHint": "Not your real name. It labels your own work history; Sesen does not ask for a name, phone number or ID.",
     "invite": "Invite code",
@@ -180,7 +182,7 @@
       },
       "channel": {
         "title": "Payment channel opens",
-        "body": "Your node puts {channel} into a channel with Sesen. {reserve} of it stays in the channel as its reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
+        "body": "Your node puts {channel} into a channel with Sesen."
       },
       "ready": {
         "title": "Sesen confirms the channel",
@@ -190,7 +192,7 @@
     "direct": {
       "seed": {
         "title": "Sesen funds your channel",
-        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel, signed by Sesen. {reserve} of it stays in the channel as its reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
+        "body": "{channel} on CKB testnet goes straight from Sesen's wallet into your channel."
       },
       "channel": {
         "title": "Payment channel opens",
@@ -203,7 +205,11 @@
       "done": "Done"
     },
     "tx": "Transaction on the CKB testnet explorer:",
-    "keepOpen": "Testnet blocks come every few seconds, and the channel waits for a few of them. Keep this page open. If a step stalls or fails, Sesen starts setup again by itself and shows each try here; finished steps are kept.",
+    "keepOpen": "Keep this page open while the channel waits for a few testnet blocks. If a step stalls or fails, Sesen tries it again by itself.",
+    "more": {
+      "blocks": "Testnet blocks come every few seconds. Each new try shows here, and finished steps are kept.",
+      "reserve": "{reserve} of the {channel} stays in the channel as its reserve and comes back to you with your balance when you withdraw; the balance shown is the part you can spend."
+    },
     "eta": {
       "step": "Step {n} of {of}:",
       "left": "about {s} left",
@@ -641,7 +647,9 @@
     "openedAt": "opened {time}",
     "how": "How it works and what you can trust",
     "real": "What is real and what is simulated",
-    "shown": "Showing the latest {shown} of {total} locked tasks. The totals above count all of them."
+    "shown": "Showing the latest {shown} of {total} locked tasks. The totals above count all of them.",
+    "morePayments": "Show more payments",
+    "moreChannels": "Show more transactions"
   },
   "how": {
     "title": "How Sesen pays for one task",

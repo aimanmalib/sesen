@@ -2,6 +2,7 @@ import { shortHash } from "../lib/hash";
 import { useT } from "../lib/i18n";
 import { formatCkb, type PublicConfig } from "../lib/config";
 import { errorKey, STEP_IDS, type Progress, type StepId } from "../lib/onboard";
+import { More } from "./More";
 import { SetupClock } from "./SetupClock";
 import { useSetupRetry } from "../lib/use-setup-retry";
 
@@ -61,6 +62,10 @@ export function SetupPanel({ progress, config, onRetry }: { progress: Progress; 
       ) : (
         progress.steps.ready !== "done" && <p className="quiet small">{t("setup.keepOpen")}</p>
       )}
+      <More>
+        <p>{t("setup.more.blocks")}</p>
+        <p>{t("setup.more.reserve", vars)}</p>
+      </More>
     </section>
   );
 }

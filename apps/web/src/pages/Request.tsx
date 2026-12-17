@@ -6,6 +6,7 @@ import { WithdrawPanel } from "../components/WithdrawPanel";
 import { ApiError } from "../lib/api";
 import { formatCkb, usePublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
+import { useStepTop } from "../lib/step-top";
 import { forgetRequesterToken, requesterToken, rq, saveRequesterToken, secretLink, toCkb, tokenFromHash, type Workspace } from "../lib/requester";
 
 const NAME_MAX = 60;
@@ -31,6 +32,9 @@ export function Request() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const page = useRef<HTMLDivElement>(null);
+  useStepTop(page, !token ? "form" : ws ? "open" : null);
 
   useEffect(() => heading.current?.focus(), []);
 
@@ -100,7 +104,7 @@ export function Request() {
   };
 
   return (
-    <div className="wrap section req">
+    <div ref={page} className="wrap section req">
       <header className="work-head">
         <h1 ref={heading} tabIndex={-1}>
           {ws ? ws.name : t("request.title")}

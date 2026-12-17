@@ -78,5 +78,6 @@ export function liveView(db: Db, config: Pick<SesenConfig, "dinding">): LiveView
     payments,
     channels: channelRows.map((c) => ({ fundingTxHash: c.funding_tx_hash, openedAt: c.created_at, automated: AUTOMATED.test(c.pseudonym) })),
     refreshMs: config.dinding.semak_ms,
+    rowsStep: config.dinding.papar_baris,
   };
 }

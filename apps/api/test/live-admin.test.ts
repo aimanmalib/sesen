@@ -56,6 +56,7 @@ describe("proof wall /api/live", () => {
     expect(paid?.settleMs).toBeGreaterThanOrEqual(0);
     expect(live.totals).toEqual({ locks: 2, paid: 1, paidAmount: ok.amount, notPaid: 1, channels: 0, automatedPaid: 0 });
     expect(live.refreshMs).toBe(TEST_CONFIG.dinding.semak_ms);
+    expect(live.rowsStep).toBe(TEST_CONFIG.dinding.papar_baris);
     // Public page: no preimage, no pseudonym, no worker key.
     expect(res.body).not.toContain(preimage.slice(2));
     expect(res.body).not.toMatch(/tester\d+|"preimage"|pubkey/i);
