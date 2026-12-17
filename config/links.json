@@ -13,6 +13,8 @@
     "https://www.prolific.com/pricing": "42.8",
     "https://huggingface.co/api/datasets?filter=language:ms": "\"id\"",
     "https://sesen.sasateguh.com/api/live": "\"payments\"",
+    "https://sesen.sasateguh.com/api/config": "\"rangkaian\"",
+    "https://sesen.sasateguh.com/api/setup/room": "\"open\"",
     "https://api.bnm.gov.my/public/exchange-rate/usd/date/2026-12-11?session=1700&quote=rm": "\"middle_rate\""
   },
   "accept": { "https://api.bnm.gov.my/": "application/vnd.BNM.API.v1+json" },

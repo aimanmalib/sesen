@@ -33,6 +33,15 @@ describe("finding links", () => {
       expect(sources, s).toContain(s);
     }
   });
+
+  it("has a marker for every API address of the site that a judge can meet", () => {
+    // An API answers JSON, never the app shell or a page title, so without a marker the check fails it (17 Dec 2026).
+    const real = JSON.parse(readFileSync(join(ROOT, "config/links.json"), "utf8"));
+    const site = JSON.parse(readFileSync(join(ROOT, "config/evidence.json"), "utf8")).site as string;
+    const api = [...(collect(site) as Map<string, string[]>).keys()].filter((u) => u.startsWith(`${site}/api/`));
+    expect(api.length).toBeGreaterThan(0);
+    for (const u of api) expect(ruleFor(u, site, real), u).toMatchObject({ kind: "marker" });
+  });
 });
 
 describe("judging an answer", () => {
