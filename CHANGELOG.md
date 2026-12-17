@@ -8,6 +8,8 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- Sesen's node is restarted once a day at a quiet hour, and only when no task is in progress; the 10-minute watch
+  also waits for tasks before a memory restart ([ADR 0029](docs/decisions/0029-quiet-node-restart.md)).
 - Setup and the wallet now say that part of the worker's channel funding stays in the channel as its reserve, belongs
   to the worker and comes back with the balance on withdraw (new config key `rizab_saluran_ckb`). After a wrong check
   sentence the task card says why the sentence is not shown and gives a reading tip for the task's kind. Both are
