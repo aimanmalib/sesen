@@ -357,7 +357,8 @@
         "sokongan": "Help with a service",
         "lain": "Something else"
       }
-    }
+    },
+    "fromBatch": "You opened a batch link: that batch’s sentences come to you first while it has work."
   },
   "practice": {
     "title": "Practice first: {kind}",
@@ -427,7 +428,7 @@
     "forget": "Forget on this device",
     "batches": "Batches",
     "noBatches": "No batches yet. Create the first one below; it starts as a draft and costs nothing until you launch it.",
-    "batchMeta": "{kind}, {pay} per task, {redundancy} workers per item",
+    "batchMeta": "{kind}, {pay} per task, {workers} per item",
     "status": {
       "draft": "Draft",
       "running": "Running",
@@ -526,7 +527,7 @@
       "pay": "Pay per task (CKB)",
       "redundancy": "Workers per item",
       "termsHint": "Pay is {min} to {max} CKB per task of {size} judgments; the platform fee is {fee}% on top.",
-      "previewLine": "{items} items × {redundancy} workers = {tasks} tasks at {pay} + {fee} fee",
+      "previewLine": "{items} items × {workers} = {tasks} tasks at {pay} + {fee} fee",
       "problems": {
         "fields": "Line {line}: wrong number of parts for this task kind.",
         "empty": "Line {line}: a part is empty, or both translations are the same.",
@@ -542,12 +543,37 @@
         "no_items": "Add at least one item.",
         "failed": "The batch could not be created. Try again in a moment."
       },
-      "create": "Create batch"
+      "create": "Create batch",
+      "samples": "Load {n} sample sentences",
+      "sampleName": "Sample: {kind}"
+    },
+    "workerOne": "{n} worker",
+    "workerMany": "{n} workers",
+    "share": {
+      "title": "Worker link",
+      "hint": "Send this link to the people you want on this batch. Whoever opens it sets up a worker wallet, and this batch's tasks come to them first.",
+      "copy": "Copy worker link",
+      "copied": "Worker link copied"
+    },
+    "results": {
+      "show": "Show answers",
+      "hide": "Hide answers",
+      "loading": "Loading answers…",
+      "summary": "{answered} of {total} items answered",
+      "item": "Item",
+      "votes": "Answers",
+      "majority": "Majority",
+      "agreement": "Agreement",
+      "worker": "W{n}",
+      "scripted": "scripted",
+      "noVotes": "No answers yet",
+      "noEnglish": "no English words",
+      "note": "Workers are numbered per batch; no names. Answers marked “scripted” come from Sesen’s automated live check: they are not in the downloaded file and not in the majority."
     }
   },
   "guide": {
     "title": "Judge guide",
-    "lead": "Four steps, about five minutes. No wallet and no sign-up; everything runs on CKB testnet.",
+    "lead": "Five steps: four as a worker, then one as a requester who orders data. No wallet and no sign-up; everything runs on CKB testnet.",
     "here": "You are here",
     "hide": "Hide guide",
     "steps": {
@@ -566,10 +592,14 @@
       "live": {
         "title": "Find your payment on the proof wall",
         "body": "Your payment is listed with its hash and its lock and settle times, beside the other recent payments and the transactions that funded the latest channels."
+      },
+      "request": {
+        "title": "Order data and see the answers",
+        "body": "Open a workspace, add the testnet credit, choose “Load sample sentences” and Launch. Copy the worker link, open it in a new tab and do two tasks. Back here, “Show answers” lists each sentence with its answer; Download JSONL holds the same answers."
       }
     },
     "step": "Step {n} of {total}",
-    "short": "Four steps, about five minutes",
+    "short": "Five steps: worker, then requester",
     "start": "Start step 1"
   },
   "live": {

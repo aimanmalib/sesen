@@ -59,6 +59,15 @@ export function BatchForm({ ws, onCreated }: { ws: Workspace; onCreated: () => v
     if (f) setFile({ name: f.name, text: await f.text() });
   };
 
+  /** The template's own sentences, one worker each: a batch two tasks can finish, to see the whole loop. */
+  const loadSamples = () => {
+    if (!tpl) return;
+    setFile(null);
+    setText(tpl.samples.join("\n"));
+    setRedundancy(L.sampleRedundancy);
+    if (name.trim() === "") setName(t("request.form.sampleName", { kind: t(`task.kinds.${tpl.kind}`) }).slice(0, 60));
+  };
+
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setBusy(true);
@@ -118,6 +127,11 @@ export function BatchForm({ ws, onCreated }: { ws: Workspace; onCreated: () => v
         <span className="quiet small">{tpl && t(`request.form.linesHint.${tpl.kind}`, { max: L.itemsMax, chars: L.charsMax })}</span>
       </label>
       <div className="req-file">
+        {tpl && tpl.samples.length > 0 && (
+          <button type="button" className="btn btn-secondary" onClick={loadSamples}>
+            {t("request.form.samples", { n: tpl.samples.length })}
+          </button>
+        )}
         {file ? (
           <>
             <span className="small">{t("request.form.fromFile", { name: file.name })}</span>
@@ -150,7 +164,13 @@ export function BatchForm({ ws, onCreated }: { ws: Workspace; onCreated: () => v
         <div className="req-preview" aria-live="polite">
           <p className="req-preview-total">{ckb(preview.total)}</p>
           <p className="small">
-            {t("request.form.previewLine", { items: preview.items, redundancy: preview.redundancy, tasks: preview.tasks, pay: ckb(preview.pay), fee: ckb(preview.fee) })}
+            {t("request.form.previewLine", {
+              items: preview.items,
+              workers: t(preview.redundancy === 1 ? "request.workerOne" : "request.workerMany", { n: preview.redundancy }),
+              tasks: preview.tasks,
+              pay: ckb(preview.pay),
+              fee: ckb(preview.fee),
+            })}
           </p>
         </div>
       )}

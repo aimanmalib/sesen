@@ -4,6 +4,7 @@ import { formatCkb, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
 import { ApiError } from "../lib/api";
 import { answered, beginTask, codeOf, emptyAnswer, KINDS, leaveOnHide, leaveTask, payMs, resumeTask, submitTask, taskErrorKey, type ItemAnswer, type Kind, type TaskConfig, type TaskView } from "../lib/task";
+import { rememberBatchLink } from "../lib/batch-link";
 import { loadWorkerNode } from "../node/load";
 import { PracticePanel } from "./PracticePanel";
 import { TaskItemView } from "./TaskItemView";
@@ -29,7 +30,9 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
   const [error, setError] = useState<string | null>(null);
   const [at, setAt] = useState(0);
   const [values, setValues] = useState<ItemAnswer[]>([]);
-  const [kind, setKind] = useState<Kind>("T2");
+  // A requester's batch link (/work?batch=…&kind=…) picks the kind and names the batch in each task request.
+  const [link] = useState(() => rememberBatchLink(window.location.search));
+  const [kind, setKind] = useState<Kind>(link?.kind ?? "T2");
   const [left, setLeft] = useState(config.had_masa_tugasan_s);
   /** Kinds whose practice this worker passed in this visit; with `practised` from the server they need no practice. */
   const [passedHere, setPassedHere] = useState<Kind[]>([]);
@@ -96,7 +99,7 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
     setPhase("locking");
     try {
       const node = await loadWorkerNode();
-      const v = await beginTask(node, cfg, abort.current.signal, want);
+      const v = await beginTask(node, cfg, abort.current.signal, want, link?.batch);
       setTask(v);
       if (failAtOnce) {
         setPhase("checking");
@@ -155,6 +158,7 @@ export function TaskPanel({ config, practised = [], onSettled }: { config: Publi
           </button>
         ))}
       </div>
+      {link && <p className="quiet small">{t("task.fromBatch")}</p>}
       {needsPractice && (
         <p className="job-practice-note small" data-testid="practice-note">
           {t("task.practiceFirst", { kind: t(`task.kinds.${kind}`), need: config.kuiz.ambang_lulus })}

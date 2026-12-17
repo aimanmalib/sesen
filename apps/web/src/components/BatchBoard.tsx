@@ -2,7 +2,8 @@ import { useState } from "react";
 import { ApiError } from "../lib/api";
 import { formatCkb } from "../lib/config";
 import { useT } from "../lib/i18n";
-import { downloadExport, rq, toCkb, type Board } from "../lib/requester";
+import { batchLink, downloadExport, rq, toCkb, type Board } from "../lib/requester";
+import { BatchResults } from "./BatchResults";
 
 /** Most cells a progress row draws; a larger batch fills them in proportion. */
 const CELLS_MAX = 40;
@@ -27,6 +28,17 @@ function Row({ b, balance, feePercent, onChanged }: { b: Board; balance: number;
   const { t, lang } = useT();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [open, setOpen] = useState(false);
+  const link = batchLink(window.location.origin, b);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
   const act = async (action: "launch" | "pause" | "end") => {
     setBusy(true);
     setError(null);
@@ -49,7 +61,9 @@ function Row({ b, balance, feePercent, onChanged }: { b: Board; balance: number;
         <h3>{b.name}</h3>
         <span className="req-status">{t(`request.status.${b.status}`)}</span>
       </div>
-      <p className="quiet small">{t("request.batchMeta", { kind: t(`task.kinds.${b.kind}`), pay: ckb(b.pay), redundancy: b.redundancy })}</p>
+      <p className="quiet small">
+        {t("request.batchMeta", { kind: t(`task.kinds.${b.kind}`), pay: ckb(b.pay), workers: t(b.redundancy === 1 ? "request.workerOne" : "request.workerMany", { n: b.redundancy }) })}
+      </p>
       <Cells done={b.done} wanted={b.wanted} />
       <dl className="req-figures">
         <div>
@@ -102,6 +116,20 @@ function Row({ b, balance, feePercent, onChanged }: { b: Board; balance: number;
           {t(`request.errors.${error}`)}
         </p>
       )}
+      {b.status !== "ended" && (
+        <div className="req-share">
+          <h4 className="req-label">{t("request.share.title")}</h4>
+          <p className="quiet small">{t("request.share.hint")}</p>
+          <p className="mono small req-link-text">{link}</p>
+          <button type="button" className="btn btn-secondary" onClick={() => void copy()}>
+            {copied ? t("request.share.copied") : t("request.share.copy")}
+          </button>
+        </div>
+      )}
+      <button type="button" className="text-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? t("request.results.hide") : t("request.results.show")}
+      </button>
+      {open && <BatchResults batchId={b.id} kind={b.kind} version={b.done} />}
     </li>
   );
 }

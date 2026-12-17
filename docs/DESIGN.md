@@ -77,17 +77,21 @@ invoice opens inline and shows the invoice in a mono box), and the secret link i
 separated by rules, not cards: the name in heavy type with a status pill (soft accent while running), then the
 judgments as a row of sen cells (filled accent per judgment done, at most 40 cells), then five figures as a
 definition list (judgments, pass rate, agreement, spent, locked now), then outlined buttons and "End batch" as a
-quiet text button. The new-batch form's one accent button is "Create batch"; the cost preview is the form's one
+quiet text button. Under them, while the batch is not ended, the worker link in the same mono box with an outlined
+"Copy worker link", and a quiet "Show answers" text button that opens the answers table: item, answers (worker number
+in small mono, the answer in words; a scripted vote dimmed with the outlined mono tag), majority, agreement. Rules
+between rows, no cards; below 640 px each row becomes a stack with the column name before each value. The form's
+outlined "Load n sample sentences" sits beside "Upload CSV". The new-batch form's one accent button is "Create batch"; the cost preview is the form's one
 figure in display type, on the soft accent.
 
 ## Judge guide (every page but /admin)
 
 A band in the page flow under the header, on the soft accent, never an overlay. It opens by itself on the first
 visit as one row (title toggle, an outlined "Start step 1" button, close), so the hero stays on the first screen. The
-title opens one line of lead and the four steps of the judge path as a real ordered list, each a link with an outlined
-cell (filled accent for the step whose page is open, with a "You are here" pill). On a laptop the steps sit in four
+title opens one line of lead and the five steps of the judge path (four as a worker, the last on `/request`) as a real ordered list, each a link with an outlined
+cell (filled accent for the step whose page is open, with a "You are here" pill). On a laptop the steps sit in five
 columns with their text; on a phone the list shows titles only, plus the text of the current step.
-Picking a step folds the band to one row ("Step n of 4"); the cross button hides it for good; the footer opens it
+Picking a step folds the band to one row ("Step n of 5"); the cross button hides it for good; the footer opens it
 again.
 
 ## Proof wall (`/live`), How it works (`/how`), Real and simulated (`/real`)

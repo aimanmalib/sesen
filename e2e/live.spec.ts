@@ -33,7 +33,7 @@ test("the judge guide opens by itself on the first visit, hides for good, and th
   // It starts as one row; its title opens the list.
   await expect(guide.getByRole("link", { name: en.guide.start })).toBeVisible();
   await guide.getByRole("button", { name: en.guide.title }).click();
-  for (const s of ["work", "task", "wallet", "live"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
+  for (const s of ["work", "task", "wallet", "live", "request"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
   await expectFloor(page);
   await page.setViewportSize(NARROW);
   await expectFloor(page);
@@ -76,13 +76,13 @@ test("on a phone the guide row leaves the headline and the main button on the fi
   await page.setViewportSize(NARROW);
   await expectFloor(page);
   await guide.getByRole("button", { name: en.guide.title }).click();
-  for (const s of ["work", "task", "wallet", "live"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
+  for (const s of ["work", "task", "wallet", "live", "request"]) await expect(guide.getByRole("link", { name: en.guide.steps[s].title })).toBeVisible();
   await expectFloor(page);
   // The row's own "Start step 1" button goes to the worker page and leaves the guide as one row.
   await page.reload();
   await guide.getByRole("link", { name: en.guide.start }).click();
   await expect(page).toHaveURL(/\/work$/);
-  await expect(guide.getByText(en.guide.step.replace("{n}", "1").replace("{total}", "4"))).toBeVisible();
+  await expect(guide.getByText(en.guide.step.replace("{n}", "1").replace("{total}", "5"))).toBeVisible();
   await expect(guide.getByRole("link")).toHaveCount(0);
 });
 
@@ -98,7 +98,7 @@ test("judge path: guide, paid task, wallet, then the payment on the proof wall, 
   await expect(page).toHaveURL(/\/work$/);
   // Off the start page the guide is one row naming the step; it opens to the full list.
   const guide = page.getByRole("complementary", { name: en.guide.title });
-  await expect(guide.getByText(en.guide.step.replace("{n}", "1").replace("{total}", "4"))).toBeVisible();
+  await expect(guide.getByText(en.guide.step.replace("{n}", "1").replace("{total}", "5"))).toBeVisible();
   await expect(guide.getByRole("link")).toHaveCount(0);
   await expect(page.locator('.setup-step[data-step="ready"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
   await page.route("**/api/live", (route) =>

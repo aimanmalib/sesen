@@ -281,3 +281,94 @@
 .req .btn {
   font-weight: 600;
 }
+
+/* Worker link and the answers table, inside a batch row (JR2b). Rules and a tint, no cards. */
+.req-share {
+  display: grid;
+  gap: var(--u);
+  justify-items: start;
+  width: 100%;
+  max-width: 44rem;
+}
+.req-results {
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+  width: 100%;
+  min-width: 0;
+}
+.req-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.req-table th,
+.req-table td {
+  padding: var(--u) calc(var(--u) * 1.5) var(--u) 0;
+  border-top: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.req-table thead th {
+  border-top: 0;
+  color: var(--ink-quiet);
+  font-weight: 600;
+}
+.req-table tbody th {
+  width: 42%;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.req-votes {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.req-votes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 0.75);
+}
+.req-votes li[data-scripted="true"] {
+  color: var(--ink-quiet);
+}
+.req-voter {
+  color: var(--ink-quiet);
+  font-size: var(--fs-data);
+}
+/* Phones: each item becomes a short stack, every value named by its column. */
+@media (max-width: 639px) {
+  .req-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .req-table tr {
+    display: grid;
+    gap: calc(var(--u) * 0.75);
+    padding-block: calc(var(--u) * 1.5);
+    border-top: 1px solid var(--rule);
+  }
+  .req-table tbody th,
+  .req-table td {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--u);
+    width: auto;
+    padding: 0;
+    border-top: 0;
+  }
+  .req-table tbody th {
+    display: block;
+  }
+  .req-table td::before {
+    content: attr(data-label);
+    color: var(--ink-quiet);
+  }
+}

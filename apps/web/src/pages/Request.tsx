@@ -55,6 +55,17 @@ export function Request() {
     };
   }, [token, apply]);
   const refresh = useCallback(() => void fetchWorkspace().then(apply), [apply]);
+  // Coming back from a worker tab (the batch link) shows the answers that arrived meanwhile.
+  useEffect(() => {
+    if (!token) return;
+    const back = () => document.visibilityState === "visible" && refresh();
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("focus", back);
+    return () => {
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("focus", back);
+    };
+  }, [token, refresh]);
 
   const create = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

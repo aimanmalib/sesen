@@ -79,6 +79,8 @@ export interface Limits {
   payDefaultCkb: number;
   redundancyMax: number;
   redundancyDefault: number;
+  /** Workers per item that «Load sample sentences» sets. */
+  sampleRedundancy: number;
   itemsMax: number;
   charsMax: number;
   feePercent: number;
@@ -95,7 +97,8 @@ export interface Workspace {
   /** Shannons that can go back out to the requester's own Fiber node (Fiber money in, not yet spent or withdrawn). */
   withdrawable: number;
   batches: Board[];
-  templates: { id: string; kind: Kind; columns: string[]; gold: number }[];
+  /** `samples`: the template's own sentences as pasted lines, for «Load sample sentences». */
+  templates: { id: string; kind: Kind; columns: string[]; gold: number; samples: string[] }[];
   limits: Limits;
   fiber: boolean;
 }
@@ -125,6 +128,18 @@ export interface Withdrawal {
   amount: number;
   status: "pending" | "paid" | "failed";
 }
+
+/** One row of the on-screen results table. `scripted` marks a vote from the scripted live check (never in the export). */
+export interface ItemResult {
+  itemId: number;
+  content: unknown;
+  votes: { worker: number; value: unknown; scripted: boolean }[];
+  majority: unknown;
+  agreement: number | null;
+}
+
+/** The worker link a requester shares: a worker who opens it gets this batch's tasks first (`kind` picks the task type). */
+export const batchLink = (origin: string, b: { id: number; kind: Kind }) => `${origin}/work?batch=${b.id}&kind=${b.kind}`;
 
 export interface BatchDraft {
   name: string;

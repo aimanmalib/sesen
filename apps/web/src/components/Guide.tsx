@@ -3,12 +3,13 @@ import { useGuideMode } from "../lib/guide";
 import { useT } from "../lib/i18n";
 import { Link } from "../lib/route";
 
-/** The four steps of the judge path (PRD 3.1, M4), each with the page it happens on. */
+/** The steps of the judge path (PRD 3.1, M4), each with the page it happens on: four as a worker, one as a requester. */
 const STEPS = [
   { id: "work", href: "/work" },
   { id: "task", href: "/work" },
   { id: "wallet", href: "/work" },
   { id: "live", href: "/live" },
+  { id: "request", href: "/request" },
 ] as const;
 
 /**

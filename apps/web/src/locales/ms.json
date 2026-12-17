@@ -357,7 +357,8 @@
         "sokongan": "Bantuan dengan servis",
         "lain": "Lain-lain"
       }
-    }
+    },
+    "fromBatch": "Anda membuka pautan kelompok: ayat kelompok itu sampai kepada anda dahulu selagi ada kerja."
   },
   "practice": {
     "title": "Latihan dahulu: {kind}",
@@ -427,7 +428,7 @@
     "forget": "Lupakan pada peranti ini",
     "batches": "Kelompok",
     "noBatches": "Belum ada kelompok. Cipta yang pertama di bawah; ia bermula sebagai draf dan tiada kos sehingga dilancar.",
-    "batchMeta": "{kind}, {pay} setiap tugasan, {redundancy} pekerja setiap butir",
+    "batchMeta": "{kind}, {pay} setiap tugasan, {workers} setiap butir",
     "status": {
       "draft": "Draf",
       "running": "Berjalan",
@@ -526,7 +527,7 @@
       "pay": "Bayaran setiap tugasan (CKB)",
       "redundancy": "Pekerja setiap butir",
       "termsHint": "Bayaran {min} hingga {max} CKB setiap tugasan {size} penilaian; yuran platform {fee}% di atasnya.",
-      "previewLine": "{items} butir × {redundancy} pekerja = {tasks} tugasan pada {pay} + yuran {fee}",
+      "previewLine": "{items} butir × {workers} = {tasks} tugasan pada {pay} + yuran {fee}",
       "problems": {
         "fields": "Baris {line}: bilangan bahagian salah untuk jenis tugasan ini.",
         "empty": "Baris {line}: ada bahagian kosong, atau kedua-dua terjemahan sama.",
@@ -542,12 +543,37 @@
         "no_items": "Tambah sekurang-kurangnya satu butir.",
         "failed": "Kelompok tidak dapat dicipta. Cuba lagi sebentar lagi."
       },
-      "create": "Cipta kelompok"
+      "create": "Cipta kelompok",
+      "samples": "Muat {n} ayat contoh",
+      "sampleName": "Contoh: {kind}"
+    },
+    "workerOne": "{n} pekerja",
+    "workerMany": "{n} pekerja",
+    "share": {
+      "title": "Pautan pekerja",
+      "hint": "Hantar pautan ini kepada orang yang anda mahu dalam kelompok ini. Sesiapa yang membukanya menyediakan dompet pekerja, dan tugasan kelompok ini sampai kepadanya dahulu.",
+      "copy": "Salin pautan pekerja",
+      "copied": "Pautan pekerja disalin"
+    },
+    "results": {
+      "show": "Tunjuk jawapan",
+      "hide": "Sembunyi jawapan",
+      "loading": "Memuat jawapan…",
+      "summary": "{answered} daripada {total} butir dijawab",
+      "item": "Butir",
+      "votes": "Jawapan",
+      "majority": "Majoriti",
+      "agreement": "Persetujuan",
+      "worker": "P{n}",
+      "scripted": "berskrip",
+      "noVotes": "Belum ada jawapan",
+      "noEnglish": "tiada perkataan Inggeris",
+      "note": "Pekerja dinomborkan bagi setiap kelompok; tiada nama. Jawapan bertanda “berskrip” datang daripada semakan hidup automatik Sesen: ia tiada dalam fail muat turun dan tidak dikira dalam majoriti."
     }
   },
   "guide": {
     "title": "Panduan juri",
-    "lead": "Empat langkah, kira-kira lima minit. Tiada dompet dan tiada pendaftaran; semuanya berjalan di testnet CKB.",
+    "lead": "Lima langkah: empat sebagai pekerja, kemudian satu sebagai peminta yang memesan data. Tiada dompet dan tiada pendaftaran; semuanya berjalan di testnet CKB.",
     "here": "Anda di sini",
     "hide": "Sembunyikan panduan",
     "steps": {
@@ -566,10 +592,14 @@
       "live": {
         "title": "Cari bayaran anda di dinding bukti",
         "body": "Bayaran anda disenaraikan dengan hash serta masa kunci dan masa selesai, di sebelah bayaran terkini yang lain dan transaksi yang membiayai saluran terbaharu."
+      },
+      "request": {
+        "title": "Pesan data dan lihat jawapannya",
+        "body": "Buka ruang kerja, tambah kredit testnet, pilih “Muat ayat contoh” dan Lancar. Salin pautan pekerja, buka dalam tab baharu dan siapkan dua tugasan. Kembali ke sini, “Tunjuk jawapan” menyenaraikan setiap ayat dengan jawapannya; Muat turun JSONL memegang jawapan yang sama."
       }
     },
     "step": "Langkah {n} daripada {total}",
-    "short": "Empat langkah, kira-kira lima minit",
+    "short": "Lima langkah: pekerja, kemudian peminta",
     "start": "Mula langkah 1"
   },
   "live": {

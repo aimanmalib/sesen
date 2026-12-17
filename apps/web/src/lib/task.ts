@@ -89,9 +89,11 @@ export const codeOf = (e: unknown): string => (e instanceof ApiError ? e.code : 
 const DONE_INVOICE = new Set(["Cancelled", "Expired"]);
 
 /** Requests a task, makes its hold invoice and waits until this node sees the platform's payment arrive (locked). */
-export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSignal, kind?: Kind): Promise<TaskView> {
+/** `batch`: the batch link this tab opened (lib/batch-link.ts); the server serves that batch first. */
+export async function beginTask(node: WorkerNode, c: TaskConfig, signal: AbortSignal, kind?: Kind, batch?: number): Promise<TaskView> {
   await reconnect(node, c, signal);
-  const t = await api<TaskView>("POST", "/api/tasks", kind ? { kind } : undefined);
+  const body = { ...(kind ? { kind } : {}), ...(batch ? { batch } : {}) };
+  const t = await api<TaskView>("POST", "/api/tasks", Object.keys(body).length ? body : undefined);
   try {
     const invoice = await node.holdInvoice(t.paymentHash, BigInt(t.amount), c.expirySeconds, `Sesen task ${t.id}`);
     const locked = await lock(node, c, signal, t.id, invoice);

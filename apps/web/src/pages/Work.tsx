@@ -10,6 +10,7 @@ import { api, ApiError, clearSession } from "../lib/api";
 import { usePublicConfig, type PublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
 import { errorKey, hasSession, initialProgress, runOnboarding, type Progress, type Registration } from "../lib/onboard";
+import { rememberBatchLink } from "../lib/batch-link";
 import { askRoom, roomKey, type Room } from "../lib/room";
 import { loadWorkerNode, nodeSupported } from "../node/load";
 
@@ -52,6 +53,8 @@ export function Work() {
   const [skills, setSkills] = useState<string[]>([]);
   const who = useRef<Registration | null>(null);
   const [pilotCode] = useState(pilotCodeFromUrl);
+  // A batch link is kept for this tab before setup starts, so the first paid task after setup comes from that batch.
+  useState(() => rememberBatchLink(window.location.search));
   const askConsent = pilotCode !== "" || formError === "consent_required";
   const abort = useRef<AbortController | null>(null);
   // Limits are said on this first screen, before the name and the quiz (ADR 0021).
