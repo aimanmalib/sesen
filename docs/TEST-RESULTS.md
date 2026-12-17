@@ -1338,6 +1338,20 @@ no task was requested, locked or submitted before it.
 | `pickTask` on the live database, read-only, T2, a new worker | batch 12, 4 sentences + 1 gold item |
 | same for the newest `smoke-…` worker | no task |
 
-Worker link for the batch: `https://sesen.sasateguh.com/work?batch=12&kind=T2`. Batches 1 and 8 are resumed when every
-sentence of batch 12 has at least two answers from people, or at 2026-12-18 06:00 UTC, whichever comes first.
+Worker link for the batch: `https://sesen.sasateguh.com/work?batch=12&kind=T2`. 
+The pause was a mistake and lasted from 04:20 to 04:49 UTC. With batches 1 and 8 paused and batches 10 and 11 fully
+answered, a scripted worker had no T2 task at all: a live smoke at 04:37 UTC failed with «No task is waiting right
+now», the daily check would have failed the same way, and after the 6 tasks of batch 12 people would have had no T2
+task either. The pause was not needed: `pickTask` already serves people batch 12 first and never gives it to a
+`smoke-…` worker.
+
+| Step (04:49 UTC) | Result |
+|---|---|
+| `batch-cli.js resume 8`, `resume 1` | both `running` again, their original state; nothing is left to resume later |
+| Answer slots still open, T2 | batch 8: 442 before the check below; batch 12: 24; batches 1, 10, 11: 0 |
+| `pickTask`, read-only, a new worker | batch 12 (people first) |
+| same for the newest `smoke-…` worker | batch 8 |
+| `scripts/daily-check.mjs`, the command the nightly job runs, with its own smoke code (on the host, Chromium) | exit 0, first try: PAID at 118.3 s, settle 1,116 ms, `0x6b85fc50e127612fe2fdd8d8c10be83f6044fbfdce9e647b77f26852bef4746a`; the failed check moved nothing |
+| Batch 12 after that check | 24 slots open: the scripted worker took none |
+
 Unit tests: `apps/api/test/people-batch.test.ts` 3/3; its two serving tests fail on the previous `task-pick.ts`.

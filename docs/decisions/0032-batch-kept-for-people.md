@@ -20,8 +20,9 @@ so a few live checks could leave a sentence with fewer than two answers from peo
   from the template's first sample sentences (the ones «Load sample sentences» uses), at the configured task pay,
   marks it people-only and launches it. `batch-cli.js pause|resume|end <batch-id>` changes the status of any batch
   with the same rules as the requester screen (work already locked still finishes).
-- The team's other T2 batches are paused while the small batch runs and resumed when it has its answers or at the
-  plan's cut-off, whichever comes first. The command, the batch id and the original states are in TEST-RESULTS.
+- The team's other T2 batches keep running. The order alone puts people on the small batch first, and the scripted
+  check, judges and people who finish the small batch still need another batch to draw from. Pausing them was tried for
+  29 minutes on 2026-12-17 and left scripted workers with no task (TEST-RESULTS, «Batch kept for people»).
 
 ## Testing
 
@@ -31,5 +32,5 @@ paused. The two serving tests fail on the previous `task-pick.ts`.
 
 ## How to undo
 
-`batch-cli.js resume` the paused batches and `end` the people batch, or revert the commit: with the column ignored the
+`batch-cli.js end` the people batch, or revert the commit: with the column ignored the
 batch is served in id order like any other. `deploy/deploy.sh --rollback` steps the schema down (ADR 0014).

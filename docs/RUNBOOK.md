@@ -104,6 +104,7 @@ hashes. It uses one seed from the per-network daily limit.
 | Change task text | `config/tugasan/*.json` (sources in [DATA-SOURCES.md](DATA-SOURCES.md)) |
 | Change interface text | `apps/web/src/locales/ms.json` and `en.json` (same keys; a test enforces it) |
 | Roll back | `bash deploy/deploy.sh --rollback` (steps the schema down when needed) |
+| Pause one batch | `batch-cli.js pause <id>` in the app container. Keep one running T2 batch that is not kept for people and has open sentences: the daily check and anyone who finished the people batch draw from it |
 | Pilot numbers | `bash scripts/pilot-metrics.sh` |
 | Treasury and seed balances | `node scripts/treasury.mjs show`, `node scripts/seed-wallet.mjs show` |
 | Daily check while people depend on the site | `SESEN_INVITE_FILE=<file> node scripts/daily-check.mjs` (below) |

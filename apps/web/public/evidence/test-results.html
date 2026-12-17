@@ -3331,9 +3331,45 @@ no task was requested, locked or submitted before it.</p>
 <td>no task</td>
 </tr>
 </tbody></table></div>
-<p>Worker link for the batch: <code>https://sesen.sasateguh.com/work?batch=12&amp;kind=T2</code>. Batches 1 and 8 are resumed when every
-sentence of batch 12 has at least two answers from people, or at 2026-12-18 06:00 UTC, whichever comes first.
-Unit tests: <code>apps/api/test/people-batch.test.ts</code> 3/3; its two serving tests fail on the previous <code>task-pick.ts</code>.</p>
+<p>Worker link for the batch: <code>https://sesen.sasateguh.com/work?batch=12&amp;kind=T2</code>. 
+The pause was a mistake and lasted from 04:20 to 04:49 UTC. With batches 1 and 8 paused and batches 10 and 11 fully
+answered, a scripted worker had no T2 task at all: a live smoke at 04:37 UTC failed with «No task is waiting right
+now», the daily check would have failed the same way, and after the 6 tasks of batch 12 people would have had no T2
+task either. The pause was not needed: <code>pickTask</code> already serves people batch 12 first and never gives it to a
+<code>smoke-…</code> worker.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step (04:49 UTC)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>batch-cli.js resume 8</code>, <code>resume 1</code></td>
+<td>both <code>running</code> again, their original state; nothing is left to resume later</td>
+</tr>
+<tr>
+<td>Answer slots still open, T2</td>
+<td>batch 8: 442 before the check below; batch 12: 24; batches 1, 10, 11: 0</td>
+</tr>
+<tr>
+<td><code>pickTask</code>, read-only, a new worker</td>
+<td>batch 12 (people first)</td>
+</tr>
+<tr>
+<td>same for the newest <code>smoke-…</code> worker</td>
+<td>batch 8</td>
+</tr>
+<tr>
+<td><code>scripts/daily-check.mjs</code>, the command the nightly job runs, with its own smoke code (on the host, Chromium)</td>
+<td>exit 0, first try: PAID at 118.3 s, settle 1,116 ms, <code>0x6b85fc50e127612fe2fdd8d8c10be83f6044fbfdce9e647b77f26852bef4746a</code>; the failed check moved nothing</td>
+</tr>
+<tr>
+<td>Batch 12 after that check</td>
+<td>24 slots open: the scripted worker took none</td>
+</tr>
+</tbody></table></div>
+<p>Unit tests: <code>apps/api/test/people-batch.test.ts</code> 3/3; its two serving tests fail on the previous <code>task-pick.ts</code>.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
