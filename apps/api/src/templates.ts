@@ -163,6 +163,14 @@ export const templateItems = (t: Template): TemplateRow[] => rows(t, "batch");
 /** The four practice items of a template, each with its answer as JSON. */
 export const practiceItems = (t: Template): TemplateRow[] => rows(t, "practice");
 
+/**
+ * The first `n` ordinary items of a template as lines in the pasted-lines format (T1: English | A | B), for the batch
+ * form's «Load sample sentences». They are the Sesen team's own sentences (docs/DATA-SOURCES.md), not owner data.
+ */
+export function sampleLines(t: Template, n: number): string[] {
+  return t.jenis === "T1" ? t.butir.slice(0, n).map((p) => `${p.en} | ${p.a} | ${p.b}`) : t.butir.slice(0, n);
+}
+
 /** The template that holds the practice items for a kind (the first by id, as templates load sorted by file). */
 export function practiceTemplate(templates: ReadonlyMap<string, Template>, kind: string): Template | undefined {
   return [...templates.values()].find((t) => t.jenis === kind);

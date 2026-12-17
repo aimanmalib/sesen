@@ -41,7 +41,9 @@
     "invois_maks_ckb": 5000,
     "invois_tamat_s": 3600,
     "keluar_min_ckb": 1,
-    "keluar_sabar_s": 300
+    "keluar_sabar_s": 300,
+    "contoh_butir": 8,
+    "contoh_lebihan": 1
   },
   "pengeluaran_kadar_yuran": 1000,
   "nod": {

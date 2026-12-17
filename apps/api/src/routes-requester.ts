@@ -18,7 +18,7 @@ import {
   type BatchAction,
 } from "./requesters.js";
 import { csvColumns, parseRows, type RowFormat } from "./rows.js";
-import type { Template } from "./templates.js";
+import { sampleLines, type Template } from "./templates.js";
 import { refreshWithdrawals, startWithdrawal, withdrawable } from "./withdrawals.js";
 
 export interface RequesterRouteDeps {
@@ -94,13 +94,14 @@ export function registerRequesterRoutes(app: FastifyInstance, { config, db, temp
       balance: balance(db, account.requester(r.id)),
       withdrawable: withdrawable(db, r.id),
       batches: batchBoards(db, r.id),
-      templates: [...templates.values()].map((t) => ({ id: t.id, kind: t.jenis, columns: csvColumns(t), gold: t.emas.length })),
+      templates: [...templates.values()].map((t) => ({ id: t.id, kind: t.jenis, columns: csvColumns(t), gold: t.emas.length, samples: sampleLines(t, p.contoh_butir) })),
       limits: {
         payMinCkb: p.bayaran_min_ckb,
         payMaxCkb: p.bayaran_maks_ckb,
         payDefaultCkb: config.bayaran_tugasan_ckb,
         redundancyMax: p.lebihan_maks,
         redundancyDefault: config.lebihan_lalai,
+        sampleRedundancy: Math.min(p.contoh_lebihan, p.lebihan_maks),
         itemsMax: config.kelompok_butir_maks,
         charsMax: p.teks_maks_aksara,
         feePercent: config.yuran_platform_peratus,
@@ -211,6 +212,19 @@ export function registerRequesterRoutes(app: FastifyInstance, { config, db, temp
       } catch (e) {
         return fail(reply, e);
       }
+    },
+  );
+
+  // The on-screen results table: the export's rows plus the scripted live check's votes, marked (never in the export).
+  app.get<{ Params: { id: number } }>(
+    "/api/requester/batches/:id/results",
+    { schema: { params: { type: "object", required: ["id"], properties: { id: { type: "integer", minimum: 1 } } } } },
+    async (req, reply) => {
+      const r = auth(req, reply);
+      if (!r) return reply;
+      const b = db.prepare("select id from batches where id = ? and requester_id = ?").get(req.params.id, r.id);
+      if (!b) return reply.code(404).send({ error: "not_found" });
+      return reply.header("cache-control", "no-store").send({ items: itemResults(db, req.params.id, { scripted: true }) });
     },
   );
 

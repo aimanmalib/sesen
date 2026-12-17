@@ -35,37 +35,44 @@ export interface BatchBoard {
 export interface ItemResult {
   itemId: number;
   content: unknown;
-  /** Each vote's answer (JSON value as the worker sent it) and a per-batch worker number, never a name. */
-  votes: { worker: number; value: unknown }[];
+  /**
+   * Each vote's answer (JSON value as the worker sent it) and a per-batch worker number, never a name. `scripted`
+   * (on-screen table only) marks a vote from the scripted live check; the export never holds those votes.
+   */
+  votes: { worker: number; value: unknown; scripted?: boolean }[];
   /** The label most votes gave; null with no votes or a tie at the top. */
   majority: unknown;
   /** Votes for the majority label / all votes; null with no votes. */
   agreement: number | null;
 }
 
-/** Votes on the requester's items in one batch, grouped per item. */
-export function itemResults(db: Db, batchId: number): ItemResult[] {
+/**
+ * Votes on the requester's items in one batch, grouped per item. Majority and agreement count people only. With
+ * `scripted` the votes of the scripted live check are listed too, marked, for the workspace's on-screen table.
+ */
+export function itemResults(db: Db, batchId: number, opts: { scripted?: boolean } = {}): ItemResult[] {
   const items = db.prepare("select id, content from items where batch_id = ? and gold_answer is null order by id").all(batchId) as { id: number; content: string }[];
   const votes = db
     .prepare(
-      `select a.item_id, a.value, t.worker_id from answers a
+      `select a.item_id, a.value, t.worker_id, (w.pseudonym like 'smoke-%') as scripted from answers a
        join tasks t on t.id = a.task_id join workers w on w.id = t.worker_id
-       where t.batch_id = ? and t.status = 'passed' and ${HUMAN}
+       where t.batch_id = ? and t.status = 'passed' and (${HUMAN} or ?)
        order by a.item_id, t.decided_at, t.id`,
     )
-    .all(batchId) as { item_id: number; value: string; worker_id: number }[];
+    .all(batchId, opts.scripted ? 1 : 0) as { item_id: number; value: string; worker_id: number; scripted: number }[];
   const workerNo = new Map<number, number>();
-  const byItem = new Map<number, { worker: number; value: string }[]>();
+  const byItem = new Map<number, { worker: number; value: string; scripted: boolean }[]>();
   for (const v of votes) {
     if (!workerNo.has(v.worker_id)) workerNo.set(v.worker_id, workerNo.size + 1);
     const list = byItem.get(v.item_id) ?? [];
-    list.push({ worker: workerNo.get(v.worker_id) as number, value: v.value });
+    list.push({ worker: workerNo.get(v.worker_id) as number, value: v.value, scripted: v.scripted === 1 });
     byItem.set(v.item_id, list);
   }
   return items.map((it) => {
     const list = byItem.get(it.id) ?? [];
+    const people = list.filter((v) => !v.scripted);
     const counts = new Map<string, { n: number; value: string }>();
-    for (const v of list) {
+    for (const v of people) {
       const key = canonicalAnswer(v.value);
       const c = counts.get(key) ?? { n: 0, value: v.value };
       c.n++;
@@ -77,9 +84,9 @@ export function itemResults(db: Db, batchId: number): ItemResult[] {
     return {
       itemId: it.id,
       content: JSON.parse(it.content) as unknown,
-      votes: list.map((v) => ({ worker: v.worker, value: JSON.parse(v.value) as unknown })),
+      votes: list.map((v) => ({ worker: v.worker, value: JSON.parse(v.value) as unknown, ...(opts.scripted ? { scripted: v.scripted } : {}) })),
       majority: top && !tie ? (JSON.parse(top.value) as unknown) : null,
-      agreement: top ? top.n / list.length : null,
+      agreement: top ? top.n / people.length : null,
     };
   });
 }
