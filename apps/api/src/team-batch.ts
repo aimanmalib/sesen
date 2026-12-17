@@ -62,9 +62,10 @@ export function fundTeam(db: Db, requesterId: number, ckb: number, at: number): 
  * sentences» puts in the requester form), `redundancy` answers each, at the configured task pay, created in the team's
  * workspace and launched. Scripted workers are never served it and people are served it first (task-pick.ts).
  */
-export function createPeopleBatch(db: Db, config: SesenConfig, requesterId: number, t: Template, name: string, items: number, redundancy: number, at: number): number {
-  const { items: rows, problems } = parseRows(t, "lines", sampleLines(t, items).join("\n"), config.peminta.teks_maks_aksara, config.kelompok_butir_maks);
-  if (problems.length || rows.length !== items) throw new Error(`template ${t.id} has no ${items} clean sample sentences`);
+export function createPeopleBatch(db: Db, config: SesenConfig, requesterId: number, t: Template, name: string, items: number, redundancy: number, at: number, lines?: string[]): number {
+  const source = lines ?? sampleLines(t, items);
+  const { items: rows, problems } = parseRows(t, "lines", source.join("\n"), config.peminta.teks_maks_aksara, config.kelompok_butir_maks);
+  if (problems.length || rows.length !== items) throw new Error(`template ${t.id}: ${lines ? "the given lines are not" : "has no"} ${items} clean sentences`);
   return db.transaction(() => {
     const id = createBatch(db, config, requesterId, t, { name, payCkb: config.bayaran_tugasan_ckb, redundancy }, rows, at);
     db.prepare("update batches set people_only = 1 where id = ?").run(id);

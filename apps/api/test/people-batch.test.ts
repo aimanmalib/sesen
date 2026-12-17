@@ -66,4 +66,24 @@ describe("a batch kept for people (ADR 0032)", () => {
     expect(setTeamBatchStatus(db, TEST_CONFIG, team.batchId, "launch", 3)).toBe("running");
     expect(() => setTeamBatchStatus(db, TEST_CONFIG, 999, "pause", 4)).toThrow(/no batch/);
   });
+  it("can be built from given lines instead of the sample sentences (batch-cli people-lines, ADR 0035)", () => {
+    const db = openDb(":memory:");
+    const team = loadTeamBatch(db, TEST_CONFIG, FROZEN, 0);
+    fundTeam(db, team.requesterId, 100, 0);
+    const lines = ["kami nak order lunch", "dia dah reply email tadi", "jom check jadual esok"];
+    const id = createPeopleBatch(db, TEST_CONFIG, team.requesterId, FROZEN, "From lines", lines.length, 2, 0, lines);
+    const b = db.prepare("select status, redundancy, people_only from batches where id = ?").get(id);
+    expect(b).toEqual({ status: "running", redundancy: 2, people_only: 1 });
+    const items = db.prepare("select content from items where batch_id = ? and gold_answer is null order by id").all(id) as { content: string }[];
+    expect(items.map((i) => (JSON.parse(i.content) as { tokens: string[] }).tokens.join(" "))).toEqual(lines);
+  });
+
+  it("refuses lines that do not give the stated number of clean sentences, and creates nothing", () => {
+    const db = openDb(":memory:");
+    const team = loadTeamBatch(db, TEST_CONFIG, FROZEN, 0);
+    fundTeam(db, team.requesterId, 100, 0);
+    const before = (db.prepare("select count(*) n from batches").get() as { n: number }).n;
+    expect(() => createPeopleBatch(db, TEST_CONFIG, team.requesterId, FROZEN, "Bad", 3, 2, 0, ["satu a", "dua b"])).toThrow(/not 3 clean/);
+    expect((db.prepare("select count(*) n from batches").get() as { n: number }).n).toBe(before);
+  });
 });

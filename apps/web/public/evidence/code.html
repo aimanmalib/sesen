@@ -14,19 +14,19 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 136 source modules, 14,687 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 335 tests in 57 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 136 source modules, 14,697 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 337 tests in 57 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 437 tracked files</li>
+<li><a href="#files">Files</a>: 438 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,816 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>47 modules, 4,826 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
 <tr><td><code>amount.ts</code></td><td>13</td></tr>
 <tr><td><code>app.ts</code></td><td>108</td></tr>
-<tr><td><code>batch-cli.ts</code></td><td>48</td></tr>
+<tr><td><code>batch-cli.ts</code></td><td>57</td></tr>
 <tr><td><code>board.ts</code></td><td>153</td></tr>
 <tr><td><code>check.ts</code></td><td>75</td></tr>
 <tr><td><code>config.ts</code></td><td>328</td></tr>
@@ -66,7 +66,7 @@
 <tr><td><code>task-pick.ts</code></td><td>123</td></tr>
 <tr><td><code>task-state.ts</code></td><td>45</td></tr>
 <tr><td><code>tasks.ts</code></td><td>386</td></tr>
-<tr><td><code>team-batch.ts</code></td><td>81</td></tr>
+<tr><td><code>team-batch.ts</code></td><td>82</td></tr>
 <tr><td><code>templates.ts</code></td><td>177</td></tr>
 <tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
 <tr><td><code>workers.ts</code></td><td>98</td></tr>
@@ -353,12 +353,14 @@
 <li>serves the questions without the answers</li>
 <li>passes at the config threshold and keeps the pass</li>
 </ul></div></details>
-<details class="fold"><summary><code>apps/api/test/people-batch.test.ts</code><span>3 tests</span></summary>
+<details class="fold"><summary><code>apps/api/test/people-batch.test.ts</code><span>5 tests</span></summary>
 <div><p><strong>a batch kept for people (ADR 0032)</strong></p>
 <ul>
 <li>is created launched with the first 8 sample sentences plus the gold item, marked people-only</li>
 <li>is served to people before an older running batch, for 8 × 3 / 4 = 6 tasks, then the older batch again</li>
 <li>is never served to a scripted worker (smoke-…); with the team batch paused such a worker gets no task</li>
+<li>can be built from given lines instead of the sample sentences (batch-cli people-lines, ADR 0035)</li>
+<li>refuses lines that do not give the stated number of clean sentences, and creates nothing</li>
 </ul></div></details>
 <details class="fold"><summary><code>apps/api/test/pilot.test.ts</code><span>8 tests</span></summary>
 <div><p><strong>pilot consent</strong></p>
@@ -873,6 +875,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>A batch for people from given sentences</strong><p><code>docs/decisions/0035-people-batch-from-lines.md</code> <time>2026-12-17</time></p></li>
 <li><strong>The batch form opens on «English words» unless this browser practised another kind</strong><p><code>docs/decisions/0034-default-batch-template.md</code> <time>2026-12-17</time></p></li>
 <li><strong>Phone screens: each step from its title, short setup text, ten rows on the wall</strong><p><code>docs/decisions/0033-phone-steps-and-short-wall.md</code> <time>2026-12-17</time></p></li>
 <li><strong>A batch kept for people</strong><p><code>docs/decisions/0032-batch-kept-for-people.md</code> <time>2026-12-17</time></p></li>
@@ -892,7 +895,6 @@
 <li><strong>The proof wall says how many of all locks it lists</strong><p><code>docs/decisions/0018-proof-wall-shown-count.md</code> <time>2026-12-12</time></p></li>
 <li><strong>The landing page shows the proof wall's payment field</strong><p><code>docs/decisions/0017-landing-proof-section.md</code> <time>2026-12-12</time></p></li>
 <li><strong>Requester withdrawal: the platform node pays an invoice from the requester's own Fiber node (stretch S3)</strong><p><code>docs/decisions/0016-requester-withdrawal.md</code> <time>2026-12-09</time></p></li>
-<li><strong>Direct channel funding: the seed wallet funds the worker's channel in one transaction (stretch S2)</strong><p><code>docs/decisions/0015-direct-channel-funding.md</code> <time>2026-12-09</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -1187,7 +1189,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>63 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>64 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1226,6 +1228,7 @@
 <li>0032-batch-kept-for-people.md</li>
 <li>0033-phone-steps-and-short-wall.md</li>
 <li>0034-default-batch-template.md</li>
+<li>0035-people-batch-from-lines.md</li>
 </ul></li>
 <li>hantar/
 <ul>
