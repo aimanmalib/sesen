@@ -3304,6 +3304,36 @@ are scripted. One browser, two tabs, n = 1 run.</p>
 <p>Result: PASS, no page errors. The smoke worker leaves ordinary sentences blank, so every answer reads «no English
 words». A file holding human answers is shown by <code>e2e/batch-link.spec.ts</code> and <code>apps/api/test/batch-results.test.ts</code>
 (previous section).</p>
+<h2 id="batch-kept-for-people-2026-12-17">Batch kept for people (2026-12-17)</h2>
+<p>ADR 0032 (<code>docs/decisions/0032-batch-kept-for-people.md</code>). Deploy <code>sesen@6a29a528548d</code> at 04:18 UTC (schema 9 of 9);
+no task was requested, locked or submitted before it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step (04:20 UTC, inside the app container)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>batch-cli.js people 1 t2-rojak 8 3 &quot;Sesen-BM-3 T2 (people)&quot;</code></td>
+<td>batch 12, running, people-only, team workspace: 8 sample sentences + 12 gold items, 3 answers per sentence = 6 tasks</td>
+</tr>
+<tr>
+<td><code>batch-cli.js pause 1</code>, <code>pause 8</code></td>
+<td>both were <code>running</code>; now <code>paused</code> (batch 1 had every sentence at 3 answers already)</td>
+</tr>
+<tr>
+<td><code>pickTask</code> on the live database, read-only, T2, a new worker</td>
+<td>batch 12, 4 sentences + 1 gold item</td>
+</tr>
+<tr>
+<td>same for the newest <code>smoke-…</code> worker</td>
+<td>no task</td>
+</tr>
+</tbody></table></div>
+<p>Worker link for the batch: <code>https://sesen.sasateguh.com/work?batch=12&amp;kind=T2</code>. Batches 1 and 8 are resumed when every
+sentence of batch 12 has at least two answers from people, or at 2026-12-18 06:00 UTC, whichever comes first.
+Unit tests: <code>apps/api/test/people-batch.test.ts</code> 3/3; its two serving tests fail on the previous <code>task-pick.ts</code>.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

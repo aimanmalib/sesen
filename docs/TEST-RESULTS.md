@@ -1325,3 +1325,19 @@ Result: PASS, no page errors. The smoke worker leaves ordinary sentences blank, 
 words». A file holding human answers is shown by `e2e/batch-link.spec.ts` and `apps/api/test/batch-results.test.ts`
 (previous section).
 
+
+## Batch kept for people (2026-12-17)
+
+[ADR 0032](decisions/0032-batch-kept-for-people.md). Deploy `sesen@6a29a528548d` at 04:18 UTC (schema 9 of 9);
+no task was requested, locked or submitted before it.
+
+| Step (04:20 UTC, inside the app container) | Result |
+|---|---|
+| `batch-cli.js people 1 t2-rojak 8 3 "Sesen-BM-3 T2 (people)"` | batch 12, running, people-only, team workspace: 8 sample sentences + 12 gold items, 3 answers per sentence = 6 tasks |
+| `batch-cli.js pause 1`, `pause 8` | both were `running`; now `paused` (batch 1 had every sentence at 3 answers already) |
+| `pickTask` on the live database, read-only, T2, a new worker | batch 12, 4 sentences + 1 gold item |
+| same for the newest `smoke-…` worker | no task |
+
+Worker link for the batch: `https://sesen.sasateguh.com/work?batch=12&kind=T2`. Batches 1 and 8 are resumed when every
+sentence of batch 12 has at least two answers from people, or at 2026-12-18 06:00 UTC, whichever comes first.
+Unit tests: `apps/api/test/people-batch.test.ts` 3/3; its two serving tests fail on the previous `task-pick.ts`.
