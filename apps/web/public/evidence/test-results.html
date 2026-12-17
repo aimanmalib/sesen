@@ -3562,6 +3562,40 @@ transaction). No task was requested, locked or submitted at the time.</p>
 </tbody></table></div>
 <p>Worker link for the batch: <code>https://sesen.sasateguh.com/work?batch=17&amp;kind=T2</code>. <code>batch-cli.js people-lines</code> reaches the
 live site with the next deploy.</p>
+<h2 id="2026-12-17-fiber-fee-per-paid-task-testnet">2026-12-17: Fiber fee per paid task (testnet)</h2>
+<p>For <a href="market.html">MARKET.md</a> «Payout fees compared». <code>bash scripts/payment-fees.sh</code> runs <code>scripts/payment-fees.mjs</code> in the
+app container (live image <code>2fd395e</code>, <code>fnn</code> v0.10.1): for every task with status <code>passed</code> it reads fnn <code>get_payment</code> and
+its <code>fee</code> field. Read only; run at 2026-12-17T20:24Z.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Paid tasks (n)</th>
+<th>Fee, shannons: min / median / p95 / max</th>
+<th>Paid between (UTC)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scripted <code>smoke-…</code> workers</td>
+<td>190</td>
+<td>0 / 0 / 0 / 0</td>
+<td>2026-12-08 06:04 – 2026-12-17 18:33 (both cohorts)</td>
+</tr>
+<tr>
+<td>People</td>
+<td>7</td>
+<td>0 / 0 / 0 / 0</td>
+<td></td>
+</tr>
+<tr>
+<td>All</td>
+<td>197; not found on the node: 0</td>
+<td>0 in 197 of 197</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Why zero: the platform node pays each worker over the worker&#39;s own direct channel, one hop, so no routing fee applies.
+On-chain fees fall at channel open and at withdrawal, not per task. Testnet CKB has no value.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

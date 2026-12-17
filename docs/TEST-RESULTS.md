@@ -1432,3 +1432,18 @@ transaction). No task was requested, locked or submitted at the time.
 Worker link for the batch: `https://sesen.sasateguh.com/work?batch=17&kind=T2`. `batch-cli.js people-lines` reaches the
 live site with the next deploy.
 
+
+## 2026-12-17: Fiber fee per paid task (testnet)
+
+For [MARKET.md](MARKET.md) «Payout fees compared». `bash scripts/payment-fees.sh` runs `scripts/payment-fees.mjs` in the
+app container (live image `2fd395e`, `fnn` v0.10.1): for every task with status `passed` it reads fnn `get_payment` and
+its `fee` field. Read only; run at 2026-12-17T20:24Z.
+
+| Cohort | Paid tasks (n) | Fee, shannons: min / median / p95 / max | Paid between (UTC) |
+|---|---|---|---|
+| Scripted `smoke-…` workers | 190 | 0 / 0 / 0 / 0 | 2026-12-08 06:04 – 2026-12-17 18:33 (both cohorts) |
+| People | 7 | 0 / 0 / 0 / 0 | |
+| All | 197; not found on the node: 0 | 0 in 197 of 197 | |
+
+Why zero: the platform node pays each worker over the worker's own direct channel, one hop, so no routing fee applies.
+On-chain fees fall at channel open and at withdrawal, not per task. Testnet CKB has no value.
