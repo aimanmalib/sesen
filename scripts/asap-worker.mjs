@@ -103,9 +103,14 @@ export function smokeWorker(p, { invite, t0, mark, shot = async () => undefined 
     return { stamp: await stamp.innerText(), text: await p.locator(".job-body").innerText() };
   }
 
-  /** One task that must end PAID; returns its hash, settle time and the sentences it held. */
-  async function paidTask(button = /start a paid task|do another task/i) {
+  /**
+   * One task that must end PAID; returns its hash, settle time and the sentences it held.
+   * `hooks.locked(hash)` runs once the payment is locked, `hooks.sent(hash)` right after the answers are sent (the node
+   * kill test, scripts/node-kill-test.mjs). `hooks.allowNotPaid` also accepts "Nothing moved" (stamp is returned).
+   */
+  async function paidTask(button = /start a paid task|do another task/i, hooks = {}) {
     const { lockedAt, hash } = await lockTask(button);
+    if (hooks.locked) await hooks.locked(hash);
     const total = await p.locator(".job-cell").count();
     const sentences = [];
     for (let i = 0; i < total; i++) {
@@ -116,10 +121,12 @@ export function smokeWorker(p, { invite, t0, mark, shot = async () => undefined 
     const wait = config.masa_minimum_tugasan_s * 1000 + 2000 - (Date.now() - lockedAt);
     if (wait > 0) await p.waitForTimeout(wait);
     await p.getByRole("button", { name: /send answers/i }).click();
+    if (hooks.sent) await hooks.sent(hash);
     const o = await outcome();
     await shot("paid");
-    if (o.stamp !== "PAID") throw new Error(`expected PAID, got ${o.stamp}: ${o.text}`);
-    return { payment_hash: hash, settle_ms: Number(o.text.match(/(\d+) ms/)?.[1] ?? NaN), sentences };
+    const accepted = o.stamp === "PAID" || (hooks.allowNotPaid && o.stamp === "Nothing moved");
+    if (!accepted) throw new Error(`expected PAID, got ${o.stamp}: ${o.text}`);
+    return { payment_hash: hash, stamp: o.stamp, settle_ms: Number(o.text.match(/(\d+) ms/)?.[1] ?? NaN), sentences };
   }
 
   async function failedTask() {

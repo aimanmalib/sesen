@@ -41,7 +41,7 @@ export const TEST_CONFIG: SesenConfig = parseConfig({
   onboarding: { semak_ms: 1000, sabar_s: 600, langkah_s: { node: 9, seed: 10, channel: 63, ready: 1 }, macet_s: 300, nod_sabar_s: 90, cuba_semula_maks: 3, cuba_semula_s: 5 },
   dana_luar: { aktif: true, yuran_maks_ckb: 0.1, sabar_s: 120 },
   tugasan: { semak_ms: 200, sabar_s: 60, sapu_kunci_s: 300 },
-  pantau: { dompet_benih_min_ckb: 1000, perbendaharaan_min_ckb: 10000, benih_amaran_peratus: 80, asap_had_s: 600, asap_cuba: 2 },
+  pantau: { dompet_benih_min_ckb: 1000, perbendaharaan_min_ckb: 10000, benih_amaran_peratus: 80, asap_had_s: 600, asap_cuba: 2, nod_status_cache_s: 15 },
   dinding: { semak_ms: 1000, bayaran_maks: 100, saluran_maks: 40, papar_baris: 10 },
   dompet: { bayaran_maks: 50 },
   pilot: { soalan_skala: ["easy", "trust"], soalan_terbuka: ["confusing"], skala_maks: 5, teks_maks_aksara: 200, borang_selepas_bayaran: 1 },

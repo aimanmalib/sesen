@@ -22,6 +22,8 @@ const OUT = join(ROOT, "apps/web/public/evidence");
 const SHOT = { source: "docs/images/phone-light-live.png", page: "img/proof-wall-phone.png" };
 // Poster frame for the film on the landing page (a still from video/demo.mp4 at 88 s, ADR 0020).
 const POSTER = { source: "docs/images/film-poster.jpg", page: "img/film-poster.jpg" };
+// Fills "Platform node now" on the index from /api/health in the reader's browser (docs/decisions/0036).
+const NODE_SCRIPT = { source: "scripts/evidence-node.js", page: "node-status.js" };
 
 export function loadEvidenceConfig(root = ROOT) {
   return JSON.parse(readFileSync(join(root, "config/evidence.json"), "utf8"));
@@ -93,7 +95,7 @@ function mark(root) {
   return readFileSync(join(root, "brand/sesen-mark.svg"), "utf8").trim().replace(/<title>[^<]*<\/title>/, "").replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
 }
 
-function shell({ title, body, root, cfg, here }) {
+function shell({ title, body, root, cfg, here, script = "" }) {
   const nav = [
     ["Evidence", "./"],
     ["Proof wall", "/live"],
@@ -110,7 +112,7 @@ function shell({ title, body, root, cfg, here }) {
 <title>${esc(title)}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="evidence.css">
-</head>
+${script ? `<script src="${script}" defer></script>\n` : ""}</head>
 <body>
 <header class="bar"><a class="brand" href="./">${mark(root)}<span>Sesen evidence</span></a><nav aria-label="Evidence">${nav}</nav></header>
 ${body}
@@ -135,6 +137,17 @@ function indexPage(cfg, root) {
 <div><h1>Evidence for judges</h1><p class="lede">${esc(cfg.lede)}</p></div>
 <figure class="shot"><img src="${SHOT.page}" width="390" height="664" alt="The proof wall on a phone: paid tasks with their payment hashes and totals"></figure>
 </section>
+<section class="node-now" id="node-now" data-state="unknown" aria-labelledby="node-now-title">
+<h2 id="node-now-title"><span class="pulse" aria-hidden="true"></span>Platform node now</h2>
+<p class="quiet">Sesen's own Fiber node on CKB testnet, read from <a href="/api/health">/api/health</a> when this page opens. The app keeps working when the node is down; tasks wait for it.</p>
+<dl>
+<div><dt>State</dt><dd data-k="state">Reading /api/health</dd></div>
+<div><dt>Version</dt><dd data-k="version">–</dd></div>
+<div><dt>Channels</dt><dd data-k="channels">–</dd></div>
+<div><dt>Peers</dt><dd data-k="peers">–</dd></div>
+<div><dt>Checked</dt><dd data-k="at">–</dd></div>
+</dl>
+</section>
 <h2 id="judging-criteria">Judging criteria: where to look</h2>
 <ul class="rows">
 ${criteria}
@@ -144,7 +157,7 @@ ${criteria}
 ${docs}
 </ul>
 </main>`;
-  return shell({ title: cfg.title, body, root, cfg, here: "./" });
+  return shell({ title: cfg.title, body, root, cfg, here: "./", script: NODE_SCRIPT.page });
 }
 
 function titleOf(d, root) {
@@ -197,7 +210,8 @@ function copyAssets(root, dir) {
     copyFileSync(from, join(dest, it.page));
   }
   writeFileSync(join(dest, "evidence.css"), stylesheet(root));
-  return items.length + 1;
+  copyFileSync(join(root, NODE_SCRIPT.source), join(dest, NODE_SCRIPT.page));
+  return items.length + 2;
 }
 
 if (process.argv[1] && normalize(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {

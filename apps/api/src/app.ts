@@ -8,6 +8,7 @@ import { dbHealthy, type Db } from "./db.js";
 import { assertAdapterAllowed, type FiberAdapter } from "./fiber.js";
 import { registerHeaders } from "./headers.js";
 import { liveView } from "./live.js";
+import { cachedNodeStatus } from "./node-status.js";
 import { Onboarding } from "./onboarding.js";
 import { loadQuiz, type Quiz } from "./quiz.js";
 import { registerAdminRoutes } from "./routes-admin.js";
@@ -64,9 +65,14 @@ export async function buildApp(opts: AppOptions): Promise<FastifyInstance> {
   registerHeaders(app, config);
   registerAdminGuard(app, opts.admin);
 
+  // `ok` is the app and its database; the platform node is reported beside it and never turns the app unhealthy.
+  const node = cachedNodeStatus(fiber, config.pantau.nod_status_cache_s, now);
   app.get("/api/health", async (_req, reply) => {
     const ok = dbHealthy(db);
-    return reply.code(ok ? 200 : 503).send({ ok, mod: config.mod, rangkaian: config.rangkaian });
+    return reply
+      .code(ok ? 200 : 503)
+      .header("cache-control", "no-store")
+      .send({ ok, mod: config.mod, rangkaian: config.rangkaian, node: await node() });
   });
   // The pause switch can change at run time (admin screen); everything else comes from the config file.
   app.get("/api/config", async () => ({ ...publicConfig(config), jeda: isPaused(db, config) }));

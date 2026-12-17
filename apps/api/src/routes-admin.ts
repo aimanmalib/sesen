@@ -1,9 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import type { SesenConfig } from "./config.js";
 import type { Db } from "./db.js";
-import type { FiberAdapter, NodeSummary } from "./fiber.js";
+import type { FiberAdapter } from "./fiber.js";
 import { createInvite, INVITE_USES_MAX, listInvites } from "./invites.js";
 import { computeMetrics } from "./metrics.js";
+import { nodeStatus } from "./node-status.js";
 import type { CkbSeeder } from "./seeder.js";
 import { isPaused, pauseSwitch, setPauseSwitch } from "./settings.js";
 
@@ -23,15 +24,6 @@ export interface AdminRouteDeps {
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WORKERS_SHOWN = 200;
 const LABEL_MAX = 60;
-
-async function nodeStatus(fiber: FiberAdapter | undefined): Promise<{ reachable: boolean; info: NodeSummary | null }> {
-  if (!fiber?.nodeInfo) return { reachable: false, info: null };
-  try {
-    return { reachable: true, info: await fiber.nodeInfo() };
-  } catch {
-    return { reachable: false, info: null };
-  }
-}
 
 async function seedBalance(seeder: CkbSeeder | undefined): Promise<string | null> {
   if (!seeder?.balance) return null;

@@ -98,3 +98,12 @@ th { background: var(--surface); font-weight: 700; }
 .records strong { font-size: inherit; }
 .records p { font-size: var(--fs-small); }
 .records time { white-space: nowrap; }
+/* Platform node now (index): one flat bordered box; readings in mono because they are data. */
+.node-now { border: 1px solid var(--rule); border-radius: var(--radius-control); padding: calc(var(--u) * 2) calc(var(--u) * 3); margin: calc(var(--u) * 5) 0; }
+.node-now h2 { display: flex; align-items: center; gap: var(--u); margin-top: 0; }
+.node-now .pulse { flex: none; width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); border-radius: 50%; border: 2px solid var(--ink-quiet); }
+.node-now[data-state="up"] .pulse { background: var(--accent); border-color: var(--accent); }
+.node-now dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: calc(var(--u) * 2); margin: calc(var(--u) * 2) 0 0; }
+.node-now dl > div { min-width: 0; }
+.node-now dt { color: var(--ink-quiet); font-size: var(--fs-small); }
+.node-now dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
