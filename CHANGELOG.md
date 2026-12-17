@@ -6,6 +6,15 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+### Added
+
+- The requester loop on screen: «Load 8 sample sentences» on the new-batch form (the template's own sentences, one
+  worker per item, both from config), a worker link per batch with a copy button (`/work?batch=<id>&kind=<kind>`; the
+  worker page keeps it through setup), and «Show answers», a table of each item with its answers, majority and
+  agreement. Votes from the scripted live check are marked there and stay out of the file. «1 worker», not
+  «1 workers». The judge guide has a fifth step on `/request`
+  ([ADR 0031](docs/decisions/0031-requester-loop-screens.md)).
+
 ### Fixed
 
 - A batch now finishes: when fewer than four sentences are left, the last task carries the sentences left at the

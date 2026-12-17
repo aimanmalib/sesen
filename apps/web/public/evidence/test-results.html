@@ -3188,6 +3188,59 @@ database, config from <code>apps/api/test/support/fixture.ts</code> (task of 5 i
 </tr>
 </tbody></table></div>
 <p>Not live yet: the next deploy carries it.</p>
+<h2 id="2026-12-17-the-requester-loop-on-screen-sample-sentences-worker-link-answers-table">2026-12-17: the requester loop on screen (sample sentences, worker link, answers table)</h2>
+<p>ADR 0031 (<code>docs/decisions/0031-requester-loop-screens.md</code>). Vitest 5.1.2 and Playwright 1.65.2 on Node 22.23.5, on this
+host, in-memory database. Config for the API test from <code>apps/api/test/support/fixture.ts</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sample sentences: 8 of the template&#39;s own items, 1 worker per item; two tasks from the batch link judge 8 of 8; the results route and the JSONL export both hold the 8 answers</td>
+<td><code>apps/api/test/batch-results.test.ts</code>, real API with the stand-in Fiber node; another running batch exists</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Votes of a <code>smoke-…</code> worker: in the results marked <code>scripted</code>, not in the majority or agreement, not in the export</td>
+<td>same file</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Another workspace&#39;s batch is 404; no link is 401</td>
+<td>same file</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>The same file on the code before this change (<code>1c74808</code>: API source, config and test fixture put back)</td>
+<td><code>git stash</code> of those files, then the same command</td>
+<td>3 of 3 fail</td>
+</tr>
+<tr>
+<td>A judge in one browser: sample → Create → Launch → worker link → (setup ends on <code>/work</code> without the query) → two tasks → «8 of 8 items answered», 8 rows with their answer, JSONL with the same 8 answers; floor at 1440 and 320 px</td>
+<td><code>e2e/batch-link.spec.ts</code>, Chromium 1440 and WebKit iPhone 13; workspace, batch and link on the real API, worker task endpoints and the requester&#39;s results/export stubbed from the answers the worker tab sent (no platform node in the e2e server)</td>
+<td>2 of 2 tests pass in both browsers; each task request body was <code>{kind: &quot;T3&quot;, batch: &lt;id&gt;}</code></td>
+</tr>
+<tr>
+<td>Scripted vote marked, item without answers says so, 320 px stack fits</td>
+<td>same file, second test</td>
+<td>pass in both browsers</td>
+</tr>
+<tr>
+<td>Requester workspace spec unchanged</td>
+<td><code>e2e/request.spec.ts</code></td>
+<td>3 of 3 pass in both browsers</td>
+</tr>
+<tr>
+<td>Everything else in Vitest</td>
+<td><code>npx vitest run</code> at the root</td>
+<td>40 files, 369 tests: all pass after the evidence pages were built again</td>
+</tr>
+</tbody></table></div>
+<p>Not live yet: the next deploy carries it (JR2).</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

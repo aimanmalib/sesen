@@ -1282,3 +1282,22 @@ database, config from `apps/api/test/support/fixture.ts` (task of 5 items, pay 2
 | Nothing else in the API broke | `npx vitest run` in `apps/api` | 19 files, 166 tests pass |
 
 Not live yet: the next deploy carries it.
+
+## 2026-12-17: the requester loop on screen (sample sentences, worker link, answers table)
+
+[ADR 0031](decisions/0031-requester-loop-screens.md). Vitest 5.1.2 and Playwright 1.65.2 on Node 22.23.5, on this
+host, in-memory database. Config for the API test from `apps/api/test/support/fixture.ts`.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Sample sentences: 8 of the template's own items, 1 worker per item; two tasks from the batch link judge 8 of 8; the results route and the JSONL export both hold the 8 answers | `apps/api/test/batch-results.test.ts`, real API with the stand-in Fiber node; another running batch exists | pass |
+| Votes of a `smoke-…` worker: in the results marked `scripted`, not in the majority or agreement, not in the export | same file | pass |
+| Another workspace's batch is 404; no link is 401 | same file | pass |
+| The same file on the code before this change (`1c74808`: API source, config and test fixture put back) | `git stash` of those files, then the same command | 3 of 3 fail |
+| A judge in one browser: sample → Create → Launch → worker link → (setup ends on `/work` without the query) → two tasks → «8 of 8 items answered», 8 rows with their answer, JSONL with the same 8 answers; floor at 1440 and 320 px | `e2e/batch-link.spec.ts`, Chromium 1440 and WebKit iPhone 13; workspace, batch and link on the real API, worker task endpoints and the requester's results/export stubbed from the answers the worker tab sent (no platform node in the e2e server) | 2 of 2 tests pass in both browsers; each task request body was `{kind: "T3", batch: <id>}` |
+| Scripted vote marked, item without answers says so, 320 px stack fits | same file, second test | pass in both browsers |
+| Requester workspace spec unchanged | `e2e/request.spec.ts` | 3 of 3 pass in both browsers |
+| Everything else in Vitest | `npx vitest run` at the root | 40 files, 369 tests: all pass after the evidence pages were built again |
+
+Not live yet: the next deploy carries it (JR2).
+
