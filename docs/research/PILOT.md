@@ -9,8 +9,8 @@ the team finished a paid task (6 paid tasks): 2 from the test exchange, on 2 net
 on the founder's home Wi-Fi between 15:06 and 15:16 UTC on 2026-12-16. Counting by address alone would give 3.
 11 of the accounts came from one other address, about 5 minutes apart, and none was paid, which looks like a script
 rather than 11 people. 3 survey answers from outside the team; the 2 family answers are 5 of 5 on every question and
-one wrote «Impressive👍🏻» in the open question, which is praise, not a finding. There is one
-written comment from a tester (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
+one wrote «Impressive👍🏻» in the open question, which is praise, not a finding. There are three
+written comments from testers (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
 updated from `scripts/pilot-metrics.sh` until the submission closes.
 
 ## What the pilot is (PRD 8.1)
@@ -88,18 +88,22 @@ the accounts that joined on 2026-12-15 came from one network address.
   answers say something about the flow, not about Malay-speaking students.
 - The second account let its first task run out of time, passed the next and failed the one after. Sesen does not keep
   contact details, so there is no way to ask why; the open survey question is the only channel.
-- The one written comment so far came from a builder on another hackathon team, not from a student.
+- The three written comments so far came from builders on other hackathon teams, not from students.
 
 ## Tester findings
 
-One tester from the test exchange wrote back in the «Build on CKB» group on 2026-12-15 at 18:21 UTC, after one paid
-task, checking its payment hash on `/live` and trying the failed check. They named two things in the worker flow; both
-are changed in the worker app and covered by `e2e/tester-findings.spec.ts` (Chromium 1440 and WebKit iPhone 13):
+Three testers from the test exchange wrote back in the «Build on CKB» group: one on 2026-12-15 at 18:21 UTC, after
+one paid task, checking its payment hash on `/live` and trying the failed check; two more on 2026-12-16 at 06:01 and
+07:22 UTC, after their own paid tasks. Between them they named four things in the worker flow; all four are changed
+in the worker app. The first three are covered by `e2e/tester-findings.spec.ts` and the fourth by `e2e/task.spec.ts`
+(Chromium 1440 and WebKit iPhone 13):
 
 | Finding | Change |
 | --- | --- |
 | «Start a paid task» led first to four unpaid practice items, with no warning. | Before the tap, the task card now says that the first task of the chosen kind starts with unpaid practice items and how many must be right. The note goes away for kinds already practised. |
 | After a paid task, the only way to see a failed check was to start another task and look for it there. | The paid screen now has «Show me a failed check» next to «Do another task»: one tap locks a new task, sends no answers, and the real check cancels the lock. |
+| Setup said Sesen put 101 CKB into the channel, but the wallet showed 1 CKB, and it was not clear whose the other 100 CKB were. | Setup and the wallet now say that part of the channel funding stays in the channel as its reserve, that the reserve belongs to the worker and comes back with the balance on withdraw, and that the balance shown is the part that can be spent. Both amounts come from `config/sesen.json` (`dana_pekerja_ckb`, `rizab_saluran_ckb`). |
+| After a failed hidden check, the tester asked to see which sentence was wrong, since some English words are easy to miss. | The sentence and its answer stay hidden: every kind has one shared pool of check sentences, so showing one would show it to every worker. The screen now says why it is not shown and adds a reading tip for the task's kind (for word tagging: tap short and easy-to-miss English words too). The API answer for a failed check carries no check sentence or answer (`apps/api/test/tasks.test.ts`). |
 
 The same tester's first paid task ran out of its five minutes (task 210, 2026-12-15 18:15 UTC: the browser gave it
 back 823 ms after the deadline), and the screen said «you left the task». The server had recorded `abandoned/left`

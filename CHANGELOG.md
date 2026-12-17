@@ -8,6 +8,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ### Fixed
 
+- Setup and the wallet now say that part of the worker's channel funding stays in the channel as its reserve, belongs
+  to the worker and comes back with the balance on withdraw (new config key `rizab_saluran_ckb`). After a wrong check
+  sentence the task card says why the sentence is not shown and gives a reading tip for the task's kind. Both are
+  outside testers' findings ([PILOT.md](docs/research/PILOT.md#tester-findings)).
+
 - A task whose five minutes ran out is no longer reported as «you left the task»: the server records a task given back
   after its deadline as expired (timeout), the screen says the time ran out, and the task card warns when
   `amaran_masa_tugasan_s` (60) seconds are left. The invoice is still cancelled in the browser (an outside tester's

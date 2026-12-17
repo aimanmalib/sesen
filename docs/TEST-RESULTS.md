@@ -1225,3 +1225,25 @@ five-minute deadline and recorded `abandoned/left`, so the screen said «you lef
 | Warning, then «the time for the task ran out», Chromium 1440 and WebKit iPhone 13 | `e2e/task.spec.ts` (limit 6 s, warning at 3 s in the stub) with `e2e/floor.spec.ts`, `--repeat-each=3`, Depot Sandbox from a `git archive` copy (`berat-20261216-223843-5cf5`) | 96 passed |
 | Live after deploy `3183cc2c983a` | `curl https://sesen.sasateguh.com/api/config` | `had_masa_tugasan_s` 300, `amaran_masa_tugasan_s` 60 |
 | Live smoke, WebKit iPhone 13 (`node scripts/asap-hidup.mjs --browser webkit`, fresh smoke invite code) | Depot Sandbox, outside the host, clean `git archive` copy, job `berat-20261216-230350-6762` | exit 0: wallet ready at 99.9 s; paid task settled in 1,112 ms, payment `0x3ee07fcd70bfa736e9bd3a8c278eb0f85b0151dbe3b786cdfbf10304e87cb991`; failed check cancelled (`0x11ae20c966972554cf4e35e05b1a4ca7b8648bf43b758fb5e075a2f527e40d72`) |
+
+## 2026-12-17: the channel reserve and a failed hidden check (tester findings)
+
+Two outside testers wrote on 2026-12-16 ([PILOT.md](research/PILOT.md#tester-findings)). One saw 101 CKB go into the
+channel during setup and 1 CKB in the wallet. The other asked which check sentence was wrong after a failed check.
+Setup and the wallet now name the reserve with amounts from `config/sesen.json` (`dana_pekerja_ckb`, new key
+`rizab_saluran_ckb`, the 100 CKB measured in ADR 0002). The config loader refuses a reserve at or above the funding.
+A failed `gold_wrong` check says why the sentence is not shown, plus one reading tip for the task's kind. The check
+sentence and its answer are not shown: each kind has one shared pool of check sentences. Nothing changes in the API.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Config refuses a reserve at or above the funding | `apps/api/test/config.test.ts` (reserve 101 and 150 against funding 101) | 2 pass; both fail on the old loader at `8c85be8` |
+| A failed check's API answer carries no check sentence or answer | `apps/api/test/tasks.test.ts` «gold_wrong» (no gold answer, no gold key, items as shown before, no gold text outside the items) | pass on the new code and on `8c85be8`: a guard, since the API did not change |
+| Reserve words come from config, EN and BM at 320 px | `e2e/tester-findings.spec.ts` «the reserve», with a fixture config of funding 110 and reserve 90 | 4 of 4 pass (Chromium 1440, WebKit iPhone 13); 4 of 4 fail on the UI at `8c85be8` |
+| Why the sentence is hidden + the word-tagging tip after a wrong check sentence | `e2e/task.spec.ts` «a wrong check sentence» | 2 of 2 pass; 2 of 2 fail on the UI at `8c85be8` |
+| No other task or tester-finding spec broke | `npx playwright test e2e/tester-findings.spec.ts e2e/task.spec.ts`, Playwright 1.65.2, stand-in Fiber node | 22 of 22 pass |
+| Tips use no word from a check sentence | project gate check over `config/tugasan/t*.json` and both language files | pass |
+
+The Playwright runs ran in Depot Sandbox from a `git archive` copy of the working tree (jobs `berat-20261217-000427-deb2`
+for the new code, `berat-20261217-001316-57b7` for the old UI and config with the new tests). Not live yet: the next
+deploy carries it.

@@ -3058,6 +3058,55 @@ five-minute deadline and recorded <code>abandoned/left</code>, so the screen sai
 <td>exit 0: wallet ready at 99.9 s; paid task settled in 1,112 ms, payment <code>0x3ee07fcd70bfa736e9bd3a8c278eb0f85b0151dbe3b786cdfbf10304e87cb991</code>; failed check cancelled (<code>0x11ae20c966972554cf4e35e05b1a4ca7b8648bf43b758fb5e075a2f527e40d72</code>)</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-17-the-channel-reserve-and-a-failed-hidden-check-tester-findings">2026-12-17: the channel reserve and a failed hidden check (tester findings)</h2>
+<p>Two outside testers wrote on 2026-12-16 (<a href="pilot.html#tester-findings">PILOT.md</a>). One saw 101 CKB go into the
+channel during setup and 1 CKB in the wallet. The other asked which check sentence was wrong after a failed check.
+Setup and the wallet now name the reserve with amounts from <code>config/sesen.json</code> (<code>dana_pekerja_ckb</code>, new key
+<code>rizab_saluran_ckb</code>, the 100 CKB measured in ADR 0002). The config loader refuses a reserve at or above the funding.
+A failed <code>gold_wrong</code> check says why the sentence is not shown, plus one reading tip for the task&#39;s kind. The check
+sentence and its answer are not shown: each kind has one shared pool of check sentences. Nothing changes in the API.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Config refuses a reserve at or above the funding</td>
+<td><code>apps/api/test/config.test.ts</code> (reserve 101 and 150 against funding 101)</td>
+<td>2 pass; both fail on the old loader at <code>8c85be8</code></td>
+</tr>
+<tr>
+<td>A failed check&#39;s API answer carries no check sentence or answer</td>
+<td><code>apps/api/test/tasks.test.ts</code> «gold_wrong» (no gold answer, no gold key, items as shown before, no gold text outside the items)</td>
+<td>pass on the new code and on <code>8c85be8</code>: a guard, since the API did not change</td>
+</tr>
+<tr>
+<td>Reserve words come from config, EN and BM at 320 px</td>
+<td><code>e2e/tester-findings.spec.ts</code> «the reserve», with a fixture config of funding 110 and reserve 90</td>
+<td>4 of 4 pass (Chromium 1440, WebKit iPhone 13); 4 of 4 fail on the UI at <code>8c85be8</code></td>
+</tr>
+<tr>
+<td>Why the sentence is hidden + the word-tagging tip after a wrong check sentence</td>
+<td><code>e2e/task.spec.ts</code> «a wrong check sentence»</td>
+<td>2 of 2 pass; 2 of 2 fail on the UI at <code>8c85be8</code></td>
+</tr>
+<tr>
+<td>No other task or tester-finding spec broke</td>
+<td><code>npx playwright test e2e/tester-findings.spec.ts e2e/task.spec.ts</code>, Playwright 1.65.2, stand-in Fiber node</td>
+<td>22 of 22 pass</td>
+</tr>
+<tr>
+<td>Tips use no word from a check sentence</td>
+<td>project gate check over <code>config/tugasan/t*.json</code> and both language files</td>
+<td>pass</td>
+</tr>
+</tbody></table></div>
+<p>The Playwright runs ran in Depot Sandbox from a <code>git archive</code> copy of the working tree (jobs <code>berat-20261217-000427-deb2</code>
+for the new code, <code>berat-20261217-001316-57b7</code> for the old UI and config with the new tests). Not live yet: the next
+deploy carries it.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
