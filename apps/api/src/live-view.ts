@@ -16,6 +16,11 @@ export interface LivePayment {
   /** Settle time: from the platform's decision to the node confirming the payment (ms). */
   settleMs: number | null;
   automated: boolean;
+  /**
+   * Only when result is "paid": the 32-byte secret whose sha256 is paymentHash. Once the payment has settled it no longer
+   * protects anything, and anyone can check it against the hash (docs/decisions/0037).
+   */
+  preimage?: string;
 }
 
 export interface LiveChannel {

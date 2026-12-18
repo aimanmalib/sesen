@@ -7,11 +7,13 @@ export type { LivePayment, LiveResult, LiveView };
 /**
  * The public proof wall /live (PRD 3.1 step 5): every task whose pay was locked to a worker over Fiber, what happened
  * to it, and the CKB testnet transactions that funded the workers' channels. Only public facts leave here: amounts,
- * payment hashes, times, funding transaction hashes. No preimage, no pseudonym, no node key. Runs by the scripted
+ * payment hashes, times, funding transaction hashes, and the preimage of a task that is already paid (ADR 0037), so anyone
+ * can check sha256(preimage) = payment hash. No preimage before the payment settled, no pseudonym, no node key. Runs by the scripted
  * live check (workers named `smoke-…`, ADR 0008) are real payments too, and are marked `automated`.
  */
 interface TaskRow {
   payment_hash: string;
+  preimage: string;
   kind: string;
   amount: number;
   status: string;
@@ -36,22 +38,26 @@ function resultOf(r: TaskRow): LiveResult {
 export function liveView(db: Db, config: Pick<SesenConfig, "dinding">): LiveView {
   const rows = db
     .prepare(
-      `select t.payment_hash, b.kind, t.amount, t.status, t.locked_at, t.decided_at, t.paid_at, t.refunded_at, w.pseudonym
+      `select t.payment_hash, t.preimage, b.kind, t.amount, t.status, t.locked_at, t.decided_at, t.paid_at, t.refunded_at, w.pseudonym
        from tasks t join batches b on b.id = t.batch_id join workers w on w.id = t.worker_id
        where t.locked_at is not null order by t.locked_at desc, t.id desc limit ?`,
     )
     .all(config.dinding.bayaran_maks) as TaskRow[];
-  const payments = rows.map((r) => ({
-    paymentHash: r.payment_hash,
-    kind: r.kind,
-    amount: r.amount,
-    result: resultOf(r),
-    lockedAt: r.locked_at,
-    decidedAt: r.decided_at,
-    paidAt: r.paid_at,
-    settleMs: r.paid_at !== null && r.decided_at !== null ? r.paid_at - r.decided_at : null,
-    automated: AUTOMATED.test(r.pseudonym),
-  }));
+  const payments = rows.map((r): LivePayment => {
+    const result = resultOf(r);
+    return {
+      paymentHash: r.payment_hash,
+      kind: r.kind,
+      amount: r.amount,
+      result,
+      lockedAt: r.locked_at,
+      decidedAt: r.decided_at,
+      paidAt: r.paid_at,
+      settleMs: r.paid_at !== null && r.decided_at !== null ? r.paid_at - r.decided_at : null,
+      automated: AUTOMATED.test(r.pseudonym),
+      ...(result === "paid" ? { preimage: r.preimage } : {}),
+    };
+  });
 
   const sums = db
     .prepare(

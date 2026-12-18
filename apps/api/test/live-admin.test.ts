@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { basicAuthOk } from "../src/admin-auth.js";
 import { buildApp } from "../src/app.js";
@@ -39,7 +40,7 @@ async function paidAndFailed(h: Harness) {
 }
 
 describe("proof wall /api/live", () => {
-  it("lists each locked payment with its result and settle time, totals, and never a preimage", async () => {
+  it("lists each locked payment with its result and settle time, totals, and a preimage only once paid", async () => {
     const h = await harness();
     const { ok, bad, preimage } = await paidAndFailed(h);
     const res = await h.app.inject({ method: "GET", url: "/api/live" });
@@ -57,9 +58,27 @@ describe("proof wall /api/live", () => {
     expect(live.totals).toEqual({ locks: 2, paid: 1, paidAmount: ok.amount, notPaid: 1, channels: 0, automatedPaid: 0 });
     expect(live.refreshMs).toBe(TEST_CONFIG.dinding.semak_ms);
     expect(live.rowsStep).toBe(TEST_CONFIG.dinding.papar_baris);
-    // Public page: no preimage, no pseudonym, no worker key.
-    expect(res.body).not.toContain(preimage.slice(2));
-    expect(res.body).not.toMatch(/tester\d+|"preimage"|pubkey/i);
+    // A paid task carries its preimage (ADR 0037); sha256 of its bytes is the payment hash. The cancelled one has none.
+    expect(paid?.preimage).toBe(preimage);
+    expect("0x" + createHash("sha256").update(Buffer.from(preimage.slice(2), "hex")).digest("hex")).toBe(ok.paymentHash);
+    expect(live.payments[0]).not.toHaveProperty("preimage");
+    // No pseudonym, no worker key.
+    expect(res.body).not.toMatch(/tester\d+|pubkey/i);
+  });
+
+  it("never shows the preimage of a task that is locked or passed but not yet settled", async () => {
+    const h = await harness();
+    const w = await newWorker(h.app);
+    const open = await lockedTask(h, w);
+    let live = (await h.app.inject({ method: "GET", url: "/api/live" })).json() as LiveView;
+    expect(live.payments.map((p) => p.result)).toEqual(["locked"]);
+    h.clock.advance(h.config.masa_minimum_tugasan_s + 1);
+    const passed = (await h.app.inject({ method: "POST", url: `/api/tasks/${open.id}/submit`, headers: w.auth, payload: { answers: answersFor(open) } })).json() as TaskJson;
+    const res = await h.app.inject({ method: "GET", url: "/api/live" });
+    live = res.json() as LiveView;
+    expect(live.payments.map((p) => p.result)).toEqual(["settling"]);
+    expect(res.body).not.toContain((passed.preimage as string).slice(2));
+    expect(res.body).not.toContain('"preimage"');
   });
 
   it("returns only the newest dinding.bayaran_maks payments while totals.locks counts every lock", async () => {
