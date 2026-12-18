@@ -97,8 +97,8 @@ Requires Node 22 (`.nvmrc`).
 npm ci && npm run build && npm start      # http://localhost:8787
 ```
 
-Runs without payments (Fiber endpoints answer `503`); full stack in the [runbook](docs/RUNBOOK.md). Checked from a
-fresh clone on 2026-12-16 (commit 3f01cd2), as written ([record](docs/TEST-RESULTS.md#fresh-clone-check-2026-12-16)).
+Runs without payments (Fiber endpoints answer `503`); full stack in the [runbook](docs/RUNBOOK.md).
+Checked from a fresh clone on 2026-12-16 (commit 3f01cd2), as written ([record](docs/TEST-RESULTS.md#fresh-clone-check-2026-12-16)).
 
 ## Tests
 
