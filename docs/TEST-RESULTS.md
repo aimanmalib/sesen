@@ -1496,3 +1496,18 @@ Hana not counted, 5 people outside the team, 3 of them family, as in [research/P
 | Deck number check (every number on a slide found in README, TEST-RESULTS, MARKET, GTM-ROADMAP, PILOT, REAL-VS-SIMULATED, `config/sesen.json`) and style check | 35 numbers, 0 missing; 0 style findings |
 | Deck text size, measured in Chromium on the 1920 px canvas | smallest text 24 px (slide header), none under 24 px |
 | Slides 8 and 9 looked at as images | no overlap, no text cut off |
+
+## 2026-12-18: preimages of paid tasks, checked in the browser (ADR 0037)
+
+The proof wall and the new [payment proofs page](https://sesen.sasateguh.com/evidence/proofs.html) publish the preimage
+of each paid task; the reader's browser computes sha256 of it with Web Crypto and compares it with the payment hash.
+Live image `a554a53`, `fnn` v0.10.1, CKB testnet.
+
+| Check | How | Result |
+|---|---|---|
+| `/api/live` on the live site, read at 2026-12-18T01:54Z | Python `hashlib.sha256` over each `preimage`'s bytes, compared with `paymentHash` | 100 rows shown; 58 paid rows, 58 match, 0 mismatch; 0 rows that are not paid carry a preimage |
+| Export for the proofs page, 2026-12-18T01:49Z | `bash scripts/export-proofs.sh` (read only, in the app container), then the same Python check | 201 paid tasks, 201 match; 194 from the scripted live check, 7 by people; fields: hash, preimage, amount, kind, paid time, scripted flag |
+| API tests (stand-in Fiber node) | Vitest `apps/api/test/live-admin.test.ts`, `apps/api/test/proofs.test.ts` | preimage on the paid row only; none while locked or settling; the export lists paid tasks only, with no pseudonym, key or invoice |
+| Browser check logic | Vitest `tests/preimage-check.test.ts` | a real pair matches; one changed character in the preimage or the hash fails (5 random pairs) |
+| `/live` Check | Playwright `e2e/live-preimage.spec.ts`, Chromium 1440 and WebKit iPhone 13, Depot sandbox | 2 of 2 passed: «Paid» row matches, a row with a changed hash shows «Does not match», a cancelled row has no Check; no overflow at 320 px in Malay |
+| Proofs page | Playwright `e2e/evidence-proofs.spec.ts`, Chromium 1440 and WebKit iPhone 13, Depot sandbox, with `e2e/live.spec.ts` and `e2e/live-preimage.spec.ts` | 24 of 24 passed; «Check every row» reads «201 of 201 rows match»; one changed hash character makes its row «Does not match»; no overflow at 320 px |

@@ -3683,6 +3683,49 @@ Hana not counted, 5 people outside the team, 3 of them family, as in <a href="pi
 <td>no overlap, no text cut off</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-18-preimages-of-paid-tasks-checked-in-the-browser-adr-0037">2026-12-18: preimages of paid tasks, checked in the browser (ADR 0037)</h2>
+<p>The proof wall and the new <a href="https://sesen.sasateguh.com/evidence/proofs.html">payment proofs page</a> publish the preimage
+of each paid task; the reader&#39;s browser computes sha256 of it with Web Crypto and compares it with the payment hash.
+Live image <code>a554a53</code>, <code>fnn</code> v0.10.1, CKB testnet.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/api/live</code> on the live site, read at 2026-12-18T01:54Z</td>
+<td>Python <code>hashlib.sha256</code> over each <code>preimage</code>&#39;s bytes, compared with <code>paymentHash</code></td>
+<td>100 rows shown; 58 paid rows, 58 match, 0 mismatch; 0 rows that are not paid carry a preimage</td>
+</tr>
+<tr>
+<td>Export for the proofs page, 2026-12-18T01:49Z</td>
+<td><code>bash scripts/export-proofs.sh</code> (read only, in the app container), then the same Python check</td>
+<td>201 paid tasks, 201 match; 194 from the scripted live check, 7 by people; fields: hash, preimage, amount, kind, paid time, scripted flag</td>
+</tr>
+<tr>
+<td>API tests (stand-in Fiber node)</td>
+<td>Vitest <code>apps/api/test/live-admin.test.ts</code>, <code>apps/api/test/proofs.test.ts</code></td>
+<td>preimage on the paid row only; none while locked or settling; the export lists paid tasks only, with no pseudonym, key or invoice</td>
+</tr>
+<tr>
+<td>Browser check logic</td>
+<td>Vitest <code>tests/preimage-check.test.ts</code></td>
+<td>a real pair matches; one changed character in the preimage or the hash fails (5 random pairs)</td>
+</tr>
+<tr>
+<td><code>/live</code> Check</td>
+<td>Playwright <code>e2e/live-preimage.spec.ts</code>, Chromium 1440 and WebKit iPhone 13, Depot sandbox</td>
+<td>2 of 2 passed: «Paid» row matches, a row with a changed hash shows «Does not match», a cancelled row has no Check; no overflow at 320 px in Malay</td>
+</tr>
+<tr>
+<td>Proofs page</td>
+<td>Playwright <code>e2e/evidence-proofs.spec.ts</code>, Chromium 1440 and WebKit iPhone 13, Depot sandbox, with <code>e2e/live.spec.ts</code> and <code>e2e/live-preimage.spec.ts</code></td>
+<td>24 of 24 passed; «Check every row» reads «201 of 201 rows match»; one changed hash character makes its row «Does not match»; no overflow at 320 px</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>
