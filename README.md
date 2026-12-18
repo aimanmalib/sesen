@@ -6,7 +6,7 @@
 
 <p align="center"><b>Get paid for every task, the second it’s accepted.</b> · <i>Dibayar setiap tugasan, sebaik ia diterima.</i><br>
 <a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 161 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
-Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> and Nur Arifah Hana (pilot) · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 116 of 116 passed tasks paid on CKB testnet, median 1003 ms from «pass» to «Paid» (scripted runs, 11–14 December 2026; [test results](docs/TEST-RESULTS.md#at-a-glance)).
 
@@ -26,7 +26,7 @@ Built for **Show Me the Use Case: Fiber Network Product Hackathon** during the e
 
 ## Judging quick start
 
-No wallet, no sign-up, about five minutes. Judge code `D3AEWM` goes under «Invite code» on the first screen.
+No wallet, no sign-up, about eight minutes. Judge code `D3AEWM` goes under «Invite code» on the first screen.
 
 1. **Start as a worker.** Open <https://sesen.sasateguh.com>, choose «Try as a worker» and answer four questions while
    your browser starts its own Fiber node and Sesen funds its channel; each step links its testnet transaction.

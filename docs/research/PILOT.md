@@ -1,4 +1,4 @@
-# Pilot with outside users (H4)
+# Pilot with outside users
 
 Status on 2026-12-17 09:33 UTC: **the pilot has started; most testers so far are family.** The pilot link was shared
 on 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
@@ -15,7 +15,11 @@ one wrote «Impressive👍🏻» in the open question, which is praise, not a fi
 written comments from testers (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script's numbers as they are and is
 updated from `scripts/pilot-metrics.sh` until the submission closes.
 
-## What the pilot is (PRD 8.1)
+Last counted: 2026-12-18 17:59 UTC (`scripts/pilot-metrics.sh` on the production database). Since the status above,
+one more pilot account joined, on 2026-12-18 at 09:43 UTC, from a network address not seen before; it received its
+seed and has not finished a paid task. Paid pilot tasks (7), judgments (50) and survey answers (4) are unchanged.
+
+## What the pilot is
 
 - A pilot invite code (`invite-cli.js pilot` or the box on `/admin`) opens `/work?pilot=CODE`. Before setup the person
   sees a consent screen with four points (taking part is voluntary and they can stop at any time; payments are CKB
@@ -75,6 +79,7 @@ the accounts that joined on 2026-12-15 came from one network address.
 | 2026-12-16 06:13 | 2 | 4 | 4 | 3 | 15 | 1 | 0 |
 | 2026-12-17 09:33 | 2 | 21 | 21 | 7 | 50 | 4 | 0 |
 | 2026-12-17 19:39 | 3 | 21 | 21 | 7 | 50 | 4 | 0 |
+| 2026-12-18 17:59 | 3 | 22 | 22 | 7 | 50 | 4 | 0 |
 
 ## What we know without a pilot, and what it does not tell us
 

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Pilot with outside users (H4) · Sesen evidence</title>
+<title>Pilot with outside users · Sesen evidence</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="evidence.css">
 </head>
 <body>
 <header class="bar"><a class="brand" href="./"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#ff2f00"/><rect x="9" y="13.5" width="14" height="5" rx="2.5" fill="#0b1010"/></svg><span>Sesen evidence</span></a><nav aria-label="Evidence"><a href="./">Evidence</a><a href="/live">Proof wall</a><a href="/">Open the app</a></nav></header>
 <main class="doc"><article class="prose">
-<h1 id="pilot-with-outside-users-h4">Pilot with outside users (H4)</h1>
+<h1 id="pilot-with-outside-users">Pilot with outside users</h1>
 <p>Status on 2026-12-17 09:33 UTC: <strong>the pilot has started; most testers so far are family.</strong> The pilot link was shared
 on 2026-12-15 at 17:26 UTC in a test exchange with builders from another hackathon team, in the public «Build on CKB»
 Telegram group, and on 2026-12-16 with family. Since then 21 worker accounts have joined with a pilot code, from 5
@@ -26,7 +26,10 @@ rather than 11 people. 3 survey answers from outside the team; the 2 family answ
 one wrote «Impressive👍🏻» in the open question, which is praise, not a finding. There are three
 written comments from testers (see «Tester findings»), no interviews and no pilot dataset yet. This page reports the script&#39;s numbers as they are and is
 updated from <code>scripts/pilot-metrics.sh</code> until the submission closes.</p>
-<h2 id="what-the-pilot-is-prd-81">What the pilot is (PRD 8.1)</h2>
+<p>Last counted: 2026-12-18 17:59 UTC (<code>scripts/pilot-metrics.sh</code> on the production database). Since the status above,
+one more pilot account joined, on 2026-12-18 at 09:43 UTC, from a network address not seen before; it received its
+seed and has not finished a paid task. Paid pilot tasks (7), judgments (50) and survey answers (4) are unchanged.</p>
+<h2 id="what-the-pilot-is">What the pilot is</h2>
 <ul>
 <li>A pilot invite code (<code>invite-cli.js pilot</code> or the box on <code>/admin</code>) opens <code>/work?pilot=CODE</code>. Before setup the person
 sees a consent screen with four points (taking part is voluntary and they can stop at any time; payments are CKB
@@ -196,6 +199,16 @@ the accounts that joined on 2026-12-15 came from one network address.</p>
 <td>3</td>
 <td>21</td>
 <td>21</td>
+<td>7</td>
+<td>50</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2026-12-18 17:59</td>
+<td>3</td>
+<td>22</td>
+<td>22</td>
 <td>7</td>
 <td>50</td>
 <td>4</td>
