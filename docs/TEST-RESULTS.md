@@ -1572,3 +1572,8 @@ smoke invite code made for this run, all four started at 18:35:59 UTC, n = 1 eac
 
 The four runs shared the host's browser queue and the platform node at the same time, so the channel step took
 longer than a single run (418.5 s and 712.3 s in the two requester runs); these times are not compared with the medians above.
+
+Link check on the live site after the deploy of `45a9953` (the commit that added the table above):
+`node scripts/check-links.mjs --current` from the host, 2026-12-18 18:52 UTC — 121 links, 116 ok, 4 that refuse
+scripts, 1 failed. The failed one is the code link in the submission text: the GitHub repository answers 404 to a
+visitor without access while the repository is still private.
