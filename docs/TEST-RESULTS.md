@@ -1553,3 +1553,22 @@ users.
 | Length, loudness, peak | the package's final step (ffprobe + `ebur128`), recorded in `video/JANA.json` | 161.0 s video, 160.993 s audio, 1920 x 1080, −16.5 LUFS, −3.5 dBTP; sha256 `0bb346b11c8f…` = `video/JANA.json`; checks V3, V4, V5 passed |
 | Length, read again in the repo | `ffprobe` on `video/demo.mp4` | 161.000 s video, 160.993 s audio |
 | Captions track | `python3 scripts/video-captions.py`, then `--check` | rebuilt from the narration timing of this cut (14 voice lines); exit 0, 34 cues, last cue ends at 2:38.8 |
+
+## 2026-12-18: live site on commit `4c563fd`, smoke from a browser
+
+Deploy of `4c563fdd0b9e` at 18:34 UTC (the fourth film cut, the pilot page and README changes of the same day).
+Both live smoke scripts ran on the real domain and CKB testnet through the host's browser queue, each with a fresh
+smoke invite code made for this run, all four started at 18:35:59 UTC, n = 1 each. Not part of the test gate.
+
+| Check | How | Result |
+|---|---|---|
+| Deploy | `deploy/deploy.sh --status` | app `4c563fdd0b9e` healthy, platform node healthy; `https://sesen.sasateguh.com/` 200, node WebSocket upgrade 101 |
+| Page metadata | `meta-awam https://sesen.sasateguh.com/` | passed (og:image 87 KB) |
+| Film served by the site | `sha256sum` of `/evidence/demo.mp4` | `0bb346b11c8f…`, the same as `video/JANA.json` |
+| Worker smoke, WebKit iPhone 13 | `node scripts/asap-hidup.mjs --browser webkit`, Playwright 1.65.2 | exit 0: channel ready at 112.3 s, seed and funding transactions committed on chain; one task paid at 135.4 s (release 1,042 ms, `0xb370bc9a0f8b8aec3c90a3a6857436fb4bf2fb0ead3071db60dfc42d65255d49`); one failed check, lock returned |
+| Worker smoke, Chromium | `node scripts/asap-hidup.mjs --browser chromium` | exit 0: channel ready at 142.8 s; one task paid at 162.9 s (release 534 ms, `0x8b162365957083350e312edb0be10f34821f7bc4ee311b332f63f1866ac58677`); one failed check, lock returned |
+| Requester smoke, Chromium | `node scripts/asap-peminta.mjs --browser chromium` | exit 0: form opened on «English words»; batch 19 launched; 2 tasks paid (release 515 ms and 539 ms, `0xc219a47376c95dc02604085920fd8f4aefdab495fa3e16d95e4723a4c7a95334`, `0x6b2992f52be45c4fbafcbc7d54d309c04bcdbad6989de4ddb933b0afd1b4f332`); «8 of 8 items answered», 8 rows marked scripted, the download holds 8 lines and 0 scripted votes |
+| Requester smoke, WebKit iPhone 13 | `node scripts/asap-peminta.mjs --browser webkit` | exit 0: form opened on «English words»; batch 20 launched; 2 tasks paid (release 802 ms and 660 ms, `0x789cc902ce6e590454db5626fe3d631231f85060f6b10384c680a60de87646cf`, `0xb4a1c6e1e1ed7f0b9cd29ce60b11e1d8dd1f3943a80cf01346b2807e475638c6`); «8 of 8 items answered», 8 rows marked scripted, 0 scripted votes in the download |
+
+The four runs shared the host's browser queue and the platform node at the same time, so the channel step took
+longer than a single run (418.5 s and 712.3 s in the two requester runs); these times are not compared with the medians above.
