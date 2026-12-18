@@ -1573,6 +1573,21 @@ smoke invite code made for this run, all four started at 18:35:59 UTC, n = 1 eac
 The four runs shared the host's browser queue and the platform node at the same time, so the channel step took
 longer than a single run (418.5 s and 712.3 s in the two requester runs); these times are not compared with the medians above.
 
+The same two smoke scripts again, this time from outside the host, against the live deploy `0338ea88b3ac`: a Depot
+sandbox virtual machine (Ubuntu 24.04, Node 22.23.5, Playwright 1.65.2 browsers installed in the machine, public address
+outside the host's network) ran a `git archive` of commit `e96cfc0` with two new smoke invite codes made for this run and
+no secrets or site settings in the copy. All four started at 19:53:24 UTC, n = 1 each, exit 0. Not part of the test gate.
+
+| Check | How | Result |
+|---|---|---|
+| Worker smoke, WebKit iPhone 13 | `node scripts/asap-hidup.mjs --browser webkit` | exit 0: page cross-origin isolated; channel ready at 377.1 s, seed and funding transactions committed on chain; one task paid at 402.2 s (release 1,103 ms, `0x9b15070cf11641deb75cde723daed1465107e7908b24358958b1d61fb1ef1e33`); one failed check, lock returned |
+| Worker smoke, Chromium | `node scripts/asap-hidup.mjs --browser chromium` | exit 0: channel ready at 78.4 s; one task paid at 101.4 s (release 645 ms, `0xe964d7c1d260aa57b3267e4ce6747a7572f362868453150de9e4855a0db02ea1`); one failed check, lock returned |
+| Requester smoke, WebKit iPhone 13 | `node scripts/asap-peminta.mjs --browser webkit` | exit 0: batch 22 launched; 2 tasks paid (release 1,091 ms and 1,079 ms, `0x09815b3309616d61c37e7647d0993dc8e3547cc23d5ab6dca530f586f7a8fbee`, `0x52c8f69beadf6ba589aeec99025f8db8166273ccf635fe0a50ba627a82edb8f7`); «8 of 8 items answered», 8 rows marked scripted, the download holds 8 lines and 0 scripted votes |
+| Requester smoke, Chromium | `node scripts/asap-peminta.mjs --browser chromium` | exit 0: batch 21 launched; 2 tasks paid (release 644 ms and 646 ms, `0x9ddad5e8e78ec0c54e01d56e86698b1f07fb5dc06902933ff5344b58b34261dd`, `0x6a00177399aae30c60a65460a80452036bae52b4f197dd17e1c7c69cb6c389d4`); «8 of 8 items answered», 8 rows marked scripted, the download holds 8 lines and 0 scripted votes |
+
+The four runs again shared the platform node at the same time, so the channel step times are not compared with the
+medians above.
+
 Link check on the live site after the deploy of `45a9953` (the commit that added the table above):
 `node scripts/check-links.mjs --current` from the host, 2026-12-18 18:52 UTC — 121 links, 116 ok, 4 that refuse
 scripts, 1 failed. The failed one is the code link in the submission text: the GitHub repository answers 404 to a
