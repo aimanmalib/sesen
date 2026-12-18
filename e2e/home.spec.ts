@@ -11,9 +11,9 @@ const measured = JSON.parse(readFileSync(new URL("../apps/web/src/content/measur
   evidence: string;
 };
 
-const QUESTIONS = ["crypto", "when", "fail", "keys", "cash"] as const;
+const QUESTIONS: string[] = Object.keys(en.faq.items);
 
-test("the landing page shows the measured row, the film, the requester price and five questions", async ({ page, request }) => {
+test("the landing page shows the measured row, the film, the requester price and the FAQ", async ({ page, request }) => {
   const log = watch(page);
   const config = await (await request.get("/api/config")).json();
   await page.goto("/");
@@ -43,6 +43,10 @@ test("the landing page shows the measured row, the film, the requester price and
   await expect(page.getByRole("link", { name: en.buy.try })).toHaveAttribute("href", "/request");
 
   const faq = page.locator("#faq details");
+  // JR11 (R5): a section titled FAQ with at least five questions, one of them from a data team.
+  await expect(page.getByRole("heading", { name: en.faq.title })).toContainText("FAQ");
+  expect(QUESTIONS.length).toBeGreaterThanOrEqual(5);
+  expect(QUESTIONS).toContain("data");
   await expect(faq).toHaveCount(QUESTIONS.length);
   for (const q of QUESTIONS) {
     await page.getByText(en.faq.items[q].q).click();

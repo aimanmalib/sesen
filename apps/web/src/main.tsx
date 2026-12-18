@@ -6,6 +6,7 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/home-more.css";
+import "./styles/states.css";
 import "./styles/work.css";
 import "./styles/task.css";
 import "./styles/wallet.css";

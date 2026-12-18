@@ -1,3 +1,4 @@
+import { EmptyState } from "./EmptyState";
 import { useRef, useState } from "react";
 import { ApiError } from "../lib/api";
 import { formatCkb } from "../lib/config";
@@ -145,7 +146,9 @@ export function BatchBoard({ batches, balance, feePercent, onChanged }: { batche
     <section ref={board} className="req-board" aria-labelledby="req-board-title">
       <h2 id="req-board-title">{t("request.batches")}</h2>
       {batches.length === 0 ? (
-        <p className="quiet">{t("request.noBatches")}</p>
+        <EmptyState>
+          <p>{t("request.noBatches")}</p>
+        </EmptyState>
       ) : (
         <ol className="req-batches">
           {batches.map((b) => (

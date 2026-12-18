@@ -1,9 +1,11 @@
 import measured from "../content/measured.json";
+import en from "../locales/en.json";
 import { useT } from "../lib/i18n";
 
-const QUESTIONS = ["crypto", "when", "fail", "keys", "cash"] as const;
+// The questions are the keys of faq.items: adding one is a text change in both language files, not a code change.
+const QUESTIONS = Object.keys(en.faq.items);
 
-/** Five questions a worker asks before starting; native disclosure, so it works without script and with a keyboard. */
+/** What workers and data teams ask before starting; native disclosure, so it works without script and with a keyboard. */
 export function HomeFaq() {
   const { t, lang } = useT();
   const ms = new Intl.NumberFormat(lang === "ms" ? "ms-MY" : "en-GB", { useGrouping: false }).format(measured.settleMedianMs.value);

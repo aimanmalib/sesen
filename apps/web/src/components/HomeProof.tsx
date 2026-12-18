@@ -1,3 +1,4 @@
+import { EmptyState } from "./EmptyState";
 import { LiveField } from "./LiveField";
 import { LiveShown } from "./LiveShown";
 import { formatCkb } from "../lib/config";
@@ -38,7 +39,7 @@ export function HomeProof({ live }: { live: LiveState }) {
           <p className="small quiet">{t("proof.scripted", { n: num(view.totals.automatedPaid), total: num(view.totals.paid) })}</p>
         )}
         <p className="small quiet" aria-live="polite">
-          {offline ? t("live.offline") : !view ? t("live.loading") : ""}
+          {offline ? (view ? t("live.offline") : "") : !view ? t("live.loading") : ""}
         </p>
         <Link href="/live" className="btn btn-secondary">
           {t("proof.action")}
@@ -48,7 +49,11 @@ export function HomeProof({ live }: { live: LiveState }) {
         {view && view.payments.length > 0 ? (
           <LiveField payments={view.payments} fresh={new Set()} label={t("live.fieldLabel")} />
         ) : (
-          view && <p className="quiet">{t("live.empty")}</p>
+          (view || offline) && (
+            <EmptyState kind={view ? "empty" : "error"}>
+              <p>{t(view ? "live.empty" : "live.offlineNone")}</p>
+            </EmptyState>
+          )
         )}
       </div>
     </section>

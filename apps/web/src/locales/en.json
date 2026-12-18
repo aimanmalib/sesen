@@ -32,7 +32,9 @@
     "settled": "Paid {ms} ms after the check passed",
     "live": "The latest paid task on CKB testnet, replayed. The question is a sample.",
     "liveScripted": "The latest paid task on CKB testnet, replayed: a scripted test run. The question is a sample.",
-    "example": "Example only. No live payment to show right now."
+    "example": "Example only. No live payment to show right now.",
+    "network": "CKB testnet",
+    "barPaid": "{n} paid on testnet"
   },
   "steps": {
     "title": "How a task gets paid",
@@ -89,7 +91,7 @@
     "market": "Market and price sources"
   },
   "faq": {
-    "title": "Questions workers ask",
+    "title": "FAQ: what workers and data teams ask",
     "items": {
       "crypto": {
         "q": "Do I need crypto or a wallet app?",
@@ -110,6 +112,10 @@
       "cash": {
         "q": "Can I cash out to ringgit?",
         "a": "Not yet. Withdraw closes your channel and sends your balance to a CKB testnet address. Cash-out to a bank or e-wallet needs a licensed partner and is on the roadmap."
+      },
+      "data": {
+        "q": "I need Malay data. How do I order a batch?",
+        "a": "Open a requester workspace, add the testnet credit, paste your sentences or load the sample, then set the pay per task and how many workers judge each item. After you launch, answers arrive on your batch board and download as JSONL or CSV. A task is paid only when its hidden check passes."
       }
     }
   },
@@ -657,7 +663,10 @@
       "match": "sha256 of the preimage matches the payment hash, computed in your browser.",
       "mismatch": "Does not match the payment hash."
     },
-    "checkLead": "A paid row shows its preimage: the secret that released the pay. Check hashes it in your browser and compares the result with the payment hash, so you do not have to trust this page."
+    "checkLead": "A paid row shows its preimage: the secret that released the pay. Check hashes it in your browser and compares the result with the payment hash, so you do not have to trust this page.",
+    "offlineNone": "The server cannot be reached, so there are no figures to show yet. Check your connection, then reload.",
+    "reload": "Reload",
+    "proofsLink": "Open the exported proofs"
   },
   "how": {
     "title": "How Sesen pays for one task",

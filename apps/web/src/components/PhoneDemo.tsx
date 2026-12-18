@@ -4,6 +4,7 @@ import { formatCkb, usePublicConfig } from "../lib/config";
 import { useT } from "../lib/i18n";
 import type { LiveState } from "../lib/live";
 import { prefersReducedMotion } from "../lib/motion";
+import { Mark } from "./Mark";
 
 const SHANNONS = 100_000_000;
 
@@ -71,6 +72,13 @@ export function PhoneDemo({ live }: { live: LiveState }) {
     <figure className="device" aria-label={t(latest ? "phone.labelLive" : "phone.label")} aria-busy={waiting}>
       <div className="phone">
         <div className="phone-screen" data-phase={shown}>
+          <div className="phone-bar">
+            <span className="phone-brand">
+              <Mark size={20} />
+              Sesen
+            </span>
+            <span className="mono quiet">{live.view ? t("phone.barPaid", { n: num(live.view.totals.paid) }) : t("phone.network")}</span>
+          </div>
           <div className="task-card">
             <div className="task-head">
               <span className="state-pill" aria-live="polite">

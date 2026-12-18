@@ -208,12 +208,6 @@ tr[data-result="not_paid"] .pay-result {
 .show-more {
   margin-top: calc(var(--u) * 3);
 }
-.live-empty {
-  display: grid;
-  justify-items: start;
-  gap: calc(var(--u) * 2);
-  margin-top: calc(var(--u) * 3);
-}
 .chain-list {
   list-style: none;
   margin: calc(var(--u) * 2) 0 0;

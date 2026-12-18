@@ -32,7 +32,9 @@
     "settled": "Dibayar {ms} ms selepas semakan lulus",
     "live": "Tugasan berbayar terkini di CKB testnet, dimainkan semula. Soalannya contoh.",
     "liveScripted": "Tugasan berbayar terkini di CKB testnet, dimainkan semula: larian ujian berskrip. Soalannya contoh.",
-    "example": "Contoh sahaja. Tiada bayaran sebenar untuk dipaparkan sekarang."
+    "example": "Contoh sahaja. Tiada bayaran sebenar untuk dipaparkan sekarang.",
+    "network": "CKB testnet",
+    "barPaid": "{n} dibayar di testnet"
   },
   "steps": {
     "title": "Bagaimana satu tugasan dibayar",
@@ -89,7 +91,7 @@
     "market": "Sumber pasaran dan harga"
   },
   "faq": {
-    "title": "Soalan yang pekerja tanya",
+    "title": "Soalan lazim (FAQ): pekerja dan pasukan data",
     "items": {
       "crypto": {
         "q": "Perlukah saya kripto atau aplikasi dompet?",
@@ -110,6 +112,10 @@
       "cash": {
         "q": "Bolehkah saya tunaikan ke ringgit?",
         "a": "Belum. Keluarkan menutup saluran anda dan menghantar baki ke alamat CKB testnet. Tunai keluar ke bank atau e-dompet memerlukan rakan kongsi berlesen dan ada dalam pelan hala tuju."
+      },
+      "data": {
+        "q": "Saya perlukan data bahasa Melayu. Bagaimana saya memesan satu kelompok?",
+        "a": "Buka ruang kerja peminta, tambah kredit testnet, tampal ayat anda atau muat sampel, kemudian tetapkan bayaran setiap tugasan dan berapa pekerja menilai setiap butir. Selepas dilancar, jawapan masuk ke papan kelompok anda dan boleh dimuat turun sebagai JSONL atau CSV. Tugasan dibayar hanya bila semakan tersembunyinya lulus."
       }
     }
   },
@@ -657,7 +663,10 @@
       "match": "sha256 preimej sama dengan hash bayaran, dikira dalam pelayar anda.",
       "mismatch": "Tidak sama dengan hash bayaran."
     },
-    "checkLead": "Baris yang dibayar menunjukkan preimejnya: rahsia yang melepaskan bayaran. Semak mencincangnya dalam pelayar anda dan membandingkan hasilnya dengan hash bayaran, jadi anda tidak perlu mempercayai halaman ini."
+    "checkLead": "Baris yang dibayar menunjukkan preimejnya: rahsia yang melepaskan bayaran. Semak mencincangnya dalam pelayar anda dan membandingkan hasilnya dengan hash bayaran, jadi anda tidak perlu mempercayai halaman ini.",
+    "offlineNone": "Pelayan tidak dapat dicapai, jadi belum ada angka untuk dipapar. Semak sambungan anda, kemudian muat semula.",
+    "reload": "Muat semula",
+    "proofsLink": "Buka bukti yang dieksport"
   },
   "how": {
     "title": "Cara Sesen membayar satu tugasan",

@@ -222,3 +222,64 @@
     align-items: start;
   }
 }
+
+/*
+ * Steps: a real sequence, so an ordered list; the order shows through position, not numerals. Each step's rule is the
+ * pay moving: a third filled at the lock, two thirds while you judge, whole when the check opens it. On a wide screen
+ * the steps descend like a staircase, so the three columns do not read as three equal cards.
+ */
+.steps {
+  list-style: none;
+  margin: calc(var(--u) * 4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+.step {
+  --fill: 1;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--u);
+  padding-top: calc(var(--u) * 2.5);
+}
+.step::before,
+.step::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--u) * 0.5);
+  border-radius: calc(var(--u) * 0.25);
+  background: var(--rule);
+}
+.step::after {
+  background: var(--accent);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+}
+.step:nth-child(1) {
+  --fill: 0.34;
+}
+.step:nth-child(2) {
+  --fill: 0.67;
+}
+.step:last-child h3 {
+  font-size: var(--fs-h2);
+  letter-spacing: var(--track-display);
+}
+.step p {
+  max-width: 44ch;
+  color: var(--ink-quiet);
+}
+@media (min-width: 860px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: calc(var(--u) * 5);
+  }
+  .step:nth-child(2) {
+    margin-top: calc(var(--u) * 6);
+  }
+  .step:nth-child(3) {
+    margin-top: calc(var(--u) * 12);
+  }
+}

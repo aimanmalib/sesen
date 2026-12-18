@@ -14,10 +14,10 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 142 source modules, 14,995 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 353 tests in 64 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 144 source modules, 15,159 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 360 tests in 66 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 467 tracked files</li>
+<li><a href="#files">Files</a>: 472 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>50 modules, 4,945 lines</span></summary>
@@ -74,47 +74,48 @@
 <tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
 <tr><td><code>workers.ts</code></td><td>98</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src</code><span>2 modules, 68 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src</code><span>2 modules, 69 lines</span></summary>
 <div><p>The web app's entry point and routes.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>App.tsx</code></td><td>37</td></tr>
-<tr><td><code>main.tsx</code></td><td>31</td></tr>
+<tr><td><code>main.tsx</code></td><td>32</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 944 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 958 lines</span></summary>
 <div><p>One module per screen.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>Admin.tsx</code></td><td>190</td></tr>
 <tr><td><code>Home.tsx</code></td><td>104</td></tr>
 <tr><td><code>How.tsx</code></td><td>38</td></tr>
-<tr><td><code>Live.tsx</code></td><td>149</td></tr>
+<tr><td><code>Live.tsx</code></td><td>163</td></tr>
 <tr><td><code>Notice.tsx</code></td><td>21</td></tr>
 <tr><td><code>Real.tsx</code></td><td>50</td></tr>
 <tr><td><code>Request.tsx</code></td><td>183</td></tr>
 <tr><td><code>Work.tsx</code></td><td>209</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/components</code><span>34 modules, 2,581 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/components</code><span>35 modules, 2,618 lines</span></summary>
 <div><p>Parts shared by the screens.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>AdminPilot.tsx</code></td><td>29</td></tr>
-<tr><td><code>BatchBoard.tsx</code></td><td>158</td></tr>
+<tr><td><code>BatchBoard.tsx</code></td><td>161</td></tr>
 <tr><td><code>BatchForm.tsx</code></td><td>198</td></tr>
 <tr><td><code>BatchResults.tsx</code></td><td>104</td></tr>
 <tr><td><code>EligibilityQuiz.tsx</code></td><td>123</td></tr>
+<tr><td><code>EmptyState.tsx</code></td><td>19</td></tr>
 <tr><td><code>FlowDiagram.tsx</code></td><td>34</td></tr>
 <tr><td><code>Footer.tsx</code></td><td>32</td></tr>
 <tr><td><code>FundPanel.tsx</code></td><td>132</td></tr>
 <tr><td><code>Guide.tsx</code></td><td>87</td></tr>
 <tr><td><code>Header.tsx</code></td><td>52</td></tr>
 <tr><td><code>HomeFacts.tsx</code></td><td>31</td></tr>
-<tr><td><code>HomeFaq.tsx</code></td><td>23</td></tr>
+<tr><td><code>HomeFaq.tsx</code></td><td>25</td></tr>
 <tr><td><code>HomeFilm.tsx</code></td><td>26</td></tr>
-<tr><td><code>HomeProof.tsx</code></td><td>56</td></tr>
+<tr><td><code>HomeProof.tsx</code></td><td>61</td></tr>
 <tr><td><code>HomeRequesters.tsx</code></td><td>69</td></tr>
 <tr><td><code>LiveField.tsx</code></td><td>15</td></tr>
 <tr><td><code>LiveShown.tsx</code></td><td>12</td></tr>
 <tr><td><code>Mark.tsx</code></td><td>17</td></tr>
 <tr><td><code>More.tsx</code></td><td>13</td></tr>
-<tr><td><code>PhoneDemo.tsx</code></td><td>108</td></tr>
+<tr><td><code>PhoneDemo.tsx</code></td><td>116</td></tr>
 <tr><td><code>PilotConsent.tsx</code></td><td>28</td></tr>
 <tr><td><code>PixelField.tsx</code></td><td>120</td></tr>
 <tr><td><code>PracticePanel.tsx</code></td><td>114</td></tr>
@@ -175,24 +176,25 @@
 <tr><td><code>measured.json</code></td><td>14</td></tr>
 <tr><td><code>real-status.json</code></td><td>4</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,610 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,628 lines</span></summary>
 <div><p>All interface text, in Malay and English, with the same keys.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
-<tr><td><code>en.json</code></td><td>805</td></tr>
-<tr><td><code>ms.json</code></td><td>805</td></tr>
+<tr><td><code>en.json</code></td><td>814</td></tr>
+<tr><td><code>ms.json</code></td><td>814</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>13 modules, 2,866 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>14 modules, 2,960 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
 <tr><td><code>base.css</code></td><td>231</td></tr>
 <tr><td><code>guide.css</code></td><td>190</td></tr>
-<tr><td><code>home-more.css</code></td><td>224</td></tr>
-<tr><td><code>home.css</code></td><td>354</td></tr>
-<tr><td><code>live.css</code></td><td>388</td></tr>
+<tr><td><code>home-more.css</code></td><td>285</td></tr>
+<tr><td><code>home.css</code></td><td>348</td></tr>
+<tr><td><code>live.css</code></td><td>382</td></tr>
 <tr><td><code>pilot.css</code></td><td>166</td></tr>
 <tr><td><code>preimage.css</code></td><td>50</td></tr>
 <tr><td><code>request.css</code></td><td>395</td></tr>
+<tr><td><code>states.css</code></td><td>45</td></tr>
 <tr><td><code>task.css</code></td><td>287</td></tr>
 <tr><td><code>tokens.css</code></td><td>54</td></tr>
 <tr><td><code>wallet.css</code></td><td>89</td></tr>
@@ -562,7 +564,7 @@
 </ul></div></details>
 <details class="fold"><summary><code>e2e/home.spec.ts</code><span>2 tests</span></summary>
 <div><ul>
-<li>the landing page shows the measured row, the film, the requester price and five questions</li>
+<li>the landing page shows the measured row, the film, the requester price and the FAQ</li>
 <li>the invite screen tells a judge where the judge code is</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/live-preimage.spec.ts</code><span>1 test</span></summary>
@@ -620,6 +622,13 @@
 <div><ul>
 <li>a busy shared network is said on the first screen, and a usable invite code goes on</li>
 <li>a full day disables Start setup before anything is typed, in Malay too</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/states.spec.ts</code><span>4 tests</span></summary>
+<div><ul>
+<li>with /api/live unreachable and no figures yet, the proof wall says so and offers a reload and the exported proofs</li>
+<li>the phone's top bar carries the Sesen mark and the live paid count</li>
+<li>on a wide screen the three steps descend instead of sitting in a row of equal cards</li>
+<li>a new requester workspace shows the drawn empty board, in the dark theme by default</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/step-top.spec.ts</code><span>4 tests</span></summary>
 <div><ul>
@@ -706,6 +715,13 @@
 <li>falls back to the first template when the configured kind has no template</li>
 <li>lists the default first and keeps the others in order</li>
 <li>the shipped config names a kind that has a template file</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/design-contrast.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>colour tokens: text contrast in both themes</strong></p>
+<ul>
+<li>{name}: {text} on {ground} is at least 4.5:1</li>
+<li>{name}: text on the accent is at least 4.5:1</li>
+<li>a pair below 4.5:1 fails (the check is not vacuous)</li>
 </ul></div></details>
 <details class="fold"><summary><code>tests/direct-funding.test.ts</code><span>5 tests</span></summary>
 <div><p><strong>direct channel funding in the browser (S2)</strong></p>
@@ -922,6 +938,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>Landing page: FAQ for both audiences, the mark in the product, drawn empty and error states</strong><p><code>docs/decisions/0038-landing-faq-states-and-steps.md</code> <time>2026-12-18</time></p></li>
 <li><strong>Preimages of paid tasks are public, with a check in the browser</strong><p><code>docs/decisions/0037-paid-preimages-public.md</code> <time>2026-12-18</time></p></li>
 <li><strong>Platform node status in /api/health, and a node kill test</strong><p><code>docs/decisions/0036-node-status-and-kill-test.md</code> <time>2026-12-17</time></p></li>
 <li><strong>A batch for people from given sentences</strong><p><code>docs/decisions/0035-people-batch-from-lines.md</code> <time>2026-12-17</time></p></li>
@@ -941,7 +958,6 @@
 <li><strong>Seed limits for the judging period</strong><p><code>docs/decisions/0021-seed-limits-for-judging.md</code> <time>2026-12-15</time></p></li>
 <li><strong>Landing page: measured row, film, requester price and five questions</strong><p><code>docs/decisions/0020-landing-requesters-and-questions.md</code> <time>2026-12-15</time></p></li>
 <li><strong>Evidence pages as static files under /evidence/</strong><p><code>docs/decisions/0019-evidence-pages.md</code> <time>2026-12-14</time></p></li>
-<li><strong>The proof wall says how many of all locks it lists</strong><p><code>docs/decisions/0018-proof-wall-shown-count.md</code> <time>2026-12-12</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -970,7 +986,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>188 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>190 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -1093,6 +1109,7 @@
 <li>BatchForm.tsx</li>
 <li>BatchResults.tsx</li>
 <li>EligibilityQuiz.tsx</li>
+<li>EmptyState.tsx</li>
 <li>FlowDiagram.tsx</li>
 <li>Footer.tsx</li>
 <li>FundPanel.tsx</li>
@@ -1192,6 +1209,7 @@
 <li>pilot.css</li>
 <li>preimage.css</li>
 <li>request.css</li>
+<li>states.css</li>
 <li>task.css</li>
 <li>tokens.css</li>
 <li>wallet.css</li>
@@ -1246,7 +1264,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>66 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>67 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1288,6 +1306,7 @@
 <li>0035-people-batch-from-lines.md</li>
 <li>0036-node-status-and-kill-test.md</li>
 <li>0037-paid-preimages-public.md</li>
+<li>0038-landing-faq-states-and-steps.md</li>
 </ul></li>
 <li>hantar/
 <ul>
@@ -1327,7 +1346,7 @@
 <li>TEST-RESULTS.md</li>
 <li>deck.pdf</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>e2e/</code><span>24 files</span></summary>
+<details class="fold"><summary><code>e2e/</code><span>25 files</span></summary>
 <div><div class="tree"><ul>
 <li>fakes/
 <ul>
@@ -1349,6 +1368,7 @@
 <li>request.spec.ts</li>
 <li>requester-desktop.spec.ts</li>
 <li>setup-room.spec.ts</li>
+<li>states.spec.ts</li>
 <li>step-top.spec.ts</li>
 <li>stub-setup.ts</li>
 <li>stub-worker.ts</li>
@@ -1427,12 +1447,13 @@
 <li>s2.mjs</li>
 </ul></li>
 </ul></div></div></details>
-<details class="fold"><summary><code>tests/</code><span>23 files</span></summary>
+<details class="fold"><summary><code>tests/</code><span>24 files</span></summary>
 <div><div class="tree"><ul>
 <li>check-links.test.ts</li>
 <li>code-map.test.ts</li>
 <li>daily-check.test.ts</li>
 <li>default-template.test.ts</li>
+<li>design-contrast.test.ts</li>
 <li>direct-funding.test.ts</li>
 <li>evidence-pages.test.ts</li>
 <li>evidence-proofs.test.ts</li>

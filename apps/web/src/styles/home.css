@@ -114,6 +114,24 @@
   background: var(--surface);
   padding: calc(var(--u) * 2.5);
 }
+/* The app's own top bar: the mark and the live paid count, so the frame reads as Sesen and not as a card. */
+.phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u);
+  margin-bottom: calc(var(--u) * 2.5);
+  padding-bottom: calc(var(--u) * 1.5);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-data);
+}
+.phone-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
 .task-card {
   position: relative;
   display: grid;
@@ -230,9 +248,12 @@
     min-height: 560px;
     border: 0;
     border-radius: calc(var(--radius-frame) - var(--bezel));
-    padding: calc(var(--u) * 6) calc(var(--u) * 2.5) calc(var(--u) * 3);
+    padding: calc(var(--u) * 3) calc(var(--u) * 2.5);
     display: grid;
-    align-content: center;
+    grid-template-rows: auto 1fr;
+  }
+  .phone-screen .task-card {
+    align-self: center;
   }
 }
 
@@ -243,33 +264,6 @@
     align-items: start;
     column-gap: calc(var(--u) * 8);
     padding-block: calc(var(--u) * 6) calc(var(--u) * 10);
-  }
-}
-
-/* Steps: a real sequence, so an ordered list; the order shows through position, not decorative numerals. */
-.steps {
-  list-style: none;
-  margin: calc(var(--u) * 4) 0 0;
-  padding: 0;
-  display: grid;
-  gap: calc(var(--u) * 4);
-}
-.step {
-  display: grid;
-  gap: var(--u);
-  padding-top: calc(var(--u) * 2);
-  border-top: 2px solid var(--ink);
-}
-.step:first-child {
-  border-top-color: var(--accent);
-}
-.step p {
-  max-width: 44ch;
-  color: var(--ink-quiet);
-}
-@media (min-width: 860px) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

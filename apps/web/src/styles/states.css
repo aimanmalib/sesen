@@ -1,0 +1,45 @@
+/* Empty and error states (components/EmptyState): a drawing, one sentence that says what to do, then the action. */
+.empty-state {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 3);
+  padding: calc(var(--u) * 3);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-card);
+}
+.empty-state[data-kind="error"] {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.empty-body {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 2);
+  max-width: var(--prose);
+}
+.empty-body p {
+  margin: 0;
+}
+.empty-slot {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+.empty-next {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.empty-cut {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 1.5);
+}

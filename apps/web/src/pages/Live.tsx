@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { EmptyState } from "../components/EmptyState";
 import { LiveField } from "../components/LiveField";
 import { LiveShown } from "../components/LiveShown";
 import { PreimageCheck } from "../components/PreimageCheck";
@@ -33,8 +34,21 @@ export function Live() {
         </h1>
         <p className="prose lead">{t("live.lead")}</p>
         <p className="small quiet live-status" aria-live="polite">
-          {offline ? t("live.offline") : at ? t("live.updated", { time: time(at) }) : t("live.loading")}
+          {offline ? (view ? t("live.offline") : "") : at ? t("live.updated", { time: time(at) }) : t("live.loading")}
         </p>
+        {offline && !view && (
+          <EmptyState kind="error">
+            <p>{t("live.offlineNone")}</p>
+            <div className="empty-actions">
+              <button type="button" className="btn btn-secondary" onClick={() => window.location.reload()}>
+                {t("live.reload")}
+              </button>
+              <a href="/evidence/proofs.html" className="btn btn-secondary">
+                {t("live.proofsLink")}
+              </a>
+            </div>
+          </EmptyState>
+        )}
         {view && (
           <dl className="live-totals">
             <div>
@@ -65,12 +79,12 @@ export function Live() {
           {view.totals.automatedPaid > 0 && <p className="small quiet prose">{t("live.automated", { n: num(view.totals.automatedPaid) })}</p>}
           {view.payments.some((p) => p.preimage) && <p className="small quiet prose">{t("live.checkLead")}</p>}
           {view.payments.length === 0 ? (
-            <div className="live-empty">
+            <EmptyState>
               <p>{t("live.empty")}</p>
               <Link href="/work" className="btn btn-primary">
                 {t("live.emptyAction")}
               </Link>
-            </div>
+            </EmptyState>
           ) : (
             <table className="pay-table">
               <thead>
