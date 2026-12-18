@@ -3929,6 +3929,33 @@ medians above.</p>
 <code>node scripts/check-links.mjs --current</code> from the host, 2026-12-18 18:52 UTC — 121 links, 116 ok, 4 that refuse
 scripts, 1 failed. The failed one is the code link in the submission text: the GitHub repository answers 404 to a
 visitor without access while the repository is still private.</p>
+<h2 id="2026-12-18-release-030-live-search-indexing-allowed-smoke-from-outside-the-host">2026-12-18: release 0.3.0 live, search indexing allowed, smoke from outside the host</h2>
+<p>Commit <code>2488cb6</code> (release 0.3.0: <code>pelancaran_awam</code> set to <code>true</code>) was deployed as <code>2488cb675452</code> at about 20:50 UTC.
+After the deploy, <code>curl -I https://sesen.sasateguh.com/</code> returned 200 with the cross-origin isolation headers and no
+<code>X-Robots-Tag</code> header. The page metadata check passed (og:image 87 KB). The worker smoke script then ran from a Depot
+sandbox virtual machine (Ubuntu 24.04, Node 22.23.5, public address outside the host&#39;s network) on a <code>git archive</code> of
+<code>2488cb6</code> with one new smoke invite code and no secrets or site settings in the copy. Both runs started at 21:06 UTC,
+n = 1 each, exit 0. Not part of the test gate.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Worker smoke, WebKit iPhone 13</td>
+<td><code>node scripts/asap-hidup.mjs --browser webkit</code></td>
+<td>exit 0: page cross-origin isolated; ready at 77.0 s, seed transaction committed on chain; one task paid at 102.3 s (release 1,105 ms, <code>0x366d923dab6586bbe37cadc417f0cd8440324532b5c84208b902308e6bedd76b</code>); one failed check, lock returned (<code>0x287a02ec55d2321c8cfa9f4c530778320fe26a2e20c1acb3b6dbdab92eacc647</code>)</td>
+</tr>
+<tr>
+<td>Worker smoke, Chromium</td>
+<td><code>node scripts/asap-hidup.mjs --browser chromium</code></td>
+<td>exit 0: page cross-origin isolated; ready at 429.2 s, seed and funding transactions committed on chain; one task paid at 451.6 s (release 645 ms, <code>0x5cd4bb11e2dddabe0c7c88e4e654f494041bb3173fd58dd2bee3e25f28970938</code>); one failed check, lock returned (<code>0x3b08cf3df6ffb7aeb9ec8c071b0ae6b7a86f1abf404b386f068691cb6283b00f</code>)</td>
+</tr>
+</tbody></table></div>
+<p>The Chromium run waited 429 s for its channel, longer than the median in «At a glance»; it is reported as measured.</p>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

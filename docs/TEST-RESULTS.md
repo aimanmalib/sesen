@@ -1592,3 +1592,19 @@ Link check on the live site after the deploy of `45a9953` (the commit that added
 `node scripts/check-links.mjs --current` from the host, 2026-12-18 18:52 UTC — 121 links, 116 ok, 4 that refuse
 scripts, 1 failed. The failed one is the code link in the submission text: the GitHub repository answers 404 to a
 visitor without access while the repository is still private.
+
+## 2026-12-18: release 0.3.0 live, search indexing allowed, smoke from outside the host
+
+Commit `2488cb6` (release 0.3.0: `pelancaran_awam` set to `true`) was deployed as `2488cb675452` at about 20:50 UTC.
+After the deploy, `curl -I https://sesen.sasateguh.com/` returned 200 with the cross-origin isolation headers and no
+`X-Robots-Tag` header. The page metadata check passed (og:image 87 KB). The worker smoke script then ran from a Depot
+sandbox virtual machine (Ubuntu 24.04, Node 22.23.5, public address outside the host's network) on a `git archive` of
+`2488cb6` with one new smoke invite code and no secrets or site settings in the copy. Both runs started at 21:06 UTC,
+n = 1 each, exit 0. Not part of the test gate.
+
+| Check | How | Result |
+|---|---|---|
+| Worker smoke, WebKit iPhone 13 | `node scripts/asap-hidup.mjs --browser webkit` | exit 0: page cross-origin isolated; ready at 77.0 s, seed transaction committed on chain; one task paid at 102.3 s (release 1,105 ms, `0x366d923dab6586bbe37cadc417f0cd8440324532b5c84208b902308e6bedd76b`); one failed check, lock returned (`0x287a02ec55d2321c8cfa9f4c530778320fe26a2e20c1acb3b6dbdab92eacc647`) |
+| Worker smoke, Chromium | `node scripts/asap-hidup.mjs --browser chromium` | exit 0: page cross-origin isolated; ready at 429.2 s, seed and funding transactions committed on chain; one task paid at 451.6 s (release 645 ms, `0x5cd4bb11e2dddabe0c7c88e4e654f494041bb3173fd58dd2bee3e25f28970938`); one failed check, lock returned (`0x3b08cf3df6ffb7aeb9ec8c071b0ae6b7a86f1abf404b386f068691cb6283b00f`) |
+
+The Chromium run waited 429 s for its channel, longer than the median in «At a glance»; it is reported as measured.
