@@ -312,7 +312,7 @@ The browser node is tested in Chromium and iPhone 13 WebKit, not on every phone.
 
 Evidence (tests, transaction hashes, what is simulated): https://sesen.sasateguh.com/evidence/
 
-Code: private repository aimanmalib/sesen. Send your GitHub username to my Telegram (handle in my registration); I add you within a day.
+Code: https://github.com/aimanmalib/sesen (public repository, opened before the deadline; no access request needed).
 
 ## What works now and what comes next
 
