@@ -1,6 +1,6 @@
 {
  "_nota": "Film values that change without code: length, voice start times (s), caption limits, text. After a change: the film build step (pakej video bina)",
- "tempoh": 158,
+ "tempoh": 161,
  "sari": {
   "maks_perkataan": 6,
   "tanpa": [
@@ -9,60 +9,60 @@
  },
  "suara": [
   {
-   "id": "buka",
-   "mula": 0.6
-  },
-  {
    "id": "masalah",
-   "mula": 8.9
+   "mula": 0.4
   },
   {
    "id": "sesen",
-   "mula": 19.0
+   "mula": 10.2
   },
   {
    "id": "nod",
-   "mula": 25.2
+   "mula": 16.0
   },
   {
    "id": "dana",
-   "mula": 35.4
+   "mula": 26.2
   },
   {
    "id": "kunci",
-   "mula": 54.6
+   "mula": 45.4
   },
   {
    "id": "jawab",
-   "mula": 62.6
+   "mula": 53.4
   },
   {
    "id": "bayar",
-   "mula": 71.6
+   "mula": 62.4
   },
   {
    "id": "gagal",
-   "mula": 93.6
+   "mula": 84.4
   },
   {
    "id": "peminta",
-   "mula": 99.9
+   "mula": 90.7
   },
   {
    "id": "gelung",
-   "mula": 115.2
+   "mula": 108.0
+  },
+  {
+   "id": "pilot",
+   "mula": 119.8
   },
   {
    "id": "bukti",
-   "mula": 127.6
+   "mula": 130.6
   },
   {
    "id": "olok",
-   "mula": 139.6
+   "mula": 142.6
   },
   {
    "id": "tutup",
-   "mula": 150.0
+   "mula": 153.0
   }
  ],
  "teks": {

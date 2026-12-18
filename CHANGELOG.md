@@ -29,6 +29,12 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
   `scripts/asap-worker.mjs`. First run on the live site from outside the host: 8 of 8 answered
   ([TEST-RESULTS](docs/TEST-RESULTS.md)).
 
+### Changed
+
+- Demo film, fourth cut (161 s): adds the requester results page and the pilot page from the live site on
+  17 December 2026; the closing caption no longer says there are no outside users. Captions rebuilt for the new timing
+  (TEST-RESULTS «demo film, fourth cut»).
+
 ### Fixed
 
 - A worker's page waiting for a settle now dials Sesen's node again when the link is gone; before, a node restart

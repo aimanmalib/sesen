@@ -1540,3 +1540,16 @@ an in-memory database, results endpoint answered by a frozen three-item fixture.
 | Base text and rows, after the change | same spec, Chromium 1440 | passed: every measured element ≥ 16 px, every answer row ≥ 44 px, column gap ≥ 16 px; no sideways scroll at 320 px |
 | Phones | same spec, WebKit iPhone 13 at 390 px and 320 px | passed: no sideways scroll, column names stay as labels |
 | Existing requester flows | `e2e/request.spec.ts` and `e2e/batch-link.spec.ts`, Chromium 1440 and WebKit iPhone 13 | `batch-link` 2 of 2 passed; `request` 6 of 6 passed on the second run (two WebKit tests timed out in the first run at host load 36 and passed unchanged in the second) |
+
+## 2026-12-18: demo film, fourth cut (161 s)
+
+`video/demo.mp4` replaced by a 161-second cut, rendered on 2026-12-18 at 00:50 UTC. It keeps the worker run filmed on
+2026-12-15 and adds two scenes from the live site on 2026-12-17: the requester results page, where scripted answers
+are marked and kept out of the download, and the pilot page. The closing caption no longer says there are no outside
+users.
+
+| Check | How | Result |
+|---|---|---|
+| Length, loudness, peak | the package's final step (ffprobe + `ebur128`), recorded in `video/JANA.json` | 161.0 s video, 160.993 s audio, 1920 x 1080, −16.5 LUFS, −3.5 dBTP; sha256 `0bb346b11c8f…` = `video/JANA.json`; checks V3, V4, V5 passed |
+| Length, read again in the repo | `ffprobe` on `video/demo.mp4` | 161.000 s video, 160.993 s audio |
+| Captions track | `python3 scripts/video-captions.py`, then `--check` | rebuilt from the narration timing of this cut (14 voice lines); exit 0, 34 cues, last cue ends at 2:38.8 |

@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/network-CKB%20testnet-ff2f00" alt="Network: CKB testnet"> <img src="https://img.shields.io/badge/Fiber-fnn%200.10.1%20%2B%20fiber--js%200.10.1-181818" alt="Fiber: fnn 0.10.1 and fiber-js 0.10.1"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-evaluation%20only-181818" alt="Licence: evaluation only"></a></p>
 
 <p align="center"><b>Get paid for every task, the second it’s accepted.</b> · <i>Dibayar setiap tugasan, sebaik ia diterima.</i><br>
-<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 158 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://sesen.sasateguh.com"><b>live demo on CKB testnet</b></a> · <a href="video/demo.mp4">▶︎ video, 161 s</a> · <a href="docs/deck.pdf">judge deck (PDF)</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 116 of 116 passed tasks paid on CKB testnet, median 1003 ms from «pass» to «Paid» (scripted runs, 11–14 December 2026; [test results](docs/TEST-RESULTS.md#at-a-glance)).

@@ -3811,6 +3811,35 @@ an in-memory database, results endpoint answered by a frozen three-item fixture.
 <td><code>batch-link</code> 2 of 2 passed; <code>request</code> 6 of 6 passed on the second run (two WebKit tests timed out in the first run at host load 36 and passed unchanged in the second)</td>
 </tr>
 </tbody></table></div>
+<h2 id="2026-12-18-demo-film-fourth-cut-161-s">2026-12-18: demo film, fourth cut (161 s)</h2>
+<p><code>video/demo.mp4</code> replaced by a 161-second cut, rendered on 2026-12-18 at 00:50 UTC. It keeps the worker run filmed on
+2026-12-15 and adds two scenes from the live site on 2026-12-17: the requester results page, where scripted answers
+are marked and kept out of the download, and the pilot page. The closing caption no longer says there are no outside
+users.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Length, loudness, peak</td>
+<td>the package&#39;s final step (ffprobe + <code>ebur128</code>), recorded in <code>video/JANA.json</code></td>
+<td>161.0 s video, 160.993 s audio, 1920 x 1080, −16.5 LUFS, −3.5 dBTP; sha256 <code>0bb346b11c8f…</code> = <code>video/JANA.json</code>; checks V3, V4, V5 passed</td>
+</tr>
+<tr>
+<td>Length, read again in the repo</td>
+<td><code>ffprobe</code> on <code>video/demo.mp4</code></td>
+<td>161.000 s video, 160.993 s audio</td>
+</tr>
+<tr>
+<td>Captions track</td>
+<td><code>python3 scripts/video-captions.py</code>, then <code>--check</code></td>
+<td>rebuilt from the narration timing of this cut (14 voice lines); exit 0, 34 cues, last cue ends at 2:38.8</td>
+</tr>
+</tbody></table></div>
 <p><a href="./">All evidence</a></p>
 </article></main>
 <footer class="foot"><p>Sesen evidence for judges. Generated from the repository's documents; the live figures are on <a href="/live">the proof wall</a>.</p></footer>

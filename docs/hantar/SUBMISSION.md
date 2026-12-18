@@ -278,19 +278,19 @@ Sesen pays students in Malaysia for one-minute Malay data tasks, one task at a t
 
 ## Demo video
 
-https://youtu.be/Ld5RXmeIQ_s (unlisted, 2 min 38 s, English captions)
+https://youtu.be/Nx_svDVjVWo (unlisted, 2 min 41 s, English captions)
 
-One run on the live site on CKB testnet, recorded on 15 December 2026 in an iPhone 13 browser profile, with a clock on screen. Sped-up parts are labelled.
+One run on the live site on CKB testnet, recorded on 15 December 2026 in an iPhone 13 browser profile, with a clock on screen. Sped-up parts are labelled. The requester and pilot scenes come from the live site on 17 December 2026.
 
 0:00 Why small tasks are hard to pay today.
-0:25 A phone opens Sesen. The browser starts its own Fiber node and Sesen funds a channel to it. The funding transaction is shown on the testnet explorer.
-0:54 The 2 CKB pay is locked with a hold invoice before the task starts.
-1:11 The check passes. The invoice settles 1100 ms later in this run. The median over 116 scripted tasks is 1003 ms.
-1:33 A failed check cancels the invoice. Nothing moves.
-1:39 A requester pastes sentences, sees the cost and launches a batch. Two scripted workers finish it and the results download as JSON Lines. The file has no votes in it, because Sesen keeps scripted answers out of the data.
-2:19 What is not real yet: requester money is a testnet credit, and there is no cash-out to ringgit. Testnet CKB has no value.
-
-The film was recorded before the pilot link was shared, so its closing caption is out of date. Pilot numbers are under "Validation and traction".
+0:16 A phone opens Sesen. The browser starts its own Fiber node and Sesen funds a channel to it. The funding transaction is shown on the testnet explorer.
+0:45 The 2 CKB pay is locked with a hold invoice before the task starts.
+1:02 The check passes. The invoice settles 1100 ms later in this run. The median over 116 scripted tasks is 1003 ms.
+1:24 A failed check cancels the invoice. Nothing moves.
+1:30 A requester pastes sentences, sees the cost and launches a batch. Two scripted workers finish it. Their answers are marked "scripted" on the results page and kept out of the download and the majority.
+1:59 The pilot so far: 5 people outside the team finished a paid task, 3 of them family.
+2:10 The public proof wall and the test numbers.
+2:22 What is not real yet: requester money is a testnet credit, and there is no cash-out to ringgit. Testnet CKB has no value.
 
 ## Hosted demo (or interface) and testing instructions
 

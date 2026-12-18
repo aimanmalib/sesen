@@ -1,137 +1,137 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:03.880
-A student in Malaysia can label a Malay sentence in one minute.
-
-2
-00:00:03.920 --> 00:00:08.120
-But the platforms that pay for that work hold the money until a minimum payout.
-
-3
-00:00:08.900 --> 00:00:10.860
+00:00:00.400 --> 00:00:02.360
 Clickworker waits for €10.
 
-4
-00:00:10.920 --> 00:00:15.140
+2
+00:00:02.420 --> 00:00:06.640
 Prolific asks for £6, and does not take workers from Malaysia at all.
 
-5
-00:00:15.220 --> 00:00:18.100
+3
+00:00:06.720 --> 00:00:09.600
 A task worth a few sen can't be paid on its own.
 
-6
-00:00:19.000 --> 00:00:23.800
+4
+00:00:10.200 --> 00:00:15.000
 Sesen pays every task on its own, the second it is accepted, over Fiber Network.
 
-7
-00:00:25.200 --> 00:00:26.600
+5
+00:00:16.000 --> 00:00:17.400
 Open the site on a phone.
 
-8
-00:00:26.650 --> 00:00:31.920
+6
+00:00:17.450 --> 00:00:22.720
 The browser starts its own Fiber node, and Sesen funds a channel to it on CKB testnet.
 
-9
-00:00:31.973 --> 00:00:33.920
+7
+00:00:22.773 --> 00:00:24.720
 No wallet to buy, no sign-up.
 
-10
-00:00:35.400 --> 00:00:38.600
+8
+00:00:26.200 --> 00:00:29.400
 The wait is for a CKB block, shown at four times speed.
 
-11
-00:00:38.648 --> 00:00:45.720
+9
+00:00:29.448 --> 00:00:36.520
 Here is that funding transaction on the testnet explorer: 701 CKB in one channel between the phone and Sesen.
 
-12
-00:00:54.600 --> 00:00:58.760
+10
+00:00:45.400 --> 00:00:49.560
 Before the task starts, its pay is locked to the worker with a hold invoice.
 
-13
-00:00:58.780 --> 00:01:01.160
+11
+00:00:49.580 --> 00:00:51.960
 The card shows the amount and the payment hash.
 
-14
-00:01:02.600 --> 00:01:04.840
+12
+00:00:53.400 --> 00:00:55.640
 Then five short judgments, at normal speed.
 
-15
-00:01:04.880 --> 00:01:06.440
+13
+00:00:55.680 --> 00:00:57.240
 One of them is a hidden check.
 
-16
-00:01:11.600 --> 00:01:14.560
+14
+00:01:02.400 --> 00:01:05.360
 The check passes, and Sesen releases the preimage.
 
-17
-00:01:14.580 --> 00:01:20.240
+15
+00:01:05.380 --> 00:01:11.040
 The worker's node settles the invoice: 2 CKB, 1100 ms after the check in this run.
 
-18
-00:01:20.300 --> 00:01:25.440
+16
+00:01:11.100 --> 00:01:16.240
 The median over 116 paid tasks is 1003 ms.
 
-19
-00:01:25.460 --> 00:01:28.480
+17
+00:01:16.260 --> 00:01:19.280
 The platform node's own record says Success.
 
-20
-00:01:33.600 --> 00:01:36.320
+18
+00:01:24.400 --> 00:01:27.120
 When the check fails, the invoice is cancelled.
 
-21
-00:01:36.360 --> 00:01:38.400
+19
+00:01:27.160 --> 00:01:29.200
 Nothing moves, and the card says why.
 
-22
-00:01:39.900 --> 00:01:46.780
+20
+00:01:30.700 --> 00:01:37.580
 On the other side, a team building Malay language models pastes its sentences, sees the cost, and launches a batch.
 
-23
-00:01:46.840 --> 00:01:51.580
+21
+00:01:37.640 --> 00:01:42.380
 The board counts the judgments, and the results download as JSONL.
 
+22
+00:01:48.000 --> 00:01:51.840
+Two scripted workers did this batch: four payments, sixteen judgments.
+
+23
+00:01:51.920 --> 00:01:54.800
+On the results page, their answers are marked scripted.
+
 24
-00:01:55.200 --> 00:02:00.520
-Here two scripted workers did the batch: four more payments, sixteen judgments.
+00:01:54.864 --> 00:01:57.840
+They are not in the downloaded file and not in the majority.
 
 25
-00:02:00.560 --> 00:02:02.640
-Scripted answers are left out of the file.
+00:01:59.800 --> 00:02:05.560
+Outside the team, five people have finished a paid task on testnet so far, three of them family.
 
 26
-00:02:02.680 --> 00:02:05.360
-A requester gets answers from people only.
+00:02:05.606 --> 00:02:09.320
+21 pilot accounts joined, from 5 network addresses.
 
 27
-00:02:07.600 --> 00:02:10.160
+00:02:10.600 --> 00:02:13.160
 A public proof wall lists the latest payments.
 
 28
-00:02:10.187 --> 00:02:14.800
+00:02:13.187 --> 00:02:17.800
 On testnet, 116 of 116 passed tasks were paid.
 
 29
-00:02:14.820 --> 00:02:18.320
+00:02:17.820 --> 00:02:21.320
 The median from pass to paid: 1003 ms.
 
 30
-00:02:19.600 --> 00:02:23.600
+00:02:22.600 --> 00:02:26.600
 Not real in this demo: the requester's money is a testnet credit grant.
 
 31
-00:02:23.664 --> 00:02:27.600
+00:02:26.664 --> 00:02:30.600
 Testnet CKB has no value, and there is no cash-out to ringgit.
 
 32
-00:02:30.000 --> 00:02:30.480
+00:02:33.000 --> 00:02:33.480
 Sesen.
 
 33
-00:02:30.512 --> 00:02:32.160
+00:02:33.512 --> 00:02:35.160
 Paid per task, over Fiber.
 
 34
-00:02:32.220 --> 00:02:35.840
+00:02:35.220 --> 00:02:38.840
 Try it on CKB testnet.
