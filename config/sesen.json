@@ -118,6 +118,6 @@
   "penjelajah_tx_url": "https://testnet.explorer.nervos.org/transaction/{tx}",
   "penjelajah_alamat_url": "https://testnet.explorer.nervos.org/address/{alamat}",
   "gerbang_jemputan": true,
-  "pelancaran_awam": false,
+  "pelancaran_awam": true,
   "jeda": false
 }

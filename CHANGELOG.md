@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/). Everything runs on CKB testne
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
+The build judged at the close of the event. Search indexing is allowed from this release: `pelancaran_awam` is `true`, so
+the `X-Robots-Tag: noindex` header is no longer sent.
+
 ### Added
 
 - `GET /api/health` reports Sesen's own Fiber node (`node`: reachable, version, channels, peers, time of the reading,
@@ -248,6 +253,7 @@ First tagged release, built during Show Me the Use Case: Fiber Network Product H
 - The judge guide pushed the hero's phone frame below the first screen on phones (2026-12-09, ADR 0013).
 - Platform node funding timed out fetching the CKB genesis block; it now uses a faster testnet RPC (2026-12-08).
 
-[Unreleased]: https://github.com/aimanmalib/sesen/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/aimanmalib/sesen/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/aimanmalib/sesen/releases/tag/v0.3.0
 [0.2.0]: https://github.com/aimanmalib/sesen/releases/tag/v0.2.0
 [0.1.0]: https://github.com/aimanmalib/sesen/releases/tag/v0.1.0
