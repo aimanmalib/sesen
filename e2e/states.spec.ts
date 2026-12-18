@@ -54,3 +54,18 @@ test("a new requester workspace shows the drawn empty board, in the dark theme b
   await page.setViewportSize(NARROW);
   await expectFloor(page);
 });
+
+test("the first visit follows the system colour scheme; a saved choice wins over it", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("button", { name: en.nav.themeToDark })).toBeVisible();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: en.nav.themeToLight }).click();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.setViewportSize(NARROW);
+  await expectFloor(page);
+});

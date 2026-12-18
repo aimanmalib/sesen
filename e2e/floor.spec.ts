@@ -50,6 +50,7 @@ test("the example run plays once and ends paid, with the task pay read from conf
 });
 
 test("the primary button opens the worker page; theme switch is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await page.getByRole("link", { name: en.hero.primary }).click();
   await expect(page).toHaveURL(/\/work$/);

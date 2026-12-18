@@ -14,10 +14,10 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 144 source modules, 15,159 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 360 tests in 66 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 144 source modules, 15,186 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 361 tests in 66 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 472 tracked files</li>
+<li><a href="#files">Files</a>: 473 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>50 modules, 4,945 lines</span></summary>
@@ -131,7 +131,7 @@
 <tr><td><code>WalletPanel.tsx</code></td><td>174</td></tr>
 <tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/lib</code><span>26 modules, 1,632 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>26 modules, 1,659 lines</span></summary>
 <div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.ts</code></td><td>37</td></tr>
@@ -157,7 +157,7 @@
 <tr><td><code>setup-time.ts</code></td><td>56</td></tr>
 <tr><td><code>step-top.ts</code></td><td>26</td></tr>
 <tr><td><code>task.ts</code></td><td>227</td></tr>
-<tr><td><code>theme.ts</code></td><td>30</td></tr>
+<tr><td><code>theme.ts</code></td><td>57</td></tr>
 <tr><td><code>use-setup-retry.ts</code></td><td>84</td></tr>
 <tr><td><code>wallet.ts</code></td><td>62</td></tr>
 </tbody></table></div></details>
@@ -623,12 +623,13 @@
 <li>a busy shared network is said on the first screen, and a usable invite code goes on</li>
 <li>a full day disables Start setup before anything is typed, in Malay too</li>
 </ul></div></details>
-<details class="fold"><summary><code>e2e/states.spec.ts</code><span>4 tests</span></summary>
+<details class="fold"><summary><code>e2e/states.spec.ts</code><span>5 tests</span></summary>
 <div><ul>
 <li>with /api/live unreachable and no figures yet, the proof wall says so and offers a reload and the exported proofs</li>
 <li>the phone's top bar carries the Sesen mark and the live paid count</li>
 <li>on a wide screen the three steps descend instead of sitting in a row of equal cards</li>
 <li>a new requester workspace shows the drawn empty board, in the dark theme by default</li>
+<li>the first visit follows the system colour scheme; a saved choice wins over it</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/step-top.spec.ts</code><span>4 tests</span></summary>
 <div><ul>
@@ -938,6 +939,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>The first visit follows the system colour scheme</strong><p><code>docs/decisions/0039-theme-follows-system.md</code> <time>2026-12-18</time></p></li>
 <li><strong>Landing page: FAQ for both audiences, the mark in the product, drawn empty and error states</strong><p><code>docs/decisions/0038-landing-faq-states-and-steps.md</code> <time>2026-12-18</time></p></li>
 <li><strong>Preimages of paid tasks are public, with a check in the browser</strong><p><code>docs/decisions/0037-paid-preimages-public.md</code> <time>2026-12-18</time></p></li>
 <li><strong>Platform node status in /api/health, and a node kill test</strong><p><code>docs/decisions/0036-node-status-and-kill-test.md</code> <time>2026-12-17</time></p></li>
@@ -957,7 +959,6 @@
 <li><strong>Locks left behind by a closed tab</strong><p><code>docs/decisions/0022-locks-left-behind.md</code> <time>2026-12-15</time></p></li>
 <li><strong>Seed limits for the judging period</strong><p><code>docs/decisions/0021-seed-limits-for-judging.md</code> <time>2026-12-15</time></p></li>
 <li><strong>Landing page: measured row, film, requester price and five questions</strong><p><code>docs/decisions/0020-landing-requesters-and-questions.md</code> <time>2026-12-15</time></p></li>
-<li><strong>Evidence pages as static files under /evidence/</strong><p><code>docs/decisions/0019-evidence-pages.md</code> <time>2026-12-14</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -1264,7 +1265,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>67 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>68 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1307,6 +1308,7 @@
 <li>0036-node-status-and-kill-test.md</li>
 <li>0037-paid-preimages-public.md</li>
 <li>0038-landing-faq-states-and-steps.md</li>
+<li>0039-theme-follows-system.md</li>
 </ul></li>
 <li>hantar/
 <ul>
