@@ -156,7 +156,7 @@ task pay, so none of that activity is bought.
 
 Outside use is still small, and most of it is close to home. I count strictly. Accounts from one network address count as one person unless I know who they are. Hana is on the team, so she is not counted. Scripted workers are named smoke-… and are never counted as people.
 
-Workers. On 15 December 2026 I shared the pilot link in a test exchange with another hackathon team and in the Build on CKB Telegram group. On 16 December Hana and I asked family. By 17 December, 21 worker accounts had joined with a pilot code, from 5 network addresses. 5 people outside the team finished a paid task: 2 from the test exchange and 3 family members on my home Wi-Fi. They did 6 paid tasks, with a median of 522 ms from check to "Paid". 11 of the accounts came from one address within an hour and none was paid. They look like a script, so I do not count them. No pilot account has joined since 16 December 15:18 UTC. https://sesen.sasateguh.com/evidence/pilot.html
+Workers. On 15 December 2026 I shared the pilot link in a test exchange with another hackathon team and in the Build on CKB Telegram group. On 16 December Hana and I asked family. By 17 December, 21 worker accounts had joined with a pilot code, from 5 network addresses. 5 people outside the team finished a paid task: 2 from the test exchange and 3 family members on my home Wi-Fi. They did 6 paid tasks, with a median of 522 ms from check to "Paid". 11 of the accounts came from one address within an hour and none was paid. They look like a script, so I do not count them. One more pilot account joined on 18 December at 09:43 UTC and has not finished a paid task. https://sesen.sasateguh.com/evidence/pilot.html
 
 Survey: 3 answers. The one from outside my family gave 4 of 5 for easy to start, 4 for trust in the payment, 4 for using it again and 3 for understanding "locked for you". The two family answers are 5 of 5 on everything, so I read nothing into them.
 
@@ -226,8 +226,8 @@ browser and compare it with the payment hash.
 
 Stack: React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server. CKB
 and Fiber tools: `fnn` 0.10.1 (platform node), `@nervosnetwork/fiber-js` 0.10.1 (worker node, WASM in the browser),
-CKB testnet RPC and explorer. Tests: 333 unit tests and 126 browser tests (Chromium and WebKit), counted on
-2026-12-16. Twenty-nine decision records say why each choice was made.
+CKB testnet RPC and explorer. Tests: 380 unit tests (Vitest) and 154 browser tests (Playwright, Chromium and WebKit), all green on Depot CI for
+commit bd56ab6 on 2026-12-17. Thirty-nine decision records say why each choice was made.
 
 How a worker gets a channel: fiber-js builds the funding transaction with `openChannelWithExternalFunding`, the server
 signs only the seed wallet's inputs, and the browser node broadcasts it. One transaction seeds the worker and opens
