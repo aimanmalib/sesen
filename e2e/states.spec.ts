@@ -39,9 +39,11 @@ test("on a wide screen the three steps descend instead of sitting in a row of eq
   const steps = page.locator("#how .step");
   await expect(steps).toHaveCount(3);
   const boxes = await steps.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => ({ top: r.top, width: r.width })));
-  expect(boxes[1].top).toBeGreaterThan(boxes[0].top);
-  expect(boxes[2].top).toBeGreaterThan(boxes[1].top);
-  expect(boxes[2].width).toBeGreaterThan(boxes[0].width);
+  const [first, second, third] = boxes;
+  if (!first || !second || !third) throw new Error("expected three step boxes");
+  expect(second.top).toBeGreaterThan(first.top);
+  expect(third.top).toBeGreaterThan(second.top);
+  expect(third.width).toBeGreaterThan(first.width);
 });
 
 test("a new requester workspace shows the drawn empty board, in the dark theme by default", async ({ page }) => {
