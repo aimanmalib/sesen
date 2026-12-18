@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { LiveField } from "../components/LiveField";
 import { LiveShown } from "../components/LiveShown";
+import { PreimageCheck } from "../components/PreimageCheck";
 import { ShowMore, useRows } from "../components/ShowMore";
 import { RealTable } from "../components/RealTable";
 import { formatCkb, usePublicConfig } from "../lib/config";
@@ -62,6 +63,7 @@ export function Live() {
           <h2 id="pay-title">{t("live.paymentsTitle")}</h2>
           <LiveShown shown={payments.rows.length} total={view.totals.locks} />
           {view.totals.automatedPaid > 0 && <p className="small quiet prose">{t("live.automated", { n: num(view.totals.automatedPaid) })}</p>}
+          {view.payments.some((p) => p.preimage) && <p className="small quiet prose">{t("live.checkLead")}</p>}
           {view.payments.length === 0 ? (
             <div className="live-empty">
               <p>{t("live.empty")}</p>
@@ -79,6 +81,7 @@ export function Live() {
                   <th scope="col">{t("live.col.hash")}</th>
                   <th scope="col">{t("live.col.locked")}</th>
                   <th scope="col">{t("live.col.settle")}</th>
+                  <th scope="col">{t("live.col.preimage")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -101,6 +104,7 @@ export function Live() {
                     <td data-label={t("live.col.settle")} className="mono">
                       {p.settleMs !== null ? t("live.ms", { ms: num(p.settleMs) }) : ""}
                     </td>
+                    <td data-label={t("live.col.preimage")}>{p.preimage && <PreimageCheck preimage={p.preimage} paymentHash={p.paymentHash} />}</td>
                   </tr>
                 ))}
               </tbody>

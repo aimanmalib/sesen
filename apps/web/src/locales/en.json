@@ -630,7 +630,8 @@
       "kind": "Task",
       "hash": "Payment hash",
       "locked": "Locked at",
-      "settle": "Settled in"
+      "settle": "Settled in",
+      "preimage": "Preimage"
     },
     "result": {
       "paid": "Paid",
@@ -648,7 +649,15 @@
     "real": "What is real and what is simulated",
     "shown": "Showing the latest {shown} of {total} locked tasks. The totals above count all of them.",
     "morePayments": "Show more payments",
-    "moreChannels": "Show more transactions"
+    "moreChannels": "Show more transactions",
+    "check": {
+      "run": "Check",
+      "copy": "Copy",
+      "copied": "Copied",
+      "match": "sha256 of the preimage matches the payment hash, computed in your browser.",
+      "mismatch": "Does not match the payment hash."
+    },
+    "checkLead": "A paid row shows its preimage: the secret that released the pay. Check hashes it in your browser and compares the result with the payment hash, so you do not have to trust this page."
   },
   "how": {
     "title": "How Sesen pays for one task",

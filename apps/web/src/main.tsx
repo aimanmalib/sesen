@@ -13,6 +13,7 @@ import "./styles/pilot.css";
 import "./styles/request.css";
 import "./styles/guide.css";
 import "./styles/live.css";
+import "./styles/preimage.css";
 import "./styles/admin.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

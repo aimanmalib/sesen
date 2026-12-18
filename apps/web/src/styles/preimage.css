@@ -1,0 +1,54 @@
+/* Preimage cell on the proof wall (ADR 0037): the value, Check and Copy, and the answer the browser computed. */
+.preimage {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 0.75);
+}
+.preimage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u);
+}
+.preimage-btn {
+  min-height: 32px;
+  padding: 0 calc(var(--u) * 1.5);
+  border: 1px solid var(--ink-quiet);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.preimage-btn:hover {
+  border-color: var(--ink);
+}
+.preimage-out:empty {
+  display: none;
+}
+.preimage[data-state="match"] .preimage-out::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--u);
+  border-radius: 2px;
+  background: var(--accent);
+}
+.preimage[data-state="mismatch"] .preimage-out {
+  font-weight: 700;
+}
+@media (pointer: coarse) {
+  .preimage-btn {
+    min-height: var(--touch);
+  }
+}
+@media (max-width: 859px) {
+  .pay-table td:nth-child(7) {
+    grid-column: 1 / -1;
+    padding-top: var(--u);
+  }
+  .pay-table td:nth-child(7)::before {
+    display: block;
+  }
+}

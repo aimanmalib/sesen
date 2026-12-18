@@ -630,7 +630,8 @@
       "kind": "Tugasan",
       "hash": "Hash bayaran",
       "locked": "Dikunci pada",
-      "settle": "Selesai dalam"
+      "settle": "Selesai dalam",
+      "preimage": "Preimej"
     },
     "result": {
       "paid": "Dibayar",
@@ -648,7 +649,15 @@
     "real": "Apa yang benar dan apa yang disimulasi",
     "shown": "Memaparkan {shown} terbaharu daripada {total} tugasan yang dikunci. Jumlah di atas mengira kesemuanya.",
     "morePayments": "Papar lagi bayaran",
-    "moreChannels": "Papar lagi transaksi"
+    "moreChannels": "Papar lagi transaksi",
+    "check": {
+      "run": "Semak",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "match": "sha256 preimej sama dengan hash bayaran, dikira dalam pelayar anda.",
+      "mismatch": "Tidak sama dengan hash bayaran."
+    },
+    "checkLead": "Baris yang dibayar menunjukkan preimejnya: rahsia yang melepaskan bayaran. Semak mencincangnya dalam pelayar anda dan membandingkan hasilnya dengan hash bayaran, jadi anda tidak perlu mempercayai halaman ini."
   },
   "how": {
     "title": "Cara Sesen membayar satu tugasan",
