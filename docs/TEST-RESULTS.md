@@ -1526,3 +1526,17 @@ Live image `a554a53`, `fnn` v0.10.1, CKB testnet.
 | Browser check logic | Vitest `tests/preimage-check.test.ts` | a real pair matches; one changed character in the preimage or the hash fails (5 random pairs) |
 | `/live` Check | Playwright `e2e/live-preimage.spec.ts`, Chromium 1440 and WebKit iPhone 13, Depot sandbox | 2 of 2 passed: «Paid» row matches, a row with a changed hash shows «Does not match», a cancelled row has no Check; no overflow at 320 px in Malay |
 | Proofs page | Playwright `e2e/evidence-proofs.spec.ts`, Chromium 1440 and WebKit iPhone 13, Depot sandbox, with `e2e/live.spec.ts` and `e2e/live-preimage.spec.ts` | 24 of 24 passed; «Check every row» reads «201 of 201 rows match»; one changed hash character makes its row «Does not match»; no overflow at 320 px |
+
+## 2026-12-18: requester workspace at body size on a desktop
+
+Judges found the requester workspace small and dense on a laptop. From 1024 px wide, its notes, figure names, status
+pills, worker numbers, task-kind chips and answers table now use the body size token, and each answer row is at least
+44 px tall with three spacing units between columns. Phones keep the stacked table. Playwright 1.65.2, local server on
+an in-memory database, results endpoint answered by a frozen three-item fixture.
+
+| Check | How | Result |
+|---|---|---|
+| Base text and rows, before the change | `e2e/requester-desktop.spec.ts`, Chromium 1440, on `35caa0f` | failed as intended: table cells 13 px, worker numbers 12 px, notes 13 px |
+| Base text and rows, after the change | same spec, Chromium 1440 | passed: every measured element ≥ 16 px, every answer row ≥ 44 px, column gap ≥ 16 px; no sideways scroll at 320 px |
+| Phones | same spec, WebKit iPhone 13 at 390 px and 320 px | passed: no sideways scroll, column names stay as labels |
+| Existing requester flows | `e2e/request.spec.ts` and `e2e/batch-link.spec.ts`, Chromium 1440 and WebKit iPhone 13 | `batch-link` 2 of 2 passed; `request` 6 of 6 passed on the second run (two WebKit tests timed out in the first run at host load 36 and passed unchanged in the second) |

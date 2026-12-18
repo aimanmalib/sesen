@@ -14,10 +14,10 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 142 source modules, 14,974 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 352 tests in 63 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 142 source modules, 14,995 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 353 tests in 64 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 466 tracked files</li>
+<li><a href="#files">Files</a>: 467 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>50 modules, 4,945 lines</span></summary>
@@ -181,7 +181,7 @@
 <tr><td><code>en.json</code></td><td>805</td></tr>
 <tr><td><code>ms.json</code></td><td>805</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>13 modules, 2,845 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>13 modules, 2,866 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
@@ -192,7 +192,7 @@
 <tr><td><code>live.css</code></td><td>388</td></tr>
 <tr><td><code>pilot.css</code></td><td>166</td></tr>
 <tr><td><code>preimage.css</code></td><td>50</td></tr>
-<tr><td><code>request.css</code></td><td>374</td></tr>
+<tr><td><code>request.css</code></td><td>395</td></tr>
 <tr><td><code>task.css</code></td><td>287</td></tr>
 <tr><td><code>tokens.css</code></td><td>54</td></tr>
 <tr><td><code>wallet.css</code></td><td>89</td></tr>
@@ -611,6 +611,10 @@
 <li>a requester opens a workspace, adds demo credit, creates, launches and exports a batch</li>
 <li>problems name their line, a Fiber invoice credits the workspace when paid, and the page fits 320 px in Malay</li>
 <li>a requester takes unused Fiber money back by pasting an invoice from their own node</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/requester-desktop.spec.ts</code><span>1 test</span></summary>
+<div><ul>
+<li>the requester workspace reads at body size on a desktop and stays inside a phone screen</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/setup-room.spec.ts</code><span>2 tests</span></summary>
 <div><ul>
@@ -1323,7 +1327,7 @@
 <li>TEST-RESULTS.md</li>
 <li>deck.pdf</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>e2e/</code><span>23 files</span></summary>
+<details class="fold"><summary><code>e2e/</code><span>24 files</span></summary>
 <div><div class="tree"><ul>
 <li>fakes/
 <ul>
@@ -1343,6 +1347,7 @@
 <li>onboarding.spec.ts</li>
 <li>pilot.spec.ts</li>
 <li>request.spec.ts</li>
+<li>requester-desktop.spec.ts</li>
 <li>setup-room.spec.ts</li>
 <li>step-top.spec.ts</li>
 <li>stub-setup.ts</li>

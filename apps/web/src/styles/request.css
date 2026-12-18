@@ -372,3 +372,24 @@
     color: var(--ink-quiet);
   }
 }
+/* Desktops: the workspace reads at body size; answer rows are touch-tall with room between columns. */
+@media (min-width: 1024px) {
+  .req .small,
+  .req-figures dt,
+  .req-status,
+  .req-voter,
+  .req .job-kind,
+  .req-table {
+    font-size: var(--fs-body);
+  }
+  .req-table th,
+  .req-table td {
+    padding: calc(var(--u) * 1.5) calc(var(--u) * 3) calc(var(--u) * 1.5) 0;
+  }
+  .req-table tbody tr {
+    height: var(--touch);
+  }
+  .req-votes {
+    gap: var(--u);
+  }
+}

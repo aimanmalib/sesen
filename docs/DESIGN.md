@@ -82,7 +82,7 @@ definition list (judgments, pass rate, agreement, spent, locked now), then outli
 quiet text button. Under them, while the batch is not ended, the worker link in the same mono box with an outlined
 "Copy worker link", and a quiet "Show answers" text button that opens the answers table: item, answers (worker number
 in small mono, the answer in words; a scripted vote dimmed with the outlined mono tag), majority, agreement. Rules
-between rows, no cards; below 640 px each row becomes a stack with the column name before each value. The form's
+between rows, no cards; below 640 px each row becomes a stack with the column name before each value. From 1024 px the workspace reads at body size: notes, figure names, status pills, worker numbers, task-kind chips and the answers table use `--fs-body`, and each answer row is at least `--touch` tall with three spacing units between columns. The form's
 outlined "Load n sample sentences" sits beside "Upload CSV". The new-batch form's one accent button is "Create batch"; the cost preview is the form's one
 figure in display type, on the soft accent.
 
