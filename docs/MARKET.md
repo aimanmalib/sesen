@@ -81,7 +81,7 @@ Arithmetic, with the assumptions named:
 - **SOM, first 12 months on mainnet.** 5 requester teams × 4 batches = 20 batches × 1,500 = 30,000 paid tasks
   × RM 0.33 ≈ RM 9,900 through the platform.
 - **Acquisition.** If reaching a worker who completes ten paid tasks costs RM 2, the 3 sen fee pays it back after
-  RM 2 ÷ RM 0.03 ≈ 67 tasks. The RM 2 is an assumption; acquisition cost is not measured.
+  RM 2 ÷ RM 0.03 ≈ 67 tasks. The RM 2 is an assumption; Sesen has no acquisition data yet.
 
 Price is the lever: Sesen at the working price costs a requester about 28 % of Prolific's floor per participant-hour.
 Whether a team buys at that price is the first thing to test with an outside requester.

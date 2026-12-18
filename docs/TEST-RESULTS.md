@@ -3,6 +3,21 @@
 Every number in the README, the deck and the video comes from this file. Each entry gives the date, the versions,
 the sample size and how it was measured. A target that was missed is written down as missed.
 
+## At a glance
+
+Eight numbers from the sections below, each linked to its run. All on CKB testnet, whose coins have no value.
+
+| What | Result | Run |
+|---|---|---|
+| First tap to first «Paid», fresh browser, no wallet | median 115.0 s, max 162.4 s, n = 10 (Chromium and WebKit, scripted) | [Live measurements H1–H3](#live-measurements-h1h3-2026-12-11) |
+| «Pass» to the worker’s invoice «Paid» | median 1003 ms, p95 2719 ms, n = 116 (scripted) | [Live measurements H1–H3](#live-measurements-h1h3-2026-12-11) |
+| Passed tasks paid, each matched to the node’s `get_payment` «Success» | 116 of 116 | [Live measurements H1–H3](#live-measurements-h1h3-2026-12-11) |
+| Failed checks with the lock returned | 22 of 22 | [Live measurements H1–H3](#live-measurements-h1h3-2026-12-11) |
+| Paid tasks whose published preimage hashes to the payment hash | 201 of 201 (export of 2026-12-18 01:49 UTC) | [Preimages of paid tasks](#2026-12-18-preimages-of-paid-tasks-checked-in-the-browser-adr-0037) |
+| Fiber fee per paid task | 0 shannons in 197 of 197 (one hop, direct channel) | [Fiber fee per paid task](#2026-12-17-fiber-fee-per-paid-task-testnet) |
+| Paid tasks by people outside the team | 6, from 5 people, median release 522 ms (2026-12-17 09:33 UTC) | [Pilot numbers](#2026-12-17-the-pilot-page-the-submission-text-and-the-deck-give-the-same-numbers) |
+| Platform node killed during a payment, task still settled | 2 of 3 runs; run 3 failed and led to a fix that has not been run again | [Node kill test](#node-kill-test) |
+
 ## Hosting and platform node (2026-12-08)
 
 Versions: `fnn` v0.10.1 (commit `d9b6bbd 2026-11-14`, release asset `fnn_v0.10.1-x86_64-linux-portable.tar.gz`,

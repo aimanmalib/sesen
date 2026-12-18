@@ -140,6 +140,17 @@ Double entry in SQLite (`apps/api/src/ledger.ts`); every transaction sums to zer
 Amounts are whole shannons. `scripts/payment-reconcile.sh` compares each decided task, its lock account and the
 platform node's `get_payment` result (H3 in [TEST-RESULTS.md](TEST-RESULTS.md)).
 
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `apps/web` | Vite + React + TypeScript installable web app and the browser Fiber node; text in `src/locales/en.json` and `src/locales/ms.json` |
+| `apps/api` | Fastify server: tasks, ledger, Sesen node client, static files, cross-origin isolation headers |
+| `config/sesen.json` | Every value that may change without a code change (pay, fee, limits, switches); task templates in `config/tugasan/` |
+| `infra`, `deploy` | Container images, compose file, deploy with rollback |
+| `spike` | The P0 test that chose the Fiber level, kept as evidence |
+| `e2e`, `tests` | Playwright tests and repository-level tests |
+
 ## Limits
 
 - Testnet only. Testnet CKB has no value; there is no conversion to ringgit or rupiah.

@@ -161,6 +161,39 @@ browser data without the recovery file means the channel balance cannot be claim
 <code>funding:&lt;source&gt;</code>, <code>requester:&lt;id&gt;</code>, <code>lock:task:&lt;id&gt;</code>, <code>lock:withdraw:&lt;id&gt;</code>, <code>worker:&lt;id&gt;</code>, <code>fee:platform</code>.
 Amounts are whole shannons. <code>scripts/payment-reconcile.sh</code> compares each decided task, its lock account and the
 platform node&#39;s <code>get_payment</code> result (H3 in <a href="test-results.html">TEST-RESULTS.md</a>).</p>
+<h2 id="repository-layout">Repository layout</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apps/web</code></td>
+<td>Vite + React + TypeScript installable web app and the browser Fiber node; text in <code>src/locales/en.json</code> and <code>src/locales/ms.json</code></td>
+</tr>
+<tr>
+<td><code>apps/api</code></td>
+<td>Fastify server: tasks, ledger, Sesen node client, static files, cross-origin isolation headers</td>
+</tr>
+<tr>
+<td><code>config/sesen.json</code></td>
+<td>Every value that may change without a code change (pay, fee, limits, switches); task templates in <code>config/tugasan/</code></td>
+</tr>
+<tr>
+<td><code>infra</code>, <code>deploy</code></td>
+<td>Container images, compose file, deploy with rollback</td>
+</tr>
+<tr>
+<td><code>spike</code></td>
+<td>The P0 test that chose the Fiber level, kept as evidence</td>
+</tr>
+<tr>
+<td><code>e2e</code>, <code>tests</code></td>
+<td>Playwright tests and repository-level tests</td>
+</tr>
+</tbody></table></div>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Testnet only. Testnet CKB has no value; there is no conversion to ringgit or rupiah.</li>
