@@ -10,7 +10,8 @@
   gap: var(--u);
 }
 .preimage-btn {
-  min-height: 32px;
+  min-height: var(--touch);
+  min-width: var(--touch);
   padding: 0 calc(var(--u) * 1.5);
   border: 1px solid var(--ink-quiet);
   border-radius: var(--radius-control);
@@ -37,11 +38,6 @@
 }
 .preimage[data-state="mismatch"] .preimage-out {
   font-weight: 700;
-}
-@media (pointer: coarse) {
-  .preimage-btn {
-    min-height: var(--touch);
-  }
 }
 @media (max-width: 859px) {
   .pay-table td:nth-child(7) {
