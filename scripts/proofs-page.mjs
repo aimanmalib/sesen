@@ -42,7 +42,7 @@ export function proofsBody(data, cfg) {
 <p class="lede">${esc(cfg.lede)}</p>
 ${count}
 <p class="proofs-all"><button type="button" class="check-all">Check every row</button> <output class="all-out" aria-live="polite"></output></p>
-<p class="quiet">The same rows as JSON: <a href="${esc(cfg.data)}">${esc(cfg.data)}</a>.</p>
+<p class="quiet">The same rows as JSON are in <code>${esc(cfg.data)}</code>, in the same folder as this page.</p>
 </article>
 <table class="proof-table">
 <thead><tr><th scope="col">Paid at</th><th scope="col">Amount</th><th scope="col">Payment hash and preimage</th><th scope="col">sha256 check</th></tr></thead>
