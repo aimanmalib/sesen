@@ -16,6 +16,7 @@ import { dirname, join, normalize, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { codeMapBody, collectCodeMap } from "./code-map.mjs";
+import { proofsBody, readProofs } from "./proofs-page.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "apps/web/public/evidence");
@@ -24,6 +25,7 @@ const SHOT = { source: "docs/images/phone-light-live.png", page: "img/proof-wall
 const POSTER = { source: "docs/images/film-poster.jpg", page: "img/film-poster.jpg" };
 // Fills "Platform node now" on the index from /api/health in the reader's browser (docs/decisions/0036).
 const NODE_SCRIPT = { source: "scripts/evidence-node.js", page: "node-status.js" };
+const PROOFS_SCRIPT = "scripts/evidence-proofs.js";
 
 export function loadEvidenceConfig(root = ROOT) {
   return JSON.parse(readFileSync(join(root, "config/evidence.json"), "utf8"));
@@ -129,7 +131,7 @@ function indexPage(cfg, root) {
         `<li><strong>${esc(c.name)}</strong><ul>${c.look.map((l) => `<li><a href="${esc(l.href)}"><span class="dot" aria-hidden="true"></span>${esc(l.label)}</a></li>`).join("")}</ul></li>`,
     )
     .join("\n");
-  const docs = [...cfg.documents, cfg.codeMap, ...cfg.files]
+  const docs = [...cfg.documents, cfg.proofs, cfg.codeMap, ...cfg.files]
     .map((d) => `<li><a href="${esc(d.page)}"><strong>${esc(d.title ?? titleOf(d, root))}</strong></a><p>${esc(d.summary)}</p></li>`)
     .join("\n");
   const body = `<main>
@@ -172,7 +174,7 @@ export function stylesheet(root = ROOT) {
 }
 
 /** Every committed generated file and its content: the HTML pages. */
-export function generate(root = ROOT) {
+export function generate(root = ROOT, outDir = undefined) {
   const cfg = loadEvidenceConfig(root);
   const pages = new Map([...cfg.documents, ...cfg.files].map((d) => [d.source, d.page]));
   const out = new Map();
@@ -184,18 +186,21 @@ export function generate(root = ROOT) {
   }
   const map = cfg.codeMap;
   out.set(map.page, shell({ title: `${map.title} · Sesen evidence`, body: codeMapBody(collectCodeMap(root, map), map), root, cfg, here: map.page }));
+  const pr = cfg.proofs;
+  out.set(pr.page, shell({ title: `${pr.title} · Sesen evidence`, body: proofsBody(readProofs(root, outDir, pr), pr), root, cfg, here: pr.page, script: pr.script }));
   return out;
 }
 
 /** Names of generated files that are missing, stale or no longer produced. */
 export function check(root = ROOT, outDir = join(root, "apps/web/public/evidence")) {
-  const want = generate(root);
+  const want = generate(root, outDir);
+  const data = loadEvidenceConfig(root).proofs.data;
   const bad = [];
   for (const [name, content] of want) {
     const p = join(outDir, name);
     if (!existsSync(p) || readFileSync(p, "utf8") !== content) bad.push(name);
   }
-  if (existsSync(outDir)) for (const f of readdirSync(outDir)) if (!want.has(f)) bad.push(`${f} (not generated)`);
+  if (existsSync(outDir)) for (const f of readdirSync(outDir)) if (!want.has(f) && f !== data) bad.push(`${f} (not generated)`);
   return bad;
 }
 
@@ -211,7 +216,8 @@ function copyAssets(root, dir) {
   }
   writeFileSync(join(dest, "evidence.css"), stylesheet(root));
   copyFileSync(join(root, NODE_SCRIPT.source), join(dest, NODE_SCRIPT.page));
-  return items.length + 2;
+  copyFileSync(join(root, PROOFS_SCRIPT), join(dest, cfg.proofs.script));
+  return items.length + 3;
 }
 
 if (process.argv[1] && normalize(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {

@@ -108,3 +108,23 @@ th { background: var(--surface); font-weight: 700; }
 .node-now dt { color: var(--ink-quiet); font-size: var(--fs-small); }
 .node-now dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .node-now dd[data-k="state"] { font-family: var(--font-display); font-weight: 700; }
+/* Payment proofs (docs/decisions/0037): one row per paid task, both hex values in full, the check on the right. */
+.proofs .proofs-all { display: flex; flex-wrap: wrap; align-items: center; gap: var(--u) calc(var(--u) * 2); }
+.proofs button { min-height: var(--touch); padding: 0 calc(var(--u) * 2); border: 1px solid var(--ink-quiet); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.proofs .check-all { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.proof-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); margin-bottom: calc(var(--u) * 4); }
+.proof-table th, .proof-table td { padding: calc(var(--u) * 1.5) var(--u) calc(var(--u) * 1.5) 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.proof-table th { color: var(--ink-quiet); font-weight: 600; }
+.proof-table .hex { display: grid; gap: 2px; min-width: 0; }
+.proof-table .hex code { overflow-wrap: anywhere; font-family: var(--font-mono); }
+.proof-table .k { color: var(--ink-quiet); }
+.proof-table .tag { display: inline-block; padding: 0 6px; border: 1px solid var(--ink-quiet); border-radius: 4px; color: var(--ink-quiet); font-size: var(--fs-data); }
+.proof-table .out { display: block; margin-top: var(--u); }
+.proof-table tr[data-result="match"] .out::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--u); border-radius: 2px; background: var(--accent); }
+.proof-table tr[data-result="mismatch"] .out { font-weight: 700; }
+@media (max-width: 859px) {
+  .proof-table thead { display: none; }
+  .proof-table, .proof-table tbody, .proof-table tr, .proof-table td { display: block; }
+  .proof-table tr { padding-block: calc(var(--u) * 1.5); border-bottom: 1px solid var(--rule); }
+  .proof-table td { padding: 2px 0; border: 0; }
+}

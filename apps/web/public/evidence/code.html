@@ -14,13 +14,13 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 137 source modules, 14,774 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 341 tests in 58 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 142 source modules, 14,978 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 351 tests in 62 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 450 tracked files</li>
+<li><a href="#files">Files</a>: 464 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
-<details class="fold"><summary><code>apps/api/src</code><span>48 modules, 4,884 lines</span></summary>
+<details class="fold"><summary><code>apps/api/src</code><span>50 modules, 4,945 lines</span></summary>
 <div><p>The server: routes, database and ledger, task states, answer checks, and the adapter that talks to the platform's Fiber node.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin-auth.ts</code></td><td>46</td></tr>
@@ -41,8 +41,8 @@
 <tr><td><code>invite-cli.ts</code></td><td>38</td></tr>
 <tr><td><code>invites.ts</code></td><td>33</td></tr>
 <tr><td><code>ledger.ts</code></td><td>69</td></tr>
-<tr><td><code>live-view.ts</code></td><td>35</td></tr>
-<tr><td><code>live.ts</code></td><td>83</td></tr>
+<tr><td><code>live-view.ts</code></td><td>40</td></tr>
+<tr><td><code>live.ts</code></td><td>89</td></tr>
 <tr><td><code>lock-sweep.ts</code></td><td>58</td></tr>
 <tr><td><code>metrics-cli.ts</code></td><td>23</td></tr>
 <tr><td><code>metrics-report.ts</code></td><td>25</td></tr>
@@ -52,6 +52,8 @@
 <tr><td><code>onboarding.ts</code></td><td>251</td></tr>
 <tr><td><code>pilot.ts</code></td><td>80</td></tr>
 <tr><td><code>practice.ts</code></td><td>50</td></tr>
+<tr><td><code>proofs-cli.ts</code></td><td>10</td></tr>
+<tr><td><code>proofs.ts</code></td><td>40</td></tr>
 <tr><td><code>quiz.ts</code></td><td>52</td></tr>
 <tr><td><code>requesters.ts</code></td><td>183</td></tr>
 <tr><td><code>routes-admin.ts</code></td><td>95</td></tr>
@@ -72,25 +74,25 @@
 <tr><td><code>withdrawals.ts</code></td><td>147</td></tr>
 <tr><td><code>workers.ts</code></td><td>98</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src</code><span>2 modules, 67 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src</code><span>2 modules, 68 lines</span></summary>
 <div><p>The web app's entry point and routes.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>App.tsx</code></td><td>37</td></tr>
-<tr><td><code>main.tsx</code></td><td>30</td></tr>
+<tr><td><code>main.tsx</code></td><td>31</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 940 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/pages</code><span>8 modules, 944 lines</span></summary>
 <div><p>One module per screen.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>Admin.tsx</code></td><td>190</td></tr>
 <tr><td><code>Home.tsx</code></td><td>104</td></tr>
 <tr><td><code>How.tsx</code></td><td>38</td></tr>
-<tr><td><code>Live.tsx</code></td><td>145</td></tr>
+<tr><td><code>Live.tsx</code></td><td>149</td></tr>
 <tr><td><code>Notice.tsx</code></td><td>21</td></tr>
 <tr><td><code>Real.tsx</code></td><td>50</td></tr>
 <tr><td><code>Request.tsx</code></td><td>183</td></tr>
 <tr><td><code>Work.tsx</code></td><td>209</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/components</code><span>33 modules, 2,541 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/components</code><span>34 modules, 2,581 lines</span></summary>
 <div><p>Parts shared by the screens.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>AdminPilot.tsx</code></td><td>29</td></tr>
@@ -116,6 +118,7 @@
 <tr><td><code>PilotConsent.tsx</code></td><td>28</td></tr>
 <tr><td><code>PixelField.tsx</code></td><td>120</td></tr>
 <tr><td><code>PracticePanel.tsx</code></td><td>114</td></tr>
+<tr><td><code>PreimageCheck.tsx</code></td><td>40</td></tr>
 <tr><td><code>RealTable.tsx</code></td><td>27</td></tr>
 <tr><td><code>RestoreLink.tsx</code></td><td>38</td></tr>
 <tr><td><code>SetupClock.tsx</code></td><td>43</td></tr>
@@ -127,7 +130,7 @@
 <tr><td><code>WalletPanel.tsx</code></td><td>174</td></tr>
 <tr><td><code>WithdrawPanel.tsx</code></td><td>89</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/lib</code><span>25 modules, 1,606 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/lib</code><span>26 modules, 1,632 lines</span></summary>
 <div><p>Shared browser logic: API client, languages, routing, recovery file, wallet and requester helpers.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.ts</code></td><td>37</td></tr>
@@ -144,6 +147,7 @@
 <tr><td><code>motion.ts</code></td><td>3</td></tr>
 <tr><td><code>onboard.ts</code></td><td>246</td></tr>
 <tr><td><code>practice.ts</code></td><td>18</td></tr>
+<tr><td><code>preimage.ts</code></td><td>26</td></tr>
 <tr><td><code>pricing.ts</code></td><td>63</td></tr>
 <tr><td><code>recovery.ts</code></td><td>62</td></tr>
 <tr><td><code>requester.ts</code></td><td>169</td></tr>
@@ -171,13 +175,13 @@
 <tr><td><code>measured.json</code></td><td>14</td></tr>
 <tr><td><code>real-status.json</code></td><td>4</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,592 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/locales</code><span>2 modules, 1,610 lines</span></summary>
 <div><p>All interface text, in Malay and English, with the same keys.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
-<tr><td><code>en.json</code></td><td>796</td></tr>
-<tr><td><code>ms.json</code></td><td>796</td></tr>
+<tr><td><code>en.json</code></td><td>805</td></tr>
+<tr><td><code>ms.json</code></td><td>805</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>12 modules, 2,795 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>13 modules, 2,849 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
@@ -187,6 +191,7 @@
 <tr><td><code>home.css</code></td><td>354</td></tr>
 <tr><td><code>live.css</code></td><td>388</td></tr>
 <tr><td><code>pilot.css</code></td><td>166</td></tr>
+<tr><td><code>preimage.css</code></td><td>54</td></tr>
 <tr><td><code>request.css</code></td><td>374</td></tr>
 <tr><td><code>task.css</code></td><td>287</td></tr>
 <tr><td><code>tokens.css</code></td><td>54</td></tr>
@@ -303,10 +308,11 @@
 <li>keeps the app healthy when the node is down and says the node is not reachable</li>
 <li>asks the node at most once per pantau.nod_status_cache_s and shares one request between callers</li>
 </ul></div></details>
-<details class="fold"><summary><code>apps/api/test/live-admin.test.ts</code><span>10 tests</span></summary>
+<details class="fold"><summary><code>apps/api/test/live-admin.test.ts</code><span>11 tests</span></summary>
 <div><p><strong>proof wall /api/live</strong></p>
 <ul>
-<li>lists each locked payment with its result and settle time, totals, and never a preimage</li>
+<li>lists each locked payment with its result and settle time, totals, and a preimage only once paid</li>
+<li>never shows the preimage of a task that is locked or passed but not yet settled</li>
 <li>returns only the newest dinding.bayaran_maks payments while totals.locks counts every lock</li>
 <li>marks the scripted live check as automated and lists funding transactions, newest first, up to the config limit</li>
 </ul>
@@ -416,6 +422,12 @@
 <li>the route list covers the task API</li>
 <li>a task in state {state} never exposes its preimage, on any route, nor in the audit log</li>
 <li>positive control: once passed, the submit response and the task view carry the preimage</li>
+</ul></div></details>
+<details class="fold"><summary><code>apps/api/test/proofs.test.ts</code><span>2 tests</span></summary>
+<div><p><strong>payment proofs export</strong></p>
+<ul>
+<li>lists paid tasks only, each preimage hashing to its payment hash, with no pseudonym, key or invoice</li>
+<li>marks runs of the scripted live check as automated</li>
 </ul></div></details>
 <details class="fold"><summary><code>apps/api/test/requester.test.ts</code><span>11 tests</span></summary>
 <div><p><strong>workspace by secret link</strong></p>
@@ -548,6 +560,10 @@
 <div><ul>
 <li>the landing page shows the measured row, the film, the requester price and five questions</li>
 <li>the invite screen tells a judge where the judge code is</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/live-preimage.spec.ts</code><span>1 test</span></summary>
+<div><ul>
+<li>a paid row's Check hashes the preimage in the browser; a changed hash fails; a cancelled row has no preimage</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/live.spec.ts</code><span>10 tests</span></summary>
 <div><ul>
@@ -704,6 +720,13 @@
 <li>never carry a backtick or other markup into a link address</li>
 <li>are also in the README as a table with the absolute page addresses</li>
 </ul></div></details>
+<details class="fold"><summary><code>tests/evidence-proofs.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>payment proofs page</strong></p>
+<ul>
+<li>renders one row per exported payment with both values in full and the export time</li>
+<li>refuses an export whose count does not match or whose row is not a 32-byte hash and preimage</li>
+<li>says so when there is no export yet</li>
+</ul></div></details>
 <details class="fold"><summary><code>tests/home-figures.test.ts</code><span>5 tests</span></summary>
 <div><p><strong>landing page figures</strong></p>
 <ul>
@@ -746,6 +769,13 @@
 <ul>
 <li>… does not deny the pilot or count accounts as people <span class="quiet">(once per case)</span></li>
 <li>explains the film's older caption for as long as the film carries it</li>
+</ul></div></details>
+<details class="fold"><summary><code>tests/preimage-check.test.ts</code><span>3 tests</span></summary>
+<div><p><strong>preimage check</strong></p>
+<ul>
+<li>hashes the preimage bytes, not its hex text</li>
+<li>passes for a real pair and fails when one character of either side changes</li>
+<li>answers false for a value that is not hex</li>
 </ul></div></details>
 <details class="fold"><summary><code>tests/proof-wall-claims.test.ts</code><span>2 tests</span></summary>
 <div><p><strong>proof wall and wallet claims</strong></p>
@@ -884,6 +914,7 @@
 </ul></div></details>
 <h2 id="decisions">Decisions</h2>
 <ul class="rows records">
+<li><strong>Preimages of paid tasks are public, with a check in the browser</strong><p><code>docs/decisions/0037-paid-preimages-public.md</code> <time>2026-12-18</time></p></li>
 <li><strong>Platform node status in /api/health, and a node kill test</strong><p><code>docs/decisions/0036-node-status-and-kill-test.md</code> <time>2026-12-17</time></p></li>
 <li><strong>A batch for people from given sentences</strong><p><code>docs/decisions/0035-people-batch-from-lines.md</code> <time>2026-12-17</time></p></li>
 <li><strong>The batch form opens on «English words» unless this browser practised another kind</strong><p><code>docs/decisions/0034-default-batch-template.md</code> <time>2026-12-17</time></p></li>
@@ -903,7 +934,6 @@
 <li><strong>Landing page: measured row, film, requester price and five questions</strong><p><code>docs/decisions/0020-landing-requesters-and-questions.md</code> <time>2026-12-15</time></p></li>
 <li><strong>Evidence pages as static files under /evidence/</strong><p><code>docs/decisions/0019-evidence-pages.md</code> <time>2026-12-14</time></p></li>
 <li><strong>The proof wall says how many of all locks it lists</strong><p><code>docs/decisions/0018-proof-wall-shown-count.md</code> <time>2026-12-12</time></p></li>
-<li><strong>The landing page shows the proof wall's payment field</strong><p><code>docs/decisions/0017-landing-proof-section.md</code> <time>2026-12-12</time></p></li>
 </ul>
 <h2 id="files">Files</h2>
 <details class="fold"><summary><code>.depot/</code><span>1 file</span></summary>
@@ -932,7 +962,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>180 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>187 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -967,6 +997,8 @@
 <li>onboarding.ts</li>
 <li>pilot.ts</li>
 <li>practice.ts</li>
+<li>proofs-cli.ts</li>
+<li>proofs.ts</li>
 <li>quiz.ts</li>
 <li>requesters.ts</li>
 <li>routes-admin.ts</li>
@@ -1012,6 +1044,7 @@
 <li>pilot.test.ts</li>
 <li>practice.test.ts</li>
 <li>preimage.test.ts</li>
+<li>proofs.test.ts</li>
 <li>requester.test.ts</li>
 <li>seed-limits-invite.test.ts</li>
 <li>tasks.test.ts</li>
@@ -1033,6 +1066,7 @@
 <li>index.html</li>
 <li>market.html</li>
 <li>pilot.html</li>
+<li>proofs.html</li>
 <li>real-vs-simulated.html</li>
 <li>regulation.html</li>
 <li>test-results.html</li>
@@ -1068,6 +1102,7 @@
 <li>PilotConsent.tsx</li>
 <li>PixelField.tsx</li>
 <li>PracticePanel.tsx</li>
+<li>PreimageCheck.tsx</li>
 <li>RealTable.tsx</li>
 <li>RestoreLink.tsx</li>
 <li>SetupClock.tsx</li>
@@ -1101,6 +1136,7 @@
 <li>motion.ts</li>
 <li>onboard.ts</li>
 <li>practice.ts</li>
+<li>preimage.ts</li>
 <li>pricing.ts</li>
 <li>recovery.ts</li>
 <li>requester.ts</li>
@@ -1145,6 +1181,7 @@
 <li>home.css</li>
 <li>live.css</li>
 <li>pilot.css</li>
+<li>preimage.css</li>
 <li>request.css</li>
 <li>task.css</li>
 <li>tokens.css</li>
@@ -1200,7 +1237,7 @@
 <li>sesen.traefik.yaml</li>
 <li>site.env</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>docs/</code><span>65 files</span></summary>
+<details class="fold"><summary><code>docs/</code><span>66 files</span></summary>
 <div><div class="tree"><ul>
 <li>decisions/
 <ul>
@@ -1241,6 +1278,7 @@
 <li>0034-default-batch-template.md</li>
 <li>0035-people-batch-from-lines.md</li>
 <li>0036-node-status-and-kill-test.md</li>
+<li>0037-paid-preimages-public.md</li>
 </ul></li>
 <li>hantar/
 <ul>
@@ -1280,7 +1318,7 @@
 <li>TEST-RESULTS.md</li>
 <li>deck.pdf</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>e2e/</code><span>21 files</span></summary>
+<details class="fold"><summary><code>e2e/</code><span>22 files</span></summary>
 <div><div class="tree"><ul>
 <li>fakes/
 <ul>
@@ -1294,6 +1332,7 @@
 <li>helpers.ts</li>
 <li>hero.spec.ts</li>
 <li>home.spec.ts</li>
+<li>live-preimage.spec.ts</li>
 <li>live.spec.ts</li>
 <li>onboarding.spec.ts</li>
 <li>pilot.spec.ts</li>
@@ -1314,7 +1353,7 @@
 <li>compose.yml</li>
 <li>fnn-entrypoint.sh</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>scripts/</code><span>34 files</span></summary>
+<details class="fold"><summary><code>scripts/</code><span>37 files</span></summary>
 <div><div class="tree"><ul>
 <li>asap-hidup.mjs</li>
 <li>asap-peminta.mjs</li>
@@ -1332,6 +1371,8 @@
 <li>deck-images.py</li>
 <li>evidence-node.js</li>
 <li>evidence-page.css</li>
+<li>evidence-proofs.js</li>
+<li>export-proofs.sh</li>
 <li>film-clips.py</li>
 <li>gerbang-ujian.sh</li>
 <li>node-kill-test.mjs</li>
@@ -1343,6 +1384,7 @@
 <li>payment-reconcile.mjs</li>
 <li>payment-reconcile.sh</li>
 <li>pilot-metrics.sh</li>
+<li>proofs-page.mjs</li>
 <li>readme-hero.mjs</li>
 <li>requester-funding.mjs</li>
 <li>seed-wallet.mjs</li>
@@ -1374,7 +1416,7 @@
 <li>s2.mjs</li>
 </ul></li>
 </ul></div></div></details>
-<details class="fold"><summary><code>tests/</code><span>21 files</span></summary>
+<details class="fold"><summary><code>tests/</code><span>23 files</span></summary>
 <div><div class="tree"><ul>
 <li>check-links.test.ts</li>
 <li>code-map.test.ts</li>
@@ -1382,10 +1424,12 @@
 <li>default-template.test.ts</li>
 <li>direct-funding.test.ts</li>
 <li>evidence-pages.test.ts</li>
+<li>evidence-proofs.test.ts</li>
 <li>home-figures.test.ts</li>
 <li>node-start.test.ts</li>
 <li>node-watch.test.ts</li>
 <li>pilot-claims.test.ts</li>
+<li>preimage-check.test.ts</li>
 <li>proof-wall-claims.test.ts</li>
 <li>readme-code-links.test.ts</li>
 <li>real-vs-simulated.test.ts</li>

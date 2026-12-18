@@ -41,7 +41,8 @@ No wallet and no sign-up. About five minutes; the site opens the same guide on y
    for you. Send five judgments and it turns «Paid», with the time in milliseconds. Then choose «Show me a failed
    check»: the lock is cancelled and nothing moves.
 3. **Find your payment on the proof wall.** <https://sesen.sasateguh.com/live> lists the latest payments with their
-   hashes and lock and settle times, totals for all of them, and the transactions that funded the latest channels. Under the task, your wallet shows the channel
+   hashes and lock and settle times, totals for all of them, and the transactions that funded the latest channels.
+   A paid row also shows its preimage: «Check» hashes it in your browser and compares it with the payment hash. Under the task, your wallet shows the channel
    balance, the history, «Withdraw» to a testnet address and a recovery file.
 
 Judge code: `D3AEWM`. Type it under «Invite code» on the first screen. The code keeps public traffic from using up
@@ -64,7 +65,7 @@ The same table, with every document as a web page that needs no repository acces
 | --- | --- | --- |
 | Functional completeness | [Proof wall: paid tasks with payment hashes](https://sesen.sasateguh.com/live) · [What is real and what is simulated](docs/REAL-VS-SIMULATED.md) | [/live](https://sesen.sasateguh.com/live) · [real-vs-simulated.html](https://sesen.sasateguh.com/evidence/real-vs-simulated.html) |
 | User flow and experience | [Demo film](video/demo.mp4) · [Time from first tap to first payment (H1)](docs/TEST-RESULTS.md#live-measurements-h1h3-2026-12-11) | [demo.mp4](https://sesen.sasateguh.com/evidence/demo.mp4) · [test-results.html](https://sesen.sasateguh.com/evidence/test-results.html#live-measurements-h1h3-2026-12-11) |
-| Relevance to Fiber Network and CKB | [One task, one hold invoice](docs/ARCHITECTURE.md#one-task-hold-invoice) · [A Fiber node in the worker's browser](docs/ARCHITECTURE.md#onboarding-a-worker-level-l1) | [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#one-task-hold-invoice) · [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#onboarding-a-worker-level-l1) |
+| Relevance to Fiber Network and CKB | [One task, one hold invoice](docs/ARCHITECTURE.md#one-task-hold-invoice) · [A Fiber node in the worker's browser](docs/ARCHITECTURE.md#onboarding-a-worker-level-l1) · [Payment proofs: preimage checks in your browser](apps/web/public/evidence/proofs.html) | [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#one-task-hold-invoice) · [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#onboarding-a-worker-level-l1) · [proofs.html](https://sesen.sasateguh.com/evidence/proofs.html) |
 | Technical soundness | [Trust model](docs/ARCHITECTURE.md#trust-model) · [Measurements with method and sample size](docs/TEST-RESULTS.md) · [Code map: modules, tests and decisions](apps/web/public/evidence/code.html) | [architecture.html](https://sesen.sasateguh.com/evidence/architecture.html#trust-model) · [test-results.html](https://sesen.sasateguh.com/evidence/test-results.html) · [code.html](https://sesen.sasateguh.com/evidence/code.html) |
 | User friendliness | [Judge guide on phones](docs/TEST-RESULTS.md#judge-guide-on-phones-2026-12-09) · [Open the app](https://sesen.sasateguh.com/) | [test-results.html](https://sesen.sasateguh.com/evidence/test-results.html#judge-guide-on-phones-2026-12-09) · [/](https://sesen.sasateguh.com/) |
 | Market viability | [Market, with sources](docs/MARKET.md) · [Unit economics](docs/GTM-ROADMAP.md#unit-economics-today-testnet-from-config) | [market.html](https://sesen.sasateguh.com/evidence/market.html) · [gtm-roadmap.html](https://sesen.sasateguh.com/evidence/gtm-roadmap.html#unit-economics-today-testnet-from-config) |
@@ -235,7 +236,8 @@ Dibina untuk Show Me the Use Case: Fiber Network Product Hackathon (Disember 202
    Pelayar anda memulakan nod Fiber sendiri dan Sesen membiayai saluran kepadanya; setiap langkah memaut transaksinya.
 2. Buat satu tugasan berbayar, kemudian satu yang gagal: kad «Dikunci untuk anda» bertukar «Dibayar» dengan masa dalam
    milisaat; «Tunjukkan semakan yang gagal» membatalkan kunci dan tiada apa yang bergerak.
-3. Cari bayaran anda di dinding bukti <https://sesen.sasateguh.com/live>.
+3. Cari bayaran anda di dinding bukti <https://sesen.sasateguh.com/live>. Baris yang dibayar menunjukkan preimejnya;
+   «Semak» mencincangnya dalam pelayar anda dan membandingkannya dengan hash bayaran.
 
 Kod juri: `D3AEWM`. Taip kod ini di bawah «Kod jemputan» pada skrin pertama. Kod ini menghalang trafik awam
 menghabiskan pembiayaan testnet harian sebelum anda tiba, kerana pelayan mengehadkan bilangan saluran baharu sehari. Ukuran di testnet (larian berskrip 11, 12 dan 14 Disember 2026): 116 daripada 116 tugasan yang lulus dibayar; median dari «lulus» ke «Dibayar» 1003 ms

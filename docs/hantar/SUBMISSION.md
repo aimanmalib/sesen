@@ -218,6 +218,10 @@ the preimage and the worker's node settles. Fail, abandon or expiry: the worker'
 reports the payment `Success` or `Failed`. The node's JSON-RPC is reachable only inside the server's private network.
 Details: [architecture](https://sesen.sasateguh.com/evidence/architecture.html).
 
+**Check it yourself.** Once a payment has settled its preimage protects nothing, so Sesen publishes it. The proof wall
+and the [payment proofs page](https://sesen.sasateguh.com/evidence/proofs.html) hash each paid task's preimage in your
+browser and compare it with the payment hash.
+
 ## Technical implementation and roadmap
 
 Stack: React, Vite and TypeScript as an installable web app; Fastify and SQLite for the API; Docker on one server. CKB
@@ -298,7 +302,7 @@ Worker side:
 1. Tap "Try as a worker", pick a short name and answer four questions. Your browser starts its own Fiber node and Sesen funds a channel to it. This waits for one CKB block, usually one to two minutes.
 2. Do four unpaid practice items, then one paid task: tap every English word in a Malay sentence, so no Malay is needed. The card shows "Locked for you", then "Paid" with the time in milliseconds.
 3. Tap "Show me a failed check". The lock is cancelled and nothing moves.
-4. Find your payment hash on the proof wall: https://sesen.sasateguh.com/live
+4. Find your payment hash on the proof wall and press "Check" next to its preimage: https://sesen.sasateguh.com/live
 
 Requester side, same browser:
 5. Open "I need data", then "Open a workspace", and add the free testnet credit. Under "Task kind", pick "English words" (the kind you practised, so no new practice round), press "Load sample sentences", then "Launch".

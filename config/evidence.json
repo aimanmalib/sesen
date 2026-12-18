@@ -12,6 +12,7 @@
     { "source": "docs/REGULATION.md", "page": "regulation.html", "summary": "Malaysian and Indonesian rules that shape the roadmap" },
     { "source": "docs/research/PILOT.md", "page": "pilot.html", "summary": "The pilot with outside users: target, result and findings" }
   ],
+  "proofs": {"page": "proofs.html", "data": "proofs.json", "script": "proofs.js", "title": "Payment proofs", "summary": "Payment hash and preimage of the paid tasks, exported from the database, with a sha256 check that runs in your browser", "lede": "A Fiber hold invoice is paid by revealing a 32-byte preimage whose sha256 is the payment hash. Each row below is a task the platform's node saw paid on CKB testnet. Check computes sha256 of the preimage in your browser and compares it with the payment hash, so the match does not rest on our word. Tasks that were not paid are never listed, and no row names a worker or a node."},
   "codeMap": {
     "page": "code.html",
     "title": "Code map",
@@ -59,7 +60,8 @@
       "name": "Relevance to Fiber Network and CKB",
       "look": [
         { "label": "One task, one hold invoice", "href": "architecture.html#one-task-hold-invoice" },
-        { "label": "A Fiber node in the worker's browser", "href": "architecture.html#onboarding-a-worker-level-l1" }
+        { "label": "A Fiber node in the worker's browser", "href": "architecture.html#onboarding-a-worker-level-l1" },
+        { "label": "Payment proofs: check each preimage against its payment hash in your browser", "href": "proofs.html" }
       ]
     },
     {
