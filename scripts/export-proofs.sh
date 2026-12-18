@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Writes docs/proofs/payments.json from the live database: every paid task's payment hash and preimage (ADR 0037).
+# Writes apps/web/public/evidence/proofs.json from the live database: every paid task's payment hash and preimage (ADR 0037).
 # Read only, inside the running app container. Then run `node scripts/build-evidence.mjs` and commit both.
 set -euo pipefail
 container="${SESEN_APP_CONTAINER:-sesen-app}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-out="$root/docs/proofs/payments.json"
+out="$root/apps/web/public/evidence/proofs.json"
 mkdir -p "$(dirname "$out")"
 tmp="$(mktemp "$out.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT

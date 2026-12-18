@@ -14,10 +14,10 @@
 <h1>Code map</h1>
 <p>What the repository contains, for a reader who has not opened it: names and counts, no source code. The list is generated from the tracked files, and a test fails when it no longer matches them.</p>
 <ul>
-<li><a href="#modules">Modules</a>: 142 source modules, 14,978 lines, comments and blank lines included</li>
-<li><a href="#tests">Tests</a>: 351 tests in 62 files; a test written for a list of cases counts once</li>
+<li><a href="#modules">Modules</a>: 142 source modules, 14,974 lines, comments and blank lines included</li>
+<li><a href="#tests">Tests</a>: 352 tests in 63 files; a test written for a list of cases counts once</li>
 <li><a href="#decisions">Decisions</a>: the latest 20 records, newest first</li>
-<li><a href="#files">Files</a>: 464 tracked files</li>
+<li><a href="#files">Files</a>: 466 tracked files</li>
 </ul>
 <h2 id="modules">Modules</h2>
 <details class="fold"><summary><code>apps/api/src</code><span>50 modules, 4,945 lines</span></summary>
@@ -181,7 +181,7 @@
 <tr><td><code>en.json</code></td><td>805</td></tr>
 <tr><td><code>ms.json</code></td><td>805</td></tr>
 </tbody></table></div></details>
-<details class="fold"><summary><code>apps/web/src/styles</code><span>13 modules, 2,849 lines</span></summary>
+<details class="fold"><summary><code>apps/web/src/styles</code><span>13 modules, 2,845 lines</span></summary>
 <div><p>Design tokens and style sheets.</p>
 <table class="count"><thead><tr><th>Module</th><th>Lines</th></tr></thead><tbody>
 <tr><td><code>admin.css</code></td><td>130</td></tr>
@@ -191,7 +191,7 @@
 <tr><td><code>home.css</code></td><td>354</td></tr>
 <tr><td><code>live.css</code></td><td>388</td></tr>
 <tr><td><code>pilot.css</code></td><td>166</td></tr>
-<tr><td><code>preimage.css</code></td><td>54</td></tr>
+<tr><td><code>preimage.css</code></td><td>50</td></tr>
 <tr><td><code>request.css</code></td><td>374</td></tr>
 <tr><td><code>task.css</code></td><td>287</td></tr>
 <tr><td><code>tokens.css</code></td><td>54</td></tr>
@@ -531,6 +531,10 @@
 <div><ul>
 <li>a judge loads sample sentences, launches, opens the worker link, does two tasks and sees 8 of 8 answers in the table and the file</li>
 <li>scripted answers are marked in the table, and a phone at 320 px reads each item as a stack</li>
+</ul></div></details>
+<details class="fold"><summary><code>e2e/evidence-proofs.spec.ts</code><span>1 test</span></summary>
+<div><ul>
+<li>the proofs page checks every exported row in the browser, and a changed hash fails its row</li>
 </ul></div></details>
 <details class="fold"><summary><code>e2e/first-screen.spec.ts</code><span>1 test</span></summary>
 <div><ul>
@@ -962,7 +966,7 @@
 <li>baseline.json</li>
 <li>config.json</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>apps/</code><span>187 files</span></summary>
+<details class="fold"><summary><code>apps/</code><span>188 files</span></summary>
 <div><div class="tree"><ul>
 <li>api/
 <ul>
@@ -1067,6 +1071,7 @@
 <li>market.html</li>
 <li>pilot.html</li>
 <li>proofs.html</li>
+<li>proofs.json</li>
 <li>real-vs-simulated.html</li>
 <li>regulation.html</li>
 <li>test-results.html</li>
@@ -1318,7 +1323,7 @@
 <li>TEST-RESULTS.md</li>
 <li>deck.pdf</li>
 </ul></div></div></details>
-<details class="fold"><summary><code>e2e/</code><span>22 files</span></summary>
+<details class="fold"><summary><code>e2e/</code><span>23 files</span></summary>
 <div><div class="tree"><ul>
 <li>fakes/
 <ul>
@@ -1326,6 +1331,7 @@
 </ul></li>
 <li>admin-login.ts</li>
 <li>batch-link.spec.ts</li>
+<li>evidence-proofs.spec.ts</li>
 <li>first-screen.spec.ts</li>
 <li>floor.spec.ts</li>
 <li>fonts.spec.ts</li>

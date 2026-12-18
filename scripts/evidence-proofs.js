@@ -1,4 +1,4 @@
-/* global document, crypto */
+/* global document */
 // Payment proofs page (docs/decisions/0037). Copied to evidence/proofs.js at build time. For each row, sha256 of the
 // preimage's 32 bytes is computed here, in the reader's browser, and compared with the payment hash in the same row.
 (() => {
