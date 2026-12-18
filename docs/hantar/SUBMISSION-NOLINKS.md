@@ -308,7 +308,7 @@ The browser node is tested in Chromium and iPhone 13 WebKit, not on every phone.
 The filmed run's channel funding transaction, on the testnet explorer:
 https://testnet.explorer.nervos.org/transaction/0x8195351752777a4bbb4a605b12b06ed443be7295f7341f9b5ca15288f2ee6453
 
-Code: https://github.com/aimanmalib/sesen (public repository, opened before the deadline; no access request needed).
+Code: https://github.com/aimanmalib/sesen (public before the deadline). Not open yet? Send your GitHub username to my Telegram (handle in my registration).
 
 ## What works now and what comes next
 
